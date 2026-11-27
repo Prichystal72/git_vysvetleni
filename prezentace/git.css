@@ -1,0 +1,69 @@
+/* Doplnky pro git: mista (kde co je), terminal se skutecnym vystupem, graf commitu */
+.slide { padding: 160px 90px 235px; gap: 24px; }
+.slide h2 { font-size: 54px; top: 46px; left: 90px; }
+#titulek { font-size: 32px; bottom: 112px; }
+.pozn { font-size: 28px; color: var(--tlumena); text-align: center; max-width: 1600px; }
+.pozn b { color: var(--text); }
+.prirovnani { font-size: 32px; padding: 14px 28px; border: 1px dashed var(--fial); border-radius: var(--r); }
+.prirovnani b { color: var(--fial); }
+.cervena { border-color: var(--ruz) !important; color: var(--ruz); }
+.cervena b { color: var(--ruz) !important; }
+
+/* terminal */
+.term { background: #0f1116; border: 1px solid var(--cara); border-radius: var(--r); overflow: hidden; width: auto; }
+.term pre { font: 21px/1.38 Consolas, "Cascadia Mono", monospace; padding: 14px 24px; tab-size: 4; }
+.term.male pre { font-size: 18px; line-height: 1.34; }
+.term.velke pre { font-size: 25px; }
+.term .p { color: var(--mod); } .term .z { color: var(--zel); } .term .c { color: var(--ruz); } .term .t { color: var(--tlumena); }
+
+/* mista: sloupce s obsahem; chipy generuje prezentace.js z data-soubory */
+.mista { display: flex; gap: 16px; align-items: stretch; width: 1740px; }
+.misto { flex: 1 1 0; min-width: 0; border: 1px solid var(--cara); border-radius: var(--r); background: var(--panel); padding: 0 12px 12px;
+  display: flex; flex-direction: column; gap: 6px; }
+.misto h4 { margin: 0 -12px 4px; padding: 8px 14px; font-size: 25px; border-bottom: 1px solid var(--cara); white-space: nowrap; }
+.misto.slozka h4 { color: var(--tyr); } .misto.index h4 { color: var(--ora); } .misto.repo h4 { color: var(--fial); }
+.misto.server h4 { color: var(--zel); } .misto.stash h4 { color: var(--ruz); } .misto.stroj h4 { color: var(--mod); }
+.chip { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; font: 20px Consolas, monospace; padding: 4px 10px;
+  border: 1px solid var(--cara); border-radius: 4px; background: #232734; white-space: nowrap; overflow: hidden; }
+.chip em { font: normal 16px "Segoe UI", sans-serif; color: var(--tlumena); overflow: hidden; text-overflow: ellipsis; }
+.chip.novy { margin: 0; color: var(--zel); border-color: var(--zel); background: rgba(166,227,181,.1); }
+.chip.zmena { color: var(--ora); border-color: var(--ora); background: rgba(245,197,138,.1); }
+.chip.chybi { color: var(--ruz); border-style: dashed; border-color: var(--ruz); background: transparent; text-decoration: line-through; }
+.chip.chybi em { text-decoration: none; display: inline-block; }
+.chip.ign { color: var(--tlumena); border-style: dashed; background: transparent; }
+.chip.prazdne { color: var(--tlumena); border-style: dashed; background: transparent; justify-content: center; }
+.radek { display: flex; gap: 14px; align-items: stretch; }
+.stitek { width: 84px; flex: none; display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: 600;
+  color: var(--tlumena); border: 1px solid var(--cara); border-radius: var(--r); }
+
+/* graf commitu */
+.linie { display: flex; align-items: center; gap: 0; }
+.uzel { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 210px; padding: 14px 16px; border: 1px solid var(--fial);
+  border-radius: var(--r); background: var(--panel); }
+.uzel b { font: 600 28px Consolas, monospace; color: var(--fial); } .uzel small { font-size: 21px; color: var(--tlumena); }
+.uzel.zel { border-color: var(--zel); } .uzel.zel b { color: var(--zel); }
+.uzel.mod { border-color: var(--mod); } .uzel.mod b { color: var(--mod); }
+.uzel.ztraceny { border-color: var(--ruz); border-style: dashed; } .uzel.ztraceny b { color: var(--ruz); }
+.hr { width: 60px; height: 2px; background: var(--cara); position: relative; flex: none; }
+.hr::before { content: ""; position: absolute; left: 0; top: -6px; border-right: 12px solid var(--cara);
+  border-top: 7px solid transparent; border-bottom: 7px solid transparent; }
+.ukazatel { font: 22px Consolas, monospace; padding: 3px 12px; border: 1px solid var(--ora); border-radius: 4px; color: var(--ora); }
+.vidlice { display: flex; flex-direction: column; gap: 20px; }
+
+/* strom .git a retez objektu */
+.strom { white-space: pre; font: 24px/1.5 Consolas, monospace; padding: 14px 26px; }
+.strom small { font: 20px "Segoe UI", sans-serif; color: var(--tlumena); margin-left: 12px; }
+.strom .dir { color: var(--mod); } .strom .dul { color: var(--ora); }
+.tabulka { grid-template-columns: 330px 640px 640px; font-size: 27px; gap: 10px; }
+.tabulka .td { padding: 12px 18px; }
+.tabulka .td.ano { border-color: var(--zel); } .tabulka .td.ne { border-color: var(--ruz); }
+.seznam { margin: 0; padding: 12px 24px 14px 52px; font-size: 27px; line-height: 1.65; }
+.seznam code, .pozn code, .td code { font-family: Consolas, monospace; color: var(--ora); }
+
+.term { flex: none; }
+.uvod { gap: 48px; }
+.nod b { white-space: nowrap; }
+.karta p { margin: 0; padding: 16px 24px 20px; font-size: 28px; line-height: 1.5; color: var(--tlumena); text-align: center; }
+.dva .karta p b { color: var(--text); }
+#kapitola { font: 24px "Segoe UI", sans-serif; color: var(--text); background: var(--panel); border: 1px solid var(--cara);
+  border-radius: var(--r); padding: 11px 16px; margin-left: 30px; color-scheme: dark; }

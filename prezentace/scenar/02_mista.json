@@ -1,0 +1,48 @@
+[
+ {"id": "mista", "titul": "Pět míst", "vety": [
+  "Soubor může být na pěti místech. První je pracovní složka. To je tvůj stůl se soubory, které otevíráš.",
+  "Druhé je index. Krabice, do které nakládáš to, co chceš vyfotit.",
+  "Třetí je lokální repozitář. Album všech fotek, schované ve složce .git na tvém disku.",
+  "Čtvrté je vzdálený repozitář na serveru. Společné album pro všechny.",
+  "A páté je stash, odkládací šuplík. Za chvíli se hodí.",
+  "Mezi místy se věci nepřesouvají samy. Každý krok musíš udělat příkazem: add, commit a push."
+ ]},
+ {"id": "init", "titul": "git init", "vety": [
+  "Začínáme. Máme obyčejnou složku se soubory projektu. Git o ní zatím neví.",
+  "Příkaz git init jen přidá skrytou složku .git. Tvoje soubory se nezmění ani o bajt.",
+  "Tohle je skutečný výpis z cvičného projektu. Soubory jsou napodobeniny, ale příkazy opravdu proběhly."
+ ]},
+ {"id": "status", "titul": "git status", "vety": [
+  "Příkaz git status je tvoje nejdůležitější otázka: kde co je? Nic nemění, můžeš ho pouštět pořád.",
+  "Nesledované soubory leží ve složce, ale git je nehlídá. Když je smažeš, git ti je nevrátí.",
+  "Ignorované jsou ty, které jsme gitu výslovně zakázali sledovat. Tady log z překladu.",
+  "A všimni si: zatím neexistuje žádný commit. Uloženo není nic."
+ ]},
+ {"id": "ignore", "titul": ".gitignore a .gitattributes", "vety": [
+  "Soubor .gitignore je seznam toho, co do historie nepatří. U nás jen logy a záložní kopie.",
+  "Pozor, co tam napíšeš, to se nikdy neuloží a nikdy se to nevrátí.",
+  "Druhý soubor je .gitattributes. Hvězdička minus text znamená: nic nepřeváděj, neupravuj konce řádků.",
+  "Bez něj může git na Windows soubor při obnovení změnit. Ukážeme to naměřené."
+ ]},
+ {"id": "add", "titul": "git add", "vety": [
+  "Před příkazem add je všechno jen ve složce. Index i repozitář jsou prázdné.",
+  "git add naloží do indexu kopii souborů, tak jak vypadají právě teď. Ignorovaný log tam není.",
+  "Status to potvrzuje: tyhle změny půjdou do příštího commitu. Když soubor po add ještě upravíš, musíš ho přidat znovu."
+ ]},
+ {"id": "commit", "titul": "git commit", "vety": [
+  "git commit vezme obsah indexu a uloží ho jako novou fotku do lokálního repozitáře.",
+  "Dostala číslo a621959 a obsahuje sedm souborů.",
+  "Na serveru ale pořád nic není. Commit sám nikam nic neposílá."
+ ]},
+ {"id": "zmeny", "titul": "Další verze: status a diff", "vety": [
+  "Upravili jsme rychlost dopravníku. Status ukazuje písmenem M, které soubory se změnily.",
+  "Příkaz git diff ukáže rozdíl.",
+  "U textového souboru .tsm vidíš starý a nový řádek. U binárního .pro git řekne jen, že se liší. Rozdíl uvidíš až porovnáním projektů v TwinCATu.",
+  "Proto piš do zprávy commitu, co a proč jsi změnil. U binárních souborů ti to nikdo jiný neřekne."
+ ]},
+ {"id": "log", "titul": "git log", "vety": [
+  "Příkaz git log listuje historií. Nejnovější je nahoře.",
+  "Příkaz git show ukáže u jednoho commitu autora, čas, zprávu a seznam změněných souborů.",
+  "Zpráva oprava je k ničemu. Napiš, co se změnilo a kvůli čemu."
+ ]}
+]

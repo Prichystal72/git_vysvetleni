@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Git do posledního bajtu</title>
+<link rel="stylesheet" href="styl.css">
+<link rel="stylesheet" href="git.css">
+</head>
+<body>
+<!-- GENEROVANO skriptem sestav.py ze sablona.html a snimky/*.html - neupravovat rucne -->
+<div id="stage">
+  <div class="bg"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="logo"><b>EPT</b><span>tým programátorů</span></div>
+<!--SNIMKY-->
+  <div id="titulek"></div>
+  <div id="ovl">
+    <button id="zpet" title="Krok zpět (←)">◀</button>
+    <button id="hraj" title="Přehrát / pauza (mezerník)">▶ Přehrát</button>
+    <button id="dal" title="Další krok (→)">▶</button>
+    <select id="kapitola" title="Skok na snímek"></select>
+  </div>
+  <div id="start">
+    <button id="spust">▶ Spustit prezentaci se zvukem</button>
+    <small>Mezerník = pauza · šipky = ručně · nabídka dole = skok na snímek</small>
+  </div>
+</div>
+<script src="scenar.js"></script>
+<script src="prezentace.js"></script>
+</body>
+</html>

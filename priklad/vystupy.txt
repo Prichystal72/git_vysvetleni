@@ -1,0 +1,568 @@
+
+===== ZALOZENI =====
+.> git init -b main pc
+Initialized empty Git repository in C:/dilna/pc/.git/
+pc> git status --ignored
+On branch main
+
+No commits yet
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	.gitattributes
+	.gitignore
+	knihovny/
+	linka.pro
+	linka.tsm
+	linkaPlc800.ci
+	linkaPlc800.ri
+
+Ignored files:
+  (use "git add -f <file>..." to include in what will be committed)
+	linka.log
+
+nothing added to commit but untracked files present (use "git add" to track)
+pc> git add .
+pc> git status
+On branch main
+
+No commits yet
+
+Changes to be committed:
+  (use "git rm --cached <file>..." to unstage)
+	new file:   .gitattributes
+	new file:   .gitignore
+	new file:   knihovny/Pohony.lib
+	new file:   linka.pro
+	new file:   linka.tsm
+	new file:   linkaPlc800.ci
+	new file:   linkaPlc800.ri
+pc> git commit -m "Prvni verze linky"
+[main (root-commit) a621959] Prvni verze linky
+ 7 files changed, 12 insertions(+)
+ create mode 100644 .gitattributes
+ create mode 100644 .gitignore
+ create mode 100644 knihovny/Pohony.lib
+ create mode 100644 linka.pro
+ create mode 100644 linka.tsm
+ create mode 100644 linkaPlc800.ci
+ create mode 100644 linkaPlc800.ri
+
+===== DRUHA VERZE =====
+pc> git status --short
+ M linka.pro
+ M linka.tsm
+ M linkaPlc800.ci
+ M linkaPlc800.ri
+pc> git diff --stat
+ linka.pro      | Bin 60000 -> 60000 bytes
+ linka.tsm      |   2 +-
+ linkaPlc800.ci | Bin 5000 -> 5000 bytes
+ linkaPlc800.ri | Bin 9000 -> 9000 bytes
+ 4 files changed, 1 insertion(+), 1 deletion(-)
+pc> git diff linka.tsm linka.pro
+diff --git a/linka.pro b/linka.pro
+index 803d043..8f2b0bc 100644
+Binary files a/linka.pro and b/linka.pro differ
+diff --git a/linka.tsm b/linka.tsm
+index a4053b2..6eddaf3 100644
+--- a/linka.tsm
++++ b/linka.tsm
+@@ -1,4 +1,4 @@
+ <?xml version="1.0"?>
+ <TcSmProject>
+-  <Axis Name="Dopravnik" Velo="200"/>
++  <Axis Name="Dopravnik" Velo="250"/>
+ </TcSmProject>
+pc> git add .
+pc> git commit -m "Zrychlen dopravnik na 250"
+[main a385d74] Zrychlen dopravnik na 250
+ 4 files changed, 1 insertion(+), 1 deletion(-)
+
+===== TRETI VERZE =====
+pc> git add .
+pc> git commit -m "Pridan snimac a jeho knihovna"
+[main 8aaee5f] Pridan snimac a jeho knihovna
+ 3 files changed, 1 insertion(+)
+ create mode 100644 knihovny/Snimac.lib
+pc> git log --oneline --decorate
+8aaee5f (HEAD -> main) Pridan snimac a jeho knihovna
+a385d74 Zrychlen dopravnik na 250
+a621959 Prvni verze linky
+pc> git show --stat "--format=%h %an %ad%n%s" --date=iso HEAD
+8aaee5f Technik 2026-03-14 09:16:00 +0100
+Pridan snimac a jeho knihovna
+
+ knihovny/Snimac.lib | Bin 0 -> 7000 bytes
+ linka.pro           | Bin 60000 -> 60000 bytes
+ linka.tsm           |   1 +
+ 3 files changed, 1 insertion(+)
+
+===== UVNITR .git =====
+pc> dir .git
+  hooks/
+  info/
+  logs/
+  objects/
+  refs/
+  COMMIT_EDITMSG
+  config
+  description
+  HEAD
+  index
+pc> dir /s .git\objects   (22 souboru, prvnich 8)
+  objects/35/0777345f6ab9f09bae4dc23462f2edd650d058
+  objects/4e/b81c5059dc56a7fc883572b839832518d78258
+  objects/59/d2375e6f03fb3b267a545aa7ca3d8a205ad42f
+  objects/6c/d9f28b82b1b28e173deb531f53c0ef6d7c9308
+  objects/6d/87a502a129db4b7af096ba36aef5395859c8c2
+  objects/6e/ddaf31f310e6ce04b2f4774d11b249873f7ee7
+  objects/70/85281d68436b28b47887a216ea27ad20655c2a
+  objects/72/caa3d5c12e90be6e788b9c389b7796407d70e0
+pc> type .git/HEAD
+ref: refs/heads/main
+pc> type .git/refs/heads/main
+8aaee5f8db6f6a2150cb8b2fec4b0323165a36c9
+pc> type .git/config
+[core]
+	repositoryformatversion = 0
+	filemode = false
+	bare = false
+	logallrefupdates = true
+	symlinks = false
+	ignorecase = true
+	autocrlf = false
+pc> type .git/logs/HEAD
+0000000000000000000000000000000000000000 a6219596786dfc8f1cc0b4246c2abca740091bb1 Technik <technik@dilna.local> 1773475620 +0100	commit (initial): Prvni verze linky
+a6219596786dfc8f1cc0b4246c2abca740091bb1 a385d74a3cd89c8037a4872d8f1538fbaf3990e1 Technik <technik@dilna.local> 1773475980 +0100	commit: Zrychlen dopravnik na 250
+a385d74a3cd89c8037a4872d8f1538fbaf3990e1 8aaee5f8db6f6a2150cb8b2fec4b0323165a36c9 Technik <technik@dilna.local> 1773476160 +0100	commit: Pridan snimac a jeho knihovna
+pc> git cat-file -t HEAD
+commit
+pc> git cat-file -p HEAD
+tree 9cf39c332e548affa41f2ee3dc73c06fecbadaf5
+parent a385d74a3cd89c8037a4872d8f1538fbaf3990e1
+author Technik <technik@dilna.local> 1773476160 +0100
+committer Technik <technik@dilna.local> 1773476160 +0100
+
+Pridan snimac a jeho knihovna
+pc> git cat-file -p HEAD^{tree}
+100644 blob e01dfd1b480a0b2198fb59e6fde2481656267a44	.gitattributes
+100644 blob a864a35646e74a437b27beee7ade708e198f691f	.gitignore
+040000 tree d6279e89d93982c26976554c1446908c04ae802e	knihovny
+100644 blob 6cd9f28b82b1b28e173deb531f53c0ef6d7c9308	linka.pro
+100644 blob b9971b35138e920c9335cf2a3f75b4e65fe22ef0	linka.tsm
+100644 blob ca0dfe3204fb6cfe93aabdc1cdfe294ba7cf8bf9	linkaPlc800.ci
+100644 blob 72caa3d5c12e90be6e788b9c389b7796407d70e0	linkaPlc800.ri
+pc> git cat-file -p HEAD:knihovny
+100644 blob 4eb81c5059dc56a7fc883572b839832518d78258	Pohony.lib
+100644 blob b3804a49fe88da585528dab4ac311de53159b860	Snimac.lib
+pc> git ls-files --stage
+100644 e01dfd1b480a0b2198fb59e6fde2481656267a44 0	.gitattributes
+100644 a864a35646e74a437b27beee7ade708e198f691f 0	.gitignore
+100644 4eb81c5059dc56a7fc883572b839832518d78258 0	knihovny/Pohony.lib
+100644 b3804a49fe88da585528dab4ac311de53159b860 0	knihovny/Snimac.lib
+100644 6cd9f28b82b1b28e173deb531f53c0ef6d7c9308 0	linka.pro
+100644 b9971b35138e920c9335cf2a3f75b4e65fe22ef0 0	linka.tsm
+100644 ca0dfe3204fb6cfe93aabdc1cdfe294ba7cf8bf9 0	linkaPlc800.ci
+100644 72caa3d5c12e90be6e788b9c389b7796407d70e0 0	linkaPlc800.ri
+RUCNE: objects/b9/971b35138e920c9335cf2a3f75b4e65fe22ef0  na disku 122 B
+po rozbaleni zlib (140 B): b'blob 131\x00<?xml version="1.0"?>\r\n<TcSmProject>\r\n  <Axis Name=' ...
+SHA-1 rozbalenych dat: b9971b35138e920c9335cf2a3f75b4e65fe22ef0
+pc> git hash-object linka.tsm
+b9971b35138e920c9335cf2a3f75b4e65fe22ef0
+
+===== FYZICKY: JEDEN OBJEKT NA DISKU =====
+[linka.tsm] soubor .git/objects/b9/971b35138e...  na disku 122 B
+  0000  78 01 4b ca c9 4f 52 30 34 36 64 b0 b1 af c8 cd  x.K..OR046d.....
+  0010  51 28 4b 2d 2a ce cc cf b3 55 32 d4 33 50 b2 b7  Q(K-*....U2.3P..
+  0020  e3 e5 b2 09 49 0e ce 0d 28 ca cf 4a 4d 2e 01 72  ....I...(..JM..r
+  0030  15 14 6c 1c 2b 32 8b 15 fc 12 73 53 6d 95 5c f2  ..l.+2....sSm.\.
+[linka.tsm] po rozbaleni zlib: 140 B
+  0000  62 6c 6f 62 20 31 33 31 00 3c 3f 78 6d 6c 20 76  blob 131.<?xml v
+  0010  65 72 73 69 6f 6e 3d 22 31 2e 30 22 3f 3e 0d 0a  ersion="1.0"?>..
+  0020  3c 54 63 53 6d 50 72 6f 6a 65 63 74 3e 0d 0a 20  <TcSmProject>.. 
+  0030  20 3c 41 78 69 73 20 4e 61 6d 65 3d 22 44 6f 70   <Axis Name="Dop
+[linka.tsm] obsah za hlavickou = cely soubor (131 B): SHODA
+[linka.pro] soubor .git/objects/6c/d9f28b82b1...  na disku 60037 B
+  0000  78 01 00 11 40 ee bf 62 6c 6f 62 20 36 30 30 30  x...@..blob 6000
+  0010  30 00 43 6f 44 65 53 79 73 2b 00 00 00 f5 b1 65  0.CoDeSys+.....e
+  0020  22 4a 58 b7 91 df 6a f1 d8 30 3e 61 cd c4 bb 86  "JX...j..0>a....
+  0030  c3 d1 c4 27 10 3c 34 4c 41 89 eb 2f 1e 7b d5 d4  ...'.<4LA../.{..
+[linka.pro] po rozbaleni zlib: 60011 B
+  0000  62 6c 6f 62 20 36 30 30 30 30 00 43 6f 44 65 53  blob 60000.CoDeS
+  0010  79 73 2b 00 00 00 f5 b1 65 22 4a 58 b7 91 df 6a  ys+.....e"JX...j
+  0020  f1 d8 30 3e 61 cd c4 bb 86 c3 d1 c4 27 10 3c 34  ..0>a.......'.<4
+  0030  4c 41 89 eb 2f 1e 7b d5 d4 7e 44 6f ce c2 a3 d8  LA../.{..~Do....
+[linka.pro] obsah za hlavickou = cely soubor (60000 B): SHODA
+
+===== FYZICKY: TREE A COMMIT NA DISKU =====
+[tree knihovny/] .git/objects/d6/279e89d939...  po rozbaleni 84 B
+  0000  74 72 65 65 20 37 36 00 31 30 30 36 34 34 20 50  tree 76.100644 P
+  0010  6f 68 6f 6e 79 2e 6c 69 62 00 4e b8 1c 50 59 dc  ohony.lib.N..PY.
+  0020  56 a7 fc 88 35 72 b8 39 83 25 18 d7 82 58 31 30  V...5r.9.%...X10
+  0030  30 36 34 34 20 53 6e 69 6d 61 63 2e 6c 69 62 00  0644 Snimac.lib.
+  0040  b3 80 4a 49 fe 88 da 58 55 28 da b4 ac 31 1d e5  ..JI...XU(...1..
+[commit] .git/objects/8a/aee5f8db6f...  po rozbaleni 247 B
+  0000  63 6f 6d 6d 69 74 20 32 33 36 00 74 72 65 65 20  commit 236.tree 
+  0010  39 63 66 33 39 63 33 33 32 65 35 34 38 61 66 66  9cf39c332e548aff
+  0020  61 34 31 66 32 65 65 33 64 63 37 33 63 30 36 66  a41f2ee3dc73c06f
+  0030  65 63 62 61 64 61 66 35 0a 70 61 72 65 6e 74 20  ecbadaf5.parent 
+  0040  61 33 38 35 64 37 34 61 33 63 64 38 39 63 38 30  a385d74a3cd89c80
+
+===== FYZICKY: TRI VERZE = TRI CELE SOUBORY =====
+linka.pro            HEAD~2  blob 803d043  obsah  60000 B  na disku  60037 B
+linka.pro            HEAD~1  blob 8f2b0bc  obsah  60000 B  na disku  60037 B
+linka.pro            HEAD    blob 6cd9f28  obsah  60000 B  na disku  60037 B
+linka.tsm            HEAD~2  blob a4053b2  obsah     93 B  na disku     94 B
+linka.tsm            HEAD~1  blob 6eddaf3  obsah     93 B  na disku     94 B
+linka.tsm            HEAD    blob b9971b3  obsah    131 B  na disku    122 B
+knihovny/Pohony.lib  HEAD~2  blob 4eb81c5  obsah  12000 B  na disku  12022 B
+knihovny/Pohony.lib  HEAD~1  blob 4eb81c5  obsah  12000 B  na disku  12022 B
+knihovny/Pohony.lib  HEAD    blob 4eb81c5  obsah  12000 B  na disku  12022 B
+
+===== BALENI =====
+pc> git count-objects -v
+count: 22
+size: 223
+in-pack: 0
+packs: 0
+size-pack: 0
+prune-packable: 0
+garbage: 0
+size-garbage: 0
+pc> git gc --quiet
+pc> git count-objects -v
+count: 0
+size: 0
+in-pack: 22
+packs: 1
+size-pack: 95
+prune-packable: 0
+garbage: 0
+size-garbage: 0
+pc> dir .git\objects\pack
+  pack-217a454ec30c985d6818189ccdbc043c66e7c6bb.idx  1688 B
+  pack-217a454ec30c985d6818189ccdbc043c66e7c6bb.pack  96093 B
+  pack-217a454ec30c985d6818189ccdbc043c66e7c6bb.rev  140 B
+pc> type .git/packed-refs
+# pack-refs with: peeled fully-peeled sorted 
+8aaee5f8db6f6a2150cb8b2fec4b0323165a36c9 refs/heads/main
+pc> git fsck --full
+
+===== FYZICKY: PO git gc V BALIKU =====
+verze                 blob     v baliku  ulozeno jako
+linka.pro HEAD~2    803d043     332 B  rozdil proti 8f2b0bc
+linka.pro HEAD~1    8f2b0bc     333 B  rozdil proti 6cd9f28
+linka.pro HEAD      6cd9f28   60029 B  cely soubor
+pc> git cat-file -s HEAD~2:linka.pro   ->  60000
+pc> git cat-file -s HEAD~1:linka.pro   ->  60000
+pc> git cat-file -s HEAD:linka.pro   ->  60000
+
+===== SERVER A STROJ =====
+pc> git remote add origin ../server.git
+pc> git tag -a stroj-2026-03-14 -m "Nahrano do stroje"
+pc> git push -u origin main --tags
+branch 'main' set up to track 'origin/main'.
+To ../server.git
+ * [new branch]      main -> main
+ * [new tag]         stroj-2026-03-14 -> stroj-2026-03-14
+.> git clone server.git stroj
+Cloning into 'stroj'...
+done.
+stroj> git log --oneline --decorate
+8aaee5f (HEAD -> main, tag: stroj-2026-03-14, origin/main, origin/HEAD) Pridan snimac a jeho knihovna
+a385d74 Zrychlen dopravnik na 250
+a621959 Prvni verze linky
+stroj> dir /s   (bez .git)
+  .gitattributes                   132 B  sha256 f4c793e34d814ee1
+  .gitignore                        14 B  sha256 61ab235ad61ed65c
+  knihovny/Pohony.lib            12000 B  sha256 4028689a09530216
+  knihovny/Snimac.lib             7000 B  sha256 426a60d268df4b8a
+  linka.pro                      60000 B  sha256 430442fdacb7461a
+  linka.tsm                        131 B  sha256 702b37715fc5e913
+  linkaPlc800.ci                  5000 B  sha256 8193fe45ff4ed6d8
+  linkaPlc800.ri                  9000 B  sha256 d45a3ed1193787bc
+stroj> git status
+On branch main
+Your branch is up to date with 'origin/main'.
+
+nothing to commit, working tree clean
+stroj> git status --short
+ M linka.pro
+stroj> git commit -am "Na stroji: upraven cas filtru snimace"
+[main 9bc092d] Na stroji: upraven cas filtru snimace
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+stroj> git status -sb
+## main...origin/main [ahead 1]
+stroj> git push
+To C:/dilna/server.git
+   8aaee5f..9bc092d  main -> main
+pc> git fetch
+From ../server
+   8aaee5f..9bc092d  main       -> origin/main
+pc> git status
+On branch main
+Your branch is behind 'origin/main' by 1 commit, and can be fast-forwarded.
+  (use "git pull" to update your local branch)
+
+nothing to commit, working tree clean
+pc> git pull --ff-only
+Updating 8aaee5f..9bc092d
+Fast-forward
+ linka.pro | Bin 60000 -> 60000 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+===== NAVRAT NA STARY COMMIT =====
+pc> dir /s   (bez .git)
+  .gitattributes                   132 B  sha256 f4c793e34d814ee1
+  .gitignore                        14 B  sha256 61ab235ad61ed65c
+  knihovny/Pohony.lib            12000 B  sha256 4028689a09530216
+  knihovny/Snimac.lib             7000 B  sha256 426a60d268df4b8a
+  linka.log                         12 B  sha256 9407fd48b4f42606
+  linka.pro                      60000 B  sha256 371ade8b83a5f7e5
+  linka.tsm                        131 B  sha256 702b37715fc5e913
+  linkaPlc800.ci                  5000 B  sha256 8193fe45ff4ed6d8
+  linkaPlc800.ri                  9000 B  sha256 d45a3ed1193787bc
+  moje_poznamka.txt                 20 B  sha256 b59b4359a1fd390d
+pc> git switch --detach a621959
+HEAD is now at a621959 Prvni verze linky
+pc> dir /s   (bez .git)
+  .gitattributes                   132 B  sha256 f4c793e34d814ee1
+  .gitignore                        14 B  sha256 61ab235ad61ed65c
+  knihovny/Pohony.lib            12000 B  sha256 4028689a09530216
+  linka.log                         12 B  sha256 9407fd48b4f42606
+  linka.pro                      60000 B  sha256 6dafce0994957d06
+  linka.tsm                         93 B  sha256 55000f5c644c797c
+  linkaPlc800.ci                  5000 B  sha256 b286a93772da80bd
+  linkaPlc800.ri                  9000 B  sha256 fdad27ab638a2104
+  moje_poznamka.txt                 20 B  sha256 b59b4359a1fd390d
+pc> git status --ignored
+HEAD detached at a621959
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	moje_poznamka.txt
+
+Ignored files:
+  (use "git add -f <file>..." to include in what will be committed)
+	linka.log
+
+nothing added to commit but untracked files present (use "git add" to track)
+pc> git switch main
+Your branch is up to date with 'origin/main'.
+Previous HEAD position was a621959 Prvni verze linky
+Switched to branch 'main'
+
+===== ROZDELANA PRACE PRI PREPNUTI =====
+pc> git switch --detach a621959
+error: Your local changes to the following files would be overwritten by checkout:
+	linka.pro
+Please commit your changes or stash them before you switch branches.
+Aborting
+pc> git stash push -m rozdelane
+Saved working directory and index state On main: rozdelane
+pc> git stash list
+stash@{0}: On main: rozdelane
+pc> git status --short
+pc> git stash pop
+On branch main
+Your branch is up to date with 'origin/main'.
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   linka.pro
+
+no changes added to commit (use "git add" and/or "git commit -a")
+Dropped refs/stash@{0} (cb7605f53f3946989771bf19c37d01a3bc030d55)
+pc> git restore linka.pro
+
+===== DUKAZ: KAZDY COMMIT BAJT PO BAJTU =====
+commit a621959: ulozeno 7 souboru, obnoveno 7, shodnych SHA-256 7 -> SHODA
+commit a385d74: ulozeno 7 souboru, obnoveno 7, shodnych SHA-256 7 -> SHODA
+commit 8aaee5f: ulozeno 8 souboru, obnoveno 8, shodnych SHA-256 8 -> SHODA
+pc> git ls-tree -r -l a621959
+100644 blob e01dfd1b480a0b2198fb59e6fde2481656267a44     132	.gitattributes
+100644 blob a864a35646e74a437b27beee7ade708e198f691f      14	.gitignore
+100644 blob 4eb81c5059dc56a7fc883572b839832518d78258   12000	knihovny/Pohony.lib
+100644 blob 803d0438daa76bdb0a2974ea375ea878e2436717   60000	linka.pro
+100644 blob a4053b215d3122939e8b2654cfb05216583386c8      93	linka.tsm
+100644 blob 7085281d68436b28b47887a216ea27ad20655c2a    5000	linkaPlc800.ci
+100644 blob 6d87a502a129db4b7af096ba36aef5395859c8c2    9000	linkaPlc800.ri
+pc> git worktree add --detach ../linka_stara stroj-2026-03-14
+HEAD is now at 8aaee5f Pridan snimac a jeho knihovna
+Preparing worktree (detached HEAD 8aaee5f)
+pc> git worktree list
+C:/dilna/pc           9bc092d [main]
+C:/dilna/linka_stara  8aaee5f (detached HEAD)
+linka_stara> dir /s   (bez .git)
+  .gitattributes                   132 B  sha256 f4c793e34d814ee1
+  .gitignore                        14 B  sha256 61ab235ad61ed65c
+  knihovny/Pohony.lib            12000 B  sha256 4028689a09530216
+  knihovny/Snimac.lib             7000 B  sha256 426a60d268df4b8a
+  linka.pro                      60000 B  sha256 430442fdacb7461a
+  linka.tsm                        131 B  sha256 702b37715fc5e913
+  linkaPlc800.ci                  5000 B  sha256 8193fe45ff4ed6d8
+  linkaPlc800.ri                  9000 B  sha256 d45a3ed1193787bc
+linka_stara> git status
+Not currently on any branch.
+nothing to commit, working tree clean
+pc> git worktree remove ../linka_stara
+
+===== POSKOZENI REPA SE POZNA =====
+(v jednom souboru v .git/objects otocen jeden bajt)
+poskozene> git fsck --full
+missing blob b9971b35138e920c9335cf2a3f75b4e65fe22ef0
+error: inflate: data stream error (incorrect data check)
+error: corrupt loose object 'b9971b35138e920c9335cf2a3f75b4e65fe22ef0'
+error: unable to unpack contents of .git/objects/b9/971b35138e920c9335cf2a3f75b4e65fe22ef0
+error: b9971b35138e920c9335cf2a3f75b4e65fe22ef0: object corrupt or missing: .git/objects/b9/971b35138e920c9335cf2a3f75b4e65fe22ef0
+
+===== DVE VERZE: PUSH ODMITNUT A BINARNI KONFLIKT =====
+stroj> git commit -am "Na stroji: opraven nouzovy stop"
+[main 447f6a1] Na stroji: opraven nouzovy stop
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+stroj> git push -q
+pc> git commit -am "V kancelari: nova receptura"
+[main bef2b33] V kancelari: nova receptura
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+pc> git push
+To ../server.git
+ ! [rejected]        main -> main (fetch first)
+error: failed to push some refs to '../server.git'
+hint: Updates were rejected because the remote contains work that you do not
+hint: have locally. This is usually caused by another repository pushing to
+hint: the same ref. If you want to integrate the remote changes, use
+hint: 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+pc> git pull --no-rebase
+warning: Cannot merge binary files: linka.pro (HEAD vs. 447f6a157267c860949b74b2739fc2686e621550)
+Auto-merging linka.pro
+CONFLICT (content): Merge conflict in linka.pro
+Automatic merge failed; fix conflicts and then commit the result.
+From ../server
+   9bc092d..447f6a1  main       -> origin/main
+pc> git status
+On branch main
+Your branch and 'origin/main' have diverged,
+and have 1 and 1 different commits each, respectively.
+  (use "git pull" if you want to integrate the remote branch with yours)
+
+You have unmerged paths.
+  (fix conflicts and run "git commit")
+  (use "git merge --abort" to abort the merge)
+
+Unmerged paths:
+  (use "git add <file>..." to mark resolution)
+	both modified:   linka.pro
+
+no changes added to commit (use "git add" and/or "git commit -a")
+pc> git merge --abort
+
+===== SILOU (force) - NIKDY =====
+server_pokus.git> git log --oneline -3 main
+447f6a1 Na stroji: opraven nouzovy stop
+9bc092d Na stroji: upraven cas filtru snimace
+8aaee5f Pridan snimac a jeho knihovna
+pc> git push --force ../server_pokus.git main
+To ../server_pokus.git
+ + 447f6a1...bef2b33 main -> main (forced update)
+server_pokus.git> git log --oneline -3 main
+bef2b33 V kancelari: nova receptura
+9bc092d Na stroji: upraven cas filtru snimace
+8aaee5f Pridan snimac a jeho knihovna
+
+===== SPRAVNE: VYBRAT, DOPLNIT, SPOJIT =====
+pc> git pull --no-rebase
+warning: Cannot merge binary files: linka.pro (HEAD vs. 447f6a157267c860949b74b2739fc2686e621550)
+Auto-merging linka.pro
+CONFLICT (content): Merge conflict in linka.pro
+Automatic merge failed; fix conflicts and then commit the result.
+pc> git checkout --theirs linka.pro
+Updated 1 path from the index
+(v PLC Control rucne doplnena receptura do verze ze stroje)
+pc> git add linka.pro
+pc> git commit -m "Spojeno: nouzovy stop + receptura"
+[main e74558c] Spojeno: nouzovy stop + receptura
+pc> git push
+To ../server.git
+   447f6a1..e74558c  main -> main
+pc> git log --oneline --graph -4
+*   e74558c Spojeno: nouzovy stop + receptura
+|\  
+| * 447f6a1 Na stroji: opraven nouzovy stop
+* | bef2b33 V kancelari: nova receptura
+|/  
+* 9bc092d Na stroji: upraven cas filtru snimace
+
+===== VETEV =====
+pc> git switch -c zkouska-rychlost
+Switched to a new branch 'zkouska-rychlost'
+pc> git commit -am "Zkouska: rychlost 300"
+[zkouska-rychlost d9a5201] Zkouska: rychlost 300
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+pc> git switch main
+Your branch is up to date with 'origin/main'.
+Switched to branch 'main'
+pc> git branch -v
+* main             e74558c Spojeno: nouzovy stop + receptura
+  zkouska-rychlost d9a5201 Zkouska: rychlost 300
+pc> git merge zkouska-rychlost
+Updating e74558c..d9a5201
+Fast-forward
+ linka.tsm | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+===== NAVRATY: restore, revert, reset, reflog =====
+pc> git status --short
+ M linka.tsm
+pc> git restore linka.tsm
+pc> git status --short
+pc> git revert --no-edit HEAD
+[main 4c6d9dc] Revert "Zkouska: rychlost 300"
+ Date: Sat Mar 14 10:30:00 2026 +0100
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+pc> git log --oneline -3
+4c6d9dc Revert "Zkouska: rychlost 300"
+d9a5201 Zkouska: rychlost 300
+e74558c Spojeno: nouzovy stop + receptura
+pc> git reset --hard HEAD~2
+HEAD is now at e74558c Spojeno: nouzovy stop + receptura
+pc> git log --oneline -2
+e74558c Spojeno: nouzovy stop + receptura
+bef2b33 V kancelari: nova receptura
+pc> git reflog -4
+e74558c HEAD@{0}: reset: moving to HEAD~2
+4c6d9dc HEAD@{1}: revert: Revert "Zkouska: rychlost 300"
+d9a5201 HEAD@{2}: merge zkouska-rychlost: Fast-forward
+e74558c HEAD@{3}: checkout: moving from zkouska-rychlost to main
+pc> git reset --hard HEAD@{1}
+HEAD is now at 4c6d9dc Revert "Zkouska: rychlost 300"
+pc> git status -sb
+## main...origin/main [ahead 2]
+
+===== POKUS: core.autocrlf=true BEZ .gitattributes =====
+pokus> git config core.autocrlf true
+pokus> dir /s   (bez .git)
+  data_bez_nul.bin                   9 B  sha256 a4f48a43f5963957
+  export.exp                        32 B  sha256 7847a10e0593795e
+pokus> git add .
+warning: in the working copy of 'export.exp', LF will be replaced by CRLF the next time Git touches it
+pokus> git commit -qm pokus
+pokus> git restore .
+pokus> dir /s   (bez .git)
+  data_bez_nul.bin                   9 B  sha256 a4f48a43f5963957
+  export.exp                        33 B  sha256 eda9092fcff7a358
+
+===== TOTEZ S .gitattributes: * -text =====
+pokus2> git config core.autocrlf true
+pokus2> dir /s   (bez .git)
+  .gitattributes                     8 B  sha256 705fd4d6451a31d3
+  data_bez_nul.bin                   9 B  sha256 a4f48a43f5963957
+  export.exp                        32 B  sha256 7847a10e0593795e
+pokus2> git add .
+pokus2> git commit -qm pokus
+pokus2> git restore .
+pokus2> dir /s   (bez .git)
+  .gitattributes                     8 B  sha256 705fd4d6451a31d3
+  data_bez_nul.bin                   9 B  sha256 a4f48a43f5963957
+  export.exp                        32 B  sha256 7847a10e0593795e

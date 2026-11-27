@@ -1,0 +1,35 @@
+[
+ {"id": "push", "titul": "git push", "vety": [
+  "Máme tři commity, ale jen u sebe. Server je prázdný.",
+  "Po příkazu push má server stejné commity jako ty. Na stroj se ale nic samo nedostane.",
+  "Připojili jsme server, označili verzi, která šla do stroje, a poslali ji.",
+  "Slovo origin je jen přezdívka serveru. Štítek je pevná cedulka na jednom commitu."
+ ]},
+ {"id": "clone", "titul": "git clone na stroji", "vety": [
+  "Na stroji se jednou udělá clone. Stáhne celou historii.",
+  "Do pracovní složky rozbalí nejnovější verzi, všech osm souborů.",
+  "Status říká: shoduji se se serverem a nic tu není změněné.",
+  "Tohle ti žádná flashka neřekne."
+ ]},
+ {"id": "nastroji", "titul": "Úprava na stroji", "vety": [
+  "Technik doladil filtr přímo u stroje. Status to okamžitě prozradí.",
+  "Uloží commit se zprávou, co udělal.",
+  "Je o jeden commit napřed před serverem. Pošle ho příkazem push.",
+  "Práce je hotová teprve po odeslání. Jinak o ní ví jen ten jeden stroj."
+ ]},
+ {"id": "pull", "titul": "fetch a pull", "vety": [
+  "V kanceláři nejdřív zjistíme novinky. Fetch je stáhne a status oznámí, že jsme o commit pozadu.",
+  "Fetch pracovní složku nemění. Pull stáhne a rovnou posune i soubory.",
+  "Máme opravu ze stroje, bez flashky a bez hádání.",
+  "Pamatuj: než začneš, pull. Když skončíš, commit a push."
+ ]},
+ {"id": "proc-ne-flashka", "titul": "Proč ne flashka", "vety": [
+  "Porovnejme to. Soubor z flashky neřekne, kdo, kdy a proč ho změnil.",
+  "Nepoznáš, jestli je celý a nepoškozený. Git kontroluje otisk každého souboru.",
+  "Flashka cizí opravu tiše přepíše. Git takové odeslání odmítne.",
+  "Starší verzi z flashky vrátíš jen tehdy, když ji někdo náhodou schoval.",
+  "U stroje s gitem se na stav jednoduše zeptáš.",
+  "A flashka může na stroj přinést i cizí nebo škodlivé soubory.",
+  "Jediný soubor donesený bokem poruší linii. Historie pak tvrdí něco jiného, než co běží."
+ ]}
+]

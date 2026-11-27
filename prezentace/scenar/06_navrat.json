@@ -1,0 +1,37 @@
+[
+ {"id": "switch", "titul": "Přepnutí na starý commit", "vety": [
+  "Teď to nejdůležitější. Takhle vypadá složka dnes, na větvi main. Dva soubory nejsou v gitu: log a moje poznámka.",
+  "Příkazem switch s přepínačem detach se vrátíme na úplně první commit.",
+  "Složka se změnila. Jiné velikosti, jiné otisky a jeden soubor zmizel."
+ ]},
+ {"id": "switch-co", "titul": "Co se přepsalo a co zůstalo", "vety": [
+  "Soubory, které se od té doby změnily, git přepsal jejich tehdejším obsahem.",
+  "Knihovnu snímače tehdy projekt neměl, takže ze složky zmizela. V repozitáři ale zůstává.",
+  "Co se nezměnilo, na to git nesáhl.",
+  "Pozor na poslední sloupec. Nesledované a ignorované soubory ve složce zůstaly. Do tehdejší verze nepatří.",
+  "Status je poctivě vypíše.",
+  "Nápis detached HEAD znamená, že si prohlížíš minulost. Vrátíš se příkazem switch main."
+ ]},
+ {"id": "stash", "titul": "Rozdělaná práce a stash", "vety": [
+  "Máš rozdělanou neuloženou úpravu? Git přepnutí raději zruší, aby ti ji nezničil.",
+  "Odlož ji do šuplíku příkazem stash. Složka je zase čistá.",
+  "Po návratu ji vytáhneš příkazem stash pop.",
+  "Šuplík je jen u tebe. A než přepneš verzi, zavři programy TwinCAT, aby neměly soubory otevřené."
+ ]},
+ {"id": "dukaz", "titul": "Důkaz bajt po bajtu", "vety": [
+  "Nemusíš tomu věřit, změřili jsme to. U každého commitu jsme si předem zapsali otisky všech souborů.",
+  "Pak jsme ze serveru udělali čistou kopii a postupně se vrátili na všechny tři verze. Shodují se všechny soubory, binární i textové.",
+  "Commit si totiž pamatuje otisk a velikost každého souboru.",
+  "Pro soubory uložené v commitu je to jistota. Co v commitu není, to ti git nevrátí. O tom za chvíli."
+ ]},
+ {"id": "poskozeni", "titul": "Poškození se pozná", "vety": [
+  "Zkusili jsme v kopii repozitáře poškodit jediný bajt. Git to okamžitě ohlásil.",
+  "Jméno objektu je otisk jeho obsahu, takže se chyba neschová. Zdravou verzi pak vezmeš z jiné kopie.",
+  "Celý repozitář můžeš kdykoli zkontrolovat příkazem git fsck."
+ ]},
+ {"id": "worktree", "titul": "worktree: stará verze vedle", "vety": [
+  "Chceš starou verzi otevřít a dnešní práci nechat být? Příkaz worktree ji rozbalí do druhé složky.",
+  "Je v ní přesně osm souborů označené verze a status je čistý.",
+  "Tohle je nejlepší způsob, jak vzít přesně to, co tehdy šlo do stroje."
+ ]}
+]

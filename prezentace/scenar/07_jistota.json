@@ -1,0 +1,33 @@
+[
+ {"id": "tc2", "titul": "TwinCAT 2: soubory", "vety": [
+  "Jistota platí jen pro to, co v commitu je. Takže co tam u TwinCAT 2 musí být? Projekt .pro a konfigurace .tsm.",
+  "Velmi důležitý je soubor .ri. Vzniká při každém nahrání do PLC a bez správného souboru nejde online change.",
+  "Přidej i soubor .ci s informacemi o překladu.",
+  "Knihovny často leží mimo složku projektu. Zkopíruj je do repozitáře, jinak se za rok přeloží s jinou verzí.",
+  "Symboly a obrázky vizualizace ulož raději také.",
+  "Co k projektu patří, ti pomůže zjistit nabídka pro uložení archivu v PLC Control."
+ ]},
+ {"id": "hranice", "titul": "Kdy to 100 % není", "vety": [
+  "Řekněme to poctivě. Git nevrátí, co jsi neuložil a neodeslal.",
+  "Nevrátí ignorované ani nesledované soubory.",
+  "Nehlídá knihovny mimo složku.",
+  "Neuloží verzi TwinCATu ani nastavení počítače. Tu si zapiš.",
+  "Přepnutí verze nezmění program ve stroji. Boot projekt a remanentní data na stroji nejsou součástí repa, dokud je tam sám nepřidáš.",
+  "A neukládá datum souboru ani prázdné složky."
+ ]},
+ {"id": "crlf", "titul": "Past: konce řádků", "vety": [
+  "Na Windows bývá zapnutý automatický převod konců řádků. Uložili jsme soubor a hned ho obnovili.",
+  "Vrátil se o bajt delší. Je to jiný soubor, než jaký jsme uložili.",
+  "S řádkem hvězdička minus text v souboru .gitattributes se vrátil přesně stejný.",
+  "Proto tenhle soubor patří do každého repozitáře hned v prvním commitu."
+ ]},
+ {"id": "nahrani", "titul": "Postup nahrání do stroje", "vety": [
+  "Závazný postup. Nejdřív pull, abys měl poslední verzi.",
+  "Nahraj do PLC. Tím vznikne nový soubor .ri.",
+  "Projekt ulož a programy zavři.",
+  "Udělej add a commit se srozumitelnou zprávou.",
+  "Označ verzi štítkem s datem.",
+  "Odešli na server i se štítkem a zkontroluj status.",
+  "Za rok jediným příkazem rozbalíš přesně ty soubory, které tehdy byly u nahrání."
+ ]}
+]

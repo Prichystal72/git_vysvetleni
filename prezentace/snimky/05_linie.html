@@ -1,0 +1,52 @@
+  <section class="slide" id="linie">
+    <h2>Linie se rozdvojila <span class="mute">stroj i kancelář změnily totéž</span></h2>
+    <div class="linie">
+      <div class="uzel" data-k="0"><b>9bc092d</b><small>společný základ</small></div><div class="hr" data-k="0"></div>
+      <div class="vidlice">
+        <div class="uzel mod" data-k="1"><b>447f6a1</b><small>stroj: nouzový stop (na serveru)</small></div>
+        <div class="uzel zel" data-k="2"><b>bef2b33</b><small>kancelář: receptura (jen u mě)</small></div>
+      </div>
+    </div>
+    <div class="term" data-k="3"><pre><!--vystup DVE VERZE: PUSH ODMITNUT A BINARNI KONFLIKT | pc> git push | 9--></pre></div>
+    <div class="potreba" data-k="4">Odmítnutí <b>není porucha</b>. Je to pojistka: „nejdřív si vezmi cizí práci“.</div>
+  </section>
+
+  <section class="slide" id="konflikt">
+    <h2>Konflikt binárního souboru <span class="mute">git ho spojit neumí</span></h2>
+    <div class="term" data-k="0"><pre><!--vystup DVE VERZE: PUSH ODMITNUT A BINARNI KONFLIKT | pc> git pull | 7--></pre></div>
+    <div class="dva">
+      <div class="karta mod" data-k="1"><div class="hlav"><b>linka.pro ze stroje</b><span>--theirs</span></div><p>má nouzový stop<br>nemá recepturu</p></div>
+      <div class="karta zel" data-k="1"><div class="hlav"><b>linka.pro z kanceláře</b><span>--ours</span></div><p>má recepturu<br>nemá nouzový stop</p></div>
+    </div>
+    <div class="potreba cervena" data-k="2">Vybereš <b>jednu celou verzi</b>. Druhou úpravu musíš <b>ručně dodělat</b> v PLC Control.</div>
+    <div class="potreba" data-k="3">U textu git spojí řádky sám. U .pro, .lib, .ri <b>nikdy</b>. Nejlevnější konflikt je ten, který nevznikne.</div>
+  </section>
+
+  <section class="slide" id="spravne">
+    <h2>Správné vyřešení <span class="mute">vybrat, doplnit, spojit</span></h2>
+    <div class="term male" data-k="0"><pre><!--vystup SPRAVNE: VYBRAT, DOPLNIT, SPOJIT | pc> git pull | 9--></pre></div>
+    <div class="term male" data-k="1"><pre><!--vystup SPRAVNE: VYBRAT, DOPLNIT, SPOJIT | pc> git push | 3--></pre></div>
+    <div class="term" data-k="2"><pre><!--vystup SPRAVNE: VYBRAT, DOPLNIT, SPOJIT | pc> git log | 7--></pre></div>
+    <div class="pozn" data-k="3"><b>merge commit</b> = commit se dvěma rodiči. Obě původní práce v historii zůstaly.</div>
+  </section>
+
+  <section class="slide" id="force">
+    <h2>Nikdy silou <span class="mute">push --force maže cizí práci ze serveru</span></h2>
+    <div class="term" data-k="0"><pre><!--vystup SILOU (force) - NIKDY | server_pokus.git> git log | 4--></pre></div>
+    <div class="term" data-k="1"><pre><!--vystup SILOU (force) - NIKDY | pc> git push --force | 3--></pre></div>
+    <div class="term" data-k="2"><pre><!--vystup SILOU (force) - NIKDY | server_pokus.git> git log --oneline -3 main | 1--><span class="c">
+bef2b33 …  ← commit 447f6a1 „nouzový stop“ ze serveru ZMIZEL</span></pre></div>
+    <div class="potreba cervena" data-k="3">Totéž dělá odeslání po <b>rebase</b> nebo <b>reset</b> už sdílené historie: přepíše linii ostatním.</div>
+    <div class="potreba" data-k="4">Na serveru (Gitea → chráněné větve) force push na <b>main</b> zakázat.</div>
+  </section>
+
+  <section class="slide" id="vetev">
+    <h2>Větev <span class="mute">zkouška stranou, main zůstává čistý</span></h2>
+    <div class="term male" data-k="0"><pre><!--vystup VETEV | pc> git switch -c | 9--></pre></div>
+    <div class="linie" data-k="1">
+      <div class="uzel"><b>e74558c</b><small>main: ověřené</small></div><div class="hr"></div>
+      <div class="uzel mod"><b>d9a5201</b><small>zkouska-rychlost</small></div>
+    </div>
+    <div class="term" data-k="2"><pre><!--vystup VETEV | pc> git merge | 5--></pre></div>
+    <div class="potreba" data-k="3">Pravidlo dílny: <b>main = to, co smí do stroje.</b> Pokusy patří do větve.</div>
+  </section>

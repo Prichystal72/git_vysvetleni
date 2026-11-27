@@ -1,0 +1,56 @@
+  <section class="slide" id="switch">
+    <h2>Přepnutí na starý commit <span class="mute">co se stane se složkou</span></h2>
+    <div style="display: flex; gap: 30px; align-items: flex-start;">
+      <div class="term male" data-k="0"><pre><span class="t">PŘED (větev main)</span>
+<!--vystup NAVRAT NA STARY COMMIT | pc> dir /s | 11--></pre></div>
+      <div class="term male" data-k="1"><pre><span class="t">PŘEPNUTÍ a PO něm</span>
+<!--vystup NAVRAT NA STARY COMMIT | pc> git switch --detach | 12--></pre></div>
+    </div>
+    <div class="potreba" data-k="2">Po přepnutí: <b>linka.pro, .tsm, .ri, .ci</b> mají jiný otisk · <b>Snimac.lib</b> zmizel · <b>linka.log</b> a <b>moje_poznamka.txt</b> zůstaly</div>
+  </section>
+
+  <section class="slide" id="switch-co">
+    <h2>Přesně to se přepsalo <span class="mute">a tohle zůstalo</span></h2>
+    <div class="mista">
+      <div class="misto slozka" data-k="0" data-soubory="linka.pro|zmena|stará verze; linka.tsm|zmena|stará, 93 B; …Plc800.ri|zmena|stará; …Plc800.ci|zmena|stará"><h4>🔁 přepsáno</h4></div>
+      <div class="misto stash" data-k="1" data-soubory="knihovny/Snimac.lib|chybi|tehdy nebyl"><h4>🗑️ odstraněno</h4></div>
+      <div class="misto repo" data-k="2" data-soubory="Pohony.lib; .gitignore; .gitattributes"><h4>✔ stejné, nesáhlo se</h4></div>
+      <div class="misto index" data-k="3" data-soubory="linka.log|ign|ignorovaný; moje_poznamka.txt|zmena|nesledovaný"><h4>⚠ zůstalo navíc</h4></div>
+    </div>
+    <div class="term male" data-k="4"><pre><!--vystup NAVRAT NA STARY COMMIT | pc> git status --ignored | 9--></pre></div>
+    <div class="potreba" data-k="5"><b>detached HEAD</b> = prohlížíš minulost. Historie se nemaže. Zpět: <code>git switch main</code></div>
+  </section>
+
+  <section class="slide" id="stash">
+    <h2>Rozdělaná práce <span class="mute">git ji nepřepíše; stash ji odloží</span></h2>
+    <div class="term male" data-k="0"><pre><!--vystup ROZDELANA PRACE PRI PREPNUTI | pc> git switch --detach | 5--></pre></div>
+    <div class="term male" data-k="1"><pre><!--vystup ROZDELANA PRACE PRI PREPNUTI | pc> git stash push | 5--></pre></div>
+    <div class="term male" data-k="2"><pre><!--vystup ROZDELANA PRACE PRI PREPNUTI | pc> git stash pop | 9--></pre></div>
+    <div class="pozn" data-k="3">Stash je <b>jen na tvém počítači</b>, na server se neposílá. Před přepnutím <b>zavři PLC Control i System Manager</b>.</div>
+  </section>
+
+  <section class="slide" id="dukaz">
+    <h2>Důkaz: starý commit = tytéž bajty</h2>
+    <div class="prirovnani" data-k="0">Při každém commitu jsme si zapsali <b>SHA-256</b> všech souborů. Pak čistý clone ze serveru (schválně se zapnutým autocrlf) a návrat na každý commit.</div>
+    <div class="term velke" data-k="1"><pre><!--vystup DUKAZ: KAZDY COMMIT BAJT PO BAJTU | commit a621959 | 3--></pre></div>
+    <div class="term" data-k="2"><pre><!--vystup DUKAZ: KAZDY COMMIT BAJT PO BAJTU | pc> git ls-tree | 8--></pre></div>
+    <div class="potreba" data-k="3">Commit nese <b>otisk i velikost každého souboru</b>. Git nevrací „podobný“ soubor, ale <b>ten</b> soubor.</div>
+  </section>
+
+  <section class="slide" id="poskozeni">
+    <h2>A kdyby se na disku něco poškodilo?</h2>
+    <div class="term" data-k="0"><pre><!--vystup POSKOZENI REPA SE POZNA | (v jednom | 7--></pre></div>
+    <div class="rada" data-k="1">
+      <div class="nod ora"><b>1 otočený bajt</b></div><div class="sip"><i></i></div>
+      <div class="nod fial"><b>otisk nesedí</b></div><div class="sip"><i></i></div>
+      <div class="nod zel"><b>git to ohlásí</b><small>oprava: zdravá kopie jinde</small></div>
+    </div>
+    <div class="potreba" data-k="2">Kontrola kdykoli: <code>git fsck --full</code></div>
+  </section>
+
+  <section class="slide" id="worktree">
+    <h2>Stará verze vedle současné <span class="mute">nejbezpečnější způsob</span></h2>
+    <div class="term male" data-k="0"><pre><!--vystup DUKAZ: KAZDY COMMIT BAJT PO BAJTU | pc> git worktree add | 6--></pre></div>
+    <div class="term male" data-k="1"><pre><!--vystup DUKAZ: KAZDY COMMIT BAJT PO BAJTU | linka_stara> dir /s | 12--></pre></div>
+    <div class="potreba" data-k="2">Nová prázdná složka = <b>jen to, co bylo v commitu</b>. Nic navíc z dneška. Současná práce zůstane nedotčená.</div>
+  </section>

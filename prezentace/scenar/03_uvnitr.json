@@ -1,0 +1,123 @@
+[
+ {
+  "id": "dotgit",
+  "titul": "Uvnitř .git",
+  "vety": [
+   "Teď otevřeme skrytou složku .git. Tohle je její skutečný obsah.",
+   "Nejdůležitější je složka objects. V ní je všechno, co jsi kdy uložil.",
+   "Ve složce refs jsou jmenovky. A soubor HEAD říká, kde právě stojíš.",
+   "Soubor index je naše krabice a složka logs je deník, kudy jsi chodil.",
+   "V config je nastavení a adresa serveru. Zbytek jsou pomocné soubory.",
+   "Do téhle složky ručně nesahej. Kdo ji smaže, smaže historii."
+  ]
+ },
+ {
+  "id": "blob",
+  "titul": "blob: obsah souboru",
+  "vety": [
+   "Ve složce objects jsou soubory s podivnými jmény. Každý je jeden uložený objekt.",
+   "Obsah souboru git uloží jako blob. Před data dá slovo blob a délku, z toho spočítá otisk a výsledek zabalí.",
+   "Rozbalili jsme jeden objekt ručně. Uvnitř je opravdu náš soubor .tsm a otisk SHA-1 se shoduje s jeho jménem.",
+   "Otisk je jako otisk prstu. Stejný obsah dá vždy stejné číslo. Jiný obsah dá jiné."
+  ]
+ },
+ {
+  "id": "fyz-text",
+  "titul": "Fyzicky: textový soubor",
+  "vety": [
+   "Takhle vypadá uložený soubor .tsm fyzicky na disku. Zabalený a pro člověka nečitelný.",
+   "Po rozbalení je vidět slovo blob, délka, nulový bajt a pak náš soubor.",
+   "Za hlavičkou je celý soubor, všech sto třicet jedna bajtů. Porovnali jsme je a shodují se.",
+   "Dokonce i konce řádků zůstaly přesně tak, jak byly."
+  ]
+ },
+ {
+  "id": "fyz-bin",
+  "titul": "Fyzicky: binární soubor",
+  "vety": [
+   "Teď binární projekt .pro. Na disku je to objekt o šedesáti tisících bajtech.",
+   "Po rozbalení stejná stavba: blob, délka, nulový bajt a data.",
+   "A zase je to celý soubor, všech šedesát tisíc bajtů.",
+   "Git ukládá texty i binárky stejně: celé."
+  ]
+ },
+ {
+  "id": "fyz-tree",
+  "titul": "Fyzicky: tree a commit",
+  "vety": [
+   "Strom je na disku seznam: práva, jméno a hned za ním otisk obsahu v dvaceti bajtech.",
+   "Commit je obyčejný text: otisk stromu, rodič, autor a zpráva.",
+   "Když se podíváš na bajty, najdeš v nich otisky dalších objektů. Tak to celé drží pohromadě."
+  ]
+ },
+ {
+  "id": "fyz-verze",
+  "titul": "Celé soubory, nebo rozdíly",
+  "vety": [
+   "Ukládá git celé soubory, nebo jen rozdíly? Celé. Tři verze projektu jsou tři objekty, každý s plnými šedesáti tisíci bajty.",
+   "Každá změna, i jediný bajt, vytvoří nový úplný objekt.",
+   "Knihovna se neměnila, takže všechny tři commity ukazují na jeden a týž objekt.",
+   "Binární projekty proto repozitář zvětšují. Je to cena za jistotu."
+  ]
+ },
+ {
+  "id": "fyz-balik",
+  "titul": "V balíku",
+  "vety": [
+   "Po zabalení vypadá uskladnění jinak. Nejnovější verze je celá, starší jsou zapsané jako malý rozdíl.",
+   "Je to jako návod: vezmi tamten soubor a pár set bajtů vyměň.",
+   "Zeptáme se na velikost a každá verze má pořád šedesát tisíc bajtů.",
+   "Při obnovení git soubor poskládá a otisk zkontroluje. Jeden poškozený balík ale může zasáhnout víc verzí, proto kopie na serveru a zálohy."
+  ]
+ },
+ {
+  "id": "tree",
+  "titul": "tree: seznam složky",
+  "vety": [
+   "Druhý druh objektu je tree, strom. Je to soupiska složky: u každého jména otisk obsahu.",
+   "Podsložka knihovny má vlastní strom.",
+   "Jména souborů tedy bydlí ve stromu. Když se soubor nezmění, nový commit jen znovu ukáže na stejný blob."
+  ]
+ },
+ {
+  "id": "obj-commit",
+  "titul": "commit uvnitř",
+  "vety": [
+   "Třetí objekt je samotný commit. Má v sobě otisk stromu, otisk předchozího commitu, autora, čas a zprávu.",
+   "Z jednoho čísla commitu se tak git dostane ke každému bajtu celého projektu.",
+   "A přes rodiče se dostane k celé historii. To je ta linie.",
+   "Protože čísla na sebe navazují, nejde potichu změnit nic v minulosti. Poznalo by se to."
+  ]
+ },
+ {
+  "id": "head",
+  "titul": "Větev a HEAD",
+  "vety": [
+   "Soubor HEAD obsahuje jediný řádek: jsem na větvi main. A větev main obsahuje jen číslo posledního commitu.",
+   "Takže HEAD ukazuje na větev a větev na commit. Při novém commitu se jmenovka posune.",
+   "Do deníku se zapíše každý přesun, odkud, kam a proč.",
+   "Větev tedy není kopie složky. Je to jen jmenovka. Deník je pouze na tvém počítači."
+  ]
+ },
+ {
+  "id": "index-pack",
+  "titul": "index a balíky",
+  "vety": [
+   "Index je binární soubor se seznamem cest a otisků. Podle něj vznikne příští strom.",
+   "Zpočátku je každý objekt zvlášť. Tady jich je dvaadvacet.",
+   "Příkaz git gc je složí do balíku, kde podobné verze ukládá jako rozdíly. Git to dělá i sám.",
+   "Místo na disku kleslo na méně než polovinu. Při obnovení ale dostaneš zpět přesně původní bajty."
+  ]
+ },
+ {
+  "id": "kde",
+  "titul": "Kde jsou všechny soubory",
+  "vety": [
+   "Shrneme to. Ve složce, kterou vidíš, je jen jedna verze.",
+   "Všechny ostatní verze jsou zabalené ve složce .git. Ale pouze to, co prošlo commitem.",
+   "Na serveru je jen to, co někdo poslal příkazem push.",
+   "A stroj má to, co si naposledy stáhl.",
+   "Každá taková kopie nese celou historii. Server přesto pravidelně zálohujeme."
+  ]
+ }
+]

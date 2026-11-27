@@ -1,0 +1,110 @@
+  <section class="slide" id="mista">
+    <h2>Pět míst, kde mohou být tvoje soubory</h2>
+    <div class="mista">
+      <div class="misto slozka" data-k="0"><h4>📂 pracovní složka</h4><div class="pozn">stůl: soubory, které vidíš a otevíráš v TwinCATu</div></div>
+      <div class="misto index" data-k="1"><h4>📦 index</h4><div class="pozn">krabice: co půjde do příští fotky</div></div>
+      <div class="misto repo" data-k="2"><h4>🗃️ lokální repo</h4><div class="pozn">album fotek ve skryté složce <b>.git</b> na tvém disku</div></div>
+      <div class="misto server" data-k="3"><h4>🗄️ vzdálené repo</h4><div class="pozn">společné album na serveru (u nás Gitea)</div></div>
+      <div class="misto stash" data-k="4"><h4>🧳 stash</h4><div class="pozn">odkládací šuplík na rozdělanou práci</div></div>
+    </div>
+    <div class="rada" data-k="5">
+      <div class="nod tyr"><b>složka</b></div><div class="sip velke"><i></i><em>git add</em></div>
+      <div class="nod ora"><b>index</b></div><div class="sip velke"><i></i><em>git commit</em></div>
+      <div class="nod fial"><b>lokální repo</b></div><div class="sip velke"><i></i><em>git push</em></div>
+      <div class="nod zel"><b>server</b></div>
+    </div>
+  </section>
+
+  <section class="slide" id="init">
+    <h2>git init <span class="mute">založení repozitáře</span></h2>
+    <div class="radek" data-k="0"><div class="stitek">PŘED</div><div class="mista" style="width: 1640px;">
+      <div class="misto slozka" data-soubory="linka.pro; linka.tsm; linkaPlc800.ri; linkaPlc800.ci; knihovny/Pohony.lib; linka.log"><h4>📂 pracovní složka</h4></div>
+      <div class="misto index" data-soubory="neexistuje|prazdne"><h4>📦 index</h4></div>
+      <div class="misto repo" data-soubory="neexistuje|prazdne"><h4>🗃️ lokální repo</h4></div>
+      <div class="misto server" data-soubory="neexistuje|prazdne"><h4>🗄️ server</h4></div>
+    </div></div>
+    <div class="radek" data-k="1"><div class="stitek">PO</div><div class="mista" style="width: 1640px;">
+      <div class="misto slozka" data-soubory="vše beze změny|prazdne; .git/|novy|nová skrytá složka"><h4>📂 pracovní složka</h4></div>
+      <div class="misto index" data-soubory="prázdný|prazdne"><h4>📦 index</h4></div>
+      <div class="misto repo" data-soubory="prázdné, žádný commit|prazdne"><h4>🗃️ lokální repo</h4></div>
+      <div class="misto server" data-soubory="neexistuje|prazdne"><h4>🗄️ server</h4></div>
+    </div></div>
+    <div class="term male" data-k="2"><pre><!--vystup ZALOZENI | .> git init | 2--></pre></div>
+  </section>
+
+  <section class="slide" id="status">
+    <h2>git status <span class="mute">kde co je a kde co není</span></h2>
+    <div class="krok" style="display: flex; gap: 34px; align-items: center;">
+      <div class="term male" data-k="0"><pre><!--vystup ZALOZENI | pc> git status --ignored | 18--></pre></div>
+      <div class="svisle" style="width: 760px;">
+        <div class="potreba" data-k="1">👀 <b>Untracked</b> = nesledované. Leží ve složce, git je <b>nehlídá</b>. Smažeš = pryč.</div>
+        <div class="potreba" data-k="2">🙈 <b>Ignored</b> = schválně přehlížené (podle seznamu .gitignore).</div>
+        <div class="potreba cervena" data-k="3">V žádném commitu zatím <b>není nic</b>.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" id="ignore">
+    <h2>Dva soubory s pravidly <span class="mute">založit hned na začátku</span></h2>
+    <div class="dva">
+      <div class="karta tyr" data-k="0"><div class="hlav"><b>.gitignore</b><span>co git nemá ukládat</span></div>
+<pre>*.log
+*.bak</pre><p>jen to, co se dá kdykoli zahodit</p></div>
+      <div class="karta fial" data-k="2"><div class="hlav"><b>.gitattributes</b><span>jak se soubory chovají</span></div>
+<pre><span class="kl">* -text</span>
+*.pro binary
+*.lib binary
+*.ri  binary
+*.ci  binary</pre><p>uložit a vrátit <b>bajt po bajtu</b></p></div>
+    </div>
+    <div class="potreba cervena" data-k="1">⚠ Co je v .gitignore, <b>v historii nikdy nebude</b>. U strojních projektů ignoruj co nejméně.</div>
+    <div class="pozn" data-k="3">Proč je <code>* -text</code> životně důležité, ukážeme naměřené u návratu v čase.</div>
+  </section>
+
+  <section class="slide" id="add">
+    <h2>git add <span class="mute">naložit do krabice</span></h2>
+    <div class="radek" data-k="0"><div class="stitek">PŘED</div><div class="mista" style="width: 1640px;">
+      <div class="misto slozka" data-soubory=".pro .tsm .ri .ci|novy|nesledované; knihovny/ .git*|novy; linka.log|ign|ignorovaný"><h4>📂 pracovní složka</h4></div>
+      <div class="misto index" data-soubory="prázdný|prazdne"><h4>📦 index</h4></div>
+      <div class="misto repo" data-soubory="žádný commit|prazdne"><h4>🗃️ lokální repo</h4></div>
+    </div></div>
+    <div class="radek" data-k="1"><div class="stitek">PO</div><div class="mista" style="width: 1640px;">
+      <div class="misto slozka" data-soubory=".pro .tsm .ri .ci; knihovny/ .git*; linka.log|ign|zůstal tady"><h4>📂 pracovní složka</h4></div>
+      <div class="misto index" data-soubory=".pro .tsm .ri .ci|novy; knihovny/ .git*|novy; linka.log|chybi|není"><h4>📦 index</h4></div>
+      <div class="misto repo" data-soubory="stále žádný commit|prazdne"><h4>🗃️ lokální repo</h4></div>
+    </div></div>
+    <div class="term male" data-k="2"><pre><!--vystup ZALOZENI | pc> git add . | 1-->
+<!--vystup ZALOZENI | Changes to be committed | 5--></pre></div>
+  </section>
+
+  <section class="slide" id="commit">
+    <h2>git commit <span class="mute">vyfotit krabici a zapsat do alba</span></h2>
+    <div class="radek" data-k="0"><div class="stitek">PO</div><div class="mista" style="width: 1640px;">
+      <div class="misto slozka" data-soubory="7 souborů|prazdne|beze změny; linka.log|ign"><h4>📂 pracovní složka</h4></div>
+      <div class="misto index" data-soubory="stejný jako commit|prazdne"><h4>📦 index</h4></div>
+      <div class="misto repo" data-soubory="commit a621959|novy|7 souborů; linka.log|chybi|není"><h4>🗃️ lokální repo</h4></div>
+      <div class="misto server" data-soubory="nic|chybi|ještě neodesláno"><h4>🗄️ server</h4></div>
+    </div></div>
+    <div class="term" data-k="1"><pre><!--vystup ZALOZENI | pc> git commit | 3--></pre></div>
+    <div class="potreba cervena" data-k="2">Po commitu je práce uložená <b>jen na tvém disku</b>. Shoří počítač = shoří i ona.</div>
+  </section>
+
+  <section class="slide" id="zmeny">
+    <h2>Další verze <span class="mute">status a diff</span></h2>
+    <div style="display: flex; gap: 34px; align-items: flex-start;">
+      <div class="term" data-k="0"><pre><!--vystup DRUHA VERZE | pc> git status --short | 11--></pre></div>
+      <div class="term male" data-k="1"><pre><!--vystup DRUHA VERZE | pc> git diff linka.tsm | 16--></pre></div>
+    </div>
+    <div class="potreba" data-k="2">Text (.tsm): git ukáže <b>řádek před a po</b>. Binární (.pro): řekne jen <b>„liší se“</b>.</div>
+    <div class="potreba cervena" data-k="3">Proto <b>zpráva commitu</b> je u binárních souborů jediné vysvětlení, co se změnilo.</div>
+  </section>
+
+  <section class="slide" id="log">
+    <h2>git log <span class="mute">čtení alba</span></h2>
+    <div class="term velke" data-k="0"><pre><!--vystup TRETI VERZE | pc> git log | 4--></pre></div>
+    <div class="term" data-k="1"><pre><!--vystup TRETI VERZE | pc> git show | 8--></pre></div>
+    <div class="rada" data-k="2">
+      <div class="potreba">špatná zpráva: <b>„oprava“</b></div>
+      <div class="potreba" style="border-color: var(--zel);">dobrá zpráva: <b style="color: var(--zel);">„Dopravník: rychlost 200 → 250, kvůli taktu“</b></div>
+    </div>
+  </section>

@@ -1,0 +1,58 @@
+  <section class="slide" id="push">
+    <h2>git push <span class="mute">poslat na server</span></h2>
+    <div class="radek" data-k="0"><div class="stitek">PŘED</div><div class="mista" style="width: 1640px;">
+      <div class="misto repo" data-soubory="a621959 a385d74 8aaee5f; štítek stroj-2026-03-14|novy"><h4>🗃️ tvoje repo</h4></div>
+      <div class="misto server" data-soubory="prázdný|prazdne; 3 commity|chybi|chybí"><h4>🗄️ server</h4></div>
+      <div class="misto stroj" data-soubory="nic|prazdne"><h4>🏭 stroj</h4></div>
+    </div></div>
+    <div class="radek" data-k="1"><div class="stitek">PO</div><div class="mista" style="width: 1640px;">
+      <div class="misto repo" data-soubory="a621959 a385d74 8aaee5f; štítek stroj-2026-03-14"><h4>🗃️ tvoje repo</h4></div>
+      <div class="misto server" data-soubory="a621959 a385d74 8aaee5f|novy; štítek stroj-2026-03-14|novy"><h4>🗄️ server</h4></div>
+      <div class="misto stroj" data-soubory="pořád nic|chybi|push na stroj nejde"><h4>🏭 stroj</h4></div>
+    </div></div>
+    <div class="term male" data-k="2"><pre><!--vystup SERVER A STROJ | pc> git remote add | 7--></pre></div>
+    <div class="pozn" data-k="3"><b>origin</b> = zkratka pro adresu serveru. <b>Štítek (tag)</b> = pevná jmenovka na commit; sám se neposílá: <code>--tags</code> nebo <code>--follow-tags</code>.</div>
+  </section>
+
+  <section class="slide" id="clone">
+    <h2>git clone <span class="mute">první stažení na stroj</span></h2>
+    <div style="display: flex; flex-direction: column; gap: 14px; align-items: center;">
+      <div class="term male" data-k="0"><pre><!--vystup SERVER A STROJ | .> git clone | 6--></pre></div>
+      <div class="term male" data-k="1"><pre><!--vystup SERVER A STROJ | stroj> dir /s | 9--></pre></div>
+    </div>
+    <div class="term male" data-k="2"><pre><!--vystup SERVER A STROJ | stroj> git status | 4--></pre></div>
+    <div class="potreba" data-k="3">Stroj teď umí sám dokázat: <b>mám přesně commit 8aaee5f a nic jsem nezměnil.</b></div>
+  </section>
+
+  <section class="slide" id="nastroji">
+    <h2>Úprava přímo na stroji <span class="mute">musí zpátky stejnou cestou</span></h2>
+    <div class="term male" data-k="0"><pre><!--vystup SERVER A STROJ | stroj> git status --short | 2--></pre></div>
+    <div class="term" data-k="1"><pre><!--vystup SERVER A STROJ | stroj> git commit -am | 3--></pre></div>
+    <div class="term" data-k="2"><pre><!--vystup SERVER A STROJ | stroj> git status -sb | 5--></pre></div>
+    <div class="potreba cervena" data-k="3">Dokud není <b>push</b>, ví o opravě jen stroj. Hotovo = commit <b>a</b> push.</div>
+  </section>
+
+  <section class="slide" id="pull">
+    <h2>fetch a pull <span class="mute">vzít si, co je nového</span></h2>
+    <div class="term" data-k="0"><pre><!--vystup SERVER A STROJ | pc> git fetch | 7--></pre></div>
+    <div class="term" data-k="2"><pre><!--vystup SERVER A STROJ | pc> git pull --ff-only | 5--></pre></div>
+    <div class="rada" data-k="1">
+      <div class="nod fial"><b>fetch</b><small>stáhne do .git, složku nemění</small></div>
+      <div class="nod zel"><b>pull</b><small>fetch + posune i soubory ve složce</small></div>
+    </div>
+    <div class="potreba" data-k="3">Zlaté pravidlo: <b>před prací pull, po práci commit a push.</b></div>
+  </section>
+
+  <section class="slide" id="proc-ne-flashka">
+    <h2>Proč je flashka na stroj nepřípustná</h2>
+    <div class="tabulka">
+      <div class="th" data-k="0">Otázka</div><div class="th" data-k="0">Flashka</div><div class="th" data-k="0">Git přes server</div>
+      <div class="td" data-k="0">Kdo, kdy, proč?</div><div class="td ne" data-k="0">neví se</div><div class="td ano" data-k="0">u každého commitu</div>
+      <div class="td" data-k="1">Je to celé a nepoškozené?</div><div class="td ne" data-k="1">nepoznáš</div><div class="td ano" data-k="1">otisk každého souboru</div>
+      <div class="td" data-k="2">Přepsání cizí opravy</div><div class="td ne" data-k="2">tiše, jedním kopírováním</div><div class="td ano" data-k="2">push je odmítnut</div>
+      <div class="td" data-k="3">Návrat ke starší verzi</div><div class="td ne" data-k="3">jen když někdo schoval kopii</div><div class="td ano" data-k="3">kterýkoli commit</div>
+      <div class="td" data-k="4">Co teď běží na stroji?</div><div class="td ne" data-k="4">dohady</div><div class="td ano" data-k="4"><code>git status</code> + <code>git log</code></div>
+      <div class="td" data-k="5">Cizí a škodlivé soubory</div><div class="td ne" data-k="5">flashka je přinese s sebou</div><div class="td ano" data-k="5">přijde jen to, co je v commitu</div>
+    </div>
+    <div class="potreba cervena" data-k="6">Jediný soubor donesený mimo git = <b>linie je porušená</b> a historie přestává říkat pravdu.</div>
+  </section>

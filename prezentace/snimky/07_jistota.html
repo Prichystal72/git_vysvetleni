@@ -1,0 +1,56 @@
+  <section class="slide" id="tc2">
+    <h2>TwinCAT 2: které soubory musí být v commitu</h2>
+    <div class="tabulka" style="grid-template-columns: 400px 900px 380px;">
+      <div class="th" data-k="0">Soubor</div><div class="th" data-k="0">K čemu je</div><div class="th" data-k="0">Do gitu</div>
+      <div class="td" data-k="0"><code>*.pro</code></div><div class="td" data-k="0">projekt PLC Control (binární)</div><div class="td ano" data-k="0">vždy</div>
+      <div class="td" data-k="0"><code>*.tsm</code></div><div class="td" data-k="0">konfigurace System Manageru: HW, osy, mapování</div><div class="td ano" data-k="0">vždy</div>
+      <div class="td" data-k="1"><code>*.ri</code></div><div class="td" data-k="1">informace o posledním nahrání; bez shody <b>nejde online change</b></div><div class="td ano" data-k="1">vždy, po nahrání</div>
+      <div class="td" data-k="2"><code>*.ci</code></div><div class="td" data-k="2">informace o překladu</div><div class="td ano" data-k="2">ano</div>
+      <div class="td" data-k="3"><code>*.lib, *.obj, *.hex</code></div><div class="td" data-k="3">knihovny, často leží <b>mimo složku projektu</b></div><div class="td ano" data-k="3">zkopírovat dovnitř</div>
+      <div class="td" data-k="4"><code>*.sym, *.sdb, *.bmp</code></div><div class="td" data-k="4">symboly (vytvářejí se z projektu), obrázky vizualizace</div><div class="td ano" data-k="4">raději ano</div>
+    </div>
+    <div class="pozn" data-k="5">Zdroj: Beckhoff, TwinCAT PLC Control „Managing Projects“. Menu <b>Save/Mail Archive</b> ukáže, které soubory k projektu patří.</div>
+  </section>
+
+  <section class="slide" id="hranice">
+    <h2>Kdy to 100 % <span class="mute">není</span></h2>
+    <div class="tabulka" style="grid-template-columns: 560px 560px 560px;">
+      <div class="th" data-k="0">Co git nezaručí</div><div class="th" data-k="0">Proč</div><div class="th" data-k="0">Pojistka</div>
+      <div class="td ne" data-k="0">neuložené a neodeslané změny</div><div class="td" data-k="0">nejsou v commitu / na serveru</div><div class="td ano" data-k="0"><code>git status</code>: čisto a nic napřed</div>
+      <div class="td ne" data-k="1">soubory z .gitignore a nesledované</div><div class="td" data-k="1">git je nikdy neuložil</div><div class="td ano" data-k="1"><code>git status --ignored</code></div>
+      <div class="td ne" data-k="2">knihovny mimo složku</div><div class="td" data-k="2">leží v instalaci TwinCATu</div><div class="td ano" data-k="2">mít je v repu a odkazovat na ně</div>
+      <div class="td ne" data-k="3">verze TwinCATu, ovladače, nastavení PC</div><div class="td" data-k="3">nejsou soubory projektu</div><div class="td ano" data-k="3">zapsat do README v repu</div>
+      <div class="td ne" data-k="4">program v PLC, boot projekt, retain data</div><div class="td" data-k="4">přepnutí mění jen složku, ne stroj</div><div class="td ano" data-k="4">nahrát vědomě; potřebná data uložit do repa</div>
+      <div class="td ne" data-k="5">datum souboru, prázdné složky</div><div class="td" data-k="5">git je neukládá</div><div class="td ano" data-k="5">čas poznáš z commitu</div>
+    </div>
+  </section>
+
+  <section class="slide" id="crlf">
+    <h2>Naměřená past <span class="mute">na Windows bývá core.autocrlf=true</span></h2>
+    <div style="display: flex; gap: 30px;">
+      <div class="term male cervena" data-k="0"><pre><span class="c">BEZ .gitattributes</span>
+<!--vystup POKUS: core.autocrlf=true BEZ .gitattributes | pokus> git config | 11--></pre></div>
+      <div class="term male" data-k="2"><pre><span class="z">S .gitattributes  (* -text)</span>
+<!--vystup TOTEZ S .gitattributes: * -text | pokus2> git config | 13--></pre></div>
+    </div>
+    <div class="potreba cervena" data-k="1">Stejný commit, a soubor <b>export.exp má po obnovení 33 B místo 32 B</b>. Jiný otisk = jiný soubor.</div>
+    <div class="potreba" data-k="3">První commit každého repa: <b>.gitattributes s řádkem <code>* -text</code></b>.</div>
+  </section>
+
+  <section class="slide" id="nahrani">
+    <h2>Postup „nahráno do stroje“</h2>
+    <div class="rada">
+      <div class="nod tyr" data-k="0"><span class="em">⬇️</span><b>pull</b><small>mám poslední</small></div>
+      <div class="nod mod" data-k="1"><span class="em">🏭</span><b>nahrát do PLC</b><small>vznikne nový .ri</small></div>
+      <div class="nod ora" data-k="2"><span class="em">💾</span><b>uložit, zavřít</b><small>PLC Control</small></div>
+      <div class="nod fial" data-k="3"><span class="em">📸</span><b>add + commit</b><small>.pro .ri .ci .tsm</small></div>
+      <div class="nod ora" data-k="4"><span class="em">🏷️</span><b>tag</b><small>stroj-datum</small></div>
+      <div class="nod zel" data-k="5"><span class="em">⬆️</span><b>push + štítek</b><small>na server</small></div>
+    </div>
+    <div class="term velke" data-k="5"><pre><span class="p">git add .
+git commit -m "Linka 1: nahráno, upraven filtr snímače"
+git tag -a stroj-2026-03-14 -m "Nahráno do stroje"
+git push --follow-tags
+git status</span></pre></div>
+    <div class="potreba" data-k="6">Za rok: <code>git worktree add ../linka_stara stroj-2026-03-14</code> a máš přesně ty soubory.</div>
+  </section>

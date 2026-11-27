@@ -1,0 +1,28 @@
+[
+ {"id": "navraty", "titul": "Čtyři způsoby návratu", "vety": [
+  "Slovo vrátit má v gitu víc významů. Přepnutí jen ukazuje minulost.",
+  "Příkaz restore zahodí neuložené úpravy. Ty už nikdo nevrátí.",
+  "Příkaz revert přidá nový commit, který starou změnu odčiní. Historie zůstává celá.",
+  "Příkaz reset s přepínačem hard posune větev zpět a neuloženou práci smaže. Po odeslání na server ho nepoužívej."
+ ]},
+ {"id": "reflog", "titul": "reflog: záchrana", "vety": [
+  "Zkusili jsme reset o dva commity zpět. Zdánlivě zmizely.",
+  "Deník reflog si ale pamatuje, kde jsme byli.",
+  "Podle něj se vrátíme a commit je zpět.",
+  "Je to záchrana jen pro uloženou práci, jen u tebe a ne navždy."
+ ]},
+ {"id": "pravidla", "titul": "Pravidla dílny", "vety": [
+  "Shrnutí pravidel. Na stroj nic nenosíme, bere si to ze serveru.",
+  "Před prací pull, po práci commit a push.",
+  "Úprava udělaná na stroji se ten samý den odešle.",
+  "Po nahrání do PLC commit i se souborem .ri a štítek.",
+  "Na jednom projektu .pro nepracují dva najednou.",
+  "Nikdy force.",
+  "Zpráva říká co a proč.",
+  "A starou verzi bereme z gitu, ne z kopie složky."
+ ]},
+ {"id": "konec", "titul": "Konec", "vety": [
+  "Jedna linie znamená jednu pravdu. Commit, push, pull.",
+  "A když si nejsi jistý, zeptej se příkazem git status. Díky za pozornost."
+ ]}
+]

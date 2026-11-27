@@ -1,0 +1,34 @@
+[
+ {"id": "linie", "titul": "Rozdvojená linie", "vety": [
+  "Co když dva lidé pracují ze stejného základu?",
+  "Technik na stroji opraví nouzový stop a odešle ho.",
+  "V kanceláři mezitím vznikne nová receptura, bez stažení opravy.",
+  "Push je odmítnut. Server má práci, kterou ty nemáš.",
+  "To je správně. Git ti nedovolí cizí práci omylem přepsat."
+ ]},
+ {"id": "konflikt", "titul": "Binární konflikt", "vety": [
+  "Stáhneme tedy cizí práci. A přijde konflikt: binární soubory nelze sloučit.",
+  "Existují dvě verze celého souboru. V každé jedna úprava chybí.",
+  "Musíš vybrat jednu a druhou úpravu udělat znovu ručně. Stojí to čas a hrozí chyba.",
+  "Proto u projektů TwinCAT neporušujeme linii. Vždy nejdřív pull a na jednom souboru ne dva najednou."
+ ]},
+ {"id": "spravne", "titul": "Správné vyřešení", "vety": [
+  "Vezmeme verzi ze stroje, v PLC Control do ní doplníme recepturu a uložíme.",
+  "Pak add, commit a push. Tentokrát server přijme.",
+  "Graf ukazuje, jak se linie rozešla a zase spojila.",
+  "Spojovací commit má dva rodiče. Nic se neztratilo a je vidět, co se stalo."
+ ]},
+ {"id": "force", "titul": "Nikdy force", "vety": [
+  "Existuje hrubá síla. Na kopii serveru je nahoře oprava nouzového stopu.",
+  "Někdo místo stažení použije push s přepínačem force.",
+  "Oprava ze serveru zmizela. Ten, kdo ji dělal, o tom ani neví.",
+  "Stejně nebezpečné je přepisovat odeslanou historii příkazy rebase nebo reset a poslat ji silou.",
+  "Proto na serveru force pro hlavní větev zakážeme."
+ ]},
+ {"id": "vetev", "titul": "Větev", "vety": [
+  "Na zkoušky slouží větev. Vytvoříš ji příkazem switch s přepínačem c a pracuješ stranou.",
+  "Hlavní větev main se nehne, dokud zkoušku neschválíš.",
+  "Když se osvědčí, přidáš ji do main příkazem merge. Tady se jmenovka jen posunula dopředu.",
+  "V dílně platí: v main je jen to, co smí do stroje."
+ ]}
+]

@@ -1,0 +1,21 @@
+[
+ {"id": "uvod", "titul": "Úvod", "vety": [
+  "Dnes si ukážeme git tak podrobně, aby po tom nezůstala žádná záhada.",
+  "Naše soubory cestují jedinou cestou: z tvého počítače na server a ze serveru na stroj.",
+  "Uvidíš, kde soubory leží, co se stane, když se vrátíš v čase, a proč na stroj nic nenosíme na flashce."
+ ]},
+ {"id": "flashka", "titul": "Svět s flashkou", "vety": [
+  "Takhle to vypadá bez gitu. V kanceláři leží projekt linky.",
+  "Někdo ho odnese na flashce ke stroji, tam ho opraví a uloží pod jiným jménem.",
+  "A kolega má v noteboku ještě jinou verzi. Která je ta pravá? Nikdo neví.",
+  "Soubor ti neřekne, kdo ho změnil, co přesně změnil a proč.",
+  "Zkopíruješ flashku přes starší složku a cizí oprava zmizí. Bez varování.",
+  "A za půl roku nikdo nedokáže, co v březnu ve stroji opravdu běželo."
+ ]},
+ {"id": "pozice", "titul": "Uložené pozice", "vety": [
+  "Git funguje jako ukládání pozic ve hře. Než zkusíš něco nebezpečného, uložíš si stav.",
+  "Každá uložená pozice má svoje číslo. Tady jsou tři verze našeho cvičného projektu.",
+  "Jedné uložené pozici se říká commit. Je to fotka všech souborů projektu, s autorem, časem, zprávou a odkazem na předchozí fotku.",
+  "Řetěz commitů je historie, naše linie. A složce, kam ji git ukládá, říkáme repozitář."
+ ]}
+]
