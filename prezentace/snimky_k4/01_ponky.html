@@ -1,0 +1,165 @@
+  <section class="slide uvod pohadka" id="k4-uvod">
+    <div class="mala" data-k="0">KAPITOLA ČTVRTÁ</div>
+    <h1 data-k="0">O ponkách <span class="grad">a stroji času</span></h1>
+    <img class="obr velky vyskoc" data-k="1" src="obrazky/ponky.png" alt="">
+  </section>
+
+  <section class="slide pohadka" id="k4-historie">
+    <h2>Pozor: dřív byl jen checkout <span class="mute">switch je mladík</span></h2>
+    <div class="tabulka" style="grid-template-columns: 420px 1000px;">
+      <div class="th" data-k="0">kdy</div><div class="th" data-k="0">co bylo</div>
+      <div class="td" data-k="0">do roku 2019</div><div class="td" data-k="0">jen <code>git checkout</code>: ponky, portál i vracení souborů, všechno jedním příkazem</div>
+      <div class="td" data-k="1">Git 2.23 (srpen 2019)</div><div class="td" data-k="1">přibyly <code>git switch</code> (ponky) a <code>git restore</code> (soubory)</div>
+      <div class="td" data-k="2">dnes</div><div class="td" data-k="2">oba fungují; staré návody, skripty a kolegové píšou <code>checkout</code></div>
+    </div>
+    <div class="hlaska" data-k="3">Uvidíš-li v návodu checkout, nelekni se. Je to dědeček dnešního switche. Na starém Gitu (<code>git --version</code> pod 2.23) switch vůbec není.</div>
+  </section>
+
+  <section class="slide pohadka" id="k4-ponk">
+    <h2>Nový ponk <span class="mute">git switch -c</span></h2>
+    <div class="scena nizka">
+      <div class="kolej" style="left: 0; width: 760px; top: 260px;"></div>
+      <div class="kolej" style="left: 640px; width: 700px; top: 120px; transform: rotate(-10deg); transform-origin: left;"></div>
+      <div class="herec" style="left: 100px; top: 150px;">🚃</div>
+      <div class="herec" style="left: 400px; top: 150px;">🚃</div>
+      <div class="karticka mod" style="left: 390px; top: 70px;">main</div>
+      <div class="karticka zel vyskoc" data-k="0" style="left: 390px; top: 20px;">zkouska-rychlost 📍</div>
+      <div class="herec skok" data-k="1" style="left: 400px; top: 150px; --dx: 420px; --dy: -110px;">🚃</div>
+      <div class="bublina zel vyskoc" data-k="2" style="left: 900px; top: 260px;">main stojí, nový ponk jede dál</div>
+    </div>
+    <div class="sloupy">
+      <div class="term male" data-k="0"><pre><!--vystup 1:VETEV | pc> git switch -c | 2--></pre></div>
+      <div class="term male" data-k="1"><pre><!--vystup 1:VETEV | pc> git commit | 3--></pre></div>
+    </div>
+    <div class="preklad" data-k="0"><code>Switched to a new branch 'zkouska-rychlost'</code><span>přešel jsem k novému ponku zkouska-rychlost</span></div>
+  </section>
+
+  <section class="slide pohadka" id="k4-zpatky">
+    <h2>Zpátky k hlavnímu ponku <span class="mute">co se stalo na stole</span></h2>
+    <div class="term male" data-k="0"><pre><!--vystup 1:VETEV | pc> git switch main | 6--></pre></div>
+    <div class="preklad" data-k="1"><code>Your branch is up to date with 'origin/main'.</code><span>main je srovnaný s hradem (podle poslední fotky)</span><code>* main  e74558c ...</code><span>hvězdička = u tohohle ponku teď stojíš</span><code>zkouska-rychlost d9a5201 ...</code><span>druhý ponk má svou fotku d9a5201</span></div>
+    <div class="mista" style="width: 1500px;" data-k="2">
+      <div class="misto slozka" data-soubory="linka.tsm|zmena|zase rychlost z main"><h4>🧑‍🔧 stůl</h4></div>
+      <div class="misto repo" data-soubory="main → e74558c; zkouska-rychlost → d9a5201|novy|nic se neztratilo"><h4>📔 album</h4></div>
+    </div>
+  </section>
+
+  <section class="slide pohadka" id="k4-head">
+    <h2>📍 HEAD <span class="mute">cedulka „tady stojíš“</span></h2>
+    <div class="sloupy">
+      <div class="term velke" data-k="0"><pre><!--vystup 1:UVNITR .git | pc> type .git/HEAD | 4--></pre></div>
+      <div class="preklad" data-k="1"><code>ref: refs/heads/main</code><span>stojím u ponku main</span><code>8aaee5f8db…</code><span>a ponk main ukazuje na tuhle fotku</span></div>
+    </div>
+    <div class="hlaska" data-k="2">Větev je lísteček s jedním otiskem. HEAD je lísteček se jménem větve. Nic víc, žádná magie.</div>
+  </section>
+
+  <section class="slide pohadka" id="k4-seznam">
+    <h2>Úklid ponků <span class="mute">branch, -m, -d, -D</span></h2>
+    <div class="sloupy">
+      <div class="term male" data-k="0"><pre><!--vystup 2:VETVE: VYPIS, PREJMENOVANI, SMAZANI | pc> git branch | 8--></pre></div>
+      <div class="term male" data-k="1"><pre><!--vystup 2:VETVE: VYPIS, PREJMENOVANI, SMAZANI | pc> git branch -d pokus | 10--></pre></div>
+    </div>
+    <div class="preklad" data-k="2"><code>Deleted branch receptura (was f50b6c4).</code><span>lísteček receptura vyhozen; fotky jsou dál v main</span><code>error: the branch 'pokus-filtr' is not fully merged</code><span>na ponku pokus-filtr je práce, kterou nikde jinde nemáš!</span><code>If you are sure ... run 'git branch -D'</code><span>když víš, co děláš, vyhoď ho velkým -D</span></div>
+    <div class="hlaska" data-k="3">Malé -d je opatrný uklízeč. Velké -D je bagr.</div>
+  </section>
+
+  <section class="slide pohadka" id="k4-minus">
+    <h2>Tlačítko „zpět“ <span class="mute">git switch -</span></h2>
+    <div class="scena nizka">
+      <div class="herec" style="left: 200px; top: 140px;">🛠️<small>main</small></div>
+      <div class="herec" style="left: 1150px; top: 140px;">🧪<small>pokus-filtr</small></div>
+      <div class="herec maly skok" data-k="0" style="left: 1170px; top: 40px; --dx: -950px;">📍</div>
+      <div class="herec maly kyvej" data-k="0" style="left: 690px; top: 140px;">📺</div>
+    </div>
+    <div class="term male" data-k="1"><pre><!--vystup 2:VETVE: VYPIS, PREJMENOVANI, SMAZANI | pc> git switch - | 4--></pre></div>
+    <div class="hlaska" data-k="2">Jako tlačítko „předchozí program“ na ovladači. Skočí tam, kde jsi byl naposledy.</div>
+  </section>
+
+  <section class="slide pohadka" id="k4-portal">
+    <h2>Stroj času <span class="mute">git switch --detach</span></h2>
+    <div class="sloupy">
+      <img class="obr velky vyskoc" data-k="0" src="obrazky/portal.png" alt="">
+      <div class="svisle">
+        <div class="term male" data-k="1"><pre><!--vystup 1:NAVRAT NA STARY COMMIT | pc> git switch --detach | 2--></pre></div>
+        <div class="preklad" data-k="1"><code>HEAD is now at a621959 Prvni verze linky</code><span>stojíš u první fotky; stůl se přestavěl na tehdy</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide pohadka" id="k4-stul">
+    <h2>Co se stalo se stolem <span class="mute">do šroubku</span></h2>
+    <div class="sloupy">
+      <div class="term male" data-k="0"><pre><!--vystup 1:NAVRAT NA STARY COMMIT | pc> dir /s | 11--></pre></div>
+      <div class="term male" data-k="1"><pre><!--vystup 1:NAVRAT NA STARY COMMIT | pc> git switch --detach | 12--></pre></div>
+    </div>
+    <div class="tabulka" data-k="2" style="grid-template-columns: 420px 960px;">
+      <div class="td ne"><code>Snimac.lib</code></div><div class="td">zmizel: v první verzi ještě nebyl</div>
+      <div class="td"><code>linka.pro, .tsm, .ri, .ci</code></div><div class="td">přepsány na tehdejší bajty (jiný sha256)</div>
+      <div class="td ano"><code>linka.log, moje_poznamka.txt</code></div><div class="td">zůstaly: ignorovaný a nesledovaný, na ty Gitík nesahá</div>
+    </div>
+  </section>
+
+  <section class="slide pohadka" id="k4-detached">
+    <h2>Odpojená hlava <span class="mute">HEAD detached</span></h2>
+    <div class="term male" data-k="0"><pre><!--vystup 1:NAVRAT NA STARY COMMIT | pc> git status --ignored | 3--></pre></div>
+    <div class="preklad" data-k="1"><code>HEAD detached at a621959</code><span>stojíš u fotky, ne u ponku. Žádná jmenovka tě nesleduje.</span></div>
+    <div class="potreba cervena" data-k="2">Commit tady je jako stopa ve sněhu: jmenovka žádná, po odchodu ho zasype sníh. Chceš ho? <code>git switch -c nova-vetev</code></div>
+    <div class="term male" data-k="3"><pre><!--vystup 1:NAVRAT NA STARY COMMIT | pc> git switch main | 4--></pre></div>
+    <div class="hlaska" data-k="3">Odpojená hlava nebolí. Jen si nic nového nepiš na zeď, kterou nikdo nevidí.</div>
+  </section>
+
+  <section class="slide pohadka" id="k4-nepustim">
+    <h2>„Nepustím tě“ <span class="mute">rozdělaná práce na stole</span></h2>
+    <div class="term" data-k="0"><pre><!--vystup 1:ROZDELANA PRACE PRI PREPNUTI | pc> git switch --detach | 5--></pre></div>
+    <div class="preklad" data-k="1"><code>Your local changes to the following files would be overwritten</code><span>rozdělanou práci na stole bych přepsal:</span><code>linka.pro</code><span>tenhle soubor</span><code>Please commit your changes or stash them</code><span>vyfoť ji, nebo schovej do šuplíku</span><code>Aborting</code><span>nikam nejdu, nic neměním</span></div>
+  </section>
+
+  <section class="slide pohadka" id="k4-supl">
+    <h2>Tajný šuplík <span class="mute">git stash</span></h2>
+    <div class="sloupy">
+      <img class="obr velky vyskoc" data-k="0" src="obrazky/supl.png" alt="">
+      <div class="svisle">
+        <div class="term male" data-k="1"><pre><!--vystup 1:ROZDELANA PRACE PRI PREPNUTI | pc> git stash push | 5--></pre></div>
+        <div class="preklad" data-k="2"><code>Saved working directory and index state On main: rozdelane</code><span>stůl i krabici jsem uklidil do šuplíku s cedulkou „rozdelane“</span><code>stash@{0}</code><span>šuplík číslo 0 = poslední schovaný</span><code>(status prázdný)</code><span>stůl je čistý, můžeš cestovat</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide pohadka" id="k4-pop">
+    <h2>Vytáhnout ze šuplíku <span class="mute">git stash pop</span></h2>
+    <div class="term male" data-k="0"><pre><!--vystup 1:ROZDELANA PRACE PRI PREPNUTI | pc> git stash pop | 11--></pre></div>
+    <div class="preklad" data-k="1"><code>modified: linka.pro</code><span>rozdělaná úprava je zpátky na stole</span><code>Dropped refs/stash@{0} (cb7605f…)</code><span>šuplík 0 vyprázdněn (pop = vyndat a vyhodit obal)</span></div>
+    <div class="term male" data-k="2"><pre><!--vystup 2:STASH NEBERE NOVE SOUBORY | pc> git stash | 4--></pre></div>
+    <div class="hlaska" data-k="3">Šuplík bez <code>-u</code> nebere nové soubory. Poznámky zůstanou ležet na stole.</div>
+  </section>
+
+  <section class="slide pohadka" id="k4-checkout">
+    <h2>Dědeček checkout <span class="mute">umí všechno, proto je nebezpečný</span></h2>
+    <div class="sloupy">
+      <div class="term male" data-k="0"><pre><!--vystup 2:CHECKOUT: STARY PRIKAZ NA VSECHNO | pc> git checkout -b | 2--></pre></div>
+      <div class="term male" data-k="0"><pre><!--vystup 2:CHECKOUT: STARY PRIKAZ NA VSECHNO | pc> git status --short | 4--></pre></div>
+    </div>
+    <div class="tabulka" data-k="1" style="grid-template-columns: 460px 520px 500px;">
+      <div class="th">dědeček checkout</div><div class="th">dnes radši</div><div class="th">co dělá</div>
+      <div class="td"><code>checkout -b x</code></div><div class="td"><code>switch -c x</code></div><div class="td">nový ponk</div>
+      <div class="td"><code>checkout main</code></div><div class="td"><code>switch main</code></div><div class="td">přejít k ponku</div>
+      <div class="td ne"><code>checkout -- soubor</code></div><div class="td ne"><code>restore soubor</code></div><div class="td ne">zahodí úpravy NAVŽDY</div>
+    </div>
+    <div class="hlaska" data-k="2">Checkout je švýcarský nůž: jedna čepel krájí chleba, druhá tvoji práci. Bez varování.</div>
+  </section>
+
+  <section class="slide pohadka" id="k4-shrnuti">
+    <h2>Shrnutí: kde jsem a co mám schované <span class="mute">branch -vv, stash list</span></h2>
+    <div class="sloupy"><div class="term male" data-k="0"><pre><!--vystup 2:SHRNUTI K4 | album> git branch -vv | 6--></pre></div><div class="term male" data-k="1"><pre><!--vystup 2:SHRNUTI K4 | album> git status -sb | 2--></pre></div></div>
+    <div class="preklad" data-k="2"><code>* main</code><span>hvězdička = ponk, u kterého stojíš</span><code>[origin/main: ahead 3]</code><span>3 fotky ještě nejsou na hradě</span><code>stash@{0}: WIP on pokus</code><span>v šuplíku leží rozdělaná práce z ponku pokus</span><code>## HEAD (no branch)</code><span>jsi v portálu: žádný ponk, jen stará fotka</span></div>
+  </section>
+
+  <section class="slide uvod pohadka" id="k4-konec">
+    <h1 data-k="0">Každá věc <span class="grad">svůj ponk</span></h1>
+    <div class="odznak" data-k="1">než skočíš strojem času: <code>git status</code>, ať nic nezůstane na stole</div>
+    <div class="rada" data-k="1">
+      <a class="odznak" href="kapitola3.html">◀ Kapitola 3</a>
+      <button id="znovu" class="odznak" style="cursor: pointer;">↺ Přehrát znovu</button>
+      <a class="odznak" href="kapitola5.html">Kapitola 5 ▶</a>
+    </div>
+  </section>

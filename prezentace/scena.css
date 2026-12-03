@@ -1,0 +1,64 @@
+/* Animovane scenky: herci jsou emoji/karticky absolutne v .scena, pohyb spusti krok data-k (.on).
+   Cil pohybu se zadava promennymi --dx, --dy primo v atributu style. */
+.scena { position: relative; width: 1560px; height: 500px; flex: none; border: 1px solid var(--cara); border-radius: var(--r);
+  background: radial-gradient(700px 300px at 50% 100%, rgba(143,184,240,.08), transparent 70%), rgba(27,30,39,.55); overflow: hidden; }
+.scena.nizka { height: 400px; }
+.herec { position: absolute; font-size: 104px; line-height: 1; text-align: center; }
+.herec small { display: block; font-size: 22px; color: var(--tlumena); margin-top: 6px; white-space: nowrap; }
+.herec.maly { font-size: 64px; }
+.herec.obri { font-size: 150px; }
+/* [data-k] z styl.css posouva o 18 px; herci maji vlastni pohyb, proto jen prolnuti */
+.herec[data-k], .bublina[data-k], .karticka[data-k], .cedule[data-k] { transform: none; }
+
+.bublina { position: absolute; padding: 12px 22px; font-size: 30px; background: #232734; border: 1px solid var(--mod);
+  border-radius: 18px; white-space: nowrap; }
+.bublina::after { content: ""; position: absolute; left: 34px; bottom: -14px; border: 7px solid transparent; border-top-color: var(--mod); border-width: 14px 10px 0; }
+.bublina.vpravo::after { left: auto; right: 34px; }
+.bublina.zel { border-color: var(--zel); } .bublina.zel::after { border-top-color: var(--zel); }
+.bublina.ruz { border-color: var(--ruz); color: var(--ruz); } .bublina.ruz::after { border-top-color: var(--ruz); }
+
+.karticka { position: absolute; padding: 8px 14px; font: 24px Consolas, monospace; border: 1px solid var(--cara); border-radius: 5px;
+  background: #232734; white-space: nowrap; }
+.karticka.zel { border-color: var(--zel); color: var(--zel); } .karticka.ora { border-color: var(--ora); color: var(--ora); }
+.karticka.fial { border-color: var(--fial); color: var(--fial); } .karticka.ruz { border-color: var(--ruz); color: var(--ruz); }
+.karticka.mod { border-color: var(--mod); color: var(--mod); }
+.cedule { position: absolute; font-size: 26px; color: var(--tlumena); text-align: center; }
+.cedule b { display: block; font-size: 30px; color: var(--text); }
+.podlaha { position: absolute; left: 0; right: 0; bottom: 70px; height: 2px; background: var(--cara); }
+.kolej { position: absolute; height: 4px; background: repeating-linear-gradient(90deg, var(--cara) 0 30px, transparent 30px 44px); }
+
+/* pohyby (spusti je .on) */
+.on.skok { animation: skok 1.3s cubic-bezier(.4,0,.3,1) .3s both; }
+@keyframes skok { 0% { transform: translate(0, 0); } 50% { transform: translate(calc(var(--dx) / 2), calc(var(--dy, 0px) / 2 - 160px)) rotate(-12deg); }
+  100% { transform: translate(var(--dx), var(--dy, 0px)); } }
+.on.let { animation: let 1.6s ease-in-out .4s both; }
+@keyframes let { 0% { transform: translate(0, 0) scale(1); } 30% { transform: translate(calc(var(--dx) * .1), -40px) scale(1.15) rotate(-20deg); }
+  100% { transform: translate(var(--dx), var(--dy, 0px)) scale(.8) rotate(10deg); } }
+.on.jed { animation: jed 1.8s ease-out .2s both; }
+@keyframes jed { from { transform: translateX(var(--dx)); } to { transform: none; } }
+.on.chuze { animation: chuze 3s linear .3s both; }
+@keyframes chuze { 0% { transform: translate(0, 0); } 10%, 30%, 50%, 70%, 90% { margin-top: -14px; } 100% { transform: translate(var(--dx), 0); } }
+.on.pad { animation: pad 1.2s ease-in .3s both; }
+@keyframes pad { 0% { transform: none; } 30% { transform: translateY(-30px) rotate(-10deg); } 100% { transform: translateY(260px) rotate(200deg); opacity: 0; } }
+.on.bouchni { transform-origin: 80% 85%; animation: bouchni .45s ease-in .2s 3 both; }
+@keyframes bouchni { 0% { transform: rotate(-70deg); } 70% { transform: rotate(25deg); } 100% { transform: rotate(-70deg); } }
+.on.blesk { animation: blesk 1s ease-out .2s both; }
+@keyframes blesk { 0% { opacity: 0; } 15% { opacity: 1; } 100% { opacity: 0; } }
+.zablesk { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+.on.tres { animation: tres .18s linear infinite; }
+@keyframes tres { 25% { transform: translate(-5px, 2px) rotate(-3deg); } 75% { transform: translate(5px, -2px) rotate(3deg); } }
+.on.pulz { animation: pulz2 1.4s ease-in-out infinite; }
+@keyframes pulz2 { 50% { transform: scale(1.14); } }
+.on.vyskoc { animation: vyskoc .8s cubic-bezier(.2,1.8,.4,1) both; }
+@keyframes vyskoc { 0% { transform: scale(0) rotate(-30deg); opacity: 0; } 100% { transform: none; opacity: 1; } }
+.on.zvoni { animation: zvoni .12s linear 10; }
+@keyframes zvoni { 50% { transform: rotate(18deg); } }
+.on.kyvej { animation: kyvej 2.4s ease-in-out infinite; }
+@keyframes kyvej { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
+.on.toc { animation: toc2 2s linear infinite; }
+@keyframes toc2 { to { transform: rotate(360deg); } }
+.on.zmiz { animation: zmiz 1s ease-in .8s both; }
+@keyframes zmiz { to { opacity: 0; transform: scale(.3); } }
+.on.teleport { animation: teleport 1.4s ease-in-out .3s both; }
+@keyframes teleport { 0% { transform: none; opacity: 1; } 40% { transform: scaleX(.05) scaleY(1.6); opacity: .2; }
+  41% { transform: translate(var(--dx), 0) scaleX(.05) scaleY(1.6); } 100% { transform: translate(var(--dx), 0); opacity: 1; } }

@@ -1,0 +1,93 @@
+  <section class="slide uvod pohadka" id="k9-uvod">
+    <div class="mala" data-k="0">KAPITOLA DEVÁTÁ</div>
+    <h1 data-k="0">O holubici <span class="grad">a stopaři</span></h1>
+    <img class="obr vyskoc" data-k="1" src="obrazky/holubice.png" alt="">
+  </section>
+
+  <section class="slide pohadka" id="k9-nahrani">
+    <h2>Co je nového od nahrání do stroje? <span class="mute">tag..HEAD</span></h2>
+    <div class="term male" data-k="0"><pre><!--vystup CO SE ZMENILO OD NAHRANI | pc> git log --oneline stroj-2026-11-20..HEAD | 12--></pre></div>
+    <div class="preklad" data-k="1"><code>stroj-2026-11-20..HEAD</code><span>co přibylo od hvězdy „nahráno do stroje“</span><code>3 files changed</code><span>kterých souborů se to týká</span><code>stroj-2026-11-20-4-gd6ec6bd</code><span>4 fotky za hvězdou, poslední je d6ec6bd</span></div>
+    <div class="hlaska" data-k="2">Hvězda při každém nahrání = vždycky víš, co ve stroji běží.</div>
+  </section>
+
+  <section class="slide pohadka" id="k9-zip">
+    <h2>Jen soubory, bez alba <span class="mute">git archive</span></h2>
+    <div class="term male" data-k="0"><pre><!--vystup ZIP VERZE BEZ HISTORIE | pc> git archive | 4--></pre></div>
+    <div class="preklad" data-k="1"><code>--format=zip … stroj-2026-11-20</code><span>zip přesně té verze, bez .git a bez nepořádku</span></div>
+    <div class="hlaska" data-k="2">Pro zákazníka zip, pro dílnu album.</div>
+  </section>
+
+  <section class="slide pohadka" id="k9-holubice">
+    <h2>Stroj bez sítě <span class="mute">git bundle</span></h2>
+    <div class="sloupy">
+      <img class="obr vyskoc" data-k="0" src="obrazky/holubice.png" alt="">
+      <div class="term male" data-k="1"><pre><!--vystup BUNDLE: REPO V JEDNOM SOUBORU | pc> git bundle create ../flashka/linka.bundle | 10--></pre></div>
+    </div>
+    <div class="preklad" data-k="2"><code>The bundle records a complete history</code><span>v jednom souboru je celé album</span><code>linka.bundle is okay</code><span>holubice nese balíček v pořádku</span></div>
+    <div class="hlaska" data-k="3">Tohle je jediná správná flashka: nese album, ne jeden soubor.</div>
+  </section>
+
+  <section class="slide pohadka" id="k9-novinky">
+    <h2>Jen novinky <span class="mute">bundle main~1..main</span></h2>
+    <div class="term male" data-k="0"><pre><!--vystup BUNDLE: REPO V JEDNOM SOUBORU | pc> git bundle create ../flashka/novinky | 8--></pre></div>
+    <div class="preklad" data-k="1"><code>main~1..main</code><span>jen fotky, které stroj ještě nemá</span><code>Fast-forward</code><span>stroj se posunul, linie zůstala celá</span></div>
+  </section>
+
+  <section class="slide pohadka" id="k9-stopar">
+    <h2>Stopař <span class="mute">kdo, kdy a proč</span></h2>
+    <div class="sloupy">
+      <img class="obr vyskoc" data-k="0" src="obrazky/stopar.png" alt="" style="height: 260px;">
+      <div class="svisle">
+        <div class="term male" data-k="1"><pre><!--vystup 2:KDO, KDY A PROC | pc> git log "--format | 6--></pre></div>
+        <div class="term male" data-k="2"><pre><!--vystup 2:KDO, KDY A PROC | pc> git blame | 4--></pre></div>
+        <div class="term male" data-k="3"><pre><!--vystup 2:KDO, KDY A PROC | pc> git log --oneline -S | 3--></pre></div>
+      </div>
+    </div>
+    <div class="preklad" data-k="4"><code>%h %an %s</code><span>otisk, autor, zpráva</span><code>blame -L 3,5</code><span>kdo naposled změnil řádky 3 až 5</span><code>log -S &lt;Velo&gt;260</code><span>kdy se tenhle text objevil nebo zmizel</span></div>
+  </section>
+
+  <section class="slide pohadka" id="k9-obnovit">
+    <h2>Smazaný soubor zpátky <span class="mute">--diff-filter=D</span></h2>
+    <div class="term male" data-k="0"><pre><!--vystup OBNOVIT SMAZANY SOUBOR | pc> git log --oneline --diff-filter=D | 5--></pre></div>
+    <div class="preklad" data-k="1"><code>--diff-filter=D</code><span>jen fotky, kde soubor zmizel (D = deleted)</span><code>--source=HEAD~1</code><span>vezmi ho z fotky před smazáním</span><code>A  knihovny/Stara.lib</code><span>je zpátky a čeká v krabici</span></div>
+  </section>
+
+  <section class="slide pohadka" id="k9-hledat">
+    <h2>Hledání a zkratky <span class="mute">grep, alias</span></h2>
+    <div class="sloupy">
+      <div class="term male" data-k="0"><pre><!--vystup HLEDANI A ZKRATKY | pc> git grep -n | 4--></pre></div>
+      <div class="term male" data-k="1"><pre><!--vystup HLEDANI A ZKRATKY | pc> git config alias.st | 11--></pre></div>
+    </div>
+    <div class="preklad" data-k="2"><code>grep -c &lt;Velo&gt; stroj-2026-11-20</code><span>hledá i ve staré verzi, bez přepínání</span><code>alias.graf</code><span>vlastní zkratka: git graf = celý dlouhý log</span></div>
+  </section>
+
+  <section class="slide pohadka" id="k9-stoly">
+    <h2>Dva stoly naráz <span class="mute">git worktree</span></h2>
+    <div class="sloupy">
+      <img class="obr vyskoc" data-k="0" src="obrazky/dva_stoly.png" alt="">
+      <div class="term male" data-k="1"><pre><!--vystup 1:DUKAZ: KAZDY COMMIT BAJT PO BAJTU | pc> git worktree add | 6--></pre></div>
+    </div>
+    <div class="preklad" data-k="2"><code>worktree add ../linka_stara</code><span>druhý stůl se starou verzí, aktuální zůstane</span><code>worktree list</code><span>[main] tady, (detached HEAD) tam</span></div>
+  </section>
+
+  <section class="slide pohadka" id="k9-shrnuti">
+    <h2>Shrnutí <span class="mute">finty do práce</span></h2>
+    <div class="tabulka" style="grid-template-columns: 560px 900px;">
+      <div class="th" data-k="0">chci</div><div class="th" data-k="0">příkaz</div>
+      <div class="td" data-k="0">co je nového od nahrání</div><div class="td" data-k="0"><code>log tag..HEAD</code>, <code>describe --tags</code></div>
+      <div class="td" data-k="1">stroj bez sítě</div><div class="td" data-k="1"><code>bundle create</code>, <code>pull soubor.bundle</code></div>
+      <div class="td" data-k="2">kdo a proč</div><div class="td" data-k="2"><code>blame</code>, <code>log -S</code></div>
+      <div class="td" data-k="3">smazaný soubor zpět, stará verze vedle</div><div class="td" data-k="3"><code>restore --source</code>, <code>worktree add</code></div>
+    </div>
+  </section>
+
+  <section class="slide uvod pohadka" id="k9-konec">
+    <h1 data-k="0">Zazvonil zvonec <span class="grad">a pohádky je konec</span></h1>
+    <img class="obr vyskoc" data-k="1" src="obrazky/konec.png" alt="" style="height: 300px;">
+    <div class="rada" data-k="1">
+      <a class="odznak" href="index.html">◀ Od začátku</a>
+      <button id="znovu" class="odznak" style="cursor: pointer;">↺ Přehrát znovu</button>
+      <a class="odznak" href="bajt.html">Příloha: do posledního bajtu ▶</a>
+    </div>
+  </section>

@@ -19,7 +19,16 @@ SLOZKA = Path(__file__).parent
 PRIKLAD = SLOZKA.parent / "priklad"
 # dil: (slozka snimku, slozka scenare, stranka, skript scenare, vystupy prikazu, titulek)
 DILY = [
-    ("snimky", "scenar", "index.html", "scenar.js", "vystupy.txt", "Git do posledního bajtu"),
+    ("snimky1", "scenar1", "index.html", "scenar1.js", "vystupy.txt", "Git – kapitola 1: O Pepovi a kouzelném albu"),
+    ("snimky_k2", "scenar_k2", "kapitola2.html", "scenar_k2.js", "vystupy.txt", "Git – kapitola 2: O hradu na kopci"),
+    ("snimky_k3", "scenar_k3", "kapitola3.html", "scenar_k3.js", "vystupy2.txt", "Git – kapitola 3: O svatbě a dvou kuchařích"),
+    ("snimky_k4", "scenar_k4", "kapitola4.html", "scenar_k4.js", "vystupy.txt", "Git – kapitola 4: O ponkách a stroji času"),
+    ("snimky_k5", "scenar_k5", "kapitola5.html", "scenar_k5.js", "vystupy.txt", "Git – kapitola 5: O gumě, protikouzlu a záchranném laně"),
+    ("snimky_k6", "scenar_k6", "kapitola6.html", "scenar_k6.js", "vystupy2.txt", "Git – kapitola 6: O třešních, zipu a drtiči"),
+    ("snimky_k7", "scenar_k7", "kapitola7.html", "scenar_k7.js", "vystupy.txt", "Git – kapitola 7: O Gitíkově kabele"),
+    ("snimky_k8", "scenar_k8", "kapitola8.html", "scenar_k8.js", "vystupy3.txt", "Git – kapitola 8: O vyhazovači, celníkovi a šatně"),
+    ("snimky_k9", "scenar_k9", "kapitola9.html", "scenar_k9.js", "vystupy4.txt", "Git – kapitola 9: O holubici a stopaři"),
+    ("snimky", "scenar", "bajt.html", "scenar.js", "vystupy.txt", "Git do posledního bajtu"),
     ("snimky2", "scenar2", "dil2.html", "scenar2.js", "vystupy2.txt", "Git – díl 2: Konflikty a finty"),
     ("snimky3", "scenar3", "dil3.html", "scenar3.js", "vystupy3.txt", "Git – díl 3: Pořádek"),
     ("snimky4", "scenar4", "dil4.html", "scenar4.js", "vystupy4.txt", "Git – díl 4: Detektiv a celník"),
@@ -78,7 +87,10 @@ def obarvi(radek):
 def vloz_vystupy(text, sekce):
     def nahrad(m):
         jmeno, zacatek, pocet = (c.strip() for c in m.group(1).split("|"))
-        radky = sekce.get(jmeno)
+        # "2:SEKCE" = sekce z vystupy2.txt (jina cvicna dilna nez ta, kterou ma dil nastavenou)
+        cislo = re.match(r"(\d):(.+)", jmeno)
+        radky = (sekce_vystupu("vystupy.txt" if cislo.group(1) == "1" else f"vystupy{cislo.group(1)}.txt").get(cislo.group(2)) if cislo
+                 else sekce.get(jmeno))
         if radky is None:
             raise SystemExit(f"Ve vystupy.txt chybí sekce '{jmeno}'.")
         od = next((i for i, r in enumerate(radky) if r.startswith(zacatek)), None)
@@ -138,7 +150,7 @@ async def vyrob_audio(scenar, vse):
         hashe[nazev] = h
         soubor_hash.write_text(json.dumps(hashe, indent=1), encoding="utf-8")
     for stary in audio.glob("*.mp3"):
-        if stary.name not in potreba:
+        if stary.name not in potreba and stary.name != "znelka.mp3":
             stary.unlink()
 
 

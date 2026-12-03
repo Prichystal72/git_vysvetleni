@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Git – kapitola 7: O Gitíkově kabele</title>
+<link rel="stylesheet" href="styl.css">
+<link rel="stylesheet" href="git.css">
+<link rel="stylesheet" href="scena.css">
+</head>
+<body>
+<!-- GENEROVANO skriptem sestav.py ze sablona.html a snimky/*.html - neupravovat rucne -->
+<div id="stage">
+  <div class="bg"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="logo"><b>EPT</b><span>tým programátorů</span></div>
+  <section class="slide uvod pohadka" id="k7-uvod">
+    <div class="mala" data-k="0">KAPITOLA SEDMÁ</div>
+    <h1 data-k="0">O Gitíkově kabele <span class="grad">v reálu</span></h1>
+    <img class="obr vyskoc" data-k="1" src="obrazky/kabela.png" alt="">
+  </section>
+
+  <section class="slide pohadka" id="k7-flashka">
+    <h2>Dílna bez Gitíka <span class="mute">pět flashek, žádná pravda</span></h2>
+    <div class="sloupy">
+      <img class="obr velky tres" data-k="0" src="obrazky/flashka.png" alt="">
+      <div class="tabulka" style="grid-template-columns: 330px 560px;">
+        <div class="th" data-k="1">flashka</div><div class="th" data-k="1">co je na ní</div>
+        <div class="td" data-k="1">„linka_final“</div><div class="td" data-k="1">nikdo neví, jestli opravdu final</div>
+        <div class="td" data-k="1">„linka_final2“</div><div class="td" data-k="1">oprava stopu, ale bez receptury</div>
+        <div class="td ne" data-k="2">na stroji</div><div class="td ne" data-k="2">úprava z noční směny, nikde jinde</div>
+      </div>
+    </div>
+    <div class="hlaska" data-k="3">Flashka nemá paměť. Přinese soubor, ale ne příběh, odkud se vzal.</div>
+  </section>
+
+  <section class="slide pohadka" id="k7-kabela">
+    <h2>Co nosí Gitík v kabele <span class="mute">složka .git</span></h2>
+    <div class="sloupy">
+      <div class="term male" data-k="0"><pre><span class="p">pc&gt; dir .git</span>
+  hooks/
+  info/
+  logs/
+  objects/
+  refs/
+  COMMIT_EDITMSG
+  config
+  description
+  HEAD
+  index</pre></div>
+      <div class="term male" data-k="1"><pre><span class="p">pc&gt; type .git/HEAD</span>
+ref: refs/heads/main
+<span class="p">pc&gt; type .git/refs/heads/main</span>
+8aaee5f8db6f6a2150cb8b2fec4b0323165a36c9</pre></div>
+    </div>
+    <div class="preklad" data-k="2"><code>objects/</code><span>album: všechny fotky všech verzí</span><code>refs/heads/main</code><span>záložka: číslo poslední fotky na main</span><code>HEAD</code><span>„tady stojím“ = ukazuje na main</span><code>index</code><span>krabice</span></div>
+  </section>
+
+  <section class="slide pohadka" id="k7-blob">
+    <h2>Jedna fotka zblízka <span class="mute">bajty na disku</span></h2>
+    <div class="sloupy">
+      <img class="obr vyskoc" data-k="0" src="obrazky/bajty.png" alt="">
+      <div class="term male" data-k="1"><pre>[linka.tsm] soubor .git/objects/b9/971b35138e...  na disku 122 B
+  0000  78 01 4b ca c9 4f 52 30 34 36 64 b0 b1 af c8 cd  x.K..OR046d.....
+  0010  51 28 4b 2d 2a ce cc cf b3 55 32 d4 33 50 b2 b7  Q(K-*....U2.3P..
+  0020  e3 e5 b2 09 49 0e ce 0d 28 ca cf 4a 4d 2e 01 72  ....I...(..JM..r
+  0030  15 14 6c 1c 2b 32 8b 15 fc 12 73 53 6d 95 5c f2  ..l.+2....sSm.\.
+[linka.tsm] po rozbaleni zlib: 140 B
+  0000  62 6c 6f 62 20 31 33 31 00 3c 3f 78 6d 6c 20 76  blob 131.&lt;?xml v
+  0010  65 72 73 69 6f 6e 3d 22 31 2e 30 22 3f 3e 0d 0a  ersion=&quot;1.0&quot;?&gt;..
+  0020  3c 54 63 53 6d 50 72 6f 6a 65 63 74 3e 0d 0a 20  &lt;TcSmProject&gt;.. 
+  0030  20 3c 41 78 69 73 20 4e 61 6d 65 3d 22 44 6f 70   &lt;Axis Name=&quot;Dop
+<span class="z">[linka.tsm] obsah za hlavickou = cely soubor (131 B): SHODA</span></pre></div>
+    </div>
+    <div class="preklad" data-k="2"><code>78 01 …</code><span>zabaleno (zlib), na disku 122 B</span><code>blob 131.</code><span>po rozbalení: štítek „blob, 131 bajtů“</span><code>SHODA</code><span>za štítkem je celý soubor, bajt po bajtu</span></div>
+  </section>
+
+  <section class="slide pohadka" id="k7-cele">
+    <h2>Celé soubory, ne rozdíly <span class="mute">každá verze zvlášť</span></h2>
+    <div class="term male" data-k="0"><pre>linka.pro            HEAD~2  blob 803d043  obsah  60000 B  na disku  60037 B
+linka.pro            HEAD~1  blob 8f2b0bc  obsah  60000 B  na disku  60037 B
+linka.pro            HEAD    blob 6cd9f28  obsah  60000 B  na disku  60037 B
+linka.tsm            HEAD~2  blob a4053b2  obsah     93 B  na disku     94 B
+linka.tsm            HEAD~1  blob 6eddaf3  obsah     93 B  na disku     94 B
+linka.tsm            HEAD    blob b9971b3  obsah    131 B  na disku    122 B
+knihovny/Pohony.lib  HEAD~2  blob 4eb81c5  obsah  12000 B  na disku  12022 B
+knihovny/Pohony.lib  HEAD~1  blob 4eb81c5  obsah  12000 B  na disku  12022 B
+knihovny/Pohony.lib  HEAD    blob 4eb81c5  obsah  12000 B  na disku  12022 B</pre></div>
+    <div class="preklad" data-k="1"><code>linka.pro HEAD~2 / ~1 / HEAD</code><span>3 verze = 3 různé bloby, každý celý (60000 B)</span><code>Pohony.lib 4eb81c5 ×3</code><span>nezměněný soubor = jedna fotka, sdílená 3×</span></div>
+    <div class="hlaska" data-k="2">Gitík je lakomý: co se nezměnilo, uloží jen jednou.</div>
+  </section>
+
+  <section class="slide pohadka" id="k7-gc">
+    <h2>Když kabela přetéká <span class="mute">git gc: balík</span></h2>
+    <div class="term male" data-k="0"><pre>verze                 blob     v baliku  ulozeno jako
+linka.pro HEAD~2    803d043     332 B  rozdil proti 8f2b0bc
+linka.pro HEAD~1    8f2b0bc     333 B  rozdil proti 6cd9f28
+linka.pro HEAD      6cd9f28   60029 B  cely soubor
+<span class="p">pc&gt; git cat-file -s HEAD~2:linka.pro   -&gt;  60000</span>
+<span class="p">pc&gt; git cat-file -s HEAD~1:linka.pro   -&gt;  60000</span>
+<span class="p">pc&gt; git cat-file -s HEAD:linka.pro   -&gt;  60000</span></pre></div>
+    <div class="preklad" data-k="1"><code>332 B rozdil proti …</code><span>starou verzi uloží jako „změnu“ proti nové</span><code>-> 60000</code><span>ale vydá ji zase celou, 60000 B</span></div>
+    <div class="hlaska" data-k="2">Uvnitř balí, ven vydává celé. Pro tebe je to vždy celý soubor.</div>
+  </section>
+
+  <section class="slide pohadka" id="k7-noc">
+    <h2>Noční směna sáhla na stroj <span class="mute">a kancelář taky</span></h2>
+    <div class="sloupy">
+      <div class="term male" data-k="0"><pre><span class="p">pc&gt; git push</span>
+To ../server.git
+<span class="c"> ! [rejected]        main -&gt; main (fetch first)</span>
+<span class="c">error: failed to push some refs to &#x27;../server.git&#x27;</span></pre></div>
+      <div class="term male" data-k="1"><pre><span class="p">pc&gt; git pull --no-rebase</span>
+warning: Cannot merge binary files: linka.pro (HEAD vs. 447f6a157267c860949b74b2739fc2686e621550)
+Auto-merging linka.pro
+<span class="c">CONFLICT (content): Merge conflict in linka.pro</span>
+Automatic merge failed; fix conflicts and then commit the result.
+From ../server</pre></div>
+    </div>
+    <div class="preklad" data-k="2"><code>! [rejected] (fetch first)</code><span>brána zavřená: na hradě je fotka ze stroje, kterou nemáš</span><code>Cannot merge binary files: linka.pro</code><span>.pro neumím spojit, vyber jednu verzi a druhou dodělej ručně</span></div>
+    <div class="hlaska" data-k="3">S flashkou by noční oprava tiše zmizela. Gitík ji chytil na bráně.</div>
+  </section>
+
+  <section class="slide pohadka" id="k7-cas">
+    <h2>Stroj času v reálu <span class="mute">switch na starý commit</span></h2>
+    <div class="sloupy">
+      <div class="term male" data-k="0"><pre><span class="p">pc&gt; dir /s   (bez .git)</span>
+  .gitattributes                   132 B  sha256 f4c793e34d814ee1
+  .gitignore                        14 B  sha256 61ab235ad61ed65c
+  knihovny/Pohony.lib            12000 B  sha256 4028689a09530216
+  knihovny/Snimac.lib             7000 B  sha256 426a60d268df4b8a
+  linka.log                         12 B  sha256 9407fd48b4f42606
+  linka.pro                      60000 B  sha256 371ade8b83a5f7e5
+  linka.tsm                        131 B  sha256 702b37715fc5e913
+  linkaPlc800.ci                  5000 B  sha256 8193fe45ff4ed6d8
+  linkaPlc800.ri                  9000 B  sha256 d45a3ed1193787bc
+  moje_poznamka.txt                 20 B  sha256 b59b4359a1fd390d</pre></div>
+      <div class="term male" data-k="1"><pre><span class="p">pc&gt; git switch --detach a621959</span>
+HEAD is now at a621959 Prvni verze linky
+<span class="p">pc&gt; dir /s   (bez .git)</span>
+  .gitattributes                   132 B  sha256 f4c793e34d814ee1
+  .gitignore                        14 B  sha256 61ab235ad61ed65c
+  knihovny/Pohony.lib            12000 B  sha256 4028689a09530216
+  linka.log                         12 B  sha256 9407fd48b4f42606
+  linka.pro                      60000 B  sha256 6dafce0994957d06
+  linka.tsm                         93 B  sha256 55000f5c644c797c
+  linkaPlc800.ci                  5000 B  sha256 b286a93772da80bd
+  linkaPlc800.ri                  9000 B  sha256 fdad27ab638a2104
+  moje_poznamka.txt                 20 B  sha256 b59b4359a1fd390d</pre></div>
+    </div>
+    <div class="preklad" data-k="2"><code>Snimac.lib</code><span>zmizel: v staré verzi ještě nebyl</span><code>linka.pro sha256 …</code><span>přepsán na starou verzi (jiný otisk)</span><code>moje_poznamka.txt, linka.log</code><span>zůstaly: nesledovaný a ignorovaný, na ty Gitík nesahá</span></div>
+  </section>
+
+  <section class="slide pohadka" id="k7-dukaz">
+    <h2>Důkaz: přesně tytéž bajty <span class="mute">SHA-256</span></h2>
+    <div class="sloupy">
+      <img class="obr vyskoc" data-k="0" src="obrazky/otisk.png" alt="">
+      <div class="svisle">
+        <div class="term male" data-k="1"><pre><span class="z">commit a621959: ulozeno 7 souboru, obnoveno 7, shodnych SHA-256 7 -&gt; SHODA</span>
+<span class="z">commit a385d74: ulozeno 7 souboru, obnoveno 7, shodnych SHA-256 7 -&gt; SHODA</span>
+<span class="z">commit 8aaee5f: ulozeno 8 souboru, obnoveno 8, shodnych SHA-256 8 -&gt; SHODA</span></pre></div>
+        <div class="term male" data-k="2"><pre><span class="p">pc&gt; git ls-tree -r -l a621959</span>
+100644 blob e01dfd1b480a0b2198fb59e6fde2481656267a44     132    .gitattributes
+100644 blob a864a35646e74a437b27beee7ade708e198f691f      14    .gitignore
+100644 blob 4eb81c5059dc56a7fc883572b839832518d78258   12000    knihovny/Pohony.lib
+100644 blob 803d0438daa76bdb0a2974ea375ea878e2436717   60000    linka.pro
+100644 blob a4053b215d3122939e8b2654cfb05216583386c8      93    linka.tsm
+100644 blob 7085281d68436b28b47887a216ea27ad20655c2a    5000    linkaPlc800.ci
+100644 blob 6d87a502a129db4b7af096ba36aef5395859c8c2    9000    linkaPlc800.ri</pre></div>
+      </div>
+    </div>
+    <div class="hlaska" data-k="3">Binárky TwinCAT 2 se vrátí bajt po bajtu. Jinak by neseděl otisk.</div>
+  </section>
+
+  <section class="slide pohadka" id="k7-poskozeni">
+    <h2>Pokažená fotka se prozradí <span class="mute">git fsck</span></h2>
+    <img class="obr vyskoc" data-k="0" src="obrazky/pokazene.png" alt="" style="height: 220px;">
+    <div class="term male trese" data-k="1" style="font-size: 15px;"><pre>(v jednom souboru v .git/objects otocen jeden bajt)
+<span class="p">poskozene&gt; git fsck --full</span>
+<span class="c">missing blob b9971b35138e920c9335cf2a3f75b4e65fe22ef0</span>
+<span class="c">error: inflate: data stream error (incorrect data check)</span>
+<span class="c">error: corrupt loose object &#x27;b9971b35138e920c9335cf2a3f75b4e65fe22ef0&#x27;</span>
+<span class="c">error: unable to unpack contents of .git/objects/b9/971b35138e920c9335cf2a3f75b4e65fe22ef0</span>
+<span class="c">error: b9971b35138e920c9335cf2a3f75b4e65fe22ef0: object corrupt or missing: .git/objects/b9/971b35138e920c9335cf2a3f75b4e65fe22ef0</span></pre></div>
+    <div class="preklad" data-k="2"><code>corrupt loose object</code><span>tahle fotka je pokažená (otočený 1 bajt)</span><code>incorrect data check</code><span>kontrolní součet nesedí, tiše to neprojde</span></div>
+  </section>
+
+  <section class="slide pohadka" id="k7-crlf">
+    <h2>Naměřená past <span class="mute">konce řádků</span></h2>
+    <div class="term male" data-k="0"><pre><span class="p">pokus&gt; git config core.autocrlf true</span>
+<span class="p">pokus&gt; dir /s   (bez .git)</span>
+  data_bez_nul.bin                   9 B  sha256 a4f48a43f5963957
+  export.exp                        32 B  sha256 7847a10e0593795e
+<span class="p">pokus&gt; git add .</span>
+warning: in the working copy of &#x27;export.exp&#x27;, LF will be replaced by CRLF the next time Git touches it
+<span class="p">pokus&gt; git commit -qm pokus</span>
+<span class="p">pokus&gt; git restore .</span>
+<span class="p">pokus&gt; dir /s   (bez .git)</span>
+  data_bez_nul.bin                   9 B  sha256 a4f48a43f5963957
+  export.exp                        33 B  sha256 eda9092fcff7a358</pre></div>
+    <div class="preklad" data-k="1"><code>LF will be replaced by CRLF</code><span>Gitík varuje: při vydání ti změním konce řádků</span><code>32 B → 33 B</code><span>a opravdu: soubor se změnil!</span></div>
+    <div class="hlaska" data-k="2">Lék: v .gitattributes řádek <code>* -text</code>. Pak Gitík na bajty nesahá.</div>
+  </section>
+
+  <section class="slide pohadka" id="k7-zachrana">
+    <h2>Povodeň v dílně <span class="mute">zbyla jen kabela</span></h2>
+    <div class="sloupy">
+      <img class="obr vyskoc" data-k="0" src="obrazky/zachrana.png" alt="">
+      <div class="term male" data-k="1"><pre>zachrana/jen_git&gt; git status --short
+ D .gitattributes
+ D .gitignore
+ D knihovny/Pohony.lib
+ D knihovny/Snimac.lib
+ D linka.pro
+ D linka.tsm
+ D linkaPlc800.ci
+ D linkaPlc800.ri
+zachrana/jen_git&gt; git restore .
+zachrana/jen_git&gt; git status -sb
+## main...origin/main [ahead 2]
+obnoveno 8 souboru</pre></div>
+    </div>
+    <div class="preklad" data-k="2"><code> D linka.pro</code><span>D = soubor na stole chybí</span><code>git restore .</code><span>guma naopak: vrátí všechno z kabely</span><code>obnoveno 8 souboru</code><span>dílna je zpátky</span></div>
+  </section>
+
+  <section class="slide pohadka" id="k7-pravidla">
+    <h2>Pravidla dílny <span class="mute">co si odnést</span></h2>
+    <div class="tabulka" style="grid-template-columns: 560px 900px;">
+      <div class="th" data-k="0">pravidlo</div><div class="th" data-k="0">proč</div>
+      <div class="td" data-k="0">na stroj jen přes git, ne flashkou</div><div class="td" data-k="0">jedna linie, nic se tiše nepřepíše</div>
+      <div class="td" data-k="1">po nahrání do stroje commit + tag</div><div class="td" data-k="1">víš přesně, co ve stroji běží</div>
+      <div class="td" data-k="2">.pro, .tsm, .lib, .ri, .ci v commitu</div><div class="td" data-k="2">.ri je potřeba pro online change</div>
+      <div class="td" data-k="3"><code>* -text</code> v .gitattributes</div><div class="td" data-k="3">Gitík nesahá na bajty</div>
+      <div class="td" data-k="4">nikdy <code>push --force</code></div><div class="td" data-k="4">smazal bys cizí fotky na hradě</div>
+    </div>
+  </section>
+
+  <section class="slide uvod pohadka" id="k7-konec">
+    <h1 data-k="0">A Gitík s kabelou <span class="grad">chodí dílnou dodnes</span></h1>
+    <div class="rada" data-k="1">
+      <a class="odznak" href="index.html">◀ Kapitola 1</a>
+      <a class="odznak" href="kapitola6.html">◀ Kapitola 6</a>
+      <button id="znovu" class="odznak" style="cursor: pointer;">↺ Přehrát znovu</button>
+      <a class="odznak" href="kapitola8.html">Kapitola 8 ▶</a>
+    </div>
+  </section>
+
+  <div id="titulek"></div>
+  <div id="ovl">
+    <button id="zpet" title="Krok zpět (←)">◀</button>
+    <button id="hraj" title="Přehrát / pauza (mezerník)">▶ Přehrát</button>
+    <button id="dal" title="Další krok (→)">▶</button>
+    <select id="kapitola" title="Skok na snímek"></select>
+  </div>
+  <div id="start">
+    <button id="spust">▶ Spustit prezentaci se zvukem</button>
+    <small>Mezerník = pauza · šipky = ručně · nabídka dole = skok na snímek</small>
+  </div>
+</div>
+<script src="scenar_k7.js"></script>
+<script src="prezentace.js"></script>
+</body>
+</html>

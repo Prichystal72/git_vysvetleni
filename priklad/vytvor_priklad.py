@@ -10,6 +10,8 @@ from pathlib import Path
 import dil2_finty
 import dil3
 import dil4
+import kapitoly
+import shrnuti
 import dil2_konflikty
 import scenare
 import zachrana
@@ -64,6 +66,11 @@ def spust_dil2(koren):
     dil2_finty.uklid(d)
     dil2_finty.stash_u(d)
     dil2_finty.historie(d)
+    kapitoly.moznosti_merge(d)
+    kapitoly.vetve(d)
+    kapitoly.tri_resety(d)
+    kapitoly.rozjeta_linie(d)
+    shrnuti.vse(d)
     d.uloz(CIL2)
 
 

@@ -1,0 +1,113 @@
+  <section class="slide uvod pohadka" id="k8-uvod">
+    <div class="mala" data-k="0">KAPITOLA OSMÁ</div>
+    <h1 data-k="0">O vyhazovači, celníkovi <span class="grad">a šatně</span></h1>
+    <img class="obr vyskoc" data-k="1" src="obrazky/vyhazovac.png" alt="">
+  </section>
+
+  <section class="slide pohadka" id="k8-ignor">
+    <h2>Seznam nezvaných hostů <span class="mute">.gitignore</span></h2>
+    <div class="sloupy">
+      <div class="term male" data-k="0"><pre><!--vystup PRAVIDLA IGNOROVANI | pc> type .gitignore | 11--></pre></div>
+      <div class="term male" data-k="1"><pre><!--vystup PRAVIDLA IGNOROVANI | pc> git status --short --ignored | 9--></pre></div>
+    </div>
+    <div class="preklad" data-k="2"><code>*.log</code><span>všechno, co končí .log</span><code>export/</code><span>složka export kdekoli</span><code>/temp/</code><span>jen temp v kořeni (knihovny/temp/ projde)</span><code>!dulezity.log</code><span>vykřičník = výjimka, tenhle pusť</span><code>!! soubor</code><span>ve statusu: ignorovaný</span></div>
+    <div class="hlaska" data-k="3">Lomítko na začátku = jen tady. Lomítko na konci = jen složka. Vykřičník = výjimka.</div>
+  </section>
+
+  <section class="slide pohadka" id="k8-proc">
+    <h2>Proč tě vyhodil? <span class="mute">git check-ignore -v</span></h2>
+    <div class="term male" data-k="0"><pre><!--vystup PRAVIDLA IGNOROVANI | pc> git check-ignore -v chyby.log | 7--></pre></div>
+    <div class="preklad" data-k="1"><code>.gitignore:2:*.log  chyby.log</code><span>vyhodilo ho pravidlo na řádku 2: *.log</span><code>::  knihovny/temp/y.tmp</code><span>žádné pravidlo, sledovat se smí</span><code>.gitignore:10:!dulezity.log</code><span>pustila ho výjimka z řádku 10</span></div>
+    <div class="hlaska" data-k="2">Nevíš, proč git soubor nevidí? Zeptej se vyhazovače: check-ignore -v.</div>
+  </section>
+
+  <section class="slide pohadka" id="k8-vykopnout">
+    <h2>Už je uvnitř <span class="mute">git rm --cached</span></h2>
+    <div class="sloupy">
+      <img class="obr vyskoc" data-k="0" src="obrazky/vyhazovac.png" alt="" style="height: 300px;">
+      <div class="svisle">
+        <div class="term male" data-k="1"><pre><!--vystup VYKOPNOUT: git rm --cached | pc> git rm --cached | 5--></pre></div>
+        <div class="term male" data-k="2"><pre><!--vystup VYKOPNOUT: git rm --cached | pc> git log --oneline -- linka.bak | 3--></pre></div>
+      </div>
+    </div>
+    <div class="preklad" data-k="3"><code>D  linka.bak</code><span>z alba ven (od příští fotky)</span><code>?? linka.bak</code><span>na stole zůstal, teď je to cizí soubor</span><code>log -- linka.bak</code><span>ve starých fotkách je pořád!</span></div>
+  </section>
+
+  <section class="slide pohadka" id="k8-smazat">
+    <h2>Smazat úplně <span class="mute">git rm</span></h2>
+    <div class="term male" data-k="0"><pre><!--vystup SMAZAT UPLNE: git rm | pc> git rm stary_test.tsm | 4--></pre></div>
+    <div class="preklad" data-k="1"><code>rm 'stary_test.tsm'</code><span>smazán ze stolu i z krabice</span><code>show HEAD~1:stary_test.tsm</code><span>stará fotka ho pořád ukáže</span></div>
+    <div class="hlaska" data-k="2">Heslo, které jednou vyfotíš, je v albu navždy. Vyměň heslo, ne fotku.</div>
+  </section>
+
+  <section class="slide pohadka" id="k8-celnik">
+    <h2>Celník u alba <span class="mute">hook pre-commit</span></h2>
+    <div class="sloupy">
+      <img class="obr vyskoc" data-k="0" src="obrazky/celnik.png" alt="">
+      <div class="term male" data-k="1"><pre><!--vystup 4:HOOK PRE-COMMIT | pc> git config core.hooksPath | 5--></pre></div>
+    </div>
+    <div class="preklad" data-k="2"><code>core.hooksPath .githooks</code><span>celníci bydlí ve složce .githooks</span><code>leftover conflict marker</code><span>v souboru zůstaly značky konfliktu &lt;&lt;&lt;&lt;</span><code>HOOK: …</code><span>fotka zamítnuta, nic se neuložilo</span></div>
+  </section>
+
+  <section class="slide pohadka" id="k8-zprava">
+    <h2>Celník čte i zprávu <span class="mute">hook commit-msg</span></h2>
+    <div class="term male" data-k="0"><pre><!--vystup 4:HOOK COMMIT-MSG | pc> git commit -am oprava | 5--></pre></div>
+    <div class="preklad" data-k="1"><code>zprava je moc kratka</code><span>„oprava“ nic neříká, napiš co a proč</span><code>Zdvih 120: pri 60 nedojel…</code><span>takovou zprávu za rok pochopíš</span></div>
+    <div class="hlaska" data-k="2">Zpráva „oprava“ je jako lísteček „věci“ na krabici ve sklepě.</div>
+  </section>
+
+  <section class="slide pohadka" id="k8-klon">
+    <h2>Celník necestuje sám <span class="mute">hooky a clone</span></h2>
+    <div class="term male" data-k="0"><pre><!--vystup 4:HOOK NEJDE S CLONE | kolega> git config core.hooksPath | 10--></pre></div>
+    <div class="preklad" data-k="1"><code>(prázdné hooksPath)</code><span>po clone celník nehlídá</span><code>config core.hooksPath .githooks</code><span>každý si ho musí jednou zapnout</span><code>--no-verify</code><span>projít bez kontroly (jen v nouzi)</span></div>
+    <div class="hlaska" data-k="2">Hook je rada, ne zámek. Pravý zámek je na serveru.</div>
+  </section>
+
+  <section class="slide pohadka" id="k8-satna">
+    <h2>Šatna na velké kufry <span class="mute">git lfs track</span></h2>
+    <div class="sloupy">
+      <img class="obr vyskoc" data-k="0" src="obrazky/satna.png" alt="">
+      <div class="term male" data-k="1"><pre><!--vystup 4:LFS: TRACK | lfs_pc> git lfs track | 4--></pre></div>
+    </div>
+    <div class="preklad" data-k="2"><code>Tracking "*.pro"</code><span>všechny .pro do šatny</span><code>filter=lfs … -text</code><span>pravidlo v .gitattributes, jede s repem ke kolegům</span></div>
+  </section>
+
+  <section class="slide pohadka" id="k8-listek">
+    <h2>V albu je jen lísteček <span class="mute">130 bajtů</span></h2>
+    <div class="term male" data-k="0"><pre><!--vystup 4:LFS: CO JE V .git | lfs_pc> git cat-file -s | 12--></pre></div>
+    <div class="preklad" data-k="1"><code>130</code><span>fotka v albu má jen 130 B</span><code>oid sha256:7d7c…  size 60000</code><span>lísteček: číslo kufru a jeho váha</span><code>.git/lfs/objects/…  60000 B</code><span>kufr sám leží v šatně</span></div>
+    <div class="hlaska" data-k="2">Album zůstane lehké, i když projekt váží gigabajty.</div>
+  </section>
+
+  <section class="slide pohadka" id="k8-bez-lfs">
+    <h2>Pozor: stroj bez LFS <span class="mute">dostane lísteček místo kufru</span></h2>
+    <div class="term male trese" data-k="0"><pre><!--vystup 4:LFS: PUSH A CLONE | lfs_stroj> dir /s | 7--></pre></div>
+    <div class="preklad" data-k="1"><code>linka.pro 60000 B</code><span>stroj s git-lfs: pravý projekt</span><code>linka.pro 130 B</code><span>stroj bez git-lfs: jen lísteček!</span></div>
+    <div class="hlaska" data-k="2">Než nahraješ do stroje, mrkni na velikost. 130 bajtů není projekt.</div>
+  </section>
+
+  <section class="slide pohadka" id="k8-zamek">
+    <h2>Zámek na šatnu <span class="mute">git lfs lock</span></h2>
+    <div class="term male" data-k="0"><pre><!--vystup 4:LFS: ZAMEK | lfs_pc> git lfs lock | 6--></pre></div>
+    <div class="preklad" data-k="1"><code>missing protocol: "file:///…"</code><span>cvičný server zamykat neumí; na naší Gitea neověřeno</span></div>
+  </section>
+
+  <section class="slide pohadka" id="k8-shrnuti">
+    <h2>Shrnutí <span class="mute">kdo hlídá pořádek</span></h2>
+    <div class="tabulka" style="grid-template-columns: 300px 520px 640px;">
+      <div class="th" data-k="0">postava</div><div class="th" data-k="0">příkaz</div><div class="th" data-k="0">jak ověřit</div>
+      <div class="td" data-k="0">🚪 vyhazovač</div><div class="td" data-k="0"><code>.gitignore</code></div><div class="td" data-k="0"><code>status --ignored</code>, <code>check-ignore -v</code></div>
+      <div class="td" data-k="1">🦶 vykopnout</div><div class="td" data-k="1"><code>rm --cached</code>, <code>rm</code></div><div class="td" data-k="1"><code>ls-files</code>, <code>log -- soubor</code></div>
+      <div class="td" data-k="2">🛂 celník</div><div class="td" data-k="2">hooky</div><div class="td" data-k="2"><code>config core.hooksPath</code></div>
+      <div class="td" data-k="3">🧥 šatna</div><div class="td" data-k="3"><code>lfs track</code></div><div class="td" data-k="3"><code>lfs ls-files</code>, velikost souboru</div>
+    </div>
+  </section>
+
+  <section class="slide uvod pohadka" id="k8-konec">
+    <h1 data-k="0">V dílně je <span class="grad">konečně pořádek</span></h1>
+    <div class="rada" data-k="1">
+      <a class="odznak" href="kapitola7.html">◀ Kapitola 7</a>
+      <button id="znovu" class="odznak" style="cursor: pointer;">↺ Přehrát znovu</button>
+      <a class="odznak" href="kapitola9.html">Kapitola 9 ▶</a>
+    </div>
+  </section>

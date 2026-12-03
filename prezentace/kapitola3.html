@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Git – kapitola 3: O svatbě a dvou kuchařích</title>
+<link rel="stylesheet" href="styl.css">
+<link rel="stylesheet" href="git.css">
+<link rel="stylesheet" href="scena.css">
+</head>
+<body>
+<!-- GENEROVANO skriptem sestav.py ze sablona.html a snimky/*.html - neupravovat rucne -->
+<div id="stage">
+  <div class="bg"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="logo"><b>EPT</b><span>tým programátorů</span></div>
+  <section class="slide uvod pohadka" id="k3-uvod">
+    <div class="mala" data-k="0">KAPITOLA TŘETÍ</div>
+    <h1 data-k="0">O svatbě <span class="grad">a dvou kuchařích</span></h1>
+    <img class="obr velky vyskoc" data-k="1" src="obrazky/svatba.png" alt="">
+  </section>
+
+  <section class="slide pohadka" id="k3-ff">
+    <h2>Svatba se nekoná <span class="mute">fast-forward</span></h2>
+    <div class="scena nizka">
+      <div class="kolej" style="left: 0; right: 0; top: 250px;"></div>
+      <div class="herec" style="left: 100px; top: 140px;">🚃</div>
+      <div class="herec" style="left: 400px; top: 140px;">🚃</div>
+      <div class="herec vyskoc" data-k="0" style="left: 700px; top: 140px;">🚃<small>zkouška</small></div>
+      <div class="karticka mod" data-k="0" style="left: 390px; top: 60px;">main 📍</div>
+      <div class="karticka mod skok" data-k="1" style="left: 390px; top: 60px; --dx: 300px;">main 📍</div>
+      <div class="bublina zel vyskoc" data-k="2" style="left: 900px; top: 40px;">Nic se nespojuje. Jmenovka jen popojede.</div>
+    </div>
+    <div class="term male" data-k="2"><pre><span class="p">pc&gt; git merge zkouska-rychlost</span>
+Updating e74558c..d9a5201
+Fast-forward
+ linka.tsm | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)</pre></div>
+    <div class="hlaska" data-k="3">Fast-forward: kdo nikam neodešel, nemusí se s nikým brát.</div>
+  </section>
+
+  <section class="slide pohadka" id="k3-rozjeti1">
+    <h2>Když se linie rozjede <span class="mute">1. každý má commit navíc</span></h2>
+    <div class="sloupy">
+      <div class="svisle">
+        <div class="term male" data-k="0"><pre><span class="p">pc&gt; git status -sb</span>
+## main...origin/main</pre></div>
+        <div class="term male" data-k="1"><pre><span class="p">stroj&gt; git commit -am &quot;Stroj: zdvih 140&quot;</span>
+[main ff69c02] Stroj: zdvih 140
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+<span class="p">stroj&gt; git push -q</span></pre></div>
+        <div class="term male" data-k="2"><pre><span class="p">pc&gt; git commit -am &quot;Kancelar: denik&quot;</span>
+[main 26803df] Kancelar: denik
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+<span class="p">pc&gt; git status -sb</span>
+## main...origin/main [ahead 1]</pre></div>
+      </div>
+      <div class="svisle" style="width: 760px;">
+        <div class="preklad" data-k="0"><code>## main...origin/main</code><span>srovnáno, já i hrad máme totéž</span></div>
+        <div class="preklad" data-k="1"><code>[main ff69c02] Stroj: zdvih 140</code><span>Franta vyfotil novou fotku ff69c02</span><code>git push -q</code><span>a Bouchal ji potichu odnesl na hrad</span></div>
+        <div class="preklad" data-k="2"><code>[ahead 1]</code><span>mám 1 fotku, kterou hrad nemá</span><code></code><span>o Frantově fotce zatím nevím</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide pohadka" id="k3-rozjeti2">
+    <h2>Když se linie rozjede <span class="mute">2. Ptalka zavolá</span></h2>
+    <div class="term" data-k="0"><pre><span class="p">pc&gt; git fetch</span>
+From ../server
+   dc8469f..ff69c02  main       -&gt; origin/main
+<span class="p">pc&gt; git status -sb</span>
+## main...origin/main [ahead 1, behind 1]</pre></div>
+    <div class="preklad" data-k="1"><code>dc8469f..ff69c02  main -> origin/main</code><span>hradní main se posunul z dc8469f na ff69c02</span><code>[ahead 1, behind 1]</code><span>1 fotku mám navíc já, 1 fotku má navíc hrad</span></div>
+    <div class="mista" style="width: 1500px;" data-k="2">
+      <div class="misto repo" data-soubory="dc8469f Pokus 1; 26803df Kancelar: denik|novy|jen u mě; ff69c02 Stroj: zdvih 140|zmena|v origin/main"><h4>📔 Pepovo album</h4></div>
+      <div class="misto server" data-soubory="dc8469f Pokus 1; ff69c02 Stroj: zdvih 140|zmena|jen na hradě; 26803df|chybi|Pepova ještě nedorazila"><h4>🏰 hrad</h4></div>
+    </div>
+  </section>
+
+  <section class="slide pohadka" id="k3-rozjeti3">
+    <h2>Když se linie rozjede <span class="mute">3. co říká git status</span></h2>
+    <div class="term" data-k="0"><pre>On branch main
+Your branch and &#x27;origin/main&#x27; have diverged,
+and have 1 and 1 different commits each, respectively.
+  (use &quot;git pull&quot; if you want to integrate the remote branch with yours)
+
+<span class="z">nothing to commit, working tree clean</span></pre></div>
+    <div class="preklad" data-k="1"><code>Your branch and 'origin/main' have diverged,</code><span>tvoje větev a hradní se rozešly,</span><code>and have 1 and 1 different commits each, respectively.</code><span>ty máš 1 fotku navíc, hrad taky 1.</span><code>(use "git pull" if you want to integrate ...)</code><span>chceš je spojit? použij git pull</span><code>nothing to commit, working tree clean</code><span>na stole nic neuloženého, čisto</span></div>
+  </section>
+
+  <section class="slide pohadka" id="k3-rozjeti4">
+    <h2>Když se linie rozjede <span class="mute">4. které fotky to jsou</span></h2>
+    <div class="term velke" data-k="0"><pre><span class="p">pc&gt; git log --oneline --graph --all -3</span>
+* 26803df Kancelar: denik
+| * ff69c02 Stroj: zdvih 140
+|/  
+* dc8469f Pokus 1</pre></div>
+    <div class="sloupy">
+      <div class="term" data-k="1"><pre><span class="p">pc&gt; git log --oneline origin/main..main</span>
+26803df Kancelar: denik</pre></div>
+      <div class="term" data-k="2"><pre><span class="p">pc&gt; git log --oneline main..origin/main</span>
+ff69c02 Stroj: zdvih 140</pre></div>
+    </div>
+    <div class="preklad" data-k="3"><code>origin/main..main</code><span>co mám já a hrad ne (čti: „od hradu po mě“)</span><code>main..origin/main</code><span>co má hrad a já ne</span></div>
+  </section>
+
+  <section class="slide pohadka" id="k3-rozjeti5">
+    <h2>Když se linie rozjede <span class="mute">5. svatba a proč „ahead 2“</span></h2>
+    <div class="sloupy">
+      <div class="term male" data-k="0"><pre><span class="p">pc&gt; git merge --no-edit origin/main</span>
+Merge made by the &#x27;ort&#x27; strategy.
+ linka.tsm | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+<span class="p">pc&gt; git status -sb</span>
+## main...origin/main [ahead 2]</pre></div>
+      <div class="term male" data-k="1"><pre><span class="p">pc&gt; git log --oneline --graph -4</span>
+*   71b425b Merge remote-tracking branch &#x27;origin/main&#x27;
+|\  
+| * ff69c02 Stroj: zdvih 140
+* | 26803df Kancelar: denik
+|/  
+* dc8469f Pokus 1</pre></div>
+    </div>
+    <div class="preklad" data-k="2"><code>Merge made by the 'ort' strategy.</code><span>svatba hotová (ort = jméno svatebního postupu)</span><code>[ahead 2]</code><span>hrad nemá 2 fotky: můj deník a svatební fotku 71b425b</span></div>
+    <div class="term male" data-k="3"><pre><span class="p">pc&gt; git push</span>
+To ../server.git
+   ff69c02..71b425b  main -&gt; main
+<span class="p">pc&gt; git status -sb</span>
+## main...origin/main</pre></div>
+  </section>
+
+  <section class="slide pohadka" id="k3-svatba">
+    <h2>Opravdová svatba <span class="mute">spojovací commit</span></h2>
+    <div class="sloupy">
+      <img class="obr velky kyvej" data-k="0" src="obrazky/svatba.png" alt="">
+      <div class="term male" data-k="1"><pre><span class="p">pc&gt; git merge --no-ff -m &quot;Receptura hotova&quot; receptura</span>
+Merge made by the &#x27;ort&#x27; strategy.
+ linka.tsm | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+<span class="p">pc&gt; git log --oneline --graph -4</span>
+*   169ddb7 Receptura hotova
+|\  
+| * f50b6c4 Receptura: otoc 100
+| * 1d8a9e5 Receptura: pas 170
+|/  </pre></div>
+    </div>
+    <div class="hlaska" data-k="2">Spojovací commit má dva rodiče. Jako svatba: obě rodiny zůstanou v rodokmenu.</div>
+  </section>
+
+  <section class="slide pohadka" id="k3-moznosti">
+    <h2>Svatební možnosti <span class="mute">přepínače merge</span></h2>
+    <div class="tabulka" style="grid-template-columns: 300px 620px 620px;">
+      <div class="th" data-k="0">přepínač</div><div class="th" data-k="0">co udělá</div><div class="th" data-k="0">v pohádce</div>
+      <div class="td" data-k="0"><code>(nic)</code></div><div class="td" data-k="0">popojede, nebo udělá svatbu</div><div class="td" data-k="0">jak to vyjde</div>
+      <div class="td" data-k="1"><code>--no-ff</code></div><div class="td" data-k="1">svatba vždycky, i když by stačilo popojet</div><div class="td" data-k="1">ať je to v kronice vidět</div>
+      <div class="td" data-k="2"><code>--ff-only</code></div><div class="td" data-k="2">jen popojet, jinak nic</div><div class="td" data-k="2">„svatby nechci“</div>
+      <div class="td" data-k="3"><code>--squash</code></div><div class="td" data-k="3">všechno do jednoho nového commitu</div><div class="td" data-k="3">drtič (kapitola 6)</div>
+      <div class="td" data-k="3"><code>--abort</code></div><div class="td" data-k="3">zruší rozjetou svatbu</div><div class="td" data-k="3">útěk od oltáře</div>
+    </div>
+  </section>
+
+  <section class="slide pohadka" id="k3-ffonly">
+    <h2>„Svatby nechci“ <span class="mute">merge --ff-only</span></h2>
+    <div class="term male" data-k="0"><pre><span class="p">pc&gt; git merge --ff-only nouzovy-stop</span>
+hint: Diverging branches can&#x27;t be fast-forwarded, you need to either:
+hint:
+hint:   git merge --no-ff
+hint:
+hint: or:
+hint:
+hint:   git rebase
+hint:
+hint: Disable this message with &quot;git config advice.diverging false&quot;
+fatal: Not possible to fast-forward, aborting.</pre></div>
+    <div class="preklad" data-k="1"><code>Diverging branches can't be fast-forwarded</code><span>rozjeté větve nejde jen popojet</span><code>git merge --no-ff ... or: git rebase</code><span>buď svatba, nebo přeskládat (zip)</span><code>fatal: Not possible to fast-forward, aborting.</code><span>popojet nejde, končím a nic neměním</span></div>
+    <div class="term male" data-k="2"><pre><span class="p">pc&gt; git log --oneline --graph -5</span>
+*   909b50a Merge branch &#x27;nouzovy-stop&#x27;
+|\  
+| * 2fd28e5 Stop: zdvih 110
+* | 1603873 Denik linky
+|/  
+*   169ddb7 Receptura hotova</pre></div>
+  </section>
+
+  <section class="slide pohadka" id="k3-text">
+    <h2>Dva kuchaři, dva talíře <span class="mute">různé řádky se spojí samy</span></h2>
+    <div class="sloupy">
+      <div class="term male" data-k="0"><pre><span class="p">pc&gt; git pull --no-rebase</span>
+Auto-merging linka.tsm
+Merge made by the &#x27;ort&#x27; strategy.
+ linka.tsm | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+From ../server
+   8f0dcac..1c0e897  main       -&gt; origin/main</pre></div>
+      <div class="term male" data-k="1"><pre><span class="p">pc&gt; type linka.tsm</span>
+&lt;?xml version=&quot;1.0&quot;?&gt;
+&lt;TcSmProject&gt;
+  &lt;Axis Name=&quot;Dopravnik&quot;&gt;
+    &lt;Velo&gt;250&lt;/Velo&gt;
+  &lt;/Axis&gt;
+  &lt;Axis Name=&quot;Otoc&quot;&gt;
+    &lt;Velo&gt;90&lt;/Velo&gt;
+  &lt;/Axis&gt;
+  &lt;Axis Name=&quot;Pas&quot;&gt;
+    &lt;Velo&gt;150&lt;/Velo&gt;
+  &lt;/Axis&gt;
+  &lt;Axis Name=&quot;Zdvih&quot;&gt;
+    &lt;Velo&gt;120&lt;/Velo&gt;
+  &lt;/Axis&gt;
+&lt;/TcSmProject&gt;</pre></div>
+    </div>
+    <div class="hlaska" data-k="2">Jeden solí polévku, druhý sladí kafe. Žádná hádka.</div>
+  </section>
+
+  <section class="slide pohadka" id="k3-kucharci">
+    <h2>Dva kuchaři, jeden dort <span class="mute">konflikt</span></h2>
+    <div class="sloupy">
+      <img class="obr velky tres" data-k="0" src="obrazky/kucharci.png" alt="">
+      <div class="svisle">
+        <div class="term male" data-k="1"><pre><span class="p">pc&gt; git pull --no-rebase</span>
+Auto-merging linka.tsm
+<span class="c">CONFLICT (content): Merge conflict in linka.tsm</span>
+Automatic merge failed; fix conflicts and then commit the result.
+From ../server
+   c2444ab..d014aec  main       -&gt; origin/main</pre></div>
+        <div class="preklad" data-k="1"><code>Auto-merging linka.tsm</code><span>zkouším spojit linka.tsm</span><code>CONFLICT (content)</code><span>hádka o obsah</span><code>Automatic merge failed; fix conflicts and then commit</code><span>sám to nezvládnu: oprav a pak commitni</span></div>
+      </div>
+    </div>
+    <div class="hlaska" data-k="2">Oba sahají na stejný řádek. Gitík nehádá, kdo má pravdu.</div>
+  </section>
+
+  <section class="slide pohadka" id="k3-znacky">
+    <h2>Dort se dvěma cedulkami <span class="mute">značky konfliktu</span></h2>
+    <div class="sloupy">
+      <div class="term velke" data-k="0"><pre><span class="p">pc&gt; type linka.tsm</span>
+&lt;?xml version=&quot;1.0&quot;?&gt;
+&lt;TcSmProject&gt;
+  &lt;Axis Name=&quot;Dopravnik&quot;&gt;
+&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+    &lt;Velo&gt;240&lt;/Velo&gt;
+=======
+    &lt;Velo&gt;260&lt;/Velo&gt;
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; d014aec601a9f4582c837cef783d2bf01c10392f</pre></div>
+      <div class="svisle" style="width: 620px;">
+        <div class="potreba" data-k="1"><code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</code> = Pepův kousek</div>
+        <div class="potreba" data-k="1"><code>=======</code> = nůž mezi kousky</div>
+        <div class="potreba" data-k="2"><code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code> = Frantův kousek</div>
+      </div>
+    </div>
+    <div class="hlaska" data-k="3">Gitík neupekl nový dort. Položil oba kousky vedle sebe a čeká na tebe.</div>
+  </section>
+
+  <section class="slide pohadka" id="k3-tri">
+    <h2>Tři talíře v krabici <span class="mute">kde co je při konfliktu</span></h2>
+    <div class="mista" style="width: 1500px;">
+      <div class="misto slozka" data-k="0" data-soubory="linka.tsm|zmena|se značkami"><h4>🧑‍🔧 stůl</h4></div>
+      <div class="misto index" data-k="1" data-soubory=":1|ign|původní dort (250); :2|novy|Pepův (240); :3|zmena|Frantův (260)"><h4>📦 krabice</h4></div>
+      <div class="misto repo" data-k="2" data-soubory="Pepův commit; Frantův commit; svatba|chybi|zatím není"><h4>📔 album</h4></div>
+    </div>
+    <div class="term" data-k="1"><pre><span class="p">pc&gt; git ls-files -u</span>
+100644 396ca56d561d1d064e923eeec77fcc8670fe713a 1   linka.tsm
+100644 9296b5a7cd60be26686bea8643f6d62c490be0c9 2   linka.tsm
+100644 47d7300b951d274291a096aa881d428dfb8431cb 3   linka.tsm</pre></div>
+  </section>
+
+  <section class="slide pohadka" id="k3-soudce">
+    <h2>Soudce Pepa rozhodne <span class="mute">upravit, add, commit</span></h2>
+    <div class="sloupy">
+      <img class="obr velky vyskoc" data-k="0" src="obrazky/soudce.png" alt="">
+      <div class="svisle">
+        <div class="term male" data-k="1"><pre>(v editoru smazany znacky &lt;&lt;&lt;&lt;&lt;&lt;&lt; ======= &gt;&gt;&gt;&gt;&gt;&gt;&gt; a ponechano 260)
+<span class="p">pc&gt; git add linka.tsm</span>
+<span class="p">pc&gt; git ls-files -u</span>
+<span class="p">pc&gt; git commit --no-edit</span>
+[main 870bf70] Merge branch &#x27;main&#x27; of ../server</pre></div>
+        <div class="term male" data-k="2"><pre><span class="p">pc&gt; git log --oneline --graph -4</span>
+*   870bf70 Merge branch &#x27;main&#x27; of ../server
+|\  
+| * d014aec Stroj: dopravnik 260
+* | 53538c1 Kancelar: dopravnik 240
+|/  
+*   c2444ab Merge branch &#x27;main&#x27; of ../server
+|\</pre></div>
+      </div>
+    </div>
+    <div class="hlaska" data-k="3">Při konfliktu <code>add</code> neznamená „přidat“, ale „rozsouzeno“.</div>
+  </section>
+
+  <section class="slide pohadka" id="k3-binar">
+    <h2>Dva dorty z bajtů <span class="mute">binárku nespojí nikdo</span></h2>
+    <div class="term male tres" data-k="0"><pre><span class="p">pc&gt; git pull --no-rebase</span>
+warning: Cannot merge binary files: linka.pro (HEAD vs. d3bb6fa6822abc447c4078aafda35612f10f96cb)
+Auto-merging linka.pro
+<span class="c">CONFLICT (content): Merge conflict in linka.pro</span>
+Automatic merge failed; fix conflicts and then commit the result.
+From ../server
+   870bf70..d3bb6fa  main       -&gt; origin/main</pre></div>
+<div class="preklad" data-k="0"><code>warning: Cannot merge binary files</code><span>binární soubory neumím spojit</span></div>
+    <div class="potreba cervena" data-k="1">Žádné cedulky. Na stole leží <b>celý Pepův dort</b>, Frantův je jen v krabici pod <b>:3</b>.</div>
+    <div class="hlaska" data-k="2">Slepit dva projekty PLC je jako slepit dva dorty izolepou. Nejí se to.</div>
+  </section>
+
+  <section class="slide pohadka" id="k3-abort">
+    <h2>Útěk od oltáře <span class="mute">merge --abort</span></h2>
+    <div class="term" data-k="0"><pre><span class="p">pc&gt; git merge --abort</span>
+<span class="p">pc&gt; git status --short</span>
+?? linka_MOJE.pro
+?? linka_STROJ.pro
+?? linka_ZAKLAD.pro</pre></div>
+    <div class="potreba" data-k="1">Vše jako před svatbou. Jen nesledované kopie zůstaly: o těch Gitík neví.</div>
+  </section>
+
+  <section class="slide pohadka" id="k3-theirs">
+    <h2>Vybrat jeden dort <span class="mute">--ours / --theirs</span></h2>
+    <div class="term" data-k="0"><pre><span class="p">pc&gt; git checkout --theirs linka.pro</span>
+Updated 1 path from the index
+<span class="p">pc&gt; git hash-object linka.pro</span>
+c2d3ff2fbcdf4c22f5416e608fe63ead7bb8c897</pre></div>
+    <div class="dva">
+      <div class="karta zel" data-k="1"><div class="hlav"><b>--ours</b><span>„náš“</span></div><p>Pepův dort,<br>ten co byl na stole</p></div>
+      <div class="karta mod" data-k="1"><div class="hlav"><b>--theirs</b><span>„jejich“</span></div><p>Frantův dort,<br>z hradu</p></div>
+    </div>
+    <div class="hlaska" data-k="2">Druhou ozdobu pak musíš na dort dát ručně v PLC Control. Binární konflikt se platí časem.</div>
+  </section>
+
+  <section class="slide pohadka" id="k3-shrnuti">
+    <h2>Shrnutí: graf před a po svatbě <span class="mute">log --graph --all --decorate</span></h2>
+    <div class="sloupy"><div class="term male" data-k="0"><pre><span class="p">album&gt; git log --oneline --graph --all --decorate</span>
+* 947a839 (HEAD -&gt; main) Svatba: datum
+| * 5ad4bad (kuchar) Kuchar: polevka
+|/  
+* c23ca6f (origin/main) Franta: hrad
+* 1fb37a8 Drak dostal kridla
+* f0e3779 Prvni drak
+<span class="p">album&gt; git log --oneline main..kuchar</span>
+5ad4bad Kuchar: polevka</pre></div><div class="term male" data-k="1"><pre>*   ad7bdc3 (HEAD -&gt; main) Merge branch &#x27;kuchar&#x27;
+|\  
+| * 5ad4bad (kuchar) Kuchar: polevka
+* | 947a839 Svatba: datum
+|/  
+* c23ca6f (origin/main) Franta: hrad
+* 1fb37a8 Drak dostal kridla
+* f0e3779 Prvni drak
+<span class="p">album&gt; git branch --merged</span>
+  kuchar
+* main
+<span class="p">album&gt; git status -sb</span></pre></div></div>
+    <div class="preklad" data-k="2"><code>|/</code><span>tady se linie rozdělila</span><code>main..kuchar</code><span>co má kuchař navíc proti main</span><code>|\</code><span>svatba: commit se dvěma rodiči</span><code>branch --merged</code><span>větve už spojené s main, smí se smazat</span></div>
+  </section>
+
+  <section class="slide uvod pohadka" id="k3-konec">
+    <h1 data-k="0">A žili spolu <span class="grad">šťastně a bez konfliktů</span></h1>
+    <div class="odznak" data-k="1">nejlevnější konflikt je ten, který nevznikne: nejdřív <code>pull</code>, pak práce</div>
+    <div class="rada" data-k="1">
+      <a class="odznak" href="kapitola2.html">◀ Kapitola 2</a>
+      <button id="znovu" class="odznak" style="cursor: pointer;">↺ Přehrát znovu</button>
+      <a class="odznak" href="kapitola4.html">Kapitola 4 ▶</a>
+    </div>
+  </section>
+
+  <div id="titulek"></div>
+  <div id="ovl">
+    <button id="zpet" title="Krok zpět (←)">◀</button>
+    <button id="hraj" title="Přehrát / pauza (mezerník)">▶ Přehrát</button>
+    <button id="dal" title="Další krok (→)">▶</button>
+    <select id="kapitola" title="Skok na snímek"></select>
+  </div>
+  <div id="start">
+    <button id="spust">▶ Spustit prezentaci se zvukem</button>
+    <small>Mezerník = pauza · šipky = ručně · nabídka dole = skok na snímek</small>
+  </div>
+</div>
+<script src="scenar_k3.js"></script>
+<script src="prezentace.js"></script>
+</body>
+</html>

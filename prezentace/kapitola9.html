@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Git – kapitola 9: O holubici a stopaři</title>
+<link rel="stylesheet" href="styl.css">
+<link rel="stylesheet" href="git.css">
+<link rel="stylesheet" href="scena.css">
+</head>
+<body>
+<!-- GENEROVANO skriptem sestav.py ze sablona.html a snimky/*.html - neupravovat rucne -->
+<div id="stage">
+  <div class="bg"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="logo"><b>EPT</b><span>tým programátorů</span></div>
+  <section class="slide uvod pohadka" id="k9-uvod">
+    <div class="mala" data-k="0">KAPITOLA DEVÁTÁ</div>
+    <h1 data-k="0">O holubici <span class="grad">a stopaři</span></h1>
+    <img class="obr vyskoc" data-k="1" src="obrazky/holubice.png" alt="">
+  </section>
+
+  <section class="slide pohadka" id="k9-nahrani">
+    <h2>Co je nového od nahrání do stroje? <span class="mute">tag..HEAD</span></h2>
+    <div class="term male" data-k="0"><pre><span class="p">pc&gt; git log --oneline stroj-2026-11-20..HEAD</span>
+d6ec6bd Hooky dilny do repa
+f2db83c Zdvih 120: pri 60 nedojel do koncove polohy
+6263ea4 Verze 10: Otoc 96
+99e86bc Verze 9: Dopravnik 230
+<span class="p">pc&gt; git diff --stat stroj-2026-11-20 HEAD</span>
+ .githooks/commit-msg | 3 +++
+ .githooks/pre-commit | 3 +++
+ linka.tsm            | 8 ++++----
+ 3 files changed, 10 insertions(+), 4 deletions(-)
+<span class="p">pc&gt; git describe --tags</span>
+stroj-2026-11-20-4-gd6ec6bd</pre></div>
+    <div class="preklad" data-k="1"><code>stroj-2026-11-20..HEAD</code><span>co přibylo od hvězdy „nahráno do stroje“</span><code>3 files changed</code><span>kterých souborů se to týká</span><code>stroj-2026-11-20-4-gd6ec6bd</code><span>4 fotky za hvězdou, poslední je d6ec6bd</span></div>
+    <div class="hlaska" data-k="2">Hvězda při každém nahrání = vždycky víš, co ve stroji běží.</div>
+  </section>
+
+  <section class="slide pohadka" id="k9-zip">
+    <h2>Jen soubory, bez alba <span class="mute">git archive</span></h2>
+    <div class="term male" data-k="0"><pre><span class="p">pc&gt; git archive --format=zip -o ../linka_stroj-2026-11-20.zip stroj-2026-11-20</span>
+&gt; obsah linka_stroj-2026-11-20.zip
+  .gitattributes                  9 B
+  linka.tsm                     277 B</pre></div>
+    <div class="preklad" data-k="1"><code>--format=zip … stroj-2026-11-20</code><span>zip přesně té verze, bez .git a bez nepořádku</span></div>
+    <div class="hlaska" data-k="2">Pro zákazníka zip, pro dílnu album.</div>
+  </section>
+
+  <section class="slide pohadka" id="k9-holubice">
+    <h2>Stroj bez sítě <span class="mute">git bundle</span></h2>
+    <div class="sloupy">
+      <img class="obr vyskoc" data-k="0" src="obrazky/holubice.png" alt="">
+      <div class="term male" data-k="1"><pre><span class="p">pc&gt; git bundle create ../flashka/linka.bundle main</span>
+<span class="p">pc&gt; git bundle verify ../flashka/linka.bundle</span>
+The bundle contains this ref:
+d6ec6bd2c8de5915d88ec7baab10c0c98808b195 refs/heads/main
+The bundle records a complete history.
+The bundle uses this hash algorithm: sha1
+../flashka/linka.bundle is okay
+<span class="p">stroj_offline&gt; git log --oneline -2</span>
+d6ec6bd Hooky dilny do repa
+f2db83c Zdvih 120: pri 60 nedojel do koncove polohy</pre></div>
+    </div>
+    <div class="preklad" data-k="2"><code>The bundle records a complete history</code><span>v jednom souboru je celé album</span><code>linka.bundle is okay</code><span>holubice nese balíček v pořádku</span></div>
+    <div class="hlaska" data-k="3">Tohle je jediná správná flashka: nese album, ne jeden soubor.</div>
+  </section>
+
+  <section class="slide pohadka" id="k9-novinky">
+    <h2>Jen novinky <span class="mute">bundle main~1..main</span></h2>
+    <div class="term male" data-k="0"><pre><span class="p">pc&gt; git bundle create ../flashka/novinky.bundle main~1..main</span>
+<span class="p">stroj_offline&gt; git pull ../flashka/novinky.bundle main</span>
+Updating d6ec6bd..f0f54f7
+Fast-forward
+ linka.tsm | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+From ../flashka/novinky.bundle
+ * branch            main       -&gt; FETCH_HEAD</pre></div>
+    <div class="preklad" data-k="1"><code>main~1..main</code><span>jen fotky, které stroj ještě nemá</span><code>Fast-forward</code><span>stroj se posunul, linie zůstala celá</span></div>
+  </section>
+
+  <section class="slide pohadka" id="k9-stopar">
+    <h2>Stopař <span class="mute">kdo, kdy a proč</span></h2>
+    <div class="sloupy">
+      <img class="obr vyskoc" data-k="0" src="obrazky/stopar.png" alt="" style="height: 260px;">
+      <div class="svisle">
+        <div class="term male" data-k="1"><pre><span class="p">pc&gt; git log &quot;--format=%h %an  %s&quot; -- linka.pro</span>
+838b7b0 Stroj  Stroj: cas filtru
+9ed1e70 Kancelar  Spojeno: nouzovy stop + receptura
+9bec62e Kancelar  Kancelar: receptura
+d3bb6fa Stroj  Stroj: nouzovy stop
+8f0dcac Kancelar  Zaklad linky</pre></div>
+        <div class="term male" data-k="2"><pre><span class="p">pc&gt; git blame --date=short -L 3,5 linka.tsm</span>
+^8f0dcac (Kancelar 2026-03-14 3)   &lt;Axis Name=&quot;Dopravnik&quot;&gt;
+2f04502c (Kancelar 2026-03-14 4)     &lt;Velo&gt;300&lt;/Velo&gt;
+^8f0dcac (Kancelar 2026-03-14 5)   &lt;/Axis&gt;</pre></div>
+        <div class="term male" data-k="3"><pre><span class="p">pc&gt; git log --oneline -S &lt;Velo&gt;260&lt;/Velo&gt;</span>
+2f04502 Ze zkousky prevzata rychlost 300
+d014aec Stroj: dopravnik 260</pre></div>
+      </div>
+    </div>
+    <div class="preklad" data-k="4"><code>%h %an %s</code><span>otisk, autor, zpráva</span><code>blame -L 3,5</code><span>kdo naposled změnil řádky 3 až 5</span><code>log -S &lt;Velo&gt;260</code><span>kdy se tenhle text objevil nebo zmizel</span></div>
+  </section>
+
+  <section class="slide pohadka" id="k9-obnovit">
+    <h2>Smazaný soubor zpátky <span class="mute">--diff-filter=D</span></h2>
+    <div class="term male" data-k="0"><pre><span class="p">pc&gt; git log --oneline --diff-filter=D -- knihovny/Stara.lib</span>
+546c7c3 Knihovna Stara uz neni potreba
+<span class="p">pc&gt; git restore --source=HEAD~1 --staged --worktree -- knihovny/Stara.lib</span>
+<span class="p">pc&gt; git status --short</span>
+A  knihovny/Stara.lib</pre></div>
+    <div class="preklad" data-k="1"><code>--diff-filter=D</code><span>jen fotky, kde soubor zmizel (D = deleted)</span><code>--source=HEAD~1</code><span>vezmi ho z fotky před smazáním</span><code>A  knihovny/Stara.lib</code><span>je zpátky a čeká v krabici</span></div>
+  </section>
+
+  <section class="slide pohadka" id="k9-hledat">
+    <h2>Hledání a zkratky <span class="mute">grep, alias</span></h2>
+    <div class="sloupy">
+      <div class="term male" data-k="0"><pre><span class="p">pc&gt; git grep -n Zdvih -- *.tsm</span>
+linka.tsm:12:  &lt;Axis Name=&quot;Zdvih&quot;&gt;
+<span class="p">pc&gt; git grep -c &lt;Velo&gt; stroj-2026-11-20 -- linka.tsm</span>
+stroj-2026-11-20:linka.tsm:4</pre></div>
+      <div class="term male" data-k="1"><pre><span class="p">pc&gt; git config alias.st &quot;status -sb&quot;</span>
+<span class="p">pc&gt; git config alias.graf &quot;log --oneline --graph --all -6&quot;</span>
+<span class="p">pc&gt; git st</span>
+## main...origin/main [ahead 4]
+<span class="p">pc&gt; git graf</span>
+* cb41463 Knihovna Stara vracena
+* 546c7c3 Knihovna Stara uz neni potreba
+* 170c2e9 Pridana knihovna Stara
+* f0f54f7 Zdvih 140 pro offline stroj
+* d6ec6bd Hooky dilny do repa
+* f2db83c Zdvih 120: pri 60 nedojel do koncove polohy</pre></div>
+    </div>
+    <div class="preklad" data-k="2"><code>grep -c &lt;Velo&gt; stroj-2026-11-20</code><span>hledá i ve staré verzi, bez přepínání</span><code>alias.graf</code><span>vlastní zkratka: git graf = celý dlouhý log</span></div>
+  </section>
+
+  <section class="slide pohadka" id="k9-stoly">
+    <h2>Dva stoly naráz <span class="mute">git worktree</span></h2>
+    <div class="sloupy">
+      <img class="obr vyskoc" data-k="0" src="obrazky/dva_stoly.png" alt="">
+      <div class="term male" data-k="1"><pre><span class="p">pc&gt; git worktree add --detach ../linka_stara stroj-2026-03-14</span>
+HEAD is now at 8aaee5f Pridan snimac a jeho knihovna
+Preparing worktree (detached HEAD 8aaee5f)
+<span class="p">pc&gt; git worktree list</span>
+C:/dilna/pc           9bc092d [main]
+C:/dilna/linka_stara  8aaee5f (detached HEAD)</pre></div>
+    </div>
+    <div class="preklad" data-k="2"><code>worktree add ../linka_stara</code><span>druhý stůl se starou verzí, aktuální zůstane</span><code>worktree list</code><span>[main] tady, (detached HEAD) tam</span></div>
+  </section>
+
+  <section class="slide pohadka" id="k9-shrnuti">
+    <h2>Shrnutí <span class="mute">finty do práce</span></h2>
+    <div class="tabulka" style="grid-template-columns: 560px 900px;">
+      <div class="th" data-k="0">chci</div><div class="th" data-k="0">příkaz</div>
+      <div class="td" data-k="0">co je nového od nahrání</div><div class="td" data-k="0"><code>log tag..HEAD</code>, <code>describe --tags</code></div>
+      <div class="td" data-k="1">stroj bez sítě</div><div class="td" data-k="1"><code>bundle create</code>, <code>pull soubor.bundle</code></div>
+      <div class="td" data-k="2">kdo a proč</div><div class="td" data-k="2"><code>blame</code>, <code>log -S</code></div>
+      <div class="td" data-k="3">smazaný soubor zpět, stará verze vedle</div><div class="td" data-k="3"><code>restore --source</code>, <code>worktree add</code></div>
+    </div>
+  </section>
+
+  <section class="slide uvod pohadka" id="k9-konec">
+    <h1 data-k="0">Zazvonil zvonec <span class="grad">a pohádky je konec</span></h1>
+    <img class="obr vyskoc" data-k="1" src="obrazky/konec.png" alt="" style="height: 300px;">
+    <div class="rada" data-k="1">
+      <a class="odznak" href="index.html">◀ Od začátku</a>
+      <button id="znovu" class="odznak" style="cursor: pointer;">↺ Přehrát znovu</button>
+      <a class="odznak" href="bajt.html">Příloha: do posledního bajtu ▶</a>
+    </div>
+  </section>
+
+  <div id="titulek"></div>
+  <div id="ovl">
+    <button id="zpet" title="Krok zpět (←)">◀</button>
+    <button id="hraj" title="Přehrát / pauza (mezerník)">▶ Přehrát</button>
+    <button id="dal" title="Další krok (→)">▶</button>
+    <select id="kapitola" title="Skok na snímek"></select>
+  </div>
+  <div id="start">
+    <button id="spust">▶ Spustit prezentaci se zvukem</button>
+    <small>Mezerník = pauza · šipky = ručně · nabídka dole = skok na snímek</small>
+  </div>
+</div>
+<script src="scenar_k9.js"></script>
+<script src="prezentace.js"></script>
+</body>
+</html>

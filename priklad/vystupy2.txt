@@ -303,3 +303,324 @@ pc> git blame --date=short -L 3,5 linka.tsm
 pc> git log --oneline -S <Velo>260</Velo>
 2f04502 Ze zkousky prevzata rychlost 300
 d014aec Stroj: dopravnik 260
+
+===== MERGE --NO-FF =====
+pc> git switch -c receptura
+Switched to a new branch 'receptura'
+pc> git switch main
+Your branch is up to date with 'origin/main'.
+Switched to branch 'main'
+pc> git merge --no-ff -m "Receptura hotova" receptura
+Merge made by the 'ort' strategy.
+ linka.tsm | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+pc> git log --oneline --graph -4
+*   169ddb7 Receptura hotova
+|\  
+| * f50b6c4 Receptura: otoc 100
+| * 1d8a9e5 Receptura: pas 170
+|/  
+* ea5ced4 Zdvih 130 a nova knihovna
+
+===== MERGE --FF-ONLY ODMITNE =====
+pc> git switch -c nouzovy-stop
+Switched to a new branch 'nouzovy-stop'
+pc> git switch main
+Your branch is ahead of 'origin/main' by 3 commits.
+  (use "git push" to publish your local commits)
+Switched to branch 'main'
+pc> git merge --ff-only nouzovy-stop
+hint: Diverging branches can't be fast-forwarded, you need to either:
+hint:
+hint: 	git merge --no-ff
+hint:
+hint: or:
+hint:
+hint: 	git rebase
+hint:
+hint: Disable this message with "git config advice.diverging false"
+fatal: Not possible to fast-forward, aborting.
+pc> git merge --no-edit nouzovy-stop
+Merge made by the 'ort' strategy.
+ linka.tsm | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+pc> git log --oneline --graph -5
+*   909b50a Merge branch 'nouzovy-stop'
+|\  
+| * 2fd28e5 Stop: zdvih 110
+* | 1603873 Denik linky
+|/  
+*   169ddb7 Receptura hotova
+|\  
+| * f50b6c4 Receptura: otoc 100
+
+===== VETVE: VYPIS, PREJMENOVANI, SMAZANI =====
+pc> git branch
+* main
+  nouzovy-stop
+  receptura
+  zkouska
+pc> git branch -m nouzovy-stop stop-hotovo
+pc> git branch -d receptura
+Deleted branch receptura (was f50b6c4).
+pc> git switch -c pokus-filtr
+Switched to a new branch 'pokus-filtr'
+pc> git switch -
+Your branch is ahead of 'origin/main' by 6 commits.
+  (use "git push" to publish your local commits)
+Switched to branch 'main'
+pc> git branch -d pokus-filtr
+error: the branch 'pokus-filtr' is not fully merged
+hint: If you are sure you want to delete it, run 'git branch -D pokus-filtr'
+hint: Disable this message with "git config advice.forceDeleteBranch false"
+pc> git branch -D pokus-filtr
+Deleted branch pokus-filtr (was 68e74bb).
+pc> git branch -v
+* main        909b50a [ahead 6] Merge branch 'nouzovy-stop'
+  stop-hotovo 2fd28e5 Stop: zdvih 110
+  zkouska     fc0fdcc Zkouska: novy filtr
+
+===== CHECKOUT: STARY PRIKAZ NA VSECHNO =====
+pc> git checkout -b stary-styl
+Switched to a new branch 'stary-styl'
+pc> git checkout main
+Your branch is ahead of 'origin/main' by 6 commits.
+  (use "git push" to publish your local commits)
+Switched to branch 'main'
+pc> git status --short
+ M linka.tsm
+pc> git checkout -- linka.tsm
+pc> git status --short
+
+===== TRI RESETY =====
+pc> git log --oneline -3
+b23063b Pokus 2
+dc8469f Pokus 1
+909b50a Merge branch 'nouzovy-stop'
+pc> git reset --soft HEAD~1
+pc> git status --short
+M  linka.tsm
+pc> git log --oneline -1
+dc8469f Pokus 1
+pc> git reset --mixed HEAD~1
+Unstaged changes after reset:
+M	linka.tsm
+pc> git status --short
+ M linka.tsm
+pc> git log --oneline -1
+dc8469f Pokus 1
+pc> git reset --hard HEAD~1
+HEAD is now at dc8469f Pokus 1
+pc> git status --short
+pc> git log --oneline -1
+dc8469f Pokus 1
+pc> git reflog -3
+dc8469f HEAD@{0}: reset: moving to HEAD~1
+b23063b HEAD@{1}: reset: moving to HEAD@{1}
+dc8469f HEAD@{2}: reset: moving to HEAD~1
+
+===== ROZJETA LINIE KROK ZA KROKEM =====
+pc> git status -sb
+## main...origin/main
+stroj> git commit -am "Stroj: zdvih 140"
+[main ff69c02] Stroj: zdvih 140
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+stroj> git push -q
+pc> git commit -am "Kancelar: denik"
+[main 26803df] Kancelar: denik
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+pc> git status -sb
+## main...origin/main [ahead 1]
+pc> git fetch
+From ../server
+   dc8469f..ff69c02  main       -> origin/main
+pc> git status -sb
+## main...origin/main [ahead 1, behind 1]
+pc> git status
+On branch main
+Your branch and 'origin/main' have diverged,
+and have 1 and 1 different commits each, respectively.
+  (use "git pull" if you want to integrate the remote branch with yours)
+
+nothing to commit, working tree clean
+pc> git log --oneline --graph --all -3
+* 26803df Kancelar: denik
+| * ff69c02 Stroj: zdvih 140
+|/  
+* dc8469f Pokus 1
+pc> git log --oneline origin/main..main
+26803df Kancelar: denik
+pc> git log --oneline main..origin/main
+ff69c02 Stroj: zdvih 140
+pc> git merge --no-edit origin/main
+Merge made by the 'ort' strategy.
+ linka.tsm | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+pc> git status -sb
+## main...origin/main [ahead 2]
+pc> git log --oneline --graph -4
+*   71b425b Merge remote-tracking branch 'origin/main'
+|\  
+| * ff69c02 Stroj: zdvih 140
+* | 26803df Kancelar: denik
+|/  
+* dc8469f Pokus 1
+pc> git push
+To ../server.git
+   ff69c02..71b425b  main -> main
+pc> git status -sb
+## main...origin/main
+
+===== SHRNUTI K1 =====
+album> git status -sb
+## No commits yet on main
+?? drak.txt
+album> git status -sb
+## No commits yet on main
+A  drak.txt
+album> git status -sb
+## main
+album> git log --oneline --graph --all --decorate
+* 1fb37a8 (HEAD -> main) Drak dostal kridla
+* f0e3779 Prvni drak
+album> git show --stat --oneline HEAD
+1fb37a8 Drak dostal kridla
+ drak.txt | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+===== SHRNUTI K2 =====
+album> git remote -v
+origin	../hrad.git (fetch)
+origin	../hrad.git (push)
+album> git status -sb
+## main...origin/main
+album> git status -sb
+## main...origin/main [behind 1]
+album> git log --oneline --graph --all --decorate
+* c23ca6f (origin/main) Franta: hrad
+* 1fb37a8 (HEAD -> main) Drak dostal kridla
+* f0e3779 Prvni drak
+album> git branch -vv
+* main 1fb37a8 [origin/main: behind 1] Drak dostal kridla
+album> git status -sb
+## main...origin/main
+album> git log --oneline --graph --all --decorate
+* c23ca6f (HEAD -> main, origin/main) Franta: hrad
+* 1fb37a8 Drak dostal kridla
+* f0e3779 Prvni drak
+
+===== SHRNUTI K3 =====
+album> git log --oneline --graph --all --decorate
+* 947a839 (HEAD -> main) Svatba: datum
+| * 5ad4bad (kuchar) Kuchar: polevka
+|/  
+* c23ca6f (origin/main) Franta: hrad
+* 1fb37a8 Drak dostal kridla
+* f0e3779 Prvni drak
+album> git log --oneline main..kuchar
+5ad4bad Kuchar: polevka
+album> git log --oneline --graph --all --decorate
+*   ad7bdc3 (HEAD -> main) Merge branch 'kuchar'
+|\  
+| * 5ad4bad (kuchar) Kuchar: polevka
+* | 947a839 Svatba: datum
+|/  
+* c23ca6f (origin/main) Franta: hrad
+* 1fb37a8 Drak dostal kridla
+* f0e3779 Prvni drak
+album> git branch --merged
+  kuchar
+* main
+album> git status -sb
+## main...origin/main [ahead 3]
+
+===== SHRNUTI K4 =====
+album> git branch -vv
+  kuchar 5ad4bad Kuchar: polevka
+* main   ad7bdc3 [origin/main: ahead 3] Merge branch 'kuchar'
+  pokus  0d59c2d Pokus: modry drak
+album> git stash list
+stash@{0}: WIP on pokus: 0d59c2d Pokus: modry drak
+album> git log --oneline --graph --all --decorate
+*   7a34f7d (refs/stash) WIP on pokus: 0d59c2d Pokus: modry drak
+|\  
+| * b9c605c index on pokus: 0d59c2d Pokus: modry drak
+|/  
+* 0d59c2d (pokus) Pokus: modry drak
+*   ad7bdc3 (HEAD -> main) Merge branch 'kuchar'
+|\  
+| * 5ad4bad (kuchar) Kuchar: polevka
+* | 947a839 Svatba: datum
+|/  
+* c23ca6f (origin/main) Franta: hrad
+* 1fb37a8 Drak dostal kridla
+* f0e3779 Prvni drak
+album> git status -sb
+## HEAD (no branch)
+
+===== SHRNUTI K5 =====
+album> git log --oneline -3
+83a6300 Revert "Omyl: fialovy drak"
+5baa288 Omyl: fialovy drak
+ad7bdc3 Merge branch 'kuchar'
+album> git reflog -3
+ad7bdc3 HEAD@{0}: reset: moving to HEAD~2
+83a6300 HEAD@{1}: revert: Revert "Omyl: fialovy drak"
+5baa288 HEAD@{2}: commit: Omyl: fialovy drak
+album> git status -sb
+## main...origin/main [ahead 5]
+album> git diff --stat HEAD~2 HEAD
+
+===== SHRNUTI K6 =====
+album> git log --oneline --graph --all --decorate -6
+* ee0fd2d (HEAD -> main, tag: hotovo) Pokus: modry drak
+* 83a6300 Revert "Omyl: fialovy drak"
+* 5baa288 Omyl: fialovy drak
+| *   7a34f7d (refs/stash) WIP on pokus: 0d59c2d Pokus: modry drak
+| |\  
+| | * b9c605c index on pokus: 0d59c2d Pokus: modry drak
+| |/  
+| * 0d59c2d (pokus) Pokus: modry drak
+|/
+album> git cherry -v main pokus
+- 0d59c2dd8bcaaf56faaf67871b62b3d679283200 Pokus: modry drak
+album> git tag -n
+hotovo          Pokus: modry drak
+album> git ls-remote --tags origin
+album> git status -sb
+## main...origin/main [ahead 6]
+
+===== PREPINACE =====
+album> git status --short
+?? pec.txt
+?? sklep/
+album> git add .
+album> git status --short
+A  pec.txt
+A  sklep/sud.txt
+album> git commit -am "Pec vychladla"
+[main 3f30255] Pec vychladla
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+album> git switch pokus
+Switched to branch 'pokus'
+album> git switch -
+Your branch is ahead of 'origin/main' by 8 commits.
+  (use "git push" to publish your local commits)
+Switched to branch 'main'
+album> git checkout main
+M	pec.txt
+Your branch is ahead of 'origin/main' by 8 commits.
+  (use "git push" to publish your local commits)
+Already on 'main'
+album> git checkout -- pec.txt
+album> git status --short
+?? main
+album> git log --oneline -1 HEAD~1
+b953ca9 Pec a sud
+album> git log --oneline HEAD~2..HEAD
+3f30255 Pec vychladla
+b953ca9 Pec a sud
+album> git log --oneline -n 1
+3f30255 Pec vychladla
+album> git log --oneline --max-count=1
+3f30255 Pec vychladla

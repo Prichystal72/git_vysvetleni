@@ -31,10 +31,32 @@ function prizpusob() {
   stage.style.top = (window.innerHeight - 1080 * m) / 2 + 'px';
 }
 
+// trida animace -> vtipny efekt (audio/efekty, vyrabi efekty.py); data-zvuk ma prednost
+const EFEKTY = [['bouchni', 'bum'], ['lisuj', 'krach'], ['tres', 'bzuk'], ['trese', 'bzuk'], ['blesk', 'bzuk'],
+  ['pad', 'pad'], ['skok', 'vzum'], ['let', 'vzum'], ['jed', 'vzum'], ['teleport', 'vzum'], ['zvoni', 'cink'],
+  ['vyskoc', 'boing'], ['hlaska', 'cink'], ['preklad', 'cvak'], ['term', 'cvak']];
+let posledniEfekt = 0;
+
+function efekt(nove) {
+  for (const e of nove) {
+    const jmeno = e.dataset.zvuk || (EFEKTY.find(([t]) => e.classList.contains(t)) || [])[1];
+    // jeden efekt na krok, at to neni kakofonie
+    if (!jmeno || Date.now() - posledniEfekt < 300) continue;
+    posledniEfekt = Date.now();
+    const a = new Audio('audio/efekty/' + jmeno + '.mp3');
+    a.volume = 0.35;
+    a.play().catch(() => {});
+    return;
+  }
+}
+
 function vykresli() {
   const el = slides[s];
   slides.forEach((e, i) => e.classList.toggle('akt', i === s));
+  const nove = [...el.querySelectorAll('[data-k]')].filter(e => Number(e.dataset.k) === k && !e.classList.contains('on'));
   el.querySelectorAll('[data-k]').forEach(e => e.classList.toggle('on', Number(e.dataset.k) <= k));
+  // uvodni snimek kapitoly = fanfara
+  efekt(el.classList.contains('uvod') && k === 0 ? [{ dataset: { zvuk: 'tada' }, classList: { contains: () => false } }] : nove);
   titulek.textContent = SC[s].vety[k] || '';
   vyber.value = s;
 }
@@ -106,7 +128,17 @@ document.getElementById('dal').onclick = () => { zastav(); posun(1); };
 document.getElementById('zpet').onclick = () => { zastav(); posun(-1); };
 tlHraj.onclick = () => (hraje ? zastav() : prehraj());
 const zavriStart = () => { document.getElementById('start').style.display = 'none'; };
-document.getElementById('spust').onclick = () => { zavriStart(); prehraj(); };
+// znelka pohadky pred prvni vetou; kdyz chybi nebo nehraje, jen se pokracuje
+function znelka() {
+  return new Promise(res => {
+    const z = new Audio('audio/znelka.mp3');
+    z.volume = 0.6;
+    z.onended = res;
+    z.onerror = res;
+    z.play().catch(res);
+  });
+}
+document.getElementById('spust').onclick = async () => { zavriStart(); await znelka(); prehraj(); };
 document.getElementById('znovu').onclick = () => { zastav(); jdi(0, 0); prehraj(); };
 document.addEventListener('keydown', e => {
   if (e.key === 'ArrowRight') { e.preventDefault(); zastav(); posun(1); }

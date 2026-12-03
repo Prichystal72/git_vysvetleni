@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Git – kapitola 5: O gumě, protikouzlu a záchranném laně</title>
+<link rel="stylesheet" href="styl.css">
+<link rel="stylesheet" href="git.css">
+<link rel="stylesheet" href="scena.css">
+</head>
+<body>
+<!-- GENEROVANO skriptem sestav.py ze sablona.html a snimky/*.html - neupravovat rucne -->
+<div id="stage">
+  <div class="bg"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="logo"><b>EPT</b><span>tým programátorů</span></div>
+  <section class="slide uvod pohadka" id="k5-uvod">
+    <div class="mala" data-k="0">KAPITOLA PÁTÁ</div>
+    <h1 data-k="0">O gumě <span class="grad">a záchranném laně</span></h1>
+    <img class="obr vyskoc" data-k="1" src="obrazky/lano.png" alt="">
+  </section>
+
+  <section class="slide pohadka" id="k5-co">
+    <h2>Pět kouzel na „vrátit“ <span class="mute">každé umí něco jiného</span></h2>
+    <div class="tabulka" style="grid-template-columns: 380px 560px 560px;">
+      <div class="th" data-k="0">kouzlo</div><div class="th" data-k="0">pohádka</div><div class="th" data-k="0">co se může ztratit</div>
+      <div class="td" data-k="0"><code>restore</code></div><div class="td" data-k="0">guma na stůl</div><div class="td ne" data-k="0">neuložená úprava, navždy</div>
+      <div class="td" data-k="1"><code>restore --staged</code></div><div class="td" data-k="1">vyndat z krabice</div><div class="td ano" data-k="1">nic</div>
+      <div class="td" data-k="2"><code>revert</code></div><div class="td" data-k="2">protikouzlo</div><div class="td ano" data-k="2">nic, bezpečné i po push</div>
+      <div class="td" data-k="3"><code>reset</code></div><div class="td" data-k="3">vytrhnout fotky z alba</div><div class="td ne" data-k="3">podle druhu (soft / mixed / hard)</div>
+      <div class="td" data-k="4"><code>reflog</code></div><div class="td" data-k="4">záchranné lano</div><div class="td ano" data-k="4">vrací vytržené</div>
+    </div>
+  </section>
+
+  <section class="slide pohadka" id="k5-guma">
+    <h2>Guma <span class="mute">git restore</span></h2>
+    <div class="sloupy">
+      <img class="obr velky vyskoc" data-k="0" src="obrazky/guma.png" alt="">
+      <div class="svisle">
+        <div class="term" data-k="1"><pre><span class="p">pc&gt; git status --short</span>
+ M linka.tsm
+<span class="p">pc&gt; git restore linka.tsm</span>
+<span class="p">pc&gt; git status --short</span></pre></div>
+        <div class="preklad" data-k="1"><code> M linka.tsm</code><span>na stole je úprava, kterou nikdo nevyfotil</span><code>(prázdný status)</code><span>úprava vygumována, stůl jako v albu</span></div>
+      </div>
+    </div>
+    <div class="hlaska" data-k="2">Guma maže navždy. Co nebylo vyfocené, Gitík nikdy neviděl, takže ho nevrátí.</div>
+  </section>
+
+  <section class="slide pohadka" id="k5-staged">
+    <h2>Vyndat z krabice <span class="mute">git restore --staged</span></h2>
+    <div class="sloupy">
+      <div class="term male" data-k="0"><pre><span class="p">pc&gt; git add .</span>
+<span class="p">pc&gt; git status --short</span>
+A  linka_kopie.pro
+A  poznamky.txt</pre></div>
+      <div class="term male" data-k="1"><pre><span class="p">pc&gt; git restore --staged linka_kopie.pro poznamky.txt</span>
+<span class="p">pc&gt; git status --short --ignored</span>
+?? linka_kopie.pro
+?? poznamky.txt
+!! linka.log</pre></div>
+    </div>
+    <div class="preklad" data-k="2"><code>A  linka_kopie.pro</code><span>A = přidaný v krabici (omylem!)</span><code>?? linka_kopie.pro</code><span>z krabice venku, na stole leží dál</span><code>!! linka.log</code><span>ignorovaný, o ten se nestaráme</span></div>
+    <div class="hlaska" data-k="2"><code>--staged</code> je bezpečné: soubor vypadne z krabice, ale ze stolu nezmizí.</div>
+  </section>
+
+  <section class="slide pohadka" id="k5-revert">
+    <h2>Protikouzlo <span class="mute">git revert</span></h2>
+    <div class="sloupy">
+      <img class="obr velky vyskoc" data-k="0" src="obrazky/protikouzlo.png" alt="">
+      <div class="svisle">
+        <div class="term male" data-k="1"><pre><span class="p">pc&gt; git revert --no-edit HEAD</span>
+[main 4c6d9dc] Revert &quot;Zkouska: rychlost 300&quot;
+ Date: Sat Mar 14 10:30:00 2026 +0100
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+<span class="p">pc&gt; git log --oneline -3</span>
+4c6d9dc Revert &quot;Zkouska: rychlost 300&quot;
+d9a5201 Zkouska: rychlost 300
+e74558c Spojeno: nouzovy stop + receptura</pre></div>
+        <div class="preklad" data-k="2"><code>Revert "Zkouska: rychlost 300"</code><span>nová fotka, která ruší „rychlost 300“</span><code>d9a5201 Zkouska: rychlost 300</code><span>původní fotka v albu zůstala!</span></div>
+      </div>
+    </div>
+    <div class="hlaska" data-k="3">Revert nemaže kouzlo. Přidá protikouzlo. Kronika zůstane celá, proto smí i po push.</div>
+  </section>
+
+  <section class="slide pohadka" id="k5-reset">
+    <h2>Vytrhnout fotky z alba <span class="mute">git reset: tři síly</span></h2>
+    <div class="scena nizka">
+      <div class="herec" style="left: 80px; top: 120px;">📔<small>album</small></div>
+      <div class="herec" style="left: 500px; top: 120px;">📦<small>krabice</small></div>
+      <div class="herec" style="left: 920px; top: 120px;">🧑‍🔧<small>stůl</small></div>
+      <div class="karticka zel vyskoc" data-k="0" style="left: 60px; top: 300px;">--soft: jen z alba</div>
+      <div class="karticka ora vyskoc" data-k="1" style="left: 430px; top: 300px;">--mixed: z alba i krabice</div>
+      <div class="karticka ruz vyskoc tres" data-k="2" style="left: 860px; top: 300px;">--hard: odevšad!</div>
+      <div class="herec maly vyskoc" data-k="2" style="left: 1300px; top: 140px;">💥</div>
+    </div>
+    <div class="hlaska" data-k="3">soft = šeptem, mixed = normálně, hard = s kladivem.</div>
+  </section>
+
+  <section class="slide pohadka" id="k5-soft">
+    <h2>reset --soft <span class="mute">do šroubku</span></h2>
+    <div class="sloupy">
+      <div class="term male" data-k="0"><pre><span class="p">pc&gt; git log --oneline -3</span>
+b23063b Pokus 2
+dc8469f Pokus 1
+909b50a Merge branch &#x27;nouzovy-stop&#x27;</pre></div>
+      <div class="term male" data-k="1"><pre><span class="p">pc&gt; git reset --soft HEAD~1</span>
+<span class="p">pc&gt; git status --short</span>
+M  linka.tsm
+<span class="p">pc&gt; git log --oneline -1</span>
+dc8469f Pokus 1</pre></div>
+    </div>
+    <div class="preklad" data-k="2"><code>M  linka.tsm</code><span>M vlevo = změna je v krabici, připravená znovu vyfotit</span><code>dc8469f Pokus 1</code><span>poslední fotka je teď Pokus 1; Pokus 2 vytržen</span></div>
+    <div class="mista" style="width: 1500px;" data-k="3">
+      <div class="misto repo" data-soubory="Pokus 2|chybi|vytržen; Pokus 1"><h4>📔 album</h4></div>
+      <div class="misto index" data-soubory="změna z Pokusu 2|zmena|čeká"><h4>📦 krabice</h4></div>
+      <div class="misto slozka" data-soubory="změna z Pokusu 2|zmena"><h4>🧑‍🔧 stůl</h4></div>
+    </div>
+  </section>
+
+  <section class="slide pohadka" id="k5-mixed">
+    <h2>reset --mixed <span class="mute">výchozí síla</span></h2>
+    <div class="term male" data-k="0"><pre><span class="p">pc&gt; git reset --mixed HEAD~1</span>
+Unstaged changes after reset:
+M   linka.tsm
+<span class="p">pc&gt; git status --short</span>
+ M linka.tsm
+<span class="p">pc&gt; git log --oneline -1</span>
+dc8469f Pokus 1</pre></div>
+    <div class="preklad" data-k="1"><code>Unstaged changes after reset:</code><span>po resetu jsou změny mimo krabici:</span><code> M linka.tsm</code><span>M vpravo = změna jen na stole, krabice prázdná</span></div>
+    <div class="mista" style="width: 1500px;" data-k="2">
+      <div class="misto repo" data-soubory="Pokus 2|chybi|vytržen; Pokus 1"><h4>📔 album</h4></div>
+      <div class="misto index" data-soubory="prázdná|prazdne"><h4>📦 krabice</h4></div>
+      <div class="misto slozka" data-soubory="změna z Pokusu 2|zmena|pořád tu"><h4>🧑‍🔧 stůl</h4></div>
+    </div>
+  </section>
+
+  <section class="slide pohadka" id="k5-hard">
+    <h2>reset --hard <span class="mute">s kladivem</span></h2>
+    <div class="term male tres" data-k="0"><pre><span class="p">pc&gt; git reset --hard HEAD~1</span>
+HEAD is now at dc8469f Pokus 1
+<span class="p">pc&gt; git status --short</span>
+<span class="p">pc&gt; git log --oneline -1</span>
+dc8469f Pokus 1
+<span class="p">pc&gt; git reflog -3</span></pre></div>
+    <div class="preklad" data-k="1"><code>HEAD is now at dc8469f Pokus 1</code><span>stojíš u Pokusu 1; stůl i krabice přepsány podle něj</span><code>(prázdný status)</code><span>po změně z Pokusu 2 ani památka</span></div>
+    <div class="mista" style="width: 1500px;" data-k="2">
+      <div class="misto repo" data-soubory="Pokus 2|chybi|vytržen; Pokus 1"><h4>📔 album</h4></div>
+      <div class="misto index" data-soubory="jako Pokus 1|prazdne"><h4>📦 krabice</h4></div>
+      <div class="misto slozka" data-soubory="jako Pokus 1|prazdne; neuložené úpravy|chybi|NAVŽDY pryč"><h4>🧑‍🔧 stůl</h4></div>
+    </div>
+    <div class="hlaska" data-k="3">Po push nikdy reset na sdílené fotky. Kolegové by měli v albu fotky, které ty už nemáš.</div>
+  </section>
+
+  <section class="slide pohadka" id="k5-lano">
+    <h2>Záchranné lano <span class="mute">git reflog</span></h2>
+    <div class="sloupy">
+    <div class="term male" data-k="0"><pre><span class="p">pc&gt; git reset --hard HEAD~2</span>
+HEAD is now at e74558c Spojeno: nouzovy stop + receptura
+<span class="p">pc&gt; git log --oneline -2</span>
+e74558c Spojeno: nouzovy stop + receptura
+bef2b33 V kancelari: nova receptura</pre></div>
+    <div class="term male" data-k="1"><pre><span class="p">pc&gt; git reflog -4</span>
+e74558c HEAD@{0}: reset: moving to HEAD~2
+4c6d9dc HEAD@{1}: revert: Revert &quot;Zkouska: rychlost 300&quot;
+d9a5201 HEAD@{2}: merge zkouska-rychlost: Fast-forward
+e74558c HEAD@{3}: checkout: moving from zkouska-rychlost to main</pre></div>
+    </div>
+    <div class="preklad" data-k="2"><code>HEAD@{0}: reset: moving to HEAD~2</code><span>před chvílí: skok o 2 fotky zpět</span><code>HEAD@{1}: revert: …</code><span>předtím: stál jsem u protikouzla</span></div>
+    <div class="term male" data-k="3"><pre><span class="p">pc&gt; git reset --hard HEAD@{1}</span>
+HEAD is now at 4c6d9dc Revert &quot;Zkouska: rychlost 300&quot;
+<span class="p">pc&gt; git status -sb</span>
+## main...origin/main [ahead 2]</pre></div>
+    <div class="hlaska" data-k="4">Reflog je Gitíkův deník kroků. Vrátí vyfocené, jen u tebe a jen nějakou dobu. Gumu nevrátí.</div>
+  </section>
+
+  <section class="slide pohadka" id="k5-shrnuti">
+    <h2>Shrnutí: co se vrátilo <span class="mute">log, reflog, diff</span></h2>
+    <div class="term male" data-k="0"><pre><span class="p">album&gt; git log --oneline -3</span>
+83a6300 Revert &quot;Omyl: fialovy drak&quot;
+5baa288 Omyl: fialovy drak
+ad7bdc3 Merge branch &#x27;kuchar&#x27;
+<span class="p">album&gt; git reflog -3</span>
+ad7bdc3 HEAD@{0}: reset: moving to HEAD~2
+83a6300 HEAD@{1}: revert: Revert &quot;Omyl: fialovy drak&quot;
+5baa288 HEAD@{2}: commit: Omyl: fialovy drak
+<span class="p">album&gt; git status -sb</span>
+## main...origin/main [ahead 5]
+<span class="p">album&gt; git diff --stat HEAD~2 HEAD</span></pre></div>
+    <div class="preklad" data-k="1"><code>Revert "Omyl…"</code><span>protikouzlo je nová fotka nahoře</span><code>HEAD@{0}: reset</code><span>deník: posledním krokem byl reset</span><code>[ahead 5]</code><span>po návratu lanem jsou fotky zpět</span><code>(prázdný diff)</code><span>omyl + protikouzlo = žádná změna</span></div>
+  </section>
+
+  <section class="slide uvod pohadka" id="k5-konec">
+    <h1 data-k="0">Co je vyfocené, <span class="grad">nikdy se neztratí</span></h1>
+    <div class="odznak" data-k="1">nevíš, co dělá? použij <code>revert</code>. Ten nikdy nic nesmaže.</div>
+    <div class="rada" data-k="1">
+      <a class="odznak" href="kapitola4.html">◀ Kapitola 4</a>
+      <button id="znovu" class="odznak" style="cursor: pointer;">↺ Přehrát znovu</button>
+      <a class="odznak" href="kapitola6.html">Kapitola 6 ▶</a>
+    </div>
+  </section>
+
+  <div id="titulek"></div>
+  <div id="ovl">
+    <button id="zpet" title="Krok zpět (←)">◀</button>
+    <button id="hraj" title="Přehrát / pauza (mezerník)">▶ Přehrát</button>
+    <button id="dal" title="Další krok (→)">▶</button>
+    <select id="kapitola" title="Skok na snímek"></select>
+  </div>
+  <div id="start">
+    <button id="spust">▶ Spustit prezentaci se zvukem</button>
+    <small>Mezerník = pauza · šipky = ručně · nabídka dole = skok na snímek</small>
+  </div>
+</div>
+<script src="scenar_k5.js"></script>
+<script src="prezentace.js"></script>
+</body>
+</html>

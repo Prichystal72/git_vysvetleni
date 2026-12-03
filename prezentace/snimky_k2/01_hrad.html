@@ -1,0 +1,154 @@
+  <section class="slide uvod pohadka" id="k2-uvod">
+    <div class="mala" data-k="0">KAPITOLA DRUHÁ</div>
+    <h1 data-k="0">O hradu <span class="grad">na kopci</span></h1>
+    <img class="obr velky vyskoc" data-k="1" src="obrazky/hrad.png" alt="">
+  </section>
+
+  <section class="slide pohadka" id="k2-mapa">
+    <h2>Hrad na kopci <span class="mute">společné album pro všechny</span></h2>
+    <div class="scena nizka">
+      <div class="herec vyskoc" data-k="0" style="left: 100px; top: 150px;">🧑‍🔧<small>Pepa v kanceláři</small></div>
+      <div class="herec obri vyskoc" data-k="0" style="left: 690px; top: 40px;">🏰<small>hrad = server (Gitea)</small></div>
+      <div class="herec vyskoc" data-k="1" style="left: 1300px; top: 150px;">👷<small>Franta u stroje</small></div>
+      <div class="herec maly skok" data-k="2" style="left: 260px; top: 60px; --dx: 260px; --dy: 0px;">🗺️</div>
+      <div class="bublina zel" data-k="2" style="left: 120px; top: 300px;">Gitíku, tady je mapa. Hrad se jmenuje origin.</div>
+    </div>
+    <div class="term" data-k="3"><pre><!--vystup SERVER A STROJ | pc> git remote add | 1--></pre></div>
+    <div class="hlaska" data-k="3">origin je jen přezdívka adresy. Jako „babička“ místo „Lipová 12, Zlín“.</div>
+  </section>
+
+  <section class="slide pohadka" id="k2-bouchal">
+    <h2>Pošťák Bouchal <span class="mute">git push</span></h2>
+    <div class="sloupy">
+      <img class="obr velky vyskoc" data-k="0" src="obrazky/bouchal.png" alt="">
+      <div class="scena nizka" style="width: 860px;">
+        <div class="herec" style="left: 40px; top: 170px;">📔<small>Pepovo album</small></div>
+        <div class="herec maly let" data-k="1" style="left: 140px; top: 170px; --dx: 470px; --dy: -60px;">🖼️</div>
+        <div class="herec bouchni" data-k="1" style="left: 120px; top: 60px;">🔨</div>
+        <div class="herec obri" style="left: 620px; top: 100px;">🏰</div>
+        <div class="bublina vpravo vyskoc" data-k="2" style="left: 420px; top: 20px;">Bum bum! Fotky jsou na hradě.</div>
+      </div>
+    </div>
+    <div class="hlaska" data-k="3">Bouchal neklepe. Bouchal tluče. Ale jen to, co je v albu, nikdy ze stolu.</div>
+  </section>
+
+  <section class="slide" id="k2-push">
+    <h2>Doopravdy: <span class="ora-t">git push -u origin main</span></h2>
+    <div class="term" data-k="0"><pre><!--vystup SERVER A STROJ | pc> git push | 5--></pre></div>
+    <div class="mista" style="width: 1500px;">
+      <div class="misto repo" data-k="1" data-soubory="a621959 Prvni verze; a385d74 Zrychlen dopravnik; 8aaee5f Pridan snimac"><h4>📔 Pepovo album</h4></div>
+      <div class="misto server" data-k="1" data-soubory="a621959|novy; a385d74|novy; 8aaee5f|novy|právě dorazilo"><h4>🏰 hrad</h4></div>
+      <div class="misto slozka" data-k="2" data-soubory="rozdělané na stole|chybi|push ho neposílá"><h4>🧑‍🔧 stůl</h4></div>
+    </div>
+    <div class="pozn" data-k="3"><code>-u</code> = „zapamatuj si, že main patří k origin/main“. Příště stačí jen <code>git push</code>.</div>
+  </section>
+
+  <section class="slide pohadka" id="k2-zrcadlo">
+    <h2>Kouzelné zrcadlo <span class="mute">git clone</span></h2>
+    <div class="sloupy">
+      <img class="obr velky vyskoc" data-k="0" src="obrazky/zrcadlo.png" alt="">
+      <div class="scena nizka" style="width: 860px;">
+        <div class="herec obri" style="left: 40px; top: 90px;">🏰</div>
+        <div class="herec maly skok" data-k="1" style="left: 160px; top: 120px; --dx: 470px; --dy: 40px;">📔</div>
+        <div class="herec" style="left: 640px; top: 160px;">👷<small>Franta</small></div>
+        <div class="bublina zel vyskoc" data-k="2" style="left: 260px; top: 20px;">Celé album! I se všemi starými fotkami.</div>
+      </div>
+    </div>
+    <div class="hlaska" data-k="3">Clone není kopie posledního souboru. Je to celá kronika od první stránky.</div>
+  </section>
+
+  <section class="slide" id="k2-clone">
+    <h2>Doopravdy: <span class="ora-t">git clone</span> <span class="mute">u Franty na stroji</span></h2>
+    <div class="term male" data-k="0"><pre><!--vystup SERVER A STROJ | .> git clone | 3--></pre></div>
+    <div class="term male" data-k="1"><pre><!--vystup SERVER A STROJ | stroj> git log | 4--></pre></div>
+    <div class="term male" data-k="2"><pre><!--vystup SERVER A STROJ | stroj> git status | 5--></pre></div>
+    <div class="pozn" data-k="1"><b>origin/main</b> = jak vypadal hrad, když se Gitík díval naposledy.</div>
+  </section>
+
+  <section class="slide pohadka" id="k2-franta">
+    <h2>Franta něco opravil <span class="mute">a Bouchal letí</span></h2>
+    <div class="term male" data-k="0"><pre><!--vystup SERVER A STROJ | stroj> git status --short | 7--></pre></div>
+    <div class="term male" data-k="1"><pre><!--vystup SERVER A STROJ | stroj> git push | 3--></pre></div>
+    <div class="potreba" data-k="2"><b>ahead 1</b> = „mám jednu fotku, kterou hrad ještě nemá“.</div>
+  </section>
+
+  <section class="slide pohadka" id="k2-ptalka">
+    <h2>Víla Ptalka <span class="mute">git fetch</span></h2>
+    <div class="sloupy">
+      <img class="obr velky vyskoc" data-k="0" src="obrazky/ptalka.png" alt="">
+      <div class="scena" style="width: 900px;">
+        <div class="herec" style="left: 30px; top: 330px;">🧑‍🔧<small>stůl</small></div>
+        <div class="herec maly zvoni" data-k="1" style="left: 40px; top: 120px;">📞</div>
+        <div class="bublina" data-k="1" style="left: 20px; top: 20px;">Ahoj hrade, jak se máš? Máš něco nového?</div>
+        <div class="herec obri" style="left: 680px; top: 130px;">🏰</div>
+        <div class="bublina zel vpravo" data-k="2" style="left: 330px; top: 90px;">Mám se fajn! Jednu fotku od Franty.</div>
+        <div class="herec skok" data-k="3" style="left: 700px; top: 320px; --dx: -330px; --dy: 0px;">🖼️</div>
+        <div class="cedule" data-k="3" style="left: 300px; top: 440px;">přihrádka origin/main</div>
+        <div class="bublina vyskoc" data-k="4" style="left: 160px; top: 250px;">A můj stůl? Netknutý.</div>
+      </div>
+    </div>
+    <div class="hlaska" data-k="5">Ptalka se jen slušně zeptá a novinky odloží. Nikdy ti nesahá na stůl.</div>
+  </section>
+
+  <section class="slide" id="k2-fetch">
+    <h2>Doopravdy: <span class="ora-t">git fetch</span></h2>
+    <div class="term" data-k="0"><pre><!--vystup SERVER A STROJ | pc> git fetch | 3--></pre></div>
+    <div class="term" data-k="1"><pre><!--vystup SERVER A STROJ | pc> git status | 6--></pre></div>
+    <div class="mista" style="width: 1500px;" data-k="2">
+      <div class="misto slozka" data-soubory="linka.pro (stará)|zmena|beze změny"><h4>🧑‍🔧 stůl</h4></div>
+      <div class="misto repo" data-soubory="main → 8aaee5f; origin/main → 9bc092d|novy|Frantova fotka"><h4>📔 album</h4></div>
+      <div class="misto server" data-soubory="9bc092d|novy|Franta"><h4>🏰 hrad</h4></div>
+    </div>
+  </section>
+
+  <section class="slide pohadka" id="k2-kopirka">
+    <h2>Sekretářka Kopírka <span class="mute">git pull</span></h2>
+    <div class="sloupy">
+      <img class="obr velky vyskoc" data-k="0" src="obrazky/kopirka.png" alt="">
+      <div class="scena nizka" style="width: 860px;">
+        <div class="herec obri" style="left: 30px; top: 90px;">🏰</div>
+        <div class="herec maly skok" data-k="1" style="left: 170px; top: 140px; --dx: 470px; --dy: 40px;">📄</div>
+        <div class="herec maly skok" data-k="1" style="left: 170px; top: 100px; --dx: 500px; --dy: 70px;">📄</div>
+        <div class="herec maly skok" data-k="1" style="left: 170px; top: 180px; --dx: 440px; --dy: 10px;">📄</div>
+        <div class="herec" style="left: 640px; top: 160px;">🧑‍🔧<small>stůl</small></div>
+        <div class="bublina zel vyskoc" data-k="2" style="left: 230px; top: 20px;">Zavolám, okopíruju a rovnou rozložím!</div>
+      </div>
+    </div>
+    <div class="hlaska" data-k="3">pull = Ptalka zavolá + Kopírka okopíruje všechno až na stůl.</div>
+  </section>
+
+  <section class="slide" id="k2-pull">
+    <h2>Doopravdy: <span class="ora-t">git pull</span></h2>
+    <div class="term velke" data-k="0"><pre><!--vystup SERVER A STROJ | pc> git pull | 5--></pre></div>
+    <div class="potreba" data-k="1"><b>Fast-forward</b> = Pepa nic nového neměl, jmenovka main jen popojela k Frantově fotce.</div>
+    <div class="potreba" data-k="2"><b>--ff-only</b> = „jen když to jde hladce, jinak radši nic“. Bezpečná volba.</div>
+  </section>
+
+  <section class="slide pohadka" id="k2-brana">
+    <h2>Zavřená brána <span class="mute">když hrad má něco, co ty ne</span></h2>
+    <div class="sloupy">
+      <img class="obr velky tres" data-k="0" src="obrazky/brana.png" alt="">
+      <div class="term male" data-k="1"><pre><!--vystup DVE VERZE: PUSH ODMITNUT A BINARNI KONFLIKT | pc> git push | 8--></pre></div>
+    </div>
+    <div class="hlaska" data-k="2">Sova na bráně neříká „nikdy“. Říká „nejdřív si vezmi, co mám já“. Takže pull, pak push.</div>
+  </section>
+
+  <section class="slide pohadka" id="k2-shrnuti">
+    <h2>Shrnutí: kde je hrad a kdo je napřed <span class="mute">remote, status, branch -vv</span></h2>
+    <div class="sloupy"><div class="term male" data-k="0"><pre><!--vystup 2:SHRNUTI K2 | album> git remote -v | 3--></pre></div><div class="term male" data-k="1"><pre><!--vystup 2:SHRNUTI K2 | ## main...origin/main [behind 1] | 7--></pre></div></div>
+    <div class="preklad" data-k="2"><code>origin ../hrad.git</code><span>hrad se jmenuje origin a bydlí tady</span><code>[behind 1]</code><span>hrad má 1 fotku, kterou ty nemáš</span><code>(origin/main) Franta: hrad</code><span>Ptalka přinesla zprávu: hrad je o fotku dál</span><code>(HEAD -> main)</code><span>ty stojíš o fotku níž; pull tě dotáhne</span></div>
+  </section>
+
+  <section class="slide uvod pohadka" id="k2-konec">
+    <h1 data-k="0">Ptalka volá, Kopírka nosí, <span class="grad">Bouchal tluče</span></h1>
+    <div class="rada" data-k="1">
+      <div class="nod zel"><span class="em">📞</span><b>fetch</b></div>
+      <div class="nod ora"><span class="em">🖨️</span><b>pull</b></div>
+      <div class="nod fial"><span class="em">🔨</span><b>push</b></div>
+    </div>
+    <div class="rada" data-k="1">
+      <a class="odznak" href="index.html">◀ Kapitola 1</a>
+      <button id="znovu" class="odznak" style="cursor: pointer;">↺ Přehrát znovu</button>
+      <a class="odznak" href="kapitola3.html">Kapitola 3 ▶</a>
+    </div>
+  </section>

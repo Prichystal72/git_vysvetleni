@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Git – kapitola 6: O třešních, zipu a drtiči</title>
+<link rel="stylesheet" href="styl.css">
+<link rel="stylesheet" href="git.css">
+<link rel="stylesheet" href="scena.css">
+</head>
+<body>
+<!-- GENEROVANO skriptem sestav.py ze sablona.html a snimky/*.html - neupravovat rucne -->
+<div id="stage">
+  <div class="bg"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="logo"><b>EPT</b><span>tým programátorů</span></div>
+  <section class="slide uvod pohadka" id="k6-uvod">
+    <div class="mala" data-k="0">KAPITOLA ŠESTÁ</div>
+    <h1 data-k="0">O třešních, zipu <span class="grad">a drtiči</span></h1>
+    <img class="obr vyskoc" data-k="1" src="obrazky/tresne.png" alt="">
+  </section>
+
+  <section class="slide pohadka" id="k6-tresne">
+    <h2>Utrhnout jednu třešeň <span class="mute">git cherry-pick</span></h2>
+    <div class="sloupy">
+      <img class="obr velky vyskoc" data-k="0" src="obrazky/tresne.png" alt="">
+      <div class="svisle">
+        <div class="term male" data-k="1"><pre><span class="p">pc&gt; git log --oneline main..zkouska</span>
+fc0fdcc Zkouska: novy filtr
+bb4b4eb Oprava: knihovna snimace
+9df8e82 Zkouska: dopravnik 300</pre></div>
+        <div class="term male" data-k="2"><pre><span class="p">pc&gt; git cherry-pick bb4b4eb</span>
+[main 2905368] Oprava: knihovna snimace
+ Date: Sat Mar 14 09:52:00 2026 +0100
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+ create mode 100644 knihovny/Snimac.lib</pre></div>
+      </div>
+    </div>
+    <div class="preklad" data-k="3"><code>main..zkouska</code><span>co má ponk zkouska navíc proti main</span><code>[main 2905368] Oprava: knihovna snimace</code><span>na main je nová fotka se stejnou změnou</span><code>create mode 100644 knihovny/Snimac.lib</code><span>přibyl soubor Snimac.lib (100644 = obyčejný soubor)</span></div>
+  </section>
+
+  <section class="slide pohadka" id="k6-kopie">
+    <h2>Kopie, ne přesun <span class="mute">do šroubku</span></h2>
+    <div class="sloupy">
+      <div class="term" data-k="0"><pre><span class="p">pc&gt; git log --oneline -2</span>
+2905368 Oprava: knihovna snimace
+838b7b0 Stroj: cas filtru</pre></div>
+      <div class="term" data-k="1"><pre><span class="p">pc&gt; git log --oneline -3 zkouska</span>
+fc0fdcc Zkouska: novy filtr
+bb4b4eb Oprava: knihovna snimace
+9df8e82 Zkouska: dopravnik 300</pre></div>
+    </div>
+    <div class="potreba" data-k="2">Stejná změna, <b>jiný otisk</b>: 2905368 na main × bb4b4eb na zkoušce. Jiný rodič = jiný otisk.</div>
+    <div class="hlaska" data-k="3">Cherry-pick je kopírka, ne stěhovák. Třešeň visí na stromě dál.</div>
+  </section>
+
+  <section class="slide pohadka" id="k6-zip">
+    <h2>Zip na silnici <span class="mute">git pull --rebase</span></h2>
+    <div class="sloupy">
+      <img class="obr velky vyskoc" data-k="0" src="obrazky/zip.png" alt="">
+      <div class="svisle">
+        <div class="term male" data-k="1"><pre><span class="p">pc&gt; git log --oneline --graph --all -4</span>
+* 54fdb3c Kancelar: pas 160
+| * 0ae3d8d Stroj: otoc 95
+|/  
+* 2f04502 Ze zkousky prevzata rychlost 300
+* 2905368 Oprava: knihovna snimace</pre></div>
+        <div class="term male" data-k="2"><pre><span class="p">pc&gt; git pull --rebase</span>
+Rebasing (1/1)
+Successfully rebased and updated refs/heads/main.
+<span class="p">pc&gt; git log --oneline --graph --all -3</span>
+* a0f8239 Kancelar: pas 160
+* 0ae3d8d Stroj: otoc 95
+* 2f04502 Ze zkousky prevzata rychlost 300</pre></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide pohadka" id="k6-zip-uvnitr">
+    <h2>Co zip dělá uvnitř <span class="mute">do šroubku</span></h2>
+    <div class="scena nizka">
+      <div class="kolej" style="left: 0; right: 0; top: 250px;"></div>
+      <div class="herec" style="left: 80px; top: 140px;">🚃<small>2f04502</small></div>
+      <div class="herec vyskoc" data-k="0" style="left: 380px; top: 140px;">🚃<small>Franta 0ae3d8d</small></div>
+      <div class="herec skok" data-k="1" style="left: 380px; top: 10px; --dx: 0px; --dy: -200px;">🚃</div>
+      <div class="cedule" data-k="1" style="left: 300px; top: 40px;">1. můj vagon odpojit a odložit</div>
+      <div class="cedule vyskoc" data-k="2" style="left: 640px; top: 330px;">2. main popojede za Frantu</div>
+      <div class="herec vyskoc" data-k="3" style="left: 680px; top: 140px;">🚃<small>můj a0f8239</small></div>
+      <div class="cedule vyskoc" data-k="3" style="left: 900px; top: 60px;">3. změnu znovu „přehrát“ = nový vagon, nový otisk</div>
+    </div>
+    <div class="preklad" data-k="3"><code>Rebasing (1/1)</code><span>přehrávám 1 tvůj commit z 1</span><code>Successfully rebased and updated refs/heads/main.</code><span>hotovo, main teď ukazuje na nový vagon</span></div>
+    <div class="hlaska" data-k="4">Zipuj jen auta, která ještě nikdo neviděl. Odeslaný commit už má otisk u kolegů.</div>
+  </section>
+
+  <section class="slide pohadka" id="k6-drtic">
+    <h2>Drtič <span class="mute">git merge --squash</span></h2>
+    <div class="sloupy">
+      <img class="obr velky lisuj" data-k="0" src="obrazky/drtic.png" alt="">
+      <div class="svisle">
+        <div class="term male" data-k="1"><pre><span class="p">pc&gt; git log --oneline main..ladeni</span>
+2938748 ladeni 4
+a4f9197 ladeni 3
+8316701 ladeni 2
+0f46bd7 ladeni 1</pre></div>
+        <div class="term male" data-k="2"><pre><span class="p">pc&gt; git merge --squash ladeni</span>
+Updating d9e1ba7..2938748
+Fast-forward
+Squash commit -- not updating HEAD
+ linka.tsm | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+<span class="p">pc&gt; git commit -qm &quot;Dopravnik doladen na 218&quot;</span>
+<span class="p">pc&gt; git log --oneline -3</span>
+a36e76a Dopravnik doladen na 218
+d9e1ba7 Dulezity log</pre></div>
+      </div>
+    </div>
+    <div class="preklad" data-k="3"><code>Squash commit -- not updating HEAD</code><span>slisoval jsem to do krabice, fotku udělej sám</span><code>Dopravnik doladen na 218</code><span>4 pokusy → 1 úhledná fotka</span></div>
+  </section>
+
+  <section class="slide pohadka" id="k6-soft">
+    <h2>Drtič bez větve <span class="mute">reset --soft + commit</span></h2>
+    <div class="sloupy">
+      <div class="term male" data-k="0"><pre><span class="p">pc&gt; git log --oneline -4</span>
+38badd2 zdvih pokus 3
+07311c9 zdvih pokus 2
+cfe8c99 zdvih pokus 1
+a36e76a Dopravnik doladen na 218</pre></div>
+      <div class="term male" data-k="1"><pre><span class="p">pc&gt; git reset --soft HEAD~3</span>
+<span class="p">pc&gt; git status --short</span>
+M  linka.tsm
+<span class="p">pc&gt; git commit -qm &quot;Zdvih 115&quot;</span>
+<span class="p">pc&gt; git log --oneline -2</span>
+27d2d86 Zdvih 115
+a36e76a Dopravnik doladen na 218</pre></div>
+    </div>
+    <div class="hlaska" data-k="2">Pamatuješ na soft z kapitoly 5? Vytrhne 3 fotky, změny nechá v krabici, Cvakoš je vyfotí jednou.</div>
+  </section>
+
+  <section class="slide pohadka" id="k6-hvezda">
+    <h2>Zlatá hvězda <span class="mute">git tag</span></h2>
+    <div class="sloupy">
+      <img class="obr velky vyskoc" data-k="0" src="obrazky/hvezda.png" alt="">
+      <div class="svisle">
+        <div class="term male" data-k="1"><pre><span class="p">pc&gt; git tag -a stroj-2026-12-03 -m &quot;Nahrano do stroje&quot;</span>
+<span class="p">pc&gt; git push</span>
+Everything up-to-date
+<span class="p">pc&gt; git ls-remote --tags origin</span></pre></div>
+        <div class="term male" data-k="2"><pre><span class="p">pc&gt; git push origin stroj-2026-12-03</span>
+To ../server.git
+ * [new tag]         stroj-2026-12-03 -&gt; stroj-2026-12-03
+<span class="p">pc&gt; git ls-remote --tags origin</span>
+838de6ad5701cbed19a67cfa368c4a7adc96f6c2    refs/tags/stroj-2026-12-03
+a0f823952fddc6cf5431b3f89a0554dc2be7c14b    refs/tags/stroj-2026-12-03^{}</pre></div>
+      </div>
+    </div>
+    <div class="preklad" data-k="3"><code>Everything up-to-date</code><span>všechno aktuální… ALE hvězdu Bouchal nevzal!</span><code>(prázdné ls-remote)</code><span>hrad žádnou hvězdu nemá</span><code>* [new tag] stroj-2026-12-03</code><span>teprve teď je hvězda na hradě</span></div>
+  </section>
+
+  <section class="slide pohadka" id="k6-detektiv">
+    <h2>Detektiv půlí <span class="mute">git bisect</span></h2>
+    <div class="sloupy">
+      <img class="obr velky vyskoc" data-k="0" src="obrazky/detektiv.png" alt="">
+      <div class="term male" data-k="1"><pre><span class="p">pc&gt; git bisect start</span>
+status: waiting for both good and bad commits
+<span class="p">pc&gt; git bisect bad</span>
+status: waiting for good commit(s), bad commit known
+<span class="p">pc&gt; git bisect good HEAD~9</span>
+Bisecting: 4 revisions left to test after this (roughly 2 steps)
+[7267c6f1d3a41f4694f668e327f446b8dd8926e4] Verze 5: Pas 155</pre></div>
+    </div>
+    <div class="preklad" data-k="2"><code>waiting for both good and bad commits</code><span>čekám, až řekneš, kde to bylo dobře a kde špatně</span><code>4 revisions left to test after this (roughly 2 steps)</code><span>zbývají 4 podezřelí, stačí asi 2 výslechy</span><code>[7267c6f…] Verze 5: Pas 155</code><span>vyzkoušej tuhle verzi (je na stole)</span></div>
+  </section>
+
+  <section class="slide pohadka" id="k6-vyslech">
+    <h2>Výslech <span class="mute">good, bad, good, bad…</span></h2>
+    <div class="term male" data-k="0"><pre>(na stroji: zdvih nedojede -&gt; spatne)
+<span class="p">pc&gt; git bisect bad</span>
+Bisecting: 1 revision left to test after this (roughly 1 step)
+[0bd2d2f9fe83ed3a8281ef60d85e5079f5367495] Verze 3: Otoc 92
+(na stroji: jede -&gt; dobre)
+<span class="p">pc&gt; git bisect good</span>
+Bisecting: 0 revisions left to test after this (roughly 0 steps)
+[0b2843662a4c0f877f2069988a3cc6f9b08cfe72] Verze 4: Zdvih 60</pre></div>
+    <div class="term male trese" data-k="1"><pre>0b2843662a4c0f877f2069988a3cc6f9b08cfe72 is the first bad commit
+commit 0b2843662a4c0f877f2069988a3cc6f9b08cfe72
+Author: Kancelar &lt;technik@dilna.local&gt;
+Date:   Sat Mar 14 09:06:00 2026 +0100
+
+    Verze 4: Zdvih 60</pre></div>
+    <div class="preklad" data-k="2"><code>… is the first bad commit</code><span>tohle je první špatná fotka: pachatel!</span><code>git bisect reset</code><span>(nezapomeň) zpátky do přítomnosti</span></div>
+    <div class="hlaska" data-k="3">1000 commitů = 10 výslechů. Půlení je detektivova supersíla.</div>
+  </section>
+
+  <section class="slide pohadka" id="k6-shrnuti">
+    <h2>Shrnutí: třešeň a hvězda v grafu <span class="mute">log --graph, cherry, tag</span></h2>
+    <div class="term male" data-k="0"><pre><span class="p">album&gt; git log --oneline --graph --all --decorate -6</span>
+* ee0fd2d (HEAD -&gt; main, tag: hotovo) Pokus: modry drak
+* 83a6300 Revert &quot;Omyl: fialovy drak&quot;
+* 5baa288 Omyl: fialovy drak
+| *   7a34f7d (refs/stash) WIP on pokus: 0d59c2d Pokus: modry drak
+| |\  
+| | * b9c605c index on pokus: 0d59c2d Pokus: modry drak
+| |/  
+| * 0d59c2d (pokus) Pokus: modry drak
+|/
+<span class="p">album&gt; git cherry -v main pokus</span>
+- 0d59c2dd8bcaaf56faaf67871b62b3d679283200 Pokus: modry drak
+<span class="p">album&gt; git tag -n</span>
+hotovo          Pokus: modry drak
+<span class="p">album&gt; git ls-remote --tags origin</span>
+<span class="p">album&gt; git status -sb</span>
+## main...origin/main [ahead 6]</pre></div>
+    <div class="preklad" data-k="1"><code>tag: hotovo</code><span>zlatá hvězda nalepená na fotce</span><code>refs/stash</code><span>i šuplík je v grafu vidět</span><code>- 0d59c2d</code><span>mínus = stejná změna už na main je (cherry-pick)</span><code>ls-remote (prázdné)</code><span>hrad hvězdu nemá, nebyla poslána</span></div>
+  </section>
+
+  <section class="slide pohadka" id="k6-prepinace">
+    <h2>Přepínače: tečka, pomlčka, dvě pomlčky <span class="mute">prakticky</span></h2>
+    <div class="sloupy"><div class="term male" data-k="0"><pre><span class="p">album&gt; git status --short</span>
+?? pec.txt
+?? sklep/
+<span class="p">album&gt; git add .</span>
+<span class="p">album&gt; git status --short</span>
+A  pec.txt
+A  sklep/sud.txt
+<span class="p">album&gt; git commit -am &quot;Pec vychladla&quot;</span>
+[main 3f30255] Pec vychladla
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+<span class="p">album&gt; git switch pokus</span>
+Switched to branch &#x27;pokus&#x27;
+<span class="p">album&gt; git switch -</span></pre></div><div class="term male" data-k="1"><pre><span class="p">album&gt; git switch -</span>
+Your branch is ahead of &#x27;origin/main&#x27; by 8 commits.
+  (use &quot;git push&quot; to publish your local commits)
+Switched to branch &#x27;main&#x27;</pre></div></div>
+    <div class="preklad" data-k="2"><code>.</code><span>tečka = tahle složka i se vším uvnitř (i sklep/)</span><code>-a -m → -am</code><span>krátké přepínače jdou slepit: všechno změněné + zpráva</span><code>switch -</code><span>samotná pomlčka = předchozí větev (jako cd -)</span></div>
+  </section>
+
+  <section class="slide pohadka" id="k6-pomlcky">
+    <h2>Dvě pomlčky, vlnka a dvě tečky <span class="mute">prakticky</span></h2>
+    <div class="sloupy"><div class="term male" data-k="0"><pre><span class="p">album&gt; git checkout main</span>
+M   pec.txt
+Your branch is ahead of &#x27;origin/main&#x27; by 8 commits.
+  (use &quot;git push&quot; to publish your local commits)
+Already on &#x27;main&#x27;
+<span class="p">album&gt; git checkout -- pec.txt</span>
+<span class="p">album&gt; git status --short</span></pre></div><div class="term male" data-k="1"><pre><span class="p">album&gt; git log --oneline -1 HEAD~1</span>
+b953ca9 Pec a sud
+<span class="p">album&gt; git log --oneline HEAD~2..HEAD</span>
+3f30255 Pec vychladla
+b953ca9 Pec a sud
+<span class="p">album&gt; git log --oneline -n 1</span>
+3f30255 Pec vychladla
+<span class="p">album&gt; git log --oneline --max-count=1</span></pre></div></div>
+    <div class="tabulka" data-k="2" style="grid-template-columns: 300px 1100px;"><div class="td" data-k="2"><code>--</code></div><div class="td" data-k="2">konec přepínačů, dál jsou jen soubory (checkout main = větev, checkout -- pec.txt = soubor)</div><div class="td" data-k="2"><code>--max-count=1</code></div><div class="td" data-k="2">dlouhý přepínač celým slovem, hodnota za rovnítkem; stejné jako -n 1</div><div class="td" data-k="2"><code>HEAD~1</code></div><div class="td" data-k="2">vlnka: o 1 fotku zpět od místa, kde stojíš</div><div class="td" data-k="2"><code>A..B</code></div><div class="td" data-k="2">dvě tečky: co má B navíc proti A</div></div>
+  </section>
+
+  <section class="slide pohadka" id="k6-mapa">
+    <h2>Kouzelná mapa <span class="mute">všech šest kapitol</span></h2>
+    <div class="tabulka" style="grid-template-columns: 330px 520px 700px;">
+      <div class="th" data-k="0">postava</div><div class="th" data-k="0">příkaz</div><div class="th" data-k="0">co dělá</div>
+      <div class="td" data-k="0">📦 krabice, 📸 Cvakoš</div><div class="td" data-k="0"><code>add</code>, <code>commit</code></div><div class="td" data-k="0">nachystat, vyfotit</div>
+      <div class="td" data-k="1">🔨 Bouchal, 📞 Ptalka, 🖨️ Kopírka</div><div class="td" data-k="1"><code>push</code>, <code>fetch</code>, <code>pull</code></div><div class="td" data-k="1">na hrad, zeptat se, přinést na stůl</div>
+      <div class="td" data-k="2">💍 svatba, 🧑‍⚖️ soudce</div><div class="td" data-k="2"><code>merge</code></div><div class="td" data-k="2">spojit linie, rozsoudit konflikt</div>
+      <div class="td" data-k="3">🛠️ ponky, 🌀 portál, 🗄️ šuplík</div><div class="td" data-k="3"><code>switch</code>, <code>stash</code></div><div class="td" data-k="3">víc věcí naráz, cestovat, schovat</div>
+      <div class="td" data-k="4">🧽 guma, 🪄 protikouzlo, 🪢 lano</div><div class="td" data-k="4"><code>restore</code>, <code>revert</code>, <code>reset</code>, <code>reflog</code></div><div class="td" data-k="4">vrátit, odčinit, vytrhnout, zachránit</div>
+      <div class="td" data-k="5">🍒 🤐 🗜️ ⭐ 🕵️</div><div class="td" data-k="5"><code>cherry-pick</code>, <code>rebase</code>, <code>squash</code>, <code>tag</code>, <code>bisect</code></div><div class="td" data-k="5">kouzla pro pokročilé</div>
+    </div>
+  </section>
+
+  <section class="slide uvod pohadka" id="k6-konec">
+    <h1 data-k="0">Zazvonil zvonec <span class="grad">a pohádky je konec</span></h1>
+    <div class="odznak" data-k="1">a kdo chce vidět, co Gitík nosí v kabele, ať jde <b>do posledního bajtu</b></div>
+    <div class="rada" data-k="1">
+      <a class="odznak" href="index.html">◀ Kapitola 1</a>
+      <a class="odznak" href="kapitola5.html">◀ Kapitola 5</a>
+      <button id="znovu" class="odznak" style="cursor: pointer;">↺ Přehrát znovu</button>
+      <a class="odznak" href="kapitola7.html">Kapitola 7 ▶</a>
+    </div>
+  </section>
+
+  <div id="titulek"></div>
+  <div id="ovl">
+    <button id="zpet" title="Krok zpět (←)">◀</button>
+    <button id="hraj" title="Přehrát / pauza (mezerník)">▶ Přehrát</button>
+    <button id="dal" title="Další krok (→)">▶</button>
+    <select id="kapitola" title="Skok na snímek"></select>
+  </div>
+  <div id="start">
+    <button id="spust">▶ Spustit prezentaci se zvukem</button>
+    <small>Mezerník = pauza · šipky = ručně · nabídka dole = skok na snímek</small>
+  </div>
+</div>
+<script src="scenar_k6.js"></script>
+<script src="prezentace.js"></script>
+</body>
+</html>

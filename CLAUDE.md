@@ -46,3 +46,7 @@ Vysvetlit git totalne do podrobnosti, pochopitelne i pro male dite. Vystup: prez
 - Cvicne soubory .pro/.ri/.ci/.lib jsou nahodna data, ne skutecny projekt TwinCAT 2.
 - Boot projekt a retain data na stroji: nazvy a cesty neoverene, v prezentaci jen obecne.
 - Zakaz force push v Gitea (chranene vetve): na nasem serveru nezkontrolovano.
+
+## Zvukove efekty (2026-12-03)
+- `prezentace/efekty.py` syntetizuje efekty (numpy + ffmpeg) do `audio/efekty/` (sestav.py je nemaze, maze jen audio/*.mp3).
+- prezentace.js hraje efekt podle tridy animace noveho prvku (vyskoc=boing, bouchni=bum, ...), `data-zvuk="jmeno"` prepise; uvodni snimek = tada.
