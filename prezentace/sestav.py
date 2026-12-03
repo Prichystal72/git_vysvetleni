@@ -16,7 +16,16 @@ import sys
 from pathlib import Path
 
 SLOZKA = Path(__file__).parent
-VYSTUPY = SLOZKA.parent / "priklad" / "vystupy.txt"
+PRIKLAD = SLOZKA.parent / "priklad"
+# dil: (slozka snimku, slozka scenare, stranka, skript scenare, vystupy prikazu, titulek)
+DILY = [
+    ("snimky", "scenar", "index.html", "scenar.js", "vystupy.txt", "Git do posledního bajtu"),
+    ("snimky2", "scenar2", "dil2.html", "scenar2.js", "vystupy2.txt", "Git – díl 2: Konflikty a finty"),
+    ("snimky3", "scenar3", "dil3.html", "scenar3.js", "vystupy3.txt", "Git – díl 3: Pořádek"),
+    ("snimky4", "scenar4", "dil4.html", "scenar4.js", "vystupy4.txt", "Git – díl 4: Detektiv a celník"),
+    ("snimky5", "scenar5", "dil5.html", "scenar5.js", "vystupy4.txt", "Git – díl 5: Velké binárky"),
+    ("snimky6", "scenar6", "dil6.html", "scenar6.js", "vystupy4.txt", "Git – díl 6: Finty do práce"),
+]
 HLAS = "cs-CZ-AntoninNeural"
 RYCHLOST = "-4%"
 
@@ -28,6 +37,7 @@ VYSLOVNOST = [
     (r"TwinCAT", "Tvinket"), (r"PLC Control", "pé el cé kontrol"), (r"System Manager", "systém menedžr"),
     (r"PLC", "pé el cé"), (r"SHA-1", "šá jedna"), (r"HEAD", "hed"), (r"Gitea", "gitýa"),
     (r"GitHub", "githab"), (r"[Cc]ommit", "komit"), (r"[Pp]ush", "puš"), (r"[Pp]ull", "pul"),
+    (r"cat-file", "ket fajl"), (r"ls-tree", "el es trí"), (r"unpack-objects", "anpek obdžekts"),
     (r"[Ff]etch", "feč"), (r"[Mm]erge", "mérdž"), (r"[Ss]tash", "steš"), (r"[Rr]ebase", "ríbejs"),
     (r"[Ss]witch", "svič"), (r"[Rr]eset", "rízet"), (r"[Rr]evert", "rivért"), (r"[Rr]estore", "ristór"),
     (r"[Rr]eflog", "reflog"), (r"[Ww]orktree", "vorktrí"), (r"[Cc]lone", "klón"), (r"[Ff]orce", "fórs"),
@@ -42,9 +52,9 @@ def vyslovnost(text):
     return text
 
 
-def sekce_vystupu():
+def sekce_vystupu(vystupy):
     sekce, jmeno = {}, None
-    for radek in VYSTUPY.read_text(encoding="utf-8").splitlines():
+    for radek in (PRIKLAD / vystupy).read_text(encoding="utf-8").splitlines():
         m = re.fullmatch(r"===== (.+) =====", radek)
         if m:
             jmeno = m.group(1)
@@ -79,13 +89,13 @@ def vloz_vystupy(text, sekce):
     return re.sub(r"<!--vystup (.+?)-->", nahrad, text)
 
 
-def nacti_kapitoly():
+def nacti_kapitoly(snimky_dir, scenar_dir, vystupy):
     """Vrati (html vsech snimku, seznam snimku scenare) a zkontroluje, ze sedi k sobe."""
-    sekce = sekce_vystupu()
+    sekce = sekce_vystupu(vystupy)
     kusy, scenar = [], []
-    for soubor in sorted((SLOZKA / "snimky").glob("*.html")):
+    for soubor in sorted((SLOZKA / snimky_dir).glob("*.html")):
         kus = vloz_vystupy(soubor.read_text(encoding="utf-8"), sekce)
-        cesta = SLOZKA / "scenar" / f"{soubor.stem}.json"
+        cesta = SLOZKA / scenar_dir / f"{soubor.stem}.json"
         texty = json.loads(cesta.read_text(encoding="utf-8"))
         snimky = re.findall(r'<section class="slide[^"]*" id="([\w-]+)">(.*?)</section>', kus, re.S)
         if [i for i, _ in snimky] != [t["id"] for t in texty]:
@@ -99,11 +109,13 @@ def nacti_kapitoly():
     return "\n".join(kusy), scenar
 
 
-def zapis_stranku(snimky, scenar):
+def zapis_stranku(snimky, scenar, stranka, skript, titul):
     sablona = (SLOZKA / "sablona.html").read_text(encoding="utf-8")
-    (SLOZKA / "index.html").write_text(sablona.replace("<!--SNIMKY-->", snimky), encoding="utf-8")
+    sablona = sablona.replace('src="scenar.js"', f'src="{skript}"').replace(
+        "<title>Git do posledního bajtu</title>", f"<title>{titul}</title>")
+    (SLOZKA / stranka).write_text(sablona.replace("<!--SNIMKY-->", snimky), encoding="utf-8")
     js = "window.SCENAR = " + json.dumps(scenar, ensure_ascii=False, indent=1) + ";\n"
-    (SLOZKA / "scenar.js").write_text(js, encoding="utf-8")
+    (SLOZKA / skript).write_text(js, encoding="utf-8")
 
 
 async def vyrob_audio(scenar, vse):
@@ -131,11 +143,17 @@ async def vyrob_audio(scenar, vse):
 
 
 def main():
-    snimky, scenar = nacti_kapitoly()
-    zapis_stranku(snimky, scenar)
+    vse = []
+    for snimky_dir, scenar_dir, stranka, skript, vystupy, titul in DILY:
+        snimky, scenar = nacti_kapitoly(snimky_dir, scenar_dir, vystupy)
+        zapis_stranku(snimky, scenar, stranka, skript, titul)
+        print(f"{stranka}: {len(scenar)} snímků, {sum(len(s['vety']) for s in scenar)} vět")
+        vse += scenar
+    dvojite = {s["id"] for s in vse if [x["id"] for x in vse].count(s["id"]) > 1}
+    if dvojite:
+        raise SystemExit(f"Id snímků se opakují mezi díly (sdílí složku audio): {dvojite}")
     if "--bez-zvuku" not in sys.argv:
-        asyncio.run(vyrob_audio(scenar, "--vse" in sys.argv))
-    print(f"hotovo: {len(scenar)} snímků, {sum(len(s['vety']) for s in scenar)} vět")
+        asyncio.run(vyrob_audio(vse, "--vse" in sys.argv))
 
 
 if __name__ == "__main__":

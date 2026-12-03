@@ -1,0 +1,34 @@
+  <section class="slide" id="zachrana">
+    <h2>Všechno se pokazilo <span class="mute">co zbylo a co z toho dostanu</span></h2>
+    <div class="potreba cervena" data-k="0">Nejdřív <b>zkopíruj, co zbylo</b>, a pracuj jen na kopii. Nespouštěj <code>git gc</code>.</div>
+    <div class="tabulka" style="grid-template-columns: 430px 640px 640px;">
+      <div class="th" data-k="1">Zbylo</div><div class="th" data-k="1">Dostanu</div><div class="th" data-k="1">Jak</div>
+      <div class="td" data-k="1">server nebo jiná kopie</div><div class="td ano" data-k="1">vše, co bylo odesláno</div><div class="td" data-k="1"><code>git clone</code> (nejlepší cesta)</div>
+      <div class="td" data-k="2">složka <code>.git</code></div><div class="td ano" data-k="2">všechny commity, i neodeslané</div><div class="td" data-k="2"><code>git restore .</code></div>
+      <div class="td" data-k="3">jen <code>.git\objects</code></div><div class="td ano" data-k="3">commity a soubory; jména větví ne</div><div class="td" data-k="3"><code>git fsck --lost-found</code></div>
+      <div class="td" data-k="4">objekty, ale není git</div><div class="td ano" data-k="4">soubory ze samostatných objektů</div><div class="td" data-k="4"><code>vytahni.py</code></div>
+      <div class="td" data-k="5">jen pracovní složka</div><div class="td ne" data-k="5">jedna verze, bez historie</div><div class="td" data-k="5">zkopírovat; historii vzít odjinud</div>
+    </div>
+  </section>
+
+  <section class="slide" id="zachrana-git">
+    <h2>Zbyla složka .git <span class="mute">soubory zmizely</span></h2>
+    <div class="term velke" data-k="0"><pre><!--vystup ZACHRANA: ZBYLA JEN SLOZKA .git | zachrana/jen_git> git status --short | 9--></pre></div>
+    <div class="term velke" data-k="1"><pre><!--vystup ZACHRANA: ZBYLA JEN SLOZKA .git | zachrana/jen_git> git restore | 4--></pre></div>
+    <div class="potreba" data-k="2">Zpět je stav posledního commitu. <b>Neuložené úpravy</b> v .git nejsou.</div>
+  </section>
+
+  <section class="slide" id="zachrana-objects">
+    <h2>Zbyly jen objects <span class="mute">chybí HEAD, větve, index i config</span></h2>
+    <div class="term male" data-k="0"><pre><!--vystup ZACHRANA: ZBYLA JEN SLOZKA objects | zachrana> git init | 6--></pre></div>
+    <div class="term male" data-k="1"><pre><!--vystup ZACHRANA: ZBYLA JEN SLOZKA objects | zachrana/novy> git log --no-walk | 3--></pre></div>
+    <div class="potreba" data-k="2"><b>dangling</b> = na objekt nic neukazuje. Vyber podle data a zprávy: <b>cb7605f</b> je starý stash, správný je <b>4c6d9dc</b>.</div>
+    <div class="term male" data-k="3"><pre><!--vystup ZACHRANA: ZBYLA JEN SLOZKA objects | zachrana/novy> git branch zachrana | 7--></pre></div>
+  </section>
+
+  <section class="slide" id="zachrana-bez">
+    <h2>Není ani git <span class="mute">stačí Python a složka objects</span></h2>
+    <div class="term male" data-k="0"><pre><!--vystup ZACHRANA: BEZ GITU | prazdne> python vytahni.py | 10--></pre></div>
+    <div class="potreba" data-k="1">Číslo commitu najdeš v <code>.git\refs\heads\main</code> nebo <code>.git\logs\HEAD</code>.</div>
+    <div class="potreba cervena" data-k="2">Čte jen <b>samostatné</b> objekty. Co je v <b>.pack</b>, bez gitu tímto nástrojem nedostaneš.</div>
+  </section>

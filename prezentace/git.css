@@ -67,3 +67,23 @@
 .dva .karta p b { color: var(--text); }
 #kapitola { font: 24px "Segoe UI", sans-serif; color: var(--text); background: var(--panel); border: 1px solid var(--cara);
   border-radius: var(--r); padding: 11px 16px; margin-left: 30px; color-scheme: dark; }
+
+/* obrazky z lokalni AI a odkazy mezi dily */
+.obr { width: 500px; height: 389px; object-fit: cover; flex: none; border: 1px solid var(--cara); border-radius: var(--r); }
+.obr.velky { width: 540px; height: 420px; }
+a.odznak { text-decoration: none; }
+
+/* hlaska k zapamatovani: dopadne jako razitko */
+.hlaska { font-size: 30px; font-style: italic; padding: 12px 26px; border: 2px dashed var(--ora); border-radius: var(--r);
+  background: rgba(245,197,138,.08); color: var(--ora); max-width: 1500px; text-align: center; }
+.hlaska::before { content: "💡 "; font-style: normal; }
+.hlaska[data-k].on { animation: razitko .7s cubic-bezier(.2,1.6,.4,1) both; }
+@keyframes razitko { 0% { opacity: 0; transform: scale(2.2) rotate(-8deg); } 100% { opacity: 1; transform: scale(1) rotate(-1.5deg); } }
+/* obrazky se jemne houpou, konflikt se trese, drtic lisuje */
+.obr[data-k].on { animation: plavat 6s ease-in-out .6s infinite; }
+@keyframes plavat { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-10px) rotate(.8deg); } }
+.trese[data-k].on { animation: trese .45s ease 3; }
+@keyframes trese { 25% { transform: translateX(-10px) rotate(-1deg); } 75% { transform: translateX(10px) rotate(1deg); } }
+.lisuj[data-k].on { animation: lisuj 1.6s ease-in-out .4s 2; }
+@keyframes lisuj { 50% { transform: scaleY(.55) scaleX(1.12); } }
+.hex .bajt { color: var(--ruz); font-weight: 700; }

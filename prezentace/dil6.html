@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Git – díl 6: Finty do práce</title>
+<link rel="stylesheet" href="styl.css">
+<link rel="stylesheet" href="git.css">
+</head>
+<body>
+<!-- GENEROVANO skriptem sestav.py ze sablona.html a snimky/*.html - neupravovat rucne -->
+<div id="stage">
+  <div class="bg"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="logo"><b>EPT</b><span>tým programátorů</span></div>
+  <section class="slide uvod" id="d6-uvod">
+    <div class="mala" data-k="0">DÍL 6</div>
+    <h1 data-k="0">Finty <span class="grad">do práce</span></h1>
+    <div class="odznak" data-k="1">od nahrání · ZIP · flashka správně · smazaný soubor · hledání · zkratky</div>
+  </section>
+
+  <section class="slide" id="od-nahrani">
+    <h2>Co se změnilo od nahrání do stroje?</h2>
+    <div class="sloupy">
+      <img class="obr" data-k="0" src="obrazky/archeolog.png" alt="">
+      <div class="svisle">
+        <div class="term male" data-k="1"><pre><span class="p">pc&gt; git tag stroj-2026-11-20 HEAD~4</span>
+<span class="p">pc&gt; git log --oneline stroj-2026-11-20..HEAD</span>
+d6ec6bd Hooky dilny do repa
+f2db83c Zdvih 120: pri 60 nedojel do koncove polohy
+6263ea4 Verze 10: Otoc 96
+99e86bc Verze 9: Dopravnik 230</pre></div>
+        <div class="term male" data-k="2"><pre><span class="p">pc&gt; git diff --stat stroj-2026-11-20 HEAD</span>
+ .githooks/commit-msg | 3 +++
+ .githooks/pre-commit | 3 +++
+ linka.tsm            | 8 ++++----
+ 3 files changed, 10 insertions(+), 4 deletions(-)</pre></div>
+        <div class="term male" data-k="3"><pre><span class="p">pc&gt; git describe --tags</span>
+stroj-2026-11-20-4-gd6ec6bd</pre></div>
+      </div>
+    </div>
+    <div class="hlaska" data-k="3">„štítek-4-g…“ = 4 commity za posledním nahráním. Stroj je o 4 kroky pozadu.</div>
+  </section>
+
+  <section class="slide" id="archiv">
+    <h2>ZIP jedné verze <span class="mute">git archive</span></h2>
+    <div class="sloupy">
+      <img class="obr" data-k="0" src="obrazky/pizza.png" alt="">
+      <div class="term" data-k="1"><pre><span class="p">pc&gt; git archive --format=zip -o ../linka_stroj-2026-11-20.zip stroj-2026-11-20</span>
+&gt; obsah linka_stroj-2026-11-20.zip
+  .gitattributes                  9 B
+  linka.tsm                     277 B</pre></div>
+    </div>
+    <div class="potreba" data-k="2">Pro dodavatele nebo zákazníka: <b>jen soubory</b> té verze. Bez .git, bez historie, bez nesledovaného nepořádku.</div>
+    <div class="hlaska" data-k="3">Archive je pizza v krabici: dostaneš jídlo, ne celou kuchyni.</div>
+  </section>
+
+  <section class="slide" id="bundle">
+    <h2>Stroj bez sítě <span class="mute">git bundle = flashka správně</span></h2>
+    <div class="sloupy">
+      <img class="obr" data-k="0" src="obrazky/holub.png" alt="">
+      <div class="svisle">
+        <div class="term male" data-k="1"><pre><span class="p">pc&gt; git bundle create ../flashka/linka.bundle main</span>
+<span class="p">pc&gt; git bundle verify ../flashka/linka.bundle</span>
+The bundle contains this ref:
+d6ec6bd2c8de5915d88ec7baab10c0c98808b195 refs/heads/main
+The bundle records a complete history.
+The bundle uses this hash algorithm: sha1
+../flashka/linka.bundle is okay</pre></div>
+        <div class="term male" data-k="2"><pre><span class="p">stroj_offline&gt; git log --oneline -2</span>
+d6ec6bd Hooky dilny do repa
+f2db83c Zdvih 120: pri 60 nedojel do koncove polohy</pre></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" id="bundle-novinky">
+    <h2>Příště jen novinky <span class="mute">linie zůstane celá</span></h2>
+    <div class="term" data-k="0"><pre><span class="p">pc&gt; git bundle create ../flashka/novinky.bundle main~1..main</span></pre></div>
+    <div class="term" data-k="1"><pre><span class="p">stroj_offline&gt; git pull ../flashka/novinky.bundle main</span>
+Updating d6ec6bd..f0f54f7
+Fast-forward
+ linka.tsm | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+From ../flashka/novinky.bundle
+ * branch            main       -&gt; FETCH_HEAD</pre></div>
+    <div class="dva">
+      <div class="karta ora" data-k="2"><div class="hlav"><b>kopie souborů</b><span>flashka špatně</span></div><p>neví, z čeho vznikla,<br>přepíše cizí práci</p></div>
+      <div class="karta zel" data-k="2"><div class="hlav"><b>bundle</b><span>flashka správně</span></div><p>nese commity s otisky,<br>git ohlídá linii</p></div>
+    </div>
+    <div class="hlaska" data-k="3">Bundle je dopis s celou korespondencí, ne útržek papíru.</div>
+  </section>
+
+  <section class="slide" id="smazany">
+    <h2>Vrátit smazaný soubor <span class="mute">i po měsících</span></h2>
+    <div class="term" data-k="0"><pre><span class="p">pc&gt; git log --oneline --diff-filter=D -- knihovny/Stara.lib</span>
+546c7c3 Knihovna Stara uz neni potreba</pre></div>
+    <div class="term" data-k="1"><pre><span class="p">pc&gt; git restore --source=HEAD~1 --staged --worktree -- knihovny/Stara.lib</span>
+<span class="p">pc&gt; git status --short</span>
+A  knihovny/Stara.lib</pre></div>
+    <div class="pozn" data-k="2"><code>--diff-filter=D</code> najde commit, který soubor <b>smazal</b>. <code>HEAD~1</code> = verze těsně před ním.</div>
+    <div class="hlaska" data-k="3">V gitu nic neumře. Jen se to přestěhuje do historie.</div>
+  </section>
+
+  <section class="slide" id="grep">
+    <h2>Hledání <span class="mute">i ve staré verzi bez přepínání</span></h2>
+    <div class="term" data-k="0"><pre><span class="p">pc&gt; git grep -n Zdvih -- *.tsm</span>
+linka.tsm:12:  &lt;Axis Name=&quot;Zdvih&quot;&gt;
+<span class="p">pc&gt; git grep -c &lt;Velo&gt; stroj-2026-11-20 -- linka.tsm</span>
+stroj-2026-11-20:linka.tsm:4</pre></div>
+    <div class="term" data-k="1"><pre><span class="p">pc&gt; git shortlog -sn HEAD</span>
+    16  Kancelar</pre></div>
+    <div class="pozn" data-k="2"><code>git grep</code> hledá jen ve sledovaných souborech, takže ho logy ani zálohy nezahltí.</div>
+  </section>
+
+  <section class="slide" id="alias">
+    <h2>Zkratky <span class="mute">git config alias</span></h2>
+    <div class="sloupy">
+      <img class="obr" data-k="0" src="obrazky/zkratka.png" alt="">
+      <div class="svisle">
+        <div class="term male" data-k="1"><pre><span class="p">pc&gt; git config alias.st &quot;status -sb&quot;</span>
+<span class="p">pc&gt; git config alias.graf &quot;log --oneline --graph --all -6&quot;</span></pre></div>
+        <div class="term male" data-k="2"><pre><span class="p">pc&gt; git st</span>
+## main...origin/main [ahead 4]
+<span class="p">pc&gt; git graf</span>
+* cb41463 Knihovna Stara vracena
+* 546c7c3 Knihovna Stara uz neni potreba
+* 170c2e9 Pridana knihovna Stara
+* f0f54f7 Zdvih 140 pro offline stroj
+* d6ec6bd Hooky dilny do repa
+* f2db83c Zdvih 120: pri 60 nedojel do koncove polohy</pre></div>
+      </div>
+    </div>
+    <div class="hlaska" data-k="3">Línost je matka vynálezu. Alias je její nejmilejší dítě.</div>
+  </section>
+
+  <section class="slide" id="d6-tahak">
+    <h2>Tahák do práce</h2>
+    <div class="tabulka" style="grid-template-columns: 640px 820px;">
+      <div class="th" data-k="0">Chci</div><div class="th" data-k="0">Příkaz</div>
+      <div class="td" data-k="0">co se změnilo od nahrání</div><div class="td" data-k="0"><code>git log --oneline stitek..HEAD</code></div>
+      <div class="td" data-k="0">jak daleko je stroj</div><div class="td" data-k="0"><code>git describe --tags</code></div>
+      <div class="td" data-k="1">ZIP jedné verze</div><div class="td" data-k="1"><code>git archive --format=zip -o x.zip stitek</code></div>
+      <div class="td" data-k="1">stroj bez sítě</div><div class="td" data-k="1"><code>git bundle create x.bundle main</code></div>
+      <div class="td" data-k="2">kdy se rozbilo</div><div class="td" data-k="2"><code>git bisect start / good / bad / run</code></div>
+      <div class="td" data-k="2">vrátit smazaný soubor</div><div class="td" data-k="2"><code>git log --diff-filter=D -- soubor</code></div>
+      <div class="td" data-k="3">hledat text v repu</div><div class="td" data-k="3"><code>git grep -n text</code></div>
+      <div class="td" data-k="3">kdo kolik commitů</div><div class="td" data-k="3"><code>git shortlog -sn HEAD</code></div>
+    </div>
+  </section>
+
+  <section class="slide uvod" id="d6-konec">
+    <h1 data-k="0">Šest dílů, <span class="grad">jedna linie</span></h1>
+    <div class="odznak" data-k="1">když nevíš: <code>git status</code>. Když nevíš kdy: <code>git bisect</code>.</div>
+    <div class="rada" data-k="1">
+      <a class="odznak" href="index.html">◀ Díl 1</a>
+      <a class="odznak" href="dil5.html">◀ Díl 5</a>
+      <button id="znovu" class="odznak" style="cursor: pointer;">↺ Přehrát znovu</button>
+    </div>
+  </section>
+
+  <div id="titulek"></div>
+  <div id="ovl">
+    <button id="zpet" title="Krok zpět (←)">◀</button>
+    <button id="hraj" title="Přehrát / pauza (mezerník)">▶ Přehrát</button>
+    <button id="dal" title="Další krok (→)">▶</button>
+    <select id="kapitola" title="Skok na snímek"></select>
+  </div>
+  <div id="start">
+    <button id="spust">▶ Spustit prezentaci se zvukem</button>
+    <small>Mezerník = pauza · šipky = ručně · nabídka dole = skok na snímek</small>
+  </div>
+</div>
+<script src="scenar6.js"></script>
+<script src="prezentace.js"></script>
+</body>
+</html>

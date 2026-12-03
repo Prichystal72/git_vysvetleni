@@ -566,3 +566,88 @@ pokus2> dir /s   (bez .git)
   .gitattributes                     8 B  sha256 705fd4d6451a31d3
   data_bez_nul.bin                   9 B  sha256 a4f48a43f5963957
   export.exp                        32 B  sha256 7847a10e0593795e
+
+===== ROZBALENI: BALIK NA JEDNOTLIVE OBJEKTY =====
+zachrana> git init -q -b main prazdne
+prazdne> git unpack-objects -q < ..\kopie.pack
+zachrana/prazdne> git count-objects -v
+count: 35
+size: 459
+in-pack: 0
+packs: 0
+size-pack: 0
+prune-packable: 0
+garbage: 0
+size-garbage: 0
+
+===== ROZBALENI: PRES GIT =====
+zachrana/prazdne> git cat-file -t a4053b2
+blob
+zachrana/prazdne> git cat-file -s a4053b2
+93
+zachrana/prazdne> git cat-file -p a4053b2
+<?xml version="1.0"?>
+<TcSmProject>
+  <Axis Name="Dopravnik" Velo="200"/>
+</TcSmProject>
+
+===== ROZBALENI: RUCNE BEZ GITU =====
+prazdne> python -c "import zlib,sys; sys.stdout.buffer.write(zlib.decompress(open(sys.argv[1],'rb').read()))"
+         .git\objects\a4\053b215d3122939e8b2654cfb05216583386c8
+blob 93 <?xml version="1.0"?>
+<TcSmProject>
+  <Axis Name="Dopravnik" Velo="200"/>
+</TcSmProject>
+
+===== ROZBALENI: BINARKA DO SOUBORU =====
+prazdne> git cat-file blob 803d043 > ..\cmd.pro      (cmd)
+prazdne> git cat-file blob 803d043 > ..\ps.pro       (PowerShell 5.1)
+porovnani s puvodnim linka.pro:
+cmd.pro (z cmd)              60000 B  SHODA
+ps.pro (z PowerShellu)      120980 B  ROZDIL - poskozeno
+
+===== ZACHRANA: ZBYLA JEN SLOZKA .git =====
+zachrana/jen_git> git status --short
+ D .gitattributes
+ D .gitignore
+ D knihovny/Pohony.lib
+ D knihovny/Snimac.lib
+ D linka.pro
+ D linka.tsm
+ D linkaPlc800.ci
+ D linkaPlc800.ri
+zachrana/jen_git> git restore .
+zachrana/jen_git> git status -sb
+## main...origin/main [ahead 2]
+obnoveno 8 souboru
+
+===== ZACHRANA: ZBYLA JEN SLOZKA objects =====
+zachrana> git init -q -b main novy
+(zachranena slozka objects zkopirovana do novy\.git\objects)
+novy> git fsck --lost-found
+dangling tag 30812cae071e4c6fd2a694890fef54c35b05cebd
+dangling commit cb7605f53f3946989771bf19c37d01a3bc030d55
+dangling commit 4c6d9dc49845c7b099f536b556e3a1ede8a41444
+zachrana/novy> git log --no-walk=sorted --date=iso "--format=%h %ad %s" cb7605f53f3946989771bf19c37d01a3bc030d55 4c6d9dc49845c7b099f536b556e3a1ede8a41444
+4c6d9dc 2026-03-14 10:30:00 +0100 Revert "Zkouska: rychlost 300"
+cb7605f 2026-03-14 09:48:00 +0100 On main: rozdelane
+zachrana/novy> git branch zachrana 4c6d9dc
+zachrana/novy> git switch zachrana
+Switched to branch 'zachrana'
+zachrana/novy> git log --oneline -3
+4c6d9dc Revert "Zkouska: rychlost 300"
+d9a5201 Zkouska: rychlost 300
+e74558c Spojeno: nouzovy stop + receptura
+porovnani vsech souboru s obnovou z cele .git: SHODA
+
+===== ZACHRANA: BEZ GITU =====
+prazdne> python vytahni.py .git\objects a6219596786dfc8f1cc0b4246c2abca740091bb1
+         ..\vytazeno
+  ../vytazeno/.gitattributes                   132 B
+  ../vytazeno/.gitignore                        14 B
+  ../vytazeno/knihovny/Pohony.lib            12000 B
+  ../vytazeno/linka.pro                      60000 B
+  ../vytazeno/linka.tsm                         93 B
+  ../vytazeno/linkaPlc800.ci                  5000 B
+  ../vytazeno/linkaPlc800.ri                  9000 B
+shodnych SHA-256 7 z 7 -> SHODA

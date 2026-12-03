@@ -453,6 +453,60 @@ size-garbage: 0</pre></div>
     <div class="pozn" data-k="4">Každá kopie nese celou historii. I tak <b>server zálohujeme</b>, git sám není záloha disku.</div>
   </section>
 
+  <section class="slide" id="rozbal-git">
+    <h2>Jak objekt rozbalit <span class="mute">přes git</span></h2>
+    <div class="term velke" data-k="0"><pre>zachrana/prazdne&gt; git cat-file -t a4053b2
+blob
+zachrana/prazdne&gt; git cat-file -s a4053b2
+93
+zachrana/prazdne&gt; git cat-file -p a4053b2
+&lt;?xml version=&quot;1.0&quot;?&gt;
+&lt;TcSmProject&gt;
+  &lt;Axis Name=&quot;Dopravnik&quot; Velo=&quot;200&quot;/&gt;
+&lt;/TcSmProject&gt;</pre></div>
+    <div class="rada">
+      <div class="potreba" data-k="1"><code>-t</code> druh · <code>-s</code> velikost · <code>-p</code> čitelný obsah</div>
+      <div class="potreba" data-k="2">funguje na samostatné i <b>zabalené</b> objekty</div>
+    </div>
+    <div class="pozn" data-k="3">Které číslo patří kterému souboru, řekne <code>git ls-tree -r &lt;commit&gt;</code>.</div>
+  </section>
+
+  <section class="slide" id="rozbal-rucne">
+    <h2>Rozbalení ručně <span class="mute">bez gitu, jen zlib</span></h2>
+    <div class="prirovnani" data-k="0">Cesta: <b>objects\a4\053b21…</b> = otisk a4053b21… rozdělený po dvou znacích</div>
+    <div class="term male" data-k="1"><pre><span class="p">prazdne&gt; python -c &quot;import zlib,sys; sys.stdout.buffer.write(zlib.decompress(open(sys.argv[1],&#x27;rb&#x27;).read()))&quot;</span>
+         .git\objects\a4\053b215d3122939e8b2654cfb05216583386c8
+blob 93 &lt;?xml version=&quot;1.0&quot;?&gt;
+&lt;TcSmProject&gt;
+  &lt;Axis Name=&quot;Dopravnik&quot; Velo=&quot;200&quot;/&gt;
+&lt;/TcSmProject&gt;
+</pre></div>
+    <div class="potreba" data-k="2">Navíc proti <code>cat-file</code> vidíš hlavičku <b>blob 93</b> + nulový bajt.</div>
+    <div class="potreba cervena" data-k="3">Průzkumník ani 7-Zip objekt jako archiv <b>neotevřou</b>.</div>
+  </section>
+
+  <section class="slide" id="rozbal-binar">
+    <h2>Binárku do souboru <span class="mute">v cmd, ne v PowerShellu</span></h2>
+    <div class="term velke" data-k="0"><pre><span class="p">prazdne&gt; git cat-file blob 803d043 &gt; ..\cmd.pro      (cmd)</span>
+<span class="p">prazdne&gt; git cat-file blob 803d043 &gt; ..\ps.pro       (PowerShell 5.1)</span></pre></div>
+    <div class="term velke" data-k="1"><pre>porovnani s puvodnim linka.pro:
+<span class="z">cmd.pro (z cmd)              60000 B  SHODA</span>
+<span class="c">ps.pro (z PowerShellu)      120980 B  ROZDIL - poskozeno</span></pre></div>
+    <div class="potreba cervena" data-k="2">Windows PowerShell 5.1 při <code>&gt;</code> výstup <b>překóduje</b>. Soubor je dvakrát větší a k ničemu.</div>
+  </section>
+
+  <section class="slide" id="rozbal-balik">
+    <h2>Rozbalit celý balík <span class="mute">na jednotlivé objekty</span></h2>
+    <div class="potreba" data-k="0">Balík <b>.pack</b> nejdřív zkopíruj <b>mimo .git</b> a rozbaluj v prázdném repu (v cmd).</div>
+    <div class="term velke" data-k="1"><pre><span class="p">zachrana&gt; git init -q -b main prazdne</span>
+<span class="p">prazdne&gt; git unpack-objects -q &lt; ..\kopie.pack</span>
+zachrana/prazdne&gt; git count-objects -v
+count: 35
+size: 459
+in-pack: 0</pre></div>
+    <div class="potreba" data-k="2">Z jednoho balíku je <b>35 samostatných objektů</b>. Jména souborů v nich hledej přes tree.</div>
+  </section>
+
   <section class="slide" id="push">
     <h2>git push <span class="mute">poslat na server</span></h2>
     <div class="radek" data-k="0"><div class="stitek">PŘED</div><div class="mista" style="width: 1640px;">
@@ -838,7 +892,8 @@ warning: in the working copy of &#x27;export.exp&#x27;, LF will be replaced by C
 <span class="p">pokus2&gt; dir /s   (bez .git)</span>
   .gitattributes                     8 B  sha256 705fd4d6451a31d3
   data_bez_nul.bin                   9 B  sha256 a4f48a43f5963957
-  export.exp                        32 B  sha256 7847a10e0593795e</pre></div>
+  export.exp                        32 B  sha256 7847a10e0593795e
+</pre></div>
     </div>
     <div class="potreba cervena" data-k="1">Stejný commit, a soubor <b>export.exp má po obnovení 33 B místo 32 B</b>. Jiný otisk = jiný soubor.</div>
     <div class="potreba" data-k="3">První commit každého repa: <b>.gitattributes s řádkem <code>* -text</code></b>.</div>
@@ -860,6 +915,74 @@ git tag -a stroj-2026-03-14 -m "Nahráno do stroje"
 git push --follow-tags
 git status</span></pre></div>
     <div class="potreba" data-k="6">Za rok: <code>git worktree add ../linka_stara stroj-2026-03-14</code> a máš přesně ty soubory.</div>
+  </section>
+
+  <section class="slide" id="zachrana">
+    <h2>Všechno se pokazilo <span class="mute">co zbylo a co z toho dostanu</span></h2>
+    <div class="potreba cervena" data-k="0">Nejdřív <b>zkopíruj, co zbylo</b>, a pracuj jen na kopii. Nespouštěj <code>git gc</code>.</div>
+    <div class="tabulka" style="grid-template-columns: 430px 640px 640px;">
+      <div class="th" data-k="1">Zbylo</div><div class="th" data-k="1">Dostanu</div><div class="th" data-k="1">Jak</div>
+      <div class="td" data-k="1">server nebo jiná kopie</div><div class="td ano" data-k="1">vše, co bylo odesláno</div><div class="td" data-k="1"><code>git clone</code> (nejlepší cesta)</div>
+      <div class="td" data-k="2">složka <code>.git</code></div><div class="td ano" data-k="2">všechny commity, i neodeslané</div><div class="td" data-k="2"><code>git restore .</code></div>
+      <div class="td" data-k="3">jen <code>.git\objects</code></div><div class="td ano" data-k="3">commity a soubory; jména větví ne</div><div class="td" data-k="3"><code>git fsck --lost-found</code></div>
+      <div class="td" data-k="4">objekty, ale není git</div><div class="td ano" data-k="4">soubory ze samostatných objektů</div><div class="td" data-k="4"><code>vytahni.py</code></div>
+      <div class="td" data-k="5">jen pracovní složka</div><div class="td ne" data-k="5">jedna verze, bez historie</div><div class="td" data-k="5">zkopírovat; historii vzít odjinud</div>
+    </div>
+  </section>
+
+  <section class="slide" id="zachrana-git">
+    <h2>Zbyla složka .git <span class="mute">soubory zmizely</span></h2>
+    <div class="term velke" data-k="0"><pre>zachrana/jen_git&gt; git status --short
+ D .gitattributes
+ D .gitignore
+ D knihovny/Pohony.lib
+ D knihovny/Snimac.lib
+ D linka.pro
+ D linka.tsm
+ D linkaPlc800.ci
+ D linkaPlc800.ri</pre></div>
+    <div class="term velke" data-k="1"><pre>zachrana/jen_git&gt; git restore .
+zachrana/jen_git&gt; git status -sb
+## main...origin/main [ahead 2]
+obnoveno 8 souboru</pre></div>
+    <div class="potreba" data-k="2">Zpět je stav posledního commitu. <b>Neuložené úpravy</b> v .git nejsou.</div>
+  </section>
+
+  <section class="slide" id="zachrana-objects">
+    <h2>Zbyly jen objects <span class="mute">chybí HEAD, větve, index i config</span></h2>
+    <div class="term male" data-k="0"><pre><span class="p">zachrana&gt; git init -q -b main novy</span>
+(zachranena slozka objects zkopirovana do novy\.git\objects)
+<span class="p">novy&gt; git fsck --lost-found</span>
+dangling tag 30812cae071e4c6fd2a694890fef54c35b05cebd
+dangling commit cb7605f53f3946989771bf19c37d01a3bc030d55
+dangling commit 4c6d9dc49845c7b099f536b556e3a1ede8a41444</pre></div>
+    <div class="term male" data-k="1"><pre>zachrana/novy&gt; git log --no-walk=sorted --date=iso &quot;--format=%h %ad %s&quot; cb7605f53f3946989771bf19c37d01a3bc030d55 4c6d9dc49845c7b099f536b556e3a1ede8a41444
+4c6d9dc 2026-03-14 10:30:00 +0100 Revert &quot;Zkouska: rychlost 300&quot;
+cb7605f 2026-03-14 09:48:00 +0100 On main: rozdelane</pre></div>
+    <div class="potreba" data-k="2"><b>dangling</b> = na objekt nic neukazuje. Vyber podle data a zprávy: <b>cb7605f</b> je starý stash, správný je <b>4c6d9dc</b>.</div>
+    <div class="term male" data-k="3"><pre>zachrana/novy&gt; git branch zachrana 4c6d9dc
+zachrana/novy&gt; git switch zachrana
+Switched to branch &#x27;zachrana&#x27;
+zachrana/novy&gt; git log --oneline -3
+4c6d9dc Revert &quot;Zkouska: rychlost 300&quot;
+d9a5201 Zkouska: rychlost 300
+e74558c Spojeno: nouzovy stop + receptura</pre></div>
+  </section>
+
+  <section class="slide" id="zachrana-bez">
+    <h2>Není ani git <span class="mute">stačí Python a složka objects</span></h2>
+    <div class="term male" data-k="0"><pre><span class="p">prazdne&gt; python vytahni.py .git\objects a6219596786dfc8f1cc0b4246c2abca740091bb1</span>
+         ..\vytazeno
+  ../vytazeno/.gitattributes                   132 B
+  ../vytazeno/.gitignore                        14 B
+  ../vytazeno/knihovny/Pohony.lib            12000 B
+  ../vytazeno/linka.pro                      60000 B
+  ../vytazeno/linka.tsm                         93 B
+  ../vytazeno/linkaPlc800.ci                  5000 B
+  ../vytazeno/linkaPlc800.ri                  9000 B
+<span class="z">shodnych SHA-256 7 z 7 -&gt; SHODA</span></pre></div>
+    <div class="potreba" data-k="1">Číslo commitu najdeš v <code>.git\refs\heads\main</code> nebo <code>.git\logs\HEAD</code>.</div>
+    <div class="potreba cervena" data-k="2">Čte jen <b>samostatné</b> objekty. Co je v <b>.pack</b>, bez gitu tímto nástrojem nedostaneš.</div>
   </section>
 
   <section class="slide" id="navraty">
@@ -923,7 +1046,10 @@ HEAD is now at 4c6d9dc Revert &quot;Zkouska: rychlost 300&quot;
       <div class="nod mod"><span class="em">🏭</span><b>pull</b></div>
     </div>
     <div class="odznak" data-k="1"><code>git status</code> → když nevíš, zeptej se</div>
-    <div data-k="1"><button id="znovu" class="odznak" style="cursor: pointer;">↺ Přehrát znovu</button></div>
+    <div class="rada" data-k="1">
+      <button id="znovu" class="odznak" style="cursor: pointer;">↺ Přehrát znovu</button>
+      <a class="odznak" href="dil2.html">Díl 2: Konflikty a finty ▶</a>
+    </div>
   </section>
 
   <div id="titulek"></div>

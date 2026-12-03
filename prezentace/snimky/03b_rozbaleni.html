@@ -1,0 +1,31 @@
+  <section class="slide" id="rozbal-git">
+    <h2>Jak objekt rozbalit <span class="mute">přes git</span></h2>
+    <div class="term velke" data-k="0"><pre><!--vystup ROZBALENI: PRES GIT | zachrana/prazdne> git cat-file -t | 9--></pre></div>
+    <div class="rada">
+      <div class="potreba" data-k="1"><code>-t</code> druh · <code>-s</code> velikost · <code>-p</code> čitelný obsah</div>
+      <div class="potreba" data-k="2">funguje na samostatné i <b>zabalené</b> objekty</div>
+    </div>
+    <div class="pozn" data-k="3">Které číslo patří kterému souboru, řekne <code>git ls-tree -r &lt;commit&gt;</code>.</div>
+  </section>
+
+  <section class="slide" id="rozbal-rucne">
+    <h2>Rozbalení ručně <span class="mute">bez gitu, jen zlib</span></h2>
+    <div class="prirovnani" data-k="0">Cesta: <b>objects\a4\053b21…</b> = otisk a4053b21… rozdělený po dvou znacích</div>
+    <div class="term male" data-k="1"><pre><!--vystup ROZBALENI: RUCNE BEZ GITU | prazdne> python -c | 7--></pre></div>
+    <div class="potreba" data-k="2">Navíc proti <code>cat-file</code> vidíš hlavičku <b>blob 93</b> + nulový bajt.</div>
+    <div class="potreba cervena" data-k="3">Průzkumník ani 7-Zip objekt jako archiv <b>neotevřou</b>.</div>
+  </section>
+
+  <section class="slide" id="rozbal-binar">
+    <h2>Binárku do souboru <span class="mute">v cmd, ne v PowerShellu</span></h2>
+    <div class="term velke" data-k="0"><pre><!--vystup ROZBALENI: BINARKA DO SOUBORU | prazdne> git cat-file blob | 2--></pre></div>
+    <div class="term velke" data-k="1"><pre><!--vystup ROZBALENI: BINARKA DO SOUBORU | porovnani | 3--></pre></div>
+    <div class="potreba cervena" data-k="2">Windows PowerShell 5.1 při <code>&gt;</code> výstup <b>překóduje</b>. Soubor je dvakrát větší a k ničemu.</div>
+  </section>
+
+  <section class="slide" id="rozbal-balik">
+    <h2>Rozbalit celý balík <span class="mute">na jednotlivé objekty</span></h2>
+    <div class="potreba" data-k="0">Balík <b>.pack</b> nejdřív zkopíruj <b>mimo .git</b> a rozbaluj v prázdném repu (v cmd).</div>
+    <div class="term velke" data-k="1"><pre><!--vystup ROZBALENI: BALIK NA JEDNOTLIVE OBJEKTY | zachrana> git init | 6--></pre></div>
+    <div class="potreba" data-k="2">Z jednoho balíku je <b>35 samostatných objektů</b>. Jména souborů v nich hledej přes tree.</div>
+  </section>

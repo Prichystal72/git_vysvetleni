@@ -1,0 +1,111 @@
+  <section class="slide uvod" id="d2-uvod">
+    <div class="mala" data-k="0">DÍL 2</div>
+    <h1 data-k="0">Když se dva <span class="grad">perou o soubor</span></h1>
+    <img class="obr pop" data-k="1" src="obrazky/pretah.png" alt="">
+  </section>
+
+  <section class="slide" id="text-spoji">
+    <h2>Text: různé řádky <span class="mute">git je spojí sám</span></h2>
+    <div class="sloupy">
+      <div class="svisle">
+    <div class="linie" data-k="0">
+      <div class="uzel"><b>8f0dcac</b><small>společný základ</small></div><div class="hr"></div>
+      <div class="vidlice">
+        <div class="uzel mod"><b>1c0e897</b><small>stroj: Zdvih 120</small></div>
+        <div class="uzel zel"><b>7cf2de6</b><small>kancelář: Dopravník 250</small></div>
+      </div>
+    </div>
+      <div class="term male" data-k="1"><pre><!--vystup TEXT: RUZNE RADKY SE SPOJI SAMY | pc> git pull | 7--></pre></div>
+      </div>
+      <div class="term male" data-k="2"><pre><!--vystup TEXT: RUZNE RADKY SE SPOJI SAMY | pc> type | 16--></pre></div>
+    </div>
+    <div class="hlaska" data-k="2">Každý jiný řádek? Git je diplomat a usmíří vás sám.</div>
+  </section>
+
+  <section class="slide" id="text-konflikt">
+    <h2>Text: stejný řádek <span class="mute">konflikt</span></h2>
+    <div class="sloupy">
+      <img class="obr" data-k="0" src="obrazky/text.png" alt="">
+      <div class="svisle">
+        <div class="term male trese" data-k="1"><pre><!--vystup TEXT: STEJNY RADEK = KONFLIKT | pc> git pull | 6--></pre></div>
+        <div class="term male" data-k="2"><pre><!--vystup TEXT: STEJNY RADEK = KONFLIKT | pc> type | 9--></pre></div>
+      </div>
+    </div>
+    <div class="pozn" data-k="3"><code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</code> moje · <code>=======</code> hranice · <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code> cizí (ze serveru)</div>
+    <div class="hlaska" data-k="3">Git nehádá. Když neví, zeptá se tebe.</div>
+  </section>
+
+  <section class="slide" id="text-mista">
+    <h2>Kde co je <span class="mute">uprostřed konfliktu</span></h2>
+    <div class="mista">
+      <div class="misto slozka" data-k="0" data-soubory="linka.tsm|zmena|se značkami &lt;&lt;&lt; === &gt;&gt;&gt;; nikde jinde|prazdne"><h4>📂 pracovní složka</h4></div>
+      <div class="misto index" data-k="1" data-soubory=":1 linka.tsm|ign|základ 250; :2 linka.tsm|novy|moje 240; :3 linka.tsm|zmena|stroj 260; hotový výsledek|chybi|zatím není"><h4>📦 index</h4></div>
+      <div class="misto repo" data-k="2" data-soubory="53538c1|novy|můj commit 240; d014aec|zmena|cizí commit 260; spojovací commit|chybi|zatím není"><h4>🗃️ lokální repo</h4></div>
+      <div class="misto server" data-k="2" data-soubory="d014aec|zmena|stroj 260; můj commit 240|chybi|neodeslán"><h4>🗄️ server</h4></div>
+    </div>
+    <div class="term male" data-k="3"><pre><!--vystup TEXT: STEJNY RADEK = KONFLIKT | pc> git ls-files -u | 4--></pre></div>
+  </section>
+
+  <section class="slide" id="text-reseni">
+    <h2>Vyřešit <span class="mute">upravit, add, commit</span></h2>
+    <div class="potreba" data-k="0">V editoru smažeš značky a necháš správnou hodnotu (tady <b>260</b>).</div>
+    <div class="sloupy">
+      <div class="term male" data-k="1"><pre><!--vystup TEXT: STEJNY RADEK = KONFLIKT | pc> git add | 4--></pre></div>
+      <div class="term male" data-k="2"><pre><!--vystup TEXT: STEJNY RADEK = KONFLIKT | pc> git log | 8--></pre></div>
+    </div>
+    <div class="pozn" data-k="3"><code>git add</code> = „vyřešeno“: tři verze v indexu se slijí v jednu.</div>
+    <div class="hlaska" data-k="3"><code>git add</code> při konfliktu neznamená „přidat“, ale „vyřešeno“.</div>
+  </section>
+
+  <section class="slide" id="binar-konflikt">
+    <h2>Binárka <span class="mute">git ji nespojí, ani kdyby chtěl</span></h2>
+    <div class="sloupy">
+      <img class="obr" data-k="0" src="obrazky/binar.png" alt="">
+      <div class="term male trese" data-k="1"><pre><!--vystup BINARKA: KONFLIKT A TRI VERZE | pc> git pull | 7--></pre></div>
+    </div>
+    <div class="potreba cervena" data-k="2">Ve složce nejsou žádné značky. Leží tam <b>jen tvoje verze</b>, celá.</div>
+    <div class="hlaska" data-k="2">Slepit dva projekty PLC je jako slepit dva dorty izolepou.</div>
+  </section>
+
+  <section class="slide" id="binar-tri">
+    <h2>Tři celé verze v indexu <span class="mute">kterou mám ve složce?</span></h2>
+    <div class="sloupy">
+      <img class="obr" data-k="0" src="obrazky/tri.png" alt="">
+      <div class="svisle">
+        <div class="term male" data-k="1"><pre><!--vystup BINARKA: KONFLIKT A TRI VERZE | pc> git ls-files -u | 4--></pre></div>
+        <div class="term male" data-k="2"><pre><!--vystup BINARKA: KONFLIKT A TRI VERZE | pc> git hash-object | 2--></pre></div>
+      </div>
+    </div>
+    <div class="potreba" data-k="3">Otisk ve složce = <b>:2</b>. Ve složce je tvoje verze. <b>:1</b> základ, <b>:3</b> stroj.</div>
+  </section>
+
+  <section class="slide" id="binar-vytahni">
+    <h2>Finta: vytáhni všechny tři <span class="mute">a porovnej v PLC Control</span></h2>
+    <div class="term" data-k="0"><pre><!--vystup BINARKA: KONFLIKT A TRI VERZE | pc> git show :1 | 3--></pre></div>
+    <div class="term male" data-k="1"><pre><!--vystup BINARKA: KONFLIKT A TRI VERZE | pc> dir /s | 9--></pre></div>
+    <div class="potreba cervena" data-k="2">Jen v <b>cmd</b>. PowerShell 5.1 by binárku při <code>&gt;</code> poškodil.</div>
+  </section>
+
+  <section class="slide" id="binar-abort">
+    <h2>Nouzová brzda <span class="mute">git merge --abort</span></h2>
+    <div class="term" data-k="0"><pre><!--vystup BINARKA: ABORT | pc> git merge --abort | 5--></pre></div>
+    <div class="potreba" data-k="1">Vše jako před pull. Jen <b>nesledované</b> vytažené kopie zůstaly: git je nezná, tak na ně nesahá.</div>
+    <div class="hlaska" data-k="1"><code>merge --abort</code> = nouzová brzda. Zatáhni a jsi zpátky.</div>
+  </section>
+
+  <section class="slide" id="binar-vybrat">
+    <h2>Vybrat a dodělat <span class="mute">--theirs nebo --ours</span></h2>
+    <div class="term" data-k="0"><pre><!--vystup BINARKA: VYBRAT A DODELAT | pc> git checkout --theirs | 4--></pre></div>
+    <div class="potreba" data-k="1">Otisk = <b>:3</b>. Ve složce je teď verze ze stroje.</div>
+    <div class="term male" data-k="2"><pre><!--vystup BINARKA: VYBRAT A DODELAT | (v PLC | 5--></pre></div>
+    <div class="potreba cervena" data-k="3">Recepturu jsi dělal dvakrát. Konflikt binárky = <b>práce navíc</b>.</div>
+    <div class="hlaska" data-k="3">Binární konflikt se platí časem. Vždycky.</div>
+  </section>
+
+  <section class="slide" id="prevence">
+    <h2>Prevence <span class="mute">než sáhneš na .pro</span></h2>
+    <div class="term" data-k="0"><pre><!--vystup PREVENCE: NEZ SAHNES NA .pro | pc> git fetch | 3--></pre></div>
+    <div class="term" data-k="1"><pre><!--vystup PREVENCE: NEZ SAHNES NA .pro | pc> git log | 2--></pre></div>
+    <div class="term male" data-k="2"><pre><!--vystup PREVENCE: NEZ SAHNES NA .pro | pc> git pull | 5--></pre></div>
+    <div class="potreba" data-k="3">Pravidlo: <b>pull dřív, než otevřeš projekt</b>. A říct kolegovi „teď dělám linku já“.</div>
+  </section>

@@ -1,0 +1,102 @@
+  <section class="slide uvod" id="d6-uvod">
+    <div class="mala" data-k="0">DÍL 6</div>
+    <h1 data-k="0">Finty <span class="grad">do práce</span></h1>
+    <div class="odznak" data-k="1">od nahrání · ZIP · flashka správně · smazaný soubor · hledání · zkratky</div>
+  </section>
+
+  <section class="slide" id="od-nahrani">
+    <h2>Co se změnilo od nahrání do stroje?</h2>
+    <div class="sloupy">
+      <img class="obr" data-k="0" src="obrazky/archeolog.png" alt="">
+      <div class="svisle">
+        <div class="term male" data-k="1"><pre><!--vystup CO SE ZMENILO OD NAHRANI | pc> git tag stroj | 6--></pre></div>
+        <div class="term male" data-k="2"><pre><!--vystup CO SE ZMENILO OD NAHRANI | pc> git diff --stat | 5--></pre></div>
+        <div class="term male" data-k="3"><pre><!--vystup CO SE ZMENILO OD NAHRANI | pc> git describe | 2--></pre></div>
+      </div>
+    </div>
+    <div class="hlaska" data-k="3">„štítek-4-g…“ = 4 commity za posledním nahráním. Stroj je o 4 kroky pozadu.</div>
+  </section>
+
+  <section class="slide" id="archiv">
+    <h2>ZIP jedné verze <span class="mute">git archive</span></h2>
+    <div class="sloupy">
+      <img class="obr" data-k="0" src="obrazky/pizza.png" alt="">
+      <div class="term" data-k="1"><pre><!--vystup ZIP VERZE BEZ HISTORIE | pc> git archive | 4--></pre></div>
+    </div>
+    <div class="potreba" data-k="2">Pro dodavatele nebo zákazníka: <b>jen soubory</b> té verze. Bez .git, bez historie, bez nesledovaného nepořádku.</div>
+    <div class="hlaska" data-k="3">Archive je pizza v krabici: dostaneš jídlo, ne celou kuchyni.</div>
+  </section>
+
+  <section class="slide" id="bundle">
+    <h2>Stroj bez sítě <span class="mute">git bundle = flashka správně</span></h2>
+    <div class="sloupy">
+      <img class="obr" data-k="0" src="obrazky/holub.png" alt="">
+      <div class="svisle">
+        <div class="term male" data-k="1"><pre><!--vystup BUNDLE: REPO V JEDNOM SOUBORU | pc> git bundle create ../flashka/linka | 7--></pre></div>
+        <div class="term male" data-k="2"><pre><!--vystup BUNDLE: REPO V JEDNOM SOUBORU | stroj_offline> git log | 3--></pre></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" id="bundle-novinky">
+    <h2>Příště jen novinky <span class="mute">linie zůstane celá</span></h2>
+    <div class="term" data-k="0"><pre><!--vystup BUNDLE: REPO V JEDNOM SOUBORU | pc> git bundle create ../flashka/novinky | 1--></pre></div>
+    <div class="term" data-k="1"><pre><!--vystup BUNDLE: REPO V JEDNOM SOUBORU | stroj_offline> git pull | 7--></pre></div>
+    <div class="dva">
+      <div class="karta ora" data-k="2"><div class="hlav"><b>kopie souborů</b><span>flashka špatně</span></div><p>neví, z čeho vznikla,<br>přepíše cizí práci</p></div>
+      <div class="karta zel" data-k="2"><div class="hlav"><b>bundle</b><span>flashka správně</span></div><p>nese commity s otisky,<br>git ohlídá linii</p></div>
+    </div>
+    <div class="hlaska" data-k="3">Bundle je dopis s celou korespondencí, ne útržek papíru.</div>
+  </section>
+
+  <section class="slide" id="smazany">
+    <h2>Vrátit smazaný soubor <span class="mute">i po měsících</span></h2>
+    <div class="term" data-k="0"><pre><!--vystup OBNOVIT SMAZANY SOUBOR | pc> git log --oneline --diff | 2--></pre></div>
+    <div class="term" data-k="1"><pre><!--vystup OBNOVIT SMAZANY SOUBOR | pc> git restore | 3--></pre></div>
+    <div class="pozn" data-k="2"><code>--diff-filter=D</code> najde commit, který soubor <b>smazal</b>. <code>HEAD~1</code> = verze těsně před ním.</div>
+    <div class="hlaska" data-k="3">V gitu nic neumře. Jen se to přestěhuje do historie.</div>
+  </section>
+
+  <section class="slide" id="grep">
+    <h2>Hledání <span class="mute">i ve staré verzi bez přepínání</span></h2>
+    <div class="term" data-k="0"><pre><!--vystup HLEDANI A ZKRATKY | pc> git grep -n | 4--></pre></div>
+    <div class="term" data-k="1"><pre><!--vystup HLEDANI A ZKRATKY | pc> git shortlog | 2--></pre></div>
+    <div class="pozn" data-k="2"><code>git grep</code> hledá jen ve sledovaných souborech, takže ho logy ani zálohy nezahltí.</div>
+  </section>
+
+  <section class="slide" id="alias">
+    <h2>Zkratky <span class="mute">git config alias</span></h2>
+    <div class="sloupy">
+      <img class="obr" data-k="0" src="obrazky/zkratka.png" alt="">
+      <div class="svisle">
+        <div class="term male" data-k="1"><pre><!--vystup HLEDANI A ZKRATKY | pc> git config alias.st | 2--></pre></div>
+        <div class="term male" data-k="2"><pre><!--vystup HLEDANI A ZKRATKY | pc> git st | 9--></pre></div>
+      </div>
+    </div>
+    <div class="hlaska" data-k="3">Línost je matka vynálezu. Alias je její nejmilejší dítě.</div>
+  </section>
+
+  <section class="slide" id="d6-tahak">
+    <h2>Tahák do práce</h2>
+    <div class="tabulka" style="grid-template-columns: 640px 820px;">
+      <div class="th" data-k="0">Chci</div><div class="th" data-k="0">Příkaz</div>
+      <div class="td" data-k="0">co se změnilo od nahrání</div><div class="td" data-k="0"><code>git log --oneline stitek..HEAD</code></div>
+      <div class="td" data-k="0">jak daleko je stroj</div><div class="td" data-k="0"><code>git describe --tags</code></div>
+      <div class="td" data-k="1">ZIP jedné verze</div><div class="td" data-k="1"><code>git archive --format=zip -o x.zip stitek</code></div>
+      <div class="td" data-k="1">stroj bez sítě</div><div class="td" data-k="1"><code>git bundle create x.bundle main</code></div>
+      <div class="td" data-k="2">kdy se rozbilo</div><div class="td" data-k="2"><code>git bisect start / good / bad / run</code></div>
+      <div class="td" data-k="2">vrátit smazaný soubor</div><div class="td" data-k="2"><code>git log --diff-filter=D -- soubor</code></div>
+      <div class="td" data-k="3">hledat text v repu</div><div class="td" data-k="3"><code>git grep -n text</code></div>
+      <div class="td" data-k="3">kdo kolik commitů</div><div class="td" data-k="3"><code>git shortlog -sn HEAD</code></div>
+    </div>
+  </section>
+
+  <section class="slide uvod" id="d6-konec">
+    <h1 data-k="0">Šest dílů, <span class="grad">jedna linie</span></h1>
+    <div class="odznak" data-k="1">když nevíš: <code>git status</code>. Když nevíš kdy: <code>git bisect</code>.</div>
+    <div class="rada" data-k="1">
+      <a class="odznak" href="index.html">◀ Díl 1</a>
+      <a class="odznak" href="dil5.html">◀ Díl 5</a>
+      <button id="znovu" class="odznak" style="cursor: pointer;">↺ Přehrát znovu</button>
+    </div>
+  </section>

@@ -1,0 +1,84 @@
+  <section class="slide uvod" id="d5-uvod">
+    <div class="mala" data-k="0">DÍL 5</div>
+    <h1 data-k="0">Velké binárky <span class="grad">a šatní lístek</span></h1>
+    <img class="obr pop" data-k="1" src="obrazky/satna.png" alt="">
+  </section>
+
+  <section class="slide" id="lfs-proc">
+    <h2>Proč LFS <span class="mute">Large File Storage</span></h2>
+    <div class="dva">
+      <div class="karta ora" data-k="0"><div class="hlav"><b>bez LFS</b><span>kabát v kapse</span></div><p>každá verze binárky leží v historii<br><b>celá</b>, klon stáhne <b>všechny</b></p></div>
+      <div class="karta zel" data-k="1"><div class="hlav"><b>s LFS</b><span>lístek v kapse</span></div><p>v historii jen <b>lístek</b> (130 B),<br>soubor v šatně, stáhne se <b>jen potřebný</b></p></div>
+    </div>
+    <div class="hlaska" data-k="2">Nenos kabát v kapse. Nos lístek ze šatny.</div>
+  </section>
+
+  <section class="slide" id="lfs-track">
+    <h2>git lfs track <span class="mute">co půjde do šatny</span></h2>
+    <div class="term" data-k="0"><pre><!--vystup LFS: TRACK | lfs_pc> git lfs install | 5--></pre></div>
+    <div class="term" data-k="1"><pre><!--vystup LFS: TRACK | lfs_pc> type | 2--></pre></div>
+    <div class="term" data-k="2"><pre><!--vystup LFS: TRACK | lfs_pc> git add | 4--></pre></div>
+    <div class="pozn" data-k="1">Pravidlo je v <b>.gitattributes</b> → cestuje s repem ke všem.</div>
+  </section>
+
+  <section class="slide" id="lfs-listek">
+    <h2>V commitu je jen lístek <span class="mute">130 bajtů místo 60 000</span></h2>
+    <div class="term velke" data-k="0"><pre><!--vystup LFS: CO JE V .git | lfs_pc> git cat-file -s | 2--></pre></div>
+    <div class="term velke" data-k="1"><pre><!--vystup LFS: CO JE V .git | lfs_pc> git cat-file -p | 4--></pre></div>
+    <div class="hlaska" data-k="2">Lístek říká jen: číslo věšáku (otisk) a jak velký je kabát.</div>
+  </section>
+
+  <section class="slide" id="lfs-kde">
+    <h2>Kde co je <span class="mute">s LFS</span></h2>
+    <div class="mista">
+      <div class="misto slozka" data-k="0" data-soubory="linka.pro|novy|skutečný, 60000 B"><h4>📂 pracovní složka</h4></div>
+      <div class="misto index" data-k="0" data-soubory="linka.pro|zmena|lístek 130 B"><h4>📦 index</h4></div>
+      <div class="misto repo" data-k="0" data-soubory="linka.pro|zmena|lístek 130 B; .git/lfs/objects|novy|šatna: 60000 B"><h4>🗃️ lokální repo</h4></div>
+      <div class="misto server" data-k="1" data-soubory="lístek|zmena|v historii; soubor|novy|v LFS úložišti"><h4>🗄️ server</h4></div>
+    </div>
+    <div class="term" data-k="2"><pre><!--vystup LFS: CO JE V .git | hex> skutecny | 3--></pre></div>
+  </section>
+
+  <section class="slide" id="lfs-push">
+    <h2>Push a clone <span class="mute">lístek jede gitem, kabát zvlášť</span></h2>
+    <div class="term" data-k="0"><pre><!--vystup LFS: PUSH A CLONE | lfs_pc> git push | 5--></pre></div>
+    <div class="term" data-k="1"><pre><!--vystup LFS: PUSH A CLONE | lfs_stroj> dir | 3--></pre></div>
+    <div class="potreba" data-k="2">Na stroji je skutečný <b>60000 B</b> soubor se stejným otiskem.</div>
+  </section>
+
+  <section class="slide" id="lfs-bez">
+    <h2>Past: PC bez git-lfs <span class="mute">dostane jen lístek</span></h2>
+    <div class="term velke trese" data-k="0"><pre><!--vystup LFS: PUSH A CLONE | (klon s | 4--></pre></div>
+    <div class="potreba cervena" data-k="1">Soubor .pro má <b>130 B</b> textu. PLC Control ho neotevře, a do stroje by šel nesmysl.</div>
+    <div class="hlaska" data-k="2">Kdo přijde do divadla s lístkem, ale bez šatny, odejde v tričku.</div>
+  </section>
+
+  <section class="slide" id="lfs-zamek">
+    <h2>Zámek souboru <span class="mute">git lfs lock</span></h2>
+    <div class="sloupy">
+      <img class="obr" data-k="0" src="obrazky/zamek.png" alt="">
+      <div class="term male" data-k="1"><pre><!--vystup LFS: ZAMEK | lfs_pc> git lfs lock | 6--></pre></div>
+    </div>
+    <div class="potreba" data-k="2">Zámek potřebuje <b>server s LFS API</b> (Gitea, GitHub). Cvičný server ve složce ho nemá. <b>Na naší Gitea neověřeno.</b></div>
+    <div class="hlaska" data-k="3">Zámek = cedulka „teď dělám linku já“, kterou nejde přehlédnout.</div>
+  </section>
+
+  <section class="slide" id="lfs-kdy">
+    <h2>LFS ano, nebo ne?</h2>
+    <div class="tabulka" style="grid-template-columns: 420px 560px 560px;">
+      <div class="th" data-k="0"></div><div class="th" data-k="0">bez LFS</div><div class="th" data-k="0">s LFS</div>
+      <div class="td lbl" data-k="0">velikost repa</div><div class="td ne" data-k="0">roste s každou verzí</div><div class="td ano" data-k="0">malé, šatna zvlášť</div>
+      <div class="td lbl" data-k="1">potřeba na PC</div><div class="td ano" data-k="1">jen git</div><div class="td ne" data-k="1">git + git-lfs všude</div>
+      <div class="td lbl" data-k="1">zámky souborů</div><div class="td ne" data-k="1">ne</div><div class="td ano" data-k="1">ano (se serverem)</div>
+      <div class="td lbl" data-k="2">záchrana z .git</div><div class="td ano" data-k="2">vše v objects</div><div class="td ne" data-k="2">potřeba i lfs/objects</div>
+    </div>
+  </section>
+
+  <section class="slide uvod" id="d5-konec">
+    <h1 data-k="0">Lístek v gitu, <span class="grad">kabát v šatně</span></h1>
+    <div class="rada" data-k="1">
+      <a class="odznak" href="dil4.html">◀ Díl 4</a>
+      <button id="znovu" class="odznak" style="cursor: pointer;">↺ Přehrát znovu</button>
+      <a class="odznak" href="dil6.html">Díl 6: Finty do práce ▶</a>
+    </div>
+  </section>

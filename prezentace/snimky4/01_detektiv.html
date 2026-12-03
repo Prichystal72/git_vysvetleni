@@ -1,0 +1,115 @@
+  <section class="slide uvod" id="d4-uvod">
+    <div class="mala" data-k="0">DÍL 4</div>
+    <h1 data-k="0">Detektiv, celník <span class="grad">a lupa na bajty</span></h1>
+    <div class="odznak" data-k="1">bisect · hooky · binárka v hex editoru</div>
+  </section>
+
+  <section class="slide" id="bisect-problem">
+    <h2>Někdy se to rozbilo <span class="mute">ale kdy?</span></h2>
+    <div class="sloupy">
+      <img class="obr" data-k="0" src="obrazky/pulka.png" alt="">
+      <div class="term male" data-k="1"><pre><!--vystup ZALOZENI | pc> git log --oneline | 11--></pre></div>
+    </div>
+    <div class="hlaska" data-k="2">Půlením k pravdě: 1000 commitů = jen 10 zkoušek.</div>
+  </section>
+
+  <section class="slide" id="bisect-rucne">
+    <h2>git bisect <span class="mute">ty zkoušíš, git půlí</span></h2>
+    <div class="sloupy">
+      <div class="term male" data-k="0"><pre><!--vystup BISECT RUCNE | pc> git bisect start | 7--></pre></div>
+      <div class="term male" data-k="1"><pre><!--vystup BISECT RUCNE | (na stroji: zdvih nedojede | 8--></pre></div>
+    </div>
+    <div class="potreba" data-k="2">Git ti do složky postupně dává verze. Ty jen řekneš <b>good</b> nebo <b>bad</b>.</div>
+  </section>
+
+  <section class="slide" id="bisect-nalez">
+    <h2>Pachatel dopaden</h2>
+    <div class="term velke trese" data-k="0"><pre><!--vystup BISECT RUCNE | 0b2843662a4c0f877f2069988a3cc6f9b08cfe72 is the first | 6--></pre></div>
+    <div class="term male" data-k="1"><pre><!--vystup BISECT RUCNE | pc> git bisect reset | 3--></pre></div>
+    <div class="hlaska" data-k="2">Nezapomeň na <code>bisect reset</code>, jinak zůstaneš bydlet v minulosti.</div>
+  </section>
+
+  <section class="slide" id="bisect-run">
+    <h2>bisect run <span class="mute">ať se nadře test, ne ty</span></h2>
+    <div class="sloupy">
+      <div class="karta tyr" data-k="0"><div class="hlav"><b>test_zdvih.py</b><span>0 = dobré, 1 = špatné</span></div>
+<pre>v = rychlost zdvihu z linka.tsm
+print('zdvih', v)
+sys.exit(<span class="str">0</span> if v &gt;= 100 else <span class="kl">1</span>)</pre></div>
+      <div class="term male" data-k="1"><pre><!--vystup BISECT S TESTEM | pc> git bisect run | 12--></pre></div>
+    </div>
+    <div class="hlaska" data-k="2">Co umíš ověřit skriptem, nezkoušej rukama.</div>
+  </section>
+
+  <section class="slide" id="hook-co">
+    <h2>Hook <span class="mute">celník u commitu</span></h2>
+    <div class="sloupy">
+      <img class="obr" data-k="0" src="obrazky/celnik.png" alt="">
+      <div class="svisle">
+        <div class="term male" data-k="1"><pre><!--vystup HOOK PRE-COMMIT | pc> dir .git | 6--></pre></div>
+        <div class="potreba" data-k="2">Hook = skript, který git spustí <b>sám</b> před commitem. Skončí chybou → commit <b>neprojde</b>.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" id="hook-konflikt">
+    <h2>pre-commit <span class="mute">zapomenuté značky konfliktu neprojdou</span></h2>
+    <div class="karta fial" data-k="0"><div class="hlav"><b>.githooks/pre-commit</b><span>verzované v repu</span></div>
+<pre>git diff --cached --check || { echo 'HOOK: ...'; <span class="kl">exit 1</span>; }</pre></div>
+    <div class="term trese" data-k="1"><pre><!--vystup HOOK PRE-COMMIT | pc> git config core.hooksPath | 5--></pre></div>
+    <div class="hlaska" data-k="2">Hook je celník: s pašovanými <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code> neprojdeš.</div>
+  </section>
+
+  <section class="slide" id="hook-zprava">
+    <h2>commit-msg <span class="mute">„oprava“ nestačí</span></h2>
+    <div class="term" data-k="0"><pre><!--vystup HOOK COMMIT-MSG | pc> git commit -am oprava | 5--></pre></div>
+    <div class="hlaska" data-k="1">Zpráva „oprava“ je jako lékařská zpráva „bolí to“.</div>
+  </section>
+
+  <section class="slide" id="hook-clone">
+    <h2>Hooky necestují <span class="mute">co clone nepřinese</span></h2>
+    <div class="term male" data-k="0"><pre><!--vystup HOOK NEJDE S CLONE | kolega> git config core.hooksPath | 10--></pre></div>
+    <div class="potreba cervena" data-k="1">Klon má složku <code>.githooks</code>, ale zapnout ji musí <b>každý sám</b>. A <code>--no-verify</code> ji obejde.</div>
+    <div class="hlaska" data-k="2"><code>--no-verify</code> je jako jet na červenou: jde to, ale neříkej, že jsi nevěděl.</div>
+  </section>
+
+  <section class="slide" id="hex-otevrit">
+    <h2>Binárka v hex editoru <span class="mute">co git vlastně vidí</span></h2>
+    <div class="sloupy">
+      <img class="obr" data-k="0" src="obrazky/lupa.png" alt="">
+      <div class="svisle">
+        <div class="term" data-k="1"><pre><!--vystup BINARKA V HEX EDITORU | hex> linka.pro (zacatek | 3--></pre></div>
+        <div class="tabulka" data-k="2" style="grid-template-columns: 220px 560px;">
+          <div class="td"><code>00000000</code></div><div class="td">adresa: kolikátý bajt</div>
+          <div class="td"><code>43 6F 44…</code></div><div class="td">16 bajtů šestnáctkově</div>
+          <div class="td"><code>|CoDeSys+|</code></div><div class="td">tytéž bajty jako písmena</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" id="hex-tri">
+    <h2>Tři verze, jeden řádek <span class="mute">adresa 3A10</span></h2>
+    <div class="term velke hex" data-k="0"><pre><!--vystup BINARKA V HEX EDITORU | hex> linka.pro (zaklad) | 2--></pre></div>
+    <div class="term velke hex" data-k="1"><pre><!--vystup BINARKA V HEX EDITORU | hex> linka.pro (stroj) | 2--></pre></div>
+    <div class="term velke hex trese" data-k="2"><pre><!--vystup BINARKA V HEX EDITORU | hex> linka.pro (kancelar) | 2--></pre></div>
+    <div class="potreba cervena" data-k="3">Stroj změnil 4 bajty, kancelář 4. Dva z nich (<b>3A12, 3A13</b>) chce každý jinak.</div>
+  </section>
+
+  <section class="slide" id="hex-proc">
+    <h2>Proč to git nespojí</h2>
+    <div class="dva">
+      <div class="karta zel" data-k="0"><div class="hlav"><b>text</b><span>řádky mají význam</span></div><p>„řádek 4 změnil stroj,<br>řádek 12 kancelář“ → spojí</p></div>
+      <div class="karta ora" data-k="1"><div class="hlav"><b>binárka</b><span>bajty bez významu</span></div><p>neví, jestli 4 bajty jsou číslo,<br>kus kódu, nebo ukazatel</p></div>
+    </div>
+    <div class="hlaska" data-k="2">Dva kuchaři, jeden dort, stejná čokoláda. Ochutnat musíš sám.</div>
+  </section>
+
+  <section class="slide uvod" id="d4-konec">
+    <h1 data-k="0">Půlit, hlídat, <span class="grad">koukat do bajtů</span></h1>
+    <div class="rada" data-k="1">
+      <a class="odznak" href="dil3.html">◀ Díl 3</a>
+      <button id="znovu" class="odznak" style="cursor: pointer;">↺ Přehrát znovu</button>
+      <a class="odznak" href="dil5.html">Díl 5: Velké binárky ▶</a>
+    </div>
+  </section>

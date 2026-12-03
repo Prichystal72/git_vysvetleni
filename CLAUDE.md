@@ -23,13 +23,26 @@ Vysvetlit git totalne do podrobnosti, pochopitelne i pro male dite. Vystup: prez
   kazde nove volani d.git pred commity je zmeni (fyzicky.py proto cas vraci).
 - Po zmene snimku zkontrolovat, ze nic nepreteka pres titulky (index.html#id-snimku).
 
+## Dily (2026-12-03)
+- Dil 2 a 3 maji vlastni dilnu (vytvor_priklad.py: spust_dil2/3) a vystupy2/3.txt, aby se nezmenily SHA dilu 1.
+  Po zmene skriptu overit, ze vystupy.txt dilu 1 zustal stejny.
+- Audio je spolecne pro vsechny dily: id snimku se nesmi opakovat (sestav.py to kontroluje).
+- Dily 4-6 sdili dilnu a vystupy4.txt (priklad/dil4.py).
+- Pozadavek: vtipne (slusne hlasky k zapamatovani, trida .hlaska), animace, hex ukazky binarek, s obrazky z lokalni AI (obrazky/, ai.py obraz, styl cartoon na tmavem pozadi).
+
 ## Overena fakta
 - Na tomto PC je core.autocrlf=true (system i global). Pokus: textovy soubor se smisenymi konci radku
   se po restore zmenil (32 -> 33 B); s `* -text` v .gitattributes ne.
 - Beckhoff "Managing Projects" (infosys.beckhoff.com/content/1033/tcplccontrol/925286667.html):
   .ri se uklada pri kazdem nahrani a je potreba pro online change; .ci = compile information.
 
+- Windows PowerShell 5.1: `git cat-file blob X > soubor` binarku poskodi (60000 -> 120980 B), cmd ne.
+- Ze samotne slozky .git/objects obnovi posledni commit `git init` + zkopirovani objects + `git fsck --lost-found`
+  (mezi dangling commity je i stary stash). `priklad/vytahni.py` cte jen nezabalene objekty.
+
 ## Neovereno
+- LFS zamky (git lfs lock) na nasi Gitea: nezkouseno; cvicny file:// server zamky neumi (vystup v dilu 5).
+- Data v hex ukazce (adresa 3A10, float 500.0) jsou vymyslena, ne skutecny .pro.
 - Cvicne soubory .pro/.ri/.ci/.lib jsou nahodna data, ne skutecny projekt TwinCAT 2.
 - Boot projekt a retain data na stroji: nazvy a cesty neoverene, v prezentaci jen obecne.
 - Zakaz force push v Gitea (chranene vetve): na nasem serveru nezkontrolovano.

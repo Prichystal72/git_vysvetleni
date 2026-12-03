@@ -1,0 +1,26 @@
+[
+ {"id": "zachrana", "titul": "Záchrana: přehled", "vety": [
+  "A teď nejhorší případ. Nejdřív si udělej kopii toho, co zbylo, a zkoušej jen na ní.",
+  "Nejlepší je jiná kopie repozitáře. Ze serveru uděláš clone a máš všechno odeslané.",
+  "Když zůstala složka .git, máš dokonce i neodeslané commity.",
+  "I ze samotné složky objects se dají soubory vrátit.",
+  "Dokonce i bez gitu, pokud jsou objekty samostatně.",
+  "Samotná pracovní složka je jen jedna verze. Historie v ní není."
+ ]},
+ {"id": "zachrana-git", "titul": "Zbyla složka .git", "vety": [
+  "Zkusili jsme to. Zůstala jen složka .git a status hlásí, že všechny soubory chybí.",
+  "Příkaz restore je všechny vytvoří znovu. Osm souborů je zpět.",
+  "Dostaneš to, co bylo v posledním commitu. Co nebylo uloženo, je pryč."
+ ]},
+ {"id": "zachrana-objects", "titul": "Zbyly jen objects", "vety": [
+  "Horší stav: zůstala jen složka objects. Zkopírujeme ji do nového repozitáře a necháme git najít ztracené commity.",
+  "Vypíšeme si je s datem a zprávou.",
+  "Pozor, mezi nálezy může být i starý stash. Vybereme ten správný.",
+  "Pověsíme na něj větev a přepneme se. Historie je zpět a všechny soubory se shodují."
+ ]},
+ {"id": "zachrana-bez", "titul": "Bez gitu", "vety": [
+  "Na počítači není ani git. Náš malý skript projde commit, stromy a soubory a vytáhne je. Všech sedm souborů se shoduje.",
+  "Číslo commitu najdeš v obyčejných textových souborech ve složce .git.",
+  "Má to jednu mez. Zabalené objekty tento skript neumí, na ty je potřeba git."
+ ]}
+]

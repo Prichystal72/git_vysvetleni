@@ -68,7 +68,7 @@ class Dilna:
 
     def uloz(self, cil):
         # git diff vraci radky souboru vcetne \r, ve vypisu by delaly prazdne radky
-        text = ("\n".join(self.radky) + "\n").replace("\r", "")
+        text = ("\n".join(self.radky) + "\n").replace("\r\x1b[K", "\n").replace("\r", "")
         for tvar in (str(self.koren), self.koren.as_posix()):
             text = text.replace(tvar, SKUTECNY_VZHLED)
         Path(cil).write_text(text, encoding="utf-8")

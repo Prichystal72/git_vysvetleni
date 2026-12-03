@@ -1,0 +1,232 @@
+
+===== ZALOZENI =====
+pc> git log --oneline
+6263ea4 Verze 10: Otoc 96
+99e86bc Verze 9: Dopravnik 230
+25ea1f7 Verze 8: Pas 160
+fb93d3f Verze 7: Otoc 94
+23cb2ec Verze 6: Dopravnik 220
+7267c6f Verze 5: Pas 155
+0b28436 Verze 4: Zdvih 60
+0bd2d2f Verze 3: Otoc 92
+d4e99cd Verze 2: Dopravnik 210
+0c9ece2 Verze 1: zaklad, stroj jel
+
+===== BISECT RUCNE =====
+pc> git bisect start
+status: waiting for both good and bad commits
+pc> git bisect bad
+status: waiting for good commit(s), bad commit known
+pc> git bisect good HEAD~9
+Bisecting: 4 revisions left to test after this (roughly 2 steps)
+[7267c6f1d3a41f4694f668e327f446b8dd8926e4] Verze 5: Pas 155
+(na stroji: zdvih nedojede -> spatne)
+pc> git bisect bad
+Bisecting: 1 revision left to test after this (roughly 1 step)
+[0bd2d2f9fe83ed3a8281ef60d85e5079f5367495] Verze 3: Otoc 92
+(na stroji: jede -> dobre)
+pc> git bisect good
+Bisecting: 0 revisions left to test after this (roughly 0 steps)
+[0b2843662a4c0f877f2069988a3cc6f9b08cfe72] Verze 4: Zdvih 60
+(na stroji: zdvih nedojede -> spatne)
+pc> git bisect bad
+0b2843662a4c0f877f2069988a3cc6f9b08cfe72 is the first bad commit
+commit 0b2843662a4c0f877f2069988a3cc6f9b08cfe72
+Author: Kancelar <technik@dilna.local>
+Date:   Sat Mar 14 09:06:00 2026 +0100
+
+    Verze 4: Zdvih 60
+
+ linka.tsm | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+pc> git bisect reset
+Previous HEAD position was 0b28436 Verze 4: Zdvih 60
+Switched to branch 'main'
+
+===== BISECT S TESTEM =====
+pc> git bisect start HEAD HEAD~9
+Bisecting: 4 revisions left to test after this (roughly 2 steps)
+[7267c6f1d3a41f4694f668e327f446b8dd8926e4] Verze 5: Pas 155
+pc> git bisect run python ../test_zdvih.py
+running 'python' '../test_zdvih.py'
+zdvih 60
+Bisecting: 1 revision left to test after this (roughly 1 step)
+[0bd2d2f9fe83ed3a8281ef60d85e5079f5367495] Verze 3: Otoc 92
+running 'python' '../test_zdvih.py'
+zdvih 100
+Bisecting: 0 revisions left to test after this (roughly 0 steps)
+[0b2843662a4c0f877f2069988a3cc6f9b08cfe72] Verze 4: Zdvih 60
+running 'python' '../test_zdvih.py'
+zdvih 60
+0b2843662a4c0f877f2069988a3cc6f9b08cfe72 is the first bad commit
+commit 0b2843662a4c0f877f2069988a3cc6f9b08cfe72
+Author: Kancelar <technik@dilna.local>
+Date:   Sat Mar 14 09:06:00 2026 +0100
+
+    Verze 4: Zdvih 60
+
+ linka.tsm | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+bisect found first bad commit
+pc> git bisect reset
+Previous HEAD position was 0b28436 Verze 4: Zdvih 60
+Switched to branch 'main'
+
+===== HOOK PRE-COMMIT =====
+pc> dir .git\hooks   (git je pri init naplni ukazkami)
+  applypatch-msg.sample
+  commit-msg.sample
+  fsmonitor-watchman.sample
+  post-update.sample
+  ...
+pc> git config core.hooksPath .githooks
+pc> git commit -am "Opraven dopravnik po konfliktu"
+linka.tsm:6: leftover conflict marker
+linka.tsm:8: leftover conflict marker
+HOOK: v souborech jsou znacky konfliktu
+
+===== HOOK COMMIT-MSG =====
+pc> git commit -am oprava
+HOOK: zprava je moc kratka, napis co a proc
+pc> git commit -am "Zdvih 120: pri 60 nedojel do koncove polohy"
+[main f2db83c] Zdvih 120: pri 60 nedojel do koncove polohy
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+===== HOOK NEJDE S CLONE =====
+kolega> git config core.hooksPath
+kolega> git commit -am x
+[main 876bbc1] x
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+kolega> git config core.hooksPath .githooks
+kolega> git commit -am y
+HOOK: zprava je moc kratka, napis co a proc
+kolega> git commit --no-verify -am y
+[main 5e277b7] y
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+===== LFS: TRACK =====
+lfs_pc> git lfs install --local
+Updated Git hooks.
+Git LFS initialized.
+lfs_pc> git lfs track *.pro
+Tracking "*.pro"
+lfs_pc> type .gitattributes
+*.pro filter=lfs diff=lfs merge=lfs -text
+lfs_pc> git add .
+lfs_pc> git commit -qm "Projekt pres LFS"
+lfs_pc> git lfs ls-files --long
+7d7ca5155e4ef11b3eeb5721f829250b0a287938e17e769c1546c67e87649f93 * linka.pro
+
+===== LFS: CO JE V .git =====
+lfs_pc> git cat-file -s HEAD:linka.pro
+130
+lfs_pc> git cat-file -p HEAD:linka.pro
+version https://git-lfs.github.com/spec/v1
+oid sha256:7d7ca5155e4ef11b3eeb5721f829250b0a287938e17e769c1546c67e87649f93
+size 60000
+lfs_pc> dir .git/lfs/objects/7d/7c/7d7ca51...
+  60000 B
+hex> skutecny soubor v .git/lfs/objects
+  00000000  43 6F 44 65 53 79 73 2B 00 00 00 E4 8F 44 BF 2B  |CoDeSys+.....D.+|
+  00000010  A3 92 47 B6 F3 D5 7F 2A D4 6D 1A 5E 7D 6B 1C A4  |..G....*.m.^}k..|
+
+===== LFS: PUSH A CLONE =====
+lfs_pc> git push -u origin main
+Uploading LFS objects: 100% (1/1), 0 B | 0 B/s, done.
+branch 'main' set up to track 'origin/main'.
+To ../lfs_server.git
+ * [new branch]      main -> main
+lfs_stroj> dir /s   (bez .git)
+  .gitattributes                    43 B  sha256 d2b53dac5e184f87
+  linka.pro                      60000 B  sha256 7d7ca5155e4ef11b
+(klon s vypnutym stahovanim LFS = jako PC bez git-lfs)
+lfs_bez> dir /s   (bez .git)
+  .gitattributes                    43 B  sha256 d2b53dac5e184f87
+  linka.pro                        130 B  sha256 db2debb30ec1765d
+
+===== LFS: ZAMEK =====
+lfs_pc> git lfs lock linka.pro
+
+hint: The remote resolves to a file:// URL, which can only work with a
+hint: standalone transfer agent.  See section "Using a Custom Transfer Type
+hint: without the API server" in custom-transfers.md for details.
+Locking linka.pro failed: missing protocol: "file:///C:/dilna/lfs_server.git"
+
+===== CO SE ZMENILO OD NAHRANI =====
+pc> git tag stroj-2026-11-20 HEAD~4
+pc> git log --oneline stroj-2026-11-20..HEAD
+d6ec6bd Hooky dilny do repa
+f2db83c Zdvih 120: pri 60 nedojel do koncove polohy
+6263ea4 Verze 10: Otoc 96
+99e86bc Verze 9: Dopravnik 230
+pc> git diff --stat stroj-2026-11-20 HEAD
+ .githooks/commit-msg | 3 +++
+ .githooks/pre-commit | 3 +++
+ linka.tsm            | 8 ++++----
+ 3 files changed, 10 insertions(+), 4 deletions(-)
+pc> git describe --tags
+stroj-2026-11-20-4-gd6ec6bd
+
+===== ZIP VERZE BEZ HISTORIE =====
+pc> git archive --format=zip -o ../linka_stroj-2026-11-20.zip stroj-2026-11-20
+> obsah linka_stroj-2026-11-20.zip
+  .gitattributes                  9 B
+  linka.tsm                     277 B
+
+===== BUNDLE: REPO V JEDNOM SOUBORU =====
+pc> git bundle create ../flashka/linka.bundle main
+pc> git bundle verify ../flashka/linka.bundle
+The bundle contains this ref:
+d6ec6bd2c8de5915d88ec7baab10c0c98808b195 refs/heads/main
+The bundle records a complete history.
+The bundle uses this hash algorithm: sha1
+../flashka/linka.bundle is okay
+stroj_offline> git log --oneline -2
+d6ec6bd Hooky dilny do repa
+f2db83c Zdvih 120: pri 60 nedojel do koncove polohy
+pc> git bundle create ../flashka/novinky.bundle main~1..main
+stroj_offline> git pull ../flashka/novinky.bundle main
+Updating d6ec6bd..f0f54f7
+Fast-forward
+ linka.tsm | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+From ../flashka/novinky.bundle
+ * branch            main       -> FETCH_HEAD
+
+===== OBNOVIT SMAZANY SOUBOR =====
+pc> git log --oneline --diff-filter=D -- knihovny/Stara.lib
+546c7c3 Knihovna Stara uz neni potreba
+pc> git restore --source=HEAD~1 --staged --worktree -- knihovny/Stara.lib
+pc> git status --short
+A  knihovny/Stara.lib
+
+===== HLEDANI A ZKRATKY =====
+pc> git grep -n Zdvih -- *.tsm
+linka.tsm:12:  <Axis Name="Zdvih">
+pc> git grep -c <Velo> stroj-2026-11-20 -- linka.tsm
+stroj-2026-11-20:linka.tsm:4
+pc> git config alias.st "status -sb"
+pc> git config alias.graf "log --oneline --graph --all -6"
+pc> git st
+## main...origin/main [ahead 4]
+pc> git graf
+* cb41463 Knihovna Stara vracena
+* 546c7c3 Knihovna Stara uz neni potreba
+* 170c2e9 Pridana knihovna Stara
+* f0f54f7 Zdvih 140 pro offline stroj
+* d6ec6bd Hooky dilny do repa
+* f2db83c Zdvih 120: pri 60 nedojel do koncove polohy
+pc> git shortlog -sn HEAD
+    16	Kancelar
+
+===== BINARKA V HEX EDITORU =====
+hex> linka.pro (zaklad)
+  00003A10  26 D2 E6 13 03 95 81 E6 7A B1 27 3B D9 B7 C4 75  |&.......z.';...u|
+hex> linka.pro (stroj)
+  00003A10  00 00 FA 43 03 95 81 E6 7A B1 27 3B D9 B7 C4 75  |...C....z.';...u|
+hex> linka.pro (kancelar)
+  00003A10  26 D2 48 42 01 00 81 E6 7A B1 27 3B D9 B7 C4 75  |&.HB....z.';...u|
+hex> linka.pro (zacatek souboru)
+  00000000  43 6F 44 65 53 79 73 2B 00 00 00 9E 67 64 6E 11  |CoDeSys+....gdn.|
+  00000010  B6 E9 A8 AA 31 6A 4B D2 BB 5D 1D 4E 40 5F 95 32  |....1jK..].N@_.2|
+zmenene bajty: stroj 4, kancelar 4, oba tentyz bajt 2

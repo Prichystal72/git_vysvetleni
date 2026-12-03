@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Git – díl 5: Velké binárky</title>
+<link rel="stylesheet" href="styl.css">
+<link rel="stylesheet" href="git.css">
+</head>
+<body>
+<!-- GENEROVANO skriptem sestav.py ze sablona.html a snimky/*.html - neupravovat rucne -->
+<div id="stage">
+  <div class="bg"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="logo"><b>EPT</b><span>tým programátorů</span></div>
+  <section class="slide uvod" id="d5-uvod">
+    <div class="mala" data-k="0">DÍL 5</div>
+    <h1 data-k="0">Velké binárky <span class="grad">a šatní lístek</span></h1>
+    <img class="obr pop" data-k="1" src="obrazky/satna.png" alt="">
+  </section>
+
+  <section class="slide" id="lfs-proc">
+    <h2>Proč LFS <span class="mute">Large File Storage</span></h2>
+    <div class="dva">
+      <div class="karta ora" data-k="0"><div class="hlav"><b>bez LFS</b><span>kabát v kapse</span></div><p>každá verze binárky leží v historii<br><b>celá</b>, klon stáhne <b>všechny</b></p></div>
+      <div class="karta zel" data-k="1"><div class="hlav"><b>s LFS</b><span>lístek v kapse</span></div><p>v historii jen <b>lístek</b> (130 B),<br>soubor v šatně, stáhne se <b>jen potřebný</b></p></div>
+    </div>
+    <div class="hlaska" data-k="2">Nenos kabát v kapse. Nos lístek ze šatny.</div>
+  </section>
+
+  <section class="slide" id="lfs-track">
+    <h2>git lfs track <span class="mute">co půjde do šatny</span></h2>
+    <div class="term" data-k="0"><pre><span class="p">lfs_pc&gt; git lfs install --local</span>
+Updated Git hooks.
+Git LFS initialized.
+<span class="p">lfs_pc&gt; git lfs track *.pro</span>
+Tracking &quot;*.pro&quot;</pre></div>
+    <div class="term" data-k="1"><pre><span class="p">lfs_pc&gt; type .gitattributes</span>
+*.pro filter=lfs diff=lfs merge=lfs -text</pre></div>
+    <div class="term" data-k="2"><pre><span class="p">lfs_pc&gt; git add .</span>
+<span class="p">lfs_pc&gt; git commit -qm &quot;Projekt pres LFS&quot;</span>
+<span class="p">lfs_pc&gt; git lfs ls-files --long</span>
+7d7ca5155e4ef11b3eeb5721f829250b0a287938e17e769c1546c67e87649f93 * linka.pro</pre></div>
+    <div class="pozn" data-k="1">Pravidlo je v <b>.gitattributes</b> → cestuje s repem ke všem.</div>
+  </section>
+
+  <section class="slide" id="lfs-listek">
+    <h2>V commitu je jen lístek <span class="mute">130 bajtů místo 60 000</span></h2>
+    <div class="term velke" data-k="0"><pre><span class="p">lfs_pc&gt; git cat-file -s HEAD:linka.pro</span>
+130</pre></div>
+    <div class="term velke" data-k="1"><pre><span class="p">lfs_pc&gt; git cat-file -p HEAD:linka.pro</span>
+version https://git-lfs.github.com/spec/v1
+oid sha256:7d7ca5155e4ef11b3eeb5721f829250b0a287938e17e769c1546c67e87649f93
+size 60000</pre></div>
+    <div class="hlaska" data-k="2">Lístek říká jen: číslo věšáku (otisk) a jak velký je kabát.</div>
+  </section>
+
+  <section class="slide" id="lfs-kde">
+    <h2>Kde co je <span class="mute">s LFS</span></h2>
+    <div class="mista">
+      <div class="misto slozka" data-k="0" data-soubory="linka.pro|novy|skutečný, 60000 B"><h4>📂 pracovní složka</h4></div>
+      <div class="misto index" data-k="0" data-soubory="linka.pro|zmena|lístek 130 B"><h4>📦 index</h4></div>
+      <div class="misto repo" data-k="0" data-soubory="linka.pro|zmena|lístek 130 B; .git/lfs/objects|novy|šatna: 60000 B"><h4>🗃️ lokální repo</h4></div>
+      <div class="misto server" data-k="1" data-soubory="lístek|zmena|v historii; soubor|novy|v LFS úložišti"><h4>🗄️ server</h4></div>
+    </div>
+    <div class="term" data-k="2"><pre><span class="p">hex&gt; skutecny soubor v .git/lfs/objects</span>
+  00000000  43 6F 44 65 53 79 73 2B 00 00 00 E4 8F 44 BF 2B  |CoDeSys+.....D.+|
+  00000010  A3 92 47 B6 F3 D5 7F 2A D4 6D 1A 5E 7D 6B 1C A4  |..G....*.m.^}k..|</pre></div>
+  </section>
+
+  <section class="slide" id="lfs-push">
+    <h2>Push a clone <span class="mute">lístek jede gitem, kabát zvlášť</span></h2>
+    <div class="term" data-k="0"><pre><span class="p">lfs_pc&gt; git push -u origin main</span>
+Uploading LFS objects: 100% (1/1), 0 B | 0 B/s, done.
+branch &#x27;main&#x27; set up to track &#x27;origin/main&#x27;.
+To ../lfs_server.git
+ * [new branch]      main -&gt; main</pre></div>
+    <div class="term" data-k="1"><pre><span class="p">lfs_stroj&gt; dir /s   (bez .git)</span>
+  .gitattributes                    43 B  sha256 d2b53dac5e184f87
+  linka.pro                      60000 B  sha256 7d7ca5155e4ef11b</pre></div>
+    <div class="potreba" data-k="2">Na stroji je skutečný <b>60000 B</b> soubor se stejným otiskem.</div>
+  </section>
+
+  <section class="slide" id="lfs-bez">
+    <h2>Past: PC bez git-lfs <span class="mute">dostane jen lístek</span></h2>
+    <div class="term velke trese" data-k="0"><pre>(klon s vypnutym stahovanim LFS = jako PC bez git-lfs)
+<span class="p">lfs_bez&gt; dir /s   (bez .git)</span>
+  .gitattributes                    43 B  sha256 d2b53dac5e184f87
+  linka.pro                        130 B  sha256 db2debb30ec1765d</pre></div>
+    <div class="potreba cervena" data-k="1">Soubor .pro má <b>130 B</b> textu. PLC Control ho neotevře, a do stroje by šel nesmysl.</div>
+    <div class="hlaska" data-k="2">Kdo přijde do divadla s lístkem, ale bez šatny, odejde v tričku.</div>
+  </section>
+
+  <section class="slide" id="lfs-zamek">
+    <h2>Zámek souboru <span class="mute">git lfs lock</span></h2>
+    <div class="sloupy">
+      <img class="obr" data-k="0" src="obrazky/zamek.png" alt="">
+      <div class="term male" data-k="1"><pre><span class="p">lfs_pc&gt; git lfs lock linka.pro</span>
+
+hint: The remote resolves to a file:// URL, which can only work with a
+hint: standalone transfer agent.  See section &quot;Using a Custom Transfer Type
+hint: without the API server&quot; in custom-transfers.md for details.
+<span class="c">Locking linka.pro failed: missing protocol: &quot;file:///C:/dilna/lfs_server.git&quot;</span></pre></div>
+    </div>
+    <div class="potreba" data-k="2">Zámek potřebuje <b>server s LFS API</b> (Gitea, GitHub). Cvičný server ve složce ho nemá. <b>Na naší Gitea neověřeno.</b></div>
+    <div class="hlaska" data-k="3">Zámek = cedulka „teď dělám linku já“, kterou nejde přehlédnout.</div>
+  </section>
+
+  <section class="slide" id="lfs-kdy">
+    <h2>LFS ano, nebo ne?</h2>
+    <div class="tabulka" style="grid-template-columns: 420px 560px 560px;">
+      <div class="th" data-k="0"></div><div class="th" data-k="0">bez LFS</div><div class="th" data-k="0">s LFS</div>
+      <div class="td lbl" data-k="0">velikost repa</div><div class="td ne" data-k="0">roste s každou verzí</div><div class="td ano" data-k="0">malé, šatna zvlášť</div>
+      <div class="td lbl" data-k="1">potřeba na PC</div><div class="td ano" data-k="1">jen git</div><div class="td ne" data-k="1">git + git-lfs všude</div>
+      <div class="td lbl" data-k="1">zámky souborů</div><div class="td ne" data-k="1">ne</div><div class="td ano" data-k="1">ano (se serverem)</div>
+      <div class="td lbl" data-k="2">záchrana z .git</div><div class="td ano" data-k="2">vše v objects</div><div class="td ne" data-k="2">potřeba i lfs/objects</div>
+    </div>
+  </section>
+
+  <section class="slide uvod" id="d5-konec">
+    <h1 data-k="0">Lístek v gitu, <span class="grad">kabát v šatně</span></h1>
+    <div class="rada" data-k="1">
+      <a class="odznak" href="dil4.html">◀ Díl 4</a>
+      <button id="znovu" class="odznak" style="cursor: pointer;">↺ Přehrát znovu</button>
+      <a class="odznak" href="dil6.html">Díl 6: Finty do práce ▶</a>
+    </div>
+  </section>
+
+  <div id="titulek"></div>
+  <div id="ovl">
+    <button id="zpet" title="Krok zpět (←)">◀</button>
+    <button id="hraj" title="Přehrát / pauza (mezerník)">▶ Přehrát</button>
+    <button id="dal" title="Další krok (→)">▶</button>
+    <select id="kapitola" title="Skok na snímek"></select>
+  </div>
+  <div id="start">
+    <button id="spust">▶ Spustit prezentaci se zvukem</button>
+    <small>Mezerník = pauza · šipky = ručně · nabídka dole = skok na snímek</small>
+  </div>
+</div>
+<script src="scenar5.js"></script>
+<script src="prezentace.js"></script>
+</body>
+</html>

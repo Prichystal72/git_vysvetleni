@@ -1,0 +1,305 @@
+
+===== ZALOZENI =====
+pc> git log --oneline
+8f0dcac Zaklad linky
+
+===== TEXT: RUZNE RADKY SE SPOJI SAMY =====
+stroj> git commit -am "Stroj: zdvih 120"
+[main 1c0e897] Stroj: zdvih 120
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+stroj> git push -q
+pc> git commit -am "Kancelar: dopravnik 250"
+[main 7cf2de6] Kancelar: dopravnik 250
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+pc> git pull --no-rebase
+Auto-merging linka.tsm
+Merge made by the 'ort' strategy.
+ linka.tsm | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+From ../server
+   8f0dcac..1c0e897  main       -> origin/main
+pc> type linka.tsm
+<?xml version="1.0"?>
+<TcSmProject>
+  <Axis Name="Dopravnik">
+    <Velo>250</Velo>
+  </Axis>
+  <Axis Name="Otoc">
+    <Velo>90</Velo>
+  </Axis>
+  <Axis Name="Pas">
+    <Velo>150</Velo>
+  </Axis>
+  <Axis Name="Zdvih">
+    <Velo>120</Velo>
+  </Axis>
+</TcSmProject>
+pc> git push -q
+
+===== TEXT: STEJNY RADEK = KONFLIKT =====
+stroj> git commit -am "Stroj: dopravnik 260"
+[main d014aec] Stroj: dopravnik 260
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+stroj> git push -q
+pc> git commit -am "Kancelar: dopravnik 240"
+[main 53538c1] Kancelar: dopravnik 240
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+pc> git pull --no-rebase
+Auto-merging linka.tsm
+CONFLICT (content): Merge conflict in linka.tsm
+Automatic merge failed; fix conflicts and then commit the result.
+From ../server
+   c2444ab..d014aec  main       -> origin/main
+pc> git status --short
+UU linka.tsm
+pc> type linka.tsm
+<?xml version="1.0"?>
+<TcSmProject>
+  <Axis Name="Dopravnik">
+<<<<<<< HEAD
+    <Velo>240</Velo>
+=======
+    <Velo>260</Velo>
+>>>>>>> d014aec601a9f4582c837cef783d2bf01c10392f
+  </Axis>
+  <Axis Name="Otoc">
+    <Velo>90</Velo>
+  </Axis>
+  <Axis Name="Pas">
+    <Velo>150</Velo>
+  </Axis>
+  <Axis Name="Zdvih">
+    <Velo>120</Velo>
+  </Axis>
+</TcSmProject>
+pc> git ls-files -u
+100644 396ca56d561d1d064e923eeec77fcc8670fe713a 1	linka.tsm
+100644 9296b5a7cd60be26686bea8643f6d62c490be0c9 2	linka.tsm
+100644 47d7300b951d274291a096aa881d428dfb8431cb 3	linka.tsm
+(v editoru smazany znacky <<<<<<< ======= >>>>>>> a ponechano 260)
+pc> git add linka.tsm
+pc> git ls-files -u
+pc> git commit --no-edit
+[main 870bf70] Merge branch 'main' of ../server
+pc> git log --oneline --graph -4
+*   870bf70 Merge branch 'main' of ../server
+|\  
+| * d014aec Stroj: dopravnik 260
+* | 53538c1 Kancelar: dopravnik 240
+|/  
+*   c2444ab Merge branch 'main' of ../server
+|\
+pc> git push -q
+
+===== BINARKA: KONFLIKT A TRI VERZE =====
+stroj> git commit -am "Stroj: nouzovy stop"
+[main d3bb6fa] Stroj: nouzovy stop
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+stroj> git push -q
+pc> git commit -am "Kancelar: receptura"
+[main 9bec62e] Kancelar: receptura
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+pc> git pull --no-rebase
+warning: Cannot merge binary files: linka.pro (HEAD vs. d3bb6fa6822abc447c4078aafda35612f10f96cb)
+Auto-merging linka.pro
+CONFLICT (content): Merge conflict in linka.pro
+Automatic merge failed; fix conflicts and then commit the result.
+From ../server
+   870bf70..d3bb6fa  main       -> origin/main
+pc> git ls-files -u
+100644 d14cfadce9a70ce2d9ea96a98d615dda6515701b 1	linka.pro
+100644 9b0522953a5266a4bfce662473fb8e9c06c906c3 2	linka.pro
+100644 c2d3ff2fbcdf4c22f5416e608fe63ead7bb8c897 3	linka.pro
+pc> git hash-object linka.pro
+9b0522953a5266a4bfce662473fb8e9c06c906c3
+pc> git show :1:linka.pro > linka_ZAKLAD.pro
+pc> git show :2:linka.pro > linka_MOJE.pro
+pc> git show :3:linka.pro > linka_STROJ.pro
+pc> dir /s   (bez .git)
+  .gitattributes                    37 B  sha256 60f7542f4ce9b7a6
+  .gitignore                        14 B  sha256 61ab235ad61ed65c
+  knihovny/Pohony.lib            12000 B  sha256 11f5d2ca405473d2
+  linka.pro                      60000 B  sha256 0e424d72e2b207a3
+  linka.tsm                        278 B  sha256 f749ab6b3f326155
+  linka_MOJE.pro                 60000 B  sha256 0e424d72e2b207a3
+  linka_STROJ.pro                60000 B  sha256 527ecbaadf88bdcb
+  linka_ZAKLAD.pro               60000 B  sha256 434b4a5ded0db06f
+
+===== BINARKA: ABORT =====
+pc> git merge --abort
+pc> git status --short
+?? linka_MOJE.pro
+?? linka_STROJ.pro
+?? linka_ZAKLAD.pro
+
+===== BINARKA: VYBRAT A DODELAT =====
+pc> git checkout --theirs linka.pro
+Updated 1 path from the index
+pc> git hash-object linka.pro
+c2d3ff2fbcdf4c22f5416e608fe63ead7bb8c897
+(v PLC Control do verze ze stroje znovu doplnena receptura)
+pc> git add linka.pro
+pc> git commit -m "Spojeno: nouzovy stop + receptura"
+[main 9ed1e70] Spojeno: nouzovy stop + receptura
+pc> git push -q
+
+===== PREVENCE: NEZ SAHNES NA .pro =====
+stroj> git commit -am "Stroj: cas filtru"
+[main 838b7b0] Stroj: cas filtru
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+stroj> git push -q
+pc> git fetch -q
+pc> git status -sb
+## main...origin/main [behind 1]
+pc> git log --oneline HEAD..origin/main -- linka.pro
+838b7b0 Stroj: cas filtru
+pc> git pull --ff-only
+Updating 9ed1e70..838b7b0
+Fast-forward
+ linka.pro | Bin 60000 -> 60000 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+===== CHERRY-PICK: JEDEN COMMIT DO JINE VETVE =====
+pc> git switch -c zkouska
+Switched to a new branch 'zkouska'
+pc> git switch main
+Your branch is up to date with 'origin/main'.
+Switched to branch 'main'
+pc> git log --oneline main..zkouska
+fc0fdcc Zkouska: novy filtr
+bb4b4eb Oprava: knihovna snimace
+9df8e82 Zkouska: dopravnik 300
+pc> git cherry-pick bb4b4eb
+[main 2905368] Oprava: knihovna snimace
+ Date: Sat Mar 14 09:52:00 2026 +0100
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+ create mode 100644 knihovny/Snimac.lib
+pc> git log --oneline -2
+2905368 Oprava: knihovna snimace
+838b7b0 Stroj: cas filtru
+pc> git log --oneline -3 zkouska
+fc0fdcc Zkouska: novy filtr
+bb4b4eb Oprava: knihovna snimace
+9df8e82 Zkouska: dopravnik 300
+
+===== JEN JEDEN SOUBOR Z JINE VETVE =====
+pc> git diff --stat main zkouska
+ linka.pro | Bin 60000 -> 60000 bytes
+ linka.tsm |   2 +-
+ 2 files changed, 1 insertion(+), 1 deletion(-)
+pc> git restore --source=zkouska -- linka.tsm
+pc> git status --short
+ M linka.tsm
+pc> git diff linka.tsm
+diff --git a/linka.tsm b/linka.tsm
+index 47d7300..d484da5 100644
+--- a/linka.tsm
++++ b/linka.tsm
+@@ -1,7 +1,7 @@
+ <?xml version="1.0"?>
+ <TcSmProject>
+   <Axis Name="Dopravnik">
+-    <Velo>260</Velo>
++    <Velo>300</Velo>
+   </Axis>
+   <Axis Name="Otoc">
+     <Velo>90</Velo>
+pc> git commit -qam "Ze zkousky prevzata rychlost 300"
+pc> git push -q
+
+===== PULL --REBASE: LINIE BEZ ODBOCKY =====
+pc> git fetch -q
+pc> git log --oneline --graph --all -4
+* 54fdb3c Kancelar: pas 160
+| * 0ae3d8d Stroj: otoc 95
+|/  
+* 2f04502 Ze zkousky prevzata rychlost 300
+* 2905368 Oprava: knihovna snimace
+pc> git pull --rebase
+Rebasing (1/1)
+Successfully rebased and updated refs/heads/main.
+pc> git log --oneline --graph --all -3
+* a0f8239 Kancelar: pas 160
+* 0ae3d8d Stroj: otoc 95
+* 2f04502 Ze zkousky prevzata rychlost 300
+pc> git push -q
+
+===== STITEK: CO PUSH NEPOSLE =====
+pc> git tag -a stroj-2026-12-03 -m "Nahrano do stroje"
+pc> git push
+Everything up-to-date
+pc> git ls-remote --tags origin
+pc> git push origin stroj-2026-12-03
+To ../server.git
+ * [new tag]         stroj-2026-12-03 -> stroj-2026-12-03
+pc> git ls-remote --tags origin
+838de6ad5701cbed19a67cfa368c4a7adc96f6c2	refs/tags/stroj-2026-12-03
+a0f823952fddc6cf5431b3f89a0554dc2be7c14b	refs/tags/stroj-2026-12-03^{}
+
+===== AMEND: OPRAVA POSLEDNIHO COMMITU =====
+pc> git commit -am "Zdvih 130 a nova knihovna"
+[main 32f1c08] Zdvih 130 a nova knihovna
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+pc> git status -sb
+## main...origin/main [ahead 1]
+pc> git add knihovny/Zdvih.lib
+pc> git commit --amend --no-edit
+[main ea5ced4] Zdvih 130 a nova knihovna
+ Date: Sat Mar 14 10:21:00 2026 +0100
+ 2 files changed, 1 insertion(+), 1 deletion(-)
+ create mode 100644 knihovny/Zdvih.lib
+pc> git show --stat "--format=%h %s" HEAD
+ea5ced4 Zdvih 130 a nova knihovna
+
+ knihovny/Zdvih.lib | Bin 0 -> 5000 bytes
+ linka.tsm          |   2 +-
+ 2 files changed, 1 insertion(+), 1 deletion(-)
+pc> git push -q
+
+===== OMYLEM V KRABICI A UKLID =====
+pc> git add .
+pc> git status --short
+A  linka_kopie.pro
+A  poznamky.txt
+pc> git restore --staged linka_kopie.pro poznamky.txt
+pc> git status --short --ignored
+?? linka_kopie.pro
+?? poznamky.txt
+!! linka.log
+pc> git clean -n
+Would remove linka_kopie.pro
+Would remove poznamky.txt
+pc> git clean -f
+Removing linka_kopie.pro
+Removing poznamky.txt
+pc> git status --short --ignored
+!! linka.log
+
+===== STASH NEBERE NOVE SOUBORY =====
+pc> git stash
+Saved working directory and index state WIP on main: ea5ced4 Zdvih 130 a nova knihovna
+pc> git status --short
+?? poznamky.txt
+pc> git stash pop -q
+pc> git stash -u
+Saved working directory and index state WIP on main: ea5ced4 Zdvih 130 a nova knihovna
+pc> git status --short
+pc> git stash pop -q
+pc> git status --short
+ M linka.tsm
+?? poznamky.txt
+
+===== KDO, KDY A PROC =====
+pc> git log "--format=%h %an  %s" -- linka.pro
+838b7b0 Stroj  Stroj: cas filtru
+9ed1e70 Kancelar  Spojeno: nouzovy stop + receptura
+9bec62e Kancelar  Kancelar: receptura
+d3bb6fa Stroj  Stroj: nouzovy stop
+8f0dcac Kancelar  Zaklad linky
+pc> git blame --date=short -L 3,5 linka.tsm
+^8f0dcac (Kancelar 2026-03-14 3)   <Axis Name="Dopravnik">
+2f04502c (Kancelar 2026-03-14 4)     <Velo>300</Velo>
+^8f0dcac (Kancelar 2026-03-14 5)   </Axis>
+pc> git log --oneline -S <Velo>260</Velo>
+2f04502 Ze zkousky prevzata rychlost 300
+d014aec Stroj: dopravnik 260

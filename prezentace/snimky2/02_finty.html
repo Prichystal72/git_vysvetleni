@@ -1,0 +1,127 @@
+  <section class="slide" id="cherry">
+    <h2>cherry-pick <span class="mute">utrhnout jednu třešeň z cizí větve</span></h2>
+    <div class="sloupy">
+      <img class="obr" data-k="0" src="obrazky/cherry.png" alt="">
+      <div class="svisle">
+        <div class="term male" data-k="1"><pre><!--vystup CHERRY-PICK: JEDEN COMMIT DO JINE VETVE | pc> git log --oneline main | 4--></pre></div>
+        <div class="term male" data-k="2"><pre><!--vystup CHERRY-PICK: JEDEN COMMIT DO JINE VETVE | pc> git cherry-pick | 5--></pre></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" id="cherry-co">
+    <h2>Kopie, ne přesun <span class="mute">co kde je po cherry-pick</span></h2>
+    <div class="sloupy">
+      <div class="term" data-k="0"><pre><!--vystup CHERRY-PICK: JEDEN COMMIT DO JINE VETVE | pc> git log --oneline -2 | 3--></pre></div>
+      <div class="term" data-k="1"><pre><!--vystup CHERRY-PICK: JEDEN COMMIT DO JINE VETVE | pc> git log --oneline -3 zkouska | 4--></pre></div>
+    </div>
+    <div class="potreba" data-k="2">Stejná změna, <b>jiný otisk</b> (2905368 × bb4b4eb). Originál ve větvi zkouska zůstal.</div>
+    <div class="pozn" data-k="3">Filtr ani rychlost 300 do main <b>nepřišly</b>. Jen knihovna snímače.</div>
+    <div class="hlaska" data-k="3">Cherry-pick je kopírka, ne stěhovák.</div>
+  </section>
+
+  <section class="slide" id="soubor-z-vetve">
+    <h2>Jen jeden soubor z jiné větve <span class="mute">restore --source</span></h2>
+<div class="sloupy">
+    <div class="term male" data-k="0"><pre><!--vystup JEN JEDEN SOUBOR Z JINE VETVE | pc> git diff --stat | 4--></pre></div>
+    <div class="term male" data-k="1"><pre><!--vystup JEN JEDEN SOUBOR Z JINE VETVE | pc> git restore | 3--></pre></div>
+    </div>
+    <div class="term male" data-k="2"><pre><!--vystup JEN JEDEN SOUBOR Z JINE VETVE | pc> git diff linka.tsm | 11--></pre></div>
+    <div class="pozn" data-k="3">Soubor přišel <b>jen do složky</b>. V commitu bude, až uděláš add a commit.</div>
+    <div class="hlaska" data-k="3">Nechceš celou pizzu? Vezmi si jeden dílek.</div>
+  </section>
+
+  <section class="slide" id="zip">
+    <h2>pull --rebase <span class="mute">zipování jako auta na silnici</span></h2>
+    <div class="sloupy">
+      <img class="obr" data-k="0" src="obrazky/zip.png" alt="">
+      <div class="svisle">
+        <div class="term male" data-k="1"><pre><!--vystup PULL --REBASE: LINIE BEZ ODBOCKY | pc> git log --oneline --graph --all -4 | 6--></pre></div>
+        <div class="term male" data-k="2"><pre><!--vystup PULL --REBASE: LINIE BEZ ODBOCKY | pc> git pull --rebase | 7--></pre></div>
+      </div>
+    </div>
+    <div class="potreba cervena" data-k="3">Můj commit dostal <b>nový otisk</b> (54fdb3c → a0f8239). Jen pro <b>neodeslané</b> commity.</div>
+    <div class="hlaska" data-k="3">Zipovat smíš jen auta, která ještě nikdo neviděl.</div>
+  </section>
+
+  <section class="slide" id="stitek">
+    <h2>Štítek <span class="mute">co obyčejný push nepošle</span></h2>
+    <div class="sloupy">
+      <img class="obr" data-k="0" src="obrazky/stitek.png" alt="">
+      <div class="svisle">
+        <div class="term male" data-k="1"><pre><!--vystup STITEK: CO PUSH NEPOSLE | pc> git tag | 4--></pre></div>
+        <div class="term male" data-k="2"><pre><!--vystup STITEK: CO PUSH NEPOSLE | pc> git push origin | 6--></pre></div>
+      </div>
+    </div>
+    <div class="potreba" data-k="3">Server štítek <b>nemá</b>, dokud ho nepošleš jménem (nebo <code>push --tags</code>).</div>
+    <div class="hlaska" data-k="3">Obyčejný push štítky nepošle. Zlatou hvězdu si musíš donést sám.</div>
+  </section>
+
+  <section class="slide" id="amend">
+    <h2>Zapomněl jsem soubor <span class="mute">commit --amend</span></h2>
+    <div class="term male" data-k="0"><pre><!--vystup AMEND: OPRAVA POSLEDNIHO COMMITU | pc> git commit -am | 5--></pre></div>
+    <div class="term male" data-k="1"><pre><!--vystup AMEND: OPRAVA POSLEDNIHO COMMITU | pc> git add | 6--></pre></div>
+    <div class="potreba cervena" data-k="2">Otisk se změnil (32f1c08 → ea5ced4). Jen dokud je to <b>[ahead]</b>, tedy neodeslané.</div>
+    <div class="hlaska" data-k="2">Amend je gumování. Jen dokud dopis neodešel.</div>
+  </section>
+
+  <section class="slide" id="uklid">
+    <h2>Omylem v krabici <span class="mute">a úklid nepořádku</span></h2>
+    <div class="sloupy">
+      <div class="svisle">
+        <div class="term male" data-k="0"><pre><!--vystup OMYLEM V KRABICI A UKLID | pc> git add | 4--></pre></div>
+        <div class="term male" data-k="1"><pre><!--vystup OMYLEM V KRABICI A UKLID | pc> git restore | 5--></pre></div>
+      </div>
+      <div class="svisle">
+        <div class="term male" data-k="2"><pre><!--vystup OMYLEM V KRABICI A UKLID | pc> git clean -n | 3--></pre></div>
+        <div class="term male" data-k="3"><pre><!--vystup OMYLEM V KRABICI A UKLID | pc> git clean -f | 5--></pre></div>
+      </div>
+    </div>
+    <div class="potreba cervena" data-k="4"><code>clean -f</code> maže <b>nevratně</b>, mimo koš. Vždy nejdřív <code>-n</code>.</div>
+    <div class="hlaska" data-k="4"><code>clean -f</code> nezná koš. Nejdřív <code>-n</code>, pak teprve <code>-f</code>.</div>
+  </section>
+
+  <section class="slide" id="stash-u">
+    <h2>Šuplík stash <span class="mute">nové soubory do něj nejdou</span></h2>
+    <div class="sloupy">
+      <img class="obr" data-k="0" src="obrazky/supl.png" alt="">
+      <div class="svisle">
+        <div class="term male" data-k="1"><pre><!--vystup STASH NEBERE NOVE SOUBORY | pc> git stash | 4--></pre></div>
+        <div class="term male" data-k="2"><pre><!--vystup STASH NEBERE NOVE SOUBORY | pc> git stash -u | 7--></pre></div>
+      </div>
+    </div>
+    <div class="hlaska" data-k="2">Šuplík bez <code>-u</code> je jako kufr bez víka: nové věci vypadnou.</div>
+  </section>
+
+  <section class="slide" id="historie">
+    <h2>Kdo, kdy a proč <span class="mute">detektiv v historii</span></h2>
+    <div class="term male" data-k="0"><pre><!--vystup KDO, KDY A PROC | pc> git log | 6--></pre></div>
+    <div class="term male" data-k="1"><pre><!--vystup KDO, KDY A PROC | pc> git blame | 4--></pre></div>
+    <div class="term male" data-k="2"><pre><!--vystup KDO, KDY A PROC | pc> git log --oneline -S | 3--></pre></div>
+    <div class="pozn" data-k="3"><code>blame</code> jen u textu. U .pro zbývá <code>log -- soubor</code> a dobrá zpráva commitu.</div>
+    <div class="hlaska" data-k="3">Pište zprávy commitů, jako by je četl detektiv. Jednou to budeš ty.</div>
+  </section>
+
+  <section class="slide" id="d2-tahak">
+    <h2>Tahák <span class="mute">co chci → co napíšu</span></h2>
+    <div class="tabulka" style="grid-template-columns: 640px 760px;">
+      <div class="th" data-k="0">Chci</div><div class="th" data-k="0">Příkaz</div>
+      <div class="td" data-k="0">zrušit rozjetý merge</div><div class="td" data-k="0"><code>git merge --abort</code></div>
+      <div class="td" data-k="0">binárka: vzít cizí / svou</div><div class="td" data-k="0"><code>git checkout --theirs / --ours soubor</code></div>
+      <div class="td" data-k="1">jeden commit z jiné větve</div><div class="td" data-k="1"><code>git cherry-pick SHA</code></div>
+      <div class="td" data-k="1">jeden soubor z jiné větve</div><div class="td" data-k="1"><code>git restore --source=vetev -- soubor</code></div>
+      <div class="td" data-k="2">srovnat svou práci za cizí</div><div class="td" data-k="2"><code>git pull --rebase</code></div>
+      <div class="td" data-k="2">doplnit poslední commit</div><div class="td" data-k="2"><code>git commit --amend --no-edit</code></div>
+      <div class="td" data-k="3">vyndat z krabice</div><div class="td" data-k="3"><code>git restore --staged soubor</code></div>
+      <div class="td" data-k="3">odložit i nové soubory</div><div class="td" data-k="3"><code>git stash -u</code></div>
+    </div>
+  </section>
+
+  <section class="slide uvod" id="d2-konec">
+    <h1 data-k="0">Konflikt binárky = <span class="grad">práce dvakrát</span></h1>
+    <div class="odznak" data-k="1">nejdřív <code>git pull</code>, pak teprve PLC Control</div>
+    <div class="rada" data-k="1">
+      <button id="znovu" class="odznak" style="cursor: pointer;">↺ Přehrát znovu</button>
+      <a class="odznak" href="dil3.html">Díl 3: Pořádek ▶</a>
+    </div>
+  </section>

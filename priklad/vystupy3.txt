@@ -1,0 +1,144 @@
+
+===== ZALOZENI =====
+pc> git ls-files
+.gitattributes
+linka.bak
+linka.pro
+linka.tsm
+
+===== VYKOPNOUT: git rm --cached =====
+pc> git rm --cached linka.bak
+rm 'linka.bak'
+pc> git status --short
+D  linka.bak
+?? linka.bak
+pc> dir /s   (bez .git)
+  .gitattributes                     9 B  sha256 8b9c3028d6467ff3
+  linka.bak                       3000 B  sha256 aa49a8b43568ff0b
+  linka.pro                      60000 B  sha256 e7455c3a62e8f9a2
+  linka.tsm                        278 B  sha256 2c34af2a1239b898
+pc> git add .gitignore
+pc> git commit -qm "linka.bak uz nesledovat"
+pc> git ls-files
+.gitattributes
+.gitignore
+linka.pro
+linka.tsm
+pc> git log --oneline -- linka.bak
+a98d923 linka.bak uz nesledovat
+f59882d Zaklad (omylem i zaloha .bak)
+
+===== SMAZAT UPLNE: git rm =====
+pc> git rm stary_test.tsm
+rm 'stary_test.tsm'
+pc> git show HEAD~1:stary_test.tsm
+<test/>
+
+===== PRAVIDLA IGNOROVANI =====
+pc> type .gitignore
+# typy souboru
+*.log
+*.bak
+*.~*
+# cela slozka kdekoli
+export/
+# jen slozka v koreni
+/temp/
+# vyjimka: tenhle log chceme
+!dulezity.log
+pc> git status --short --ignored -uall
+?? dulezity.log
+?? knihovny/temp/y.tmp
+!! chyby.log
+!! data/export/osa.csv
+!! export/osa.csv
+!! linka.bak
+!! linka.pro.~1
+!! temp/x.tmp
+pc> git check-ignore -v chyby.log data/export/osa.csv temp/x.tmp
+.gitignore:2:*.log	chyby.log
+.gitignore:6:export/	data/export/osa.csv
+.gitignore:8:/temp/	temp/x.tmp
+pc> git check-ignore -v --non-matching knihovny/temp/y.tmp dulezity.log
+::	knihovny/temp/y.tmp
+.gitignore:10:!dulezity.log	dulezity.log
+
+===== ROZDRTIT: merge --squash =====
+pc> git switch -c ladeni -q
+pc> git log --oneline main..ladeni
+2938748 ladeni 4
+a4f9197 ladeni 3
+8316701 ladeni 2
+0f46bd7 ladeni 1
+pc> git switch -q main
+pc> git merge --squash ladeni
+Updating d9e1ba7..2938748
+Fast-forward
+Squash commit -- not updating HEAD
+ linka.tsm | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+pc> git commit -qm "Dopravnik doladen na 218"
+pc> git log --oneline -3
+a36e76a Dopravnik doladen na 218
+d9e1ba7 Dulezity log
+4681122 Test smazan
+pc> git branch -D ladeni
+Deleted branch ladeni (was 2938748).
+
+===== ROZDRTIT VLASTNI COMMITY: reset --soft =====
+pc> git log --oneline -4
+38badd2 zdvih pokus 3
+07311c9 zdvih pokus 2
+cfe8c99 zdvih pokus 1
+a36e76a Dopravnik doladen na 218
+pc> git reset --soft HEAD~3
+pc> git status --short
+M  linka.tsm
+pc> git commit -qm "Zdvih 115"
+pc> git log --oneline -2
+27d2d86 Zdvih 115
+a36e76a Dopravnik doladen na 218
+
+===== LOKALNI A VZDALENE =====
+pc> git remote -v
+pc> git remote add origin ../server.git
+pc> git remote -v
+origin	../server.git (fetch)
+origin	../server.git (push)
+pc> git branch -a
+* main
+pc> git push -u origin main
+branch 'main' set up to track 'origin/main'.
+To ../server.git
+ * [new branch]      main -> main
+pc> git branch -a -vv
+* main                27d2d86 [origin/main] Zdvih 115
+  remotes/origin/main 27d2d86 Zdvih 115
+pc> git status -sb
+## main...origin/main
+pc> git fetch
+From ../server
+   27d2d86..ea298f9  main       -> origin/main
+pc> git status -sb
+## main...origin/main [behind 1]
+pc> git log --oneline main..origin/main
+ea298f9 Stroj: pas 170
+pc> git merge --ff-only origin/main
+Updating 27d2d86..ea298f9
+Fast-forward
+ linka.tsm | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+pc> git push -u origin pokus
+branch 'pokus' set up to track 'origin/pokus'.
+To ../server.git
+ * [new branch]      pokus -> pokus
+pc> git ls-remote --heads origin
+ea298f994c99d9105249ed015c09978d58eb483a	refs/heads/main
+ea298f994c99d9105249ed015c09978d58eb483a	refs/heads/pokus
+pc> git push origin --delete pokus
+To ../server.git
+ - [deleted]         pokus
+pc> git branch -a -vv
+* main                ea298f9 [origin/main] Stroj: pas 170
+  pokus               ea298f9 [origin/pokus: gone] Stroj: pas 170
+  remotes/origin/main ea298f9 Stroj: pas 170

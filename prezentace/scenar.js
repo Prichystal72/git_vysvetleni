@@ -230,6 +230,44 @@ window.SCENAR = [
   ]
  },
  {
+  "id": "rozbal-git",
+  "titul": "Rozbalení přes git",
+  "vety": [
+   "Jak se dostat dovnitř objektu? Nejjednodušší je příkaz cat-file. Tady z něj čteme starou verzi souboru .tsm.",
+   "Přepínač t řekne druh, s velikost a p vypíše obsah.",
+   "Funguje to i na objekty schované v balíku.",
+   "Číslo objektu pro konkrétní soubor ti ukáže příkaz ls-tree."
+  ]
+ },
+ {
+  "id": "rozbal-rucne",
+  "titul": "Rozbalení ručně",
+  "vety": [
+   "Jde to i bez gitu. První dva znaky otisku jsou jméno složky, zbytek je jméno souboru.",
+   "Jedním řádkem v Pythonu soubor rozbalíme knihovnou zlib.",
+   "Vidíš i hlavičku, kterou git před obsah přidal.",
+   "Obyčejný rozbalovací program tenhle formát neotevře."
+  ]
+ },
+ {
+  "id": "rozbal-binar",
+  "titul": "Binárka do souboru",
+  "vety": [
+   "Binární soubor pošleme z objektu rovnou do nového souboru. Zkusili jsme to dvakrát, v cmd a v PowerShellu.",
+   "Z cmd vyšel soubor přesně shodný. Z PowerShellu vyšel poškozený.",
+   "Starší PowerShell data překóduje. Pro binárky ho při přesměrování nepoužívej."
+  ]
+ },
+ {
+  "id": "rozbal-balik",
+  "titul": "Rozbalení balíku",
+  "vety": [
+   "Celý balík rozsypeš do prázdného repozitáře. Pracuj na kopii balíku.",
+   "Použije se příkaz unpack-objects.",
+   "Z balíku vzniklo třicet pět samostatných objektů, které už jde číst i ručně."
+  ]
+ },
+ {
   "id": "push",
   "titul": "git push",
   "vety": [
@@ -438,6 +476,46 @@ window.SCENAR = [
    "Označ verzi štítkem s datem.",
    "Odešli na server i se štítkem a zkontroluj status.",
    "Za rok jediným příkazem rozbalíš přesně ty soubory, které tehdy byly u nahrání."
+  ]
+ },
+ {
+  "id": "zachrana",
+  "titul": "Záchrana: přehled",
+  "vety": [
+   "A teď nejhorší případ. Nejdřív si udělej kopii toho, co zbylo, a zkoušej jen na ní.",
+   "Nejlepší je jiná kopie repozitáře. Ze serveru uděláš clone a máš všechno odeslané.",
+   "Když zůstala složka .git, máš dokonce i neodeslané commity.",
+   "I ze samotné složky objects se dají soubory vrátit.",
+   "Dokonce i bez gitu, pokud jsou objekty samostatně.",
+   "Samotná pracovní složka je jen jedna verze. Historie v ní není."
+  ]
+ },
+ {
+  "id": "zachrana-git",
+  "titul": "Zbyla složka .git",
+  "vety": [
+   "Zkusili jsme to. Zůstala jen složka .git a status hlásí, že všechny soubory chybí.",
+   "Příkaz restore je všechny vytvoří znovu. Osm souborů je zpět.",
+   "Dostaneš to, co bylo v posledním commitu. Co nebylo uloženo, je pryč."
+  ]
+ },
+ {
+  "id": "zachrana-objects",
+  "titul": "Zbyly jen objects",
+  "vety": [
+   "Horší stav: zůstala jen složka objects. Zkopírujeme ji do nového repozitáře a necháme git najít ztracené commity.",
+   "Vypíšeme si je s datem a zprávou.",
+   "Pozor, mezi nálezy může být i starý stash. Vybereme ten správný.",
+   "Pověsíme na něj větev a přepneme se. Historie je zpět a všechny soubory se shodují."
+  ]
+ },
+ {
+  "id": "zachrana-bez",
+  "titul": "Bez gitu",
+  "vety": [
+   "Na počítači není ani git. Náš malý skript projde commit, stromy a soubory a vytáhne je. Všech sedm souborů se shoduje.",
+   "Číslo commitu najdeš v obyčejných textových souborech ve složce .git.",
+   "Má to jednu mez. Zabalené objekty tento skript neumí, na ty je potřeba git."
   ]
  },
  {
