@@ -32,3 +32,9 @@
 .kvar.ty i { font: 19px Consolas, monospace; color: var(--zel); font-style: normal; }
 .kvar.ty.husty { gap: 3px 22px; padding: 8px 20px; } .kvar.ty.husty code, .kvar.ty.husty span { font-size: 19px; } .kvar.ty.husty i { font-size: 17px; }
 .potreba.jinak { border-style: dashed; } .blok .potreba { font-size: 24px; padding: 10px 20px; max-width: 1700px; }
+.slide.ukazka { flex-direction: row; align-items: center; justify-content: center; gap: 24px; }
+.term.bash pre { font-size: 18px; line-height: 1.36; min-width: 760px; }
+.term.bash .cesta { color: var(--zel); } .term.bash .vet { color: var(--tyr); }
+.slozky { border: 1px solid var(--cara); border-radius: var(--r); background: var(--panel); padding: 8px 20px 12px; min-width: 330px; }
+.slozky h4 { margin: 8px 0 4px; font: 600 20px Consolas, monospace; color: var(--ora); }
+.slozky ul { margin: 0; padding: 0; list-style: none; font: 18px/1.35 Consolas, monospace; }

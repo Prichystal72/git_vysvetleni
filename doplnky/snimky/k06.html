@@ -81,6 +81,47 @@ pas = 160</pre></div></div></div>
     <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Do <code>main</code> se zkopíroval jeden commit.</div></div>
   </section>
 
+  <section class="slide pohadka ukazka" id="r6-ty1-uk">
+    <h2>Takhle to vypadá: Utrhni třešeň <span class="mute">(1/2)</span></h2>
+    <div class="blok" data-k="0"><div class="term bash"><pre><span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ cd ~/git_kurz/projekt</span>
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ git switch experiment</span>
+Switched to branch &#x27;experiment&#x27;
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(experiment)</span>
+<span class="p">$ echo &quot;hlidat teplotu&quot; &gt; teplota.txt</span>
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(experiment)</span>
+<span class="p">$ git add teplota.txt</span>
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(experiment)</span>
+<span class="p">$ git commit -m &quot;Teplota&quot;</span>
+[experiment 1828de2] Teplota
+ 1 file changed, 1 insertion(+)
+ create mode 100644 teplota.txt
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(experiment)</span>
+<span class="p">$ git switch main</span>
+Your branch is up to date with &#x27;origin/main&#x27;.
+Switched to branch &#x27;main&#x27;
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ git cherry-pick experiment</span>
+[main d52ac21] Teplota
+ Date: Fri Dec 4 13:50:37 2026 +0100
+ 1 file changed, 1 insertion(+)
+ create mode 100644 teplota.txt</pre></div></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/git_kurz/projekt</h4><ul><li>.git/</li><li>linka.txt</li><li>navod.txt</li><li>pas.txt</li><li>reset.txt</li><li>teplota.txt</li></ul><h4>~/git_kurz</h4><ul><li>hrad.git/</li><li>kolega/</li><li>projekt/</li></ul></div></div>
+  </section>
+
+  <section class="slide pohadka ukazka" id="r6-ty1-uk2">
+    <h2>Takhle to vypadá: Utrhni třešeň <span class="mute">(2/2)</span></h2>
+    <div class="blok" data-k="0"><div class="term bash"><pre><span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ ls</span>
+linka.txt
+navod.txt
+pas.txt
+reset.txt
+teplota.txt</pre></div></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/git_kurz/projekt</h4><ul><li>.git/</li><li>linka.txt</li><li>navod.txt</li><li>pas.txt</li><li>reset.txt</li><li>teplota.txt</li></ul><h4>~/git_kurz</h4><ul><li>hrad.git/</li><li>kolega/</li><li>projekt/</li></ul></div></div>
+  </section>
+
   <section class="slide pohadka zastav" id="r6-ty2">
     <h2>⌨️ Teď ty: Zip na silnici <span class="mute">(1/2)</span></h2>
     <div class="blok" data-k="0"><div class="kvar ty husty"><code>cd ../kolega</code><span>jsi Franta</span><code>git pull</code><span>nejdřív dorovnat</span><code>echo &quot;od Franty&quot; &gt; franta.txt</code><span>jeho práce</span><code>git add franta.txt</code><span>do stage</span><code>git commit -m &quot;Franta: poznamka&quot;</code><span>commit</span><code>git push</code><span>na hrad → <i>main -&gt; main</i></span><code>cd ../projekt</code><span>jsi to ty</span><code>echo &quot;ode mne&quot; &gt; ja.txt</code><span>tvoje práce</span></div></div>
@@ -91,6 +132,76 @@ pas = 160</pre></div></div></div>
     <h2>⌨️ Teď ty: Zip na silnici <span class="mute">(2/2)</span></h2>
     <div class="blok" data-k="0"><div class="kvar ty"><code>git add ja.txt</code><span>do stage</span><code>git commit -m &quot;Moje poznamka&quot;</code><span>commit</span><code>git pull --rebase</code><span>tvůj commit nahoru → <i>Successfully rebased</i></span><code>git log --oneline --graph -3</code><span>rovná linie</span><code>git push</code><span>odeslat → <i>main -&gt; main</i></span></div></div>
     <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Historie je bez merge commitu.</div></div>
+  </section>
+
+  <section class="slide pohadka ukazka" id="r6-ty2-uk">
+    <h2>Takhle to vypadá: Zip na silnici <span class="mute">(1/3)</span></h2>
+    <div class="blok" data-k="0"><div class="term bash"><pre><span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ cd ../kolega</span>
+<span class="cesta">~/git_kurz/kolega</span> <span class="vet">(main)</span>
+<span class="p">$ git pull</span>
+From ~/git_kurz/hrad
+   0b543bc..d25feec  main       -&gt; origin/main
+Updating 0b543bc..d25feec
+Fast-forward
+ linka.txt | 2 +-
+ navod.txt | 1 +
+ pas.txt   | 1 +
+ reset.txt | 1 +
+ 4 files changed, 4 insertions(+), 1 deletion(-)
+ create mode 100644 pas.txt
+ create mode 100644 reset.txt
+<span class="cesta">~/git_kurz/kolega</span> <span class="vet">(main)</span>
+<span class="p">$ echo &quot;od Franty&quot; &gt; franta.txt</span>
+<span class="cesta">~/git_kurz/kolega</span> <span class="vet">(main)</span>
+<span class="p">$ git add franta.txt</span>
+<span class="cesta">~/git_kurz/kolega</span> <span class="vet">(main)</span>
+<span class="p">$ git commit -m &quot;Franta: poznamka&quot;</span>
+[main 72e8fe4] Franta: poznamka
+ 1 file changed, 1 insertion(+)
+ create mode 100644 franta.txt</pre></div></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/git_kurz/projekt</h4><ul><li>.git/</li><li>franta.txt</li><li>ja.txt</li><li>linka.txt</li><li>navod.txt</li><li>pas.txt</li><li>reset.txt</li><li>teplota.txt</li></ul><h4>~/git_kurz</h4><ul><li>hrad.git/</li><li>kolega/</li><li>projekt/</li></ul></div></div>
+  </section>
+
+  <section class="slide pohadka ukazka" id="r6-ty2-uk2">
+    <h2>Takhle to vypadá: Zip na silnici <span class="mute">(2/3)</span></h2>
+    <div class="blok" data-k="0"><div class="term bash"><pre><span class="cesta">~/git_kurz/kolega</span> <span class="vet">(main)</span>
+<span class="p">$ git push</span>
+To ~/git_kurz/hrad.git
+   d25feec..72e8fe4  main -&gt; main
+<span class="cesta">~/git_kurz/kolega</span> <span class="vet">(main)</span>
+<span class="p">$ cd ../projekt</span>
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ echo &quot;ode mne&quot; &gt; ja.txt</span>
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ git add ja.txt</span>
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ git commit -m &quot;Moje poznamka&quot;</span>
+[main cba5d0b] Moje poznamka
+ 1 file changed, 1 insertion(+)
+ create mode 100644 ja.txt
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ git pull --rebase</span>
+From ../hrad
+   d25feec..72e8fe4  main       -&gt; origin/main
+Rebasing (1/2)
+Rebasing (2/2)
+Successfully rebased and updated refs/heads/main.</pre></div></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/git_kurz/projekt</h4><ul><li>.git/</li><li>franta.txt</li><li>ja.txt</li><li>linka.txt</li><li>navod.txt</li><li>pas.txt</li><li>reset.txt</li><li>teplota.txt</li></ul><h4>~/git_kurz</h4><ul><li>hrad.git/</li><li>kolega/</li><li>projekt/</li></ul></div></div>
+  </section>
+
+  <section class="slide pohadka ukazka" id="r6-ty2-uk3">
+    <h2>Takhle to vypadá: Zip na silnici <span class="mute">(3/3)</span></h2>
+    <div class="blok" data-k="0"><div class="term bash"><pre><span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ git log --oneline --graph -3</span>
+* 8a5acc9 Moje poznamka
+* a9706f1 Teplota
+* 72e8fe4 Franta: poznamka
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ git push</span>
+To ../hrad.git
+   72e8fe4..8a5acc9  main -&gt; main</pre></div></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/git_kurz/projekt</h4><ul><li>.git/</li><li>franta.txt</li><li>ja.txt</li><li>linka.txt</li><li>navod.txt</li><li>pas.txt</li><li>reset.txt</li><li>teplota.txt</li></ul><h4>~/git_kurz</h4><ul><li>hrad.git/</li><li>kolega/</li><li>projekt/</li></ul></div></div>
   </section>
 
   <section class="slide pohadka zastav" id="r6-ty3">
@@ -105,10 +216,72 @@ pas = 160</pre></div></div></div>
     <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Dva commity se slily do jednoho.</div></div>
   </section>
 
+  <section class="slide pohadka ukazka" id="r6-ty3-uk">
+    <h2>Takhle to vypadá: Drtič <span class="mute">(1/2)</span></h2>
+    <div class="blok" data-k="0"><div class="term bash"><pre><span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ git switch -c drtic</span>
+Switched to a new branch &#x27;drtic&#x27;
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(drtic)</span>
+<span class="p">$ echo &quot;krok prvni&quot; &gt; drt.txt</span>
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(drtic)</span>
+<span class="p">$ git add drt.txt</span>
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(drtic)</span>
+<span class="p">$ git commit -m &quot;Drt prvni&quot;</span>
+[drtic d336c59] Drt prvni
+ 1 file changed, 1 insertion(+)
+ create mode 100644 drt.txt
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(drtic)</span>
+<span class="p">$ echo &quot;krok druhy&quot; &gt;&gt; drt.txt</span>
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(drtic)</span>
+<span class="p">$ git commit -am &quot;Drt druhy&quot;</span>
+[drtic e3ddee4] Drt druhy
+ 1 file changed, 1 insertion(+)
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(drtic)</span>
+<span class="p">$ git switch main</span>
+Your branch is up to date with &#x27;origin/main&#x27;.
+Switched to branch &#x27;main&#x27;</pre></div></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/git_kurz/projekt</h4><ul><li>.git/</li><li>drt.txt</li><li>franta.txt</li><li>ja.txt</li><li>linka.txt</li><li>navod.txt</li><li>pas.txt</li><li>reset.txt</li><li>teplota.txt</li></ul><h4>~/git_kurz</h4><ul><li>hrad.git/</li><li>kolega/</li><li>projekt/</li></ul></div></div>
+  </section>
+
+  <section class="slide pohadka ukazka" id="r6-ty3-uk2">
+    <h2>Takhle to vypadá: Drtič <span class="mute">(2/2)</span></h2>
+    <div class="blok" data-k="0"><div class="term bash"><pre><span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ git merge --squash drtic</span>
+Updating 8a5acc9..e3ddee4
+Fast-forward
+Squash commit -- not updating HEAD
+ drt.txt | 2 ++
+ 1 file changed, 2 insertions(+)
+ create mode 100644 drt.txt
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ git commit -m &quot;Drtic hotovo&quot;</span>
+[main f39ffd0] Drtic hotovo
+ 1 file changed, 2 insertions(+)
+ create mode 100644 drt.txt
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ git branch -D drtic</span>
+Deleted branch drtic (was e3ddee4).</pre></div></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/git_kurz/projekt</h4><ul><li>.git/</li><li>drt.txt</li><li>franta.txt</li><li>ja.txt</li><li>linka.txt</li><li>navod.txt</li><li>pas.txt</li><li>reset.txt</li><li>teplota.txt</li></ul><h4>~/git_kurz</h4><ul><li>hrad.git/</li><li>kolega/</li><li>projekt/</li></ul></div></div>
+  </section>
+
   <section class="slide pohadka zastav" id="r6-ty4">
     <h2>⌨️ Teď ty: Zlatá hvězda <span class="mute">na svém PC</span></h2>
     <div class="blok" data-k="0"><div class="kvar ty"><code>git tag -a v1.0 -m &quot;Prvni vydani&quot;</code><span>anotovaný tag</span><code>git tag</code><span>seznam → <i>v1.0</i></span><code>git push origin v1.0</code><span>tag se posílá zvlášť → <i>new tag</i></span></div></div>
     <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Na GitHubu je tag vidět u repa v části Tags.</div></div>
+  </section>
+
+  <section class="slide pohadka ukazka" id="r6-ty4-uk">
+    <h2>Takhle to vypadá: Zlatá hvězda <span class="mute">Git Bash</span></h2>
+    <div class="blok" data-k="0"><div class="term bash"><pre><span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ git tag -a v1.0 -m &quot;Prvni vydani&quot;</span>
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ git tag</span>
+v1.0
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ git push origin v1.0</span>
+To ../hrad.git
+ * [new tag]         v1.0 -&gt; v1.0</pre></div></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/git_kurz/projekt</h4><ul><li>.git/</li><li>drt.txt</li><li>franta.txt</li><li>ja.txt</li><li>linka.txt</li><li>navod.txt</li><li>pas.txt</li><li>reset.txt</li><li>teplota.txt</li></ul><h4>~/git_kurz</h4><ul><li>hrad.git/</li><li>kolega/</li><li>projekt/</li></ul></div></div>
   </section>
 
   <section class="slide pohadka zastav" id="r6-ty5">
@@ -123,8 +296,89 @@ pas = 160</pre></div></div></div>
     <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Git ukázal na commit <code>Denik vadny</code>.</div><div class="potreba jinak"><b>Když to dopadne jinak:</b> Kdyby <code>grep</code> nic nevypsal, odpovídá se <code>git bisect good</code>.</div></div>
   </section>
 
+  <section class="slide pohadka ukazka" id="r6-ty5-uk">
+    <h2>Takhle to vypadá: Detektiv půlí <span class="mute">(1/2)</span></h2>
+    <div class="blok" data-k="0"><div class="term bash"><pre><span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ echo &quot;v poradku&quot; &gt; denik.txt</span>
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ git add denik.txt</span>
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ git commit -m &quot;Denik dobry&quot;</span>
+[main 5836e83] Denik dobry
+ 1 file changed, 1 insertion(+)
+ create mode 100644 denik.txt
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ echo &quot;CHYBA&quot; &gt;&gt; denik.txt</span>
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ git commit -am &quot;Denik vadny&quot;</span>
+[main f6690e0] Denik vadny
+ 1 file changed, 1 insertion(+)
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ echo &quot;dalsi zapis&quot; &gt;&gt; denik.txt</span>
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ git commit -am &quot;Denik dalsi&quot;</span>
+[main b846cad] Denik dalsi
+ 1 file changed, 1 insertion(+)</pre></div></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/git_kurz/projekt</h4><ul><li>.git/</li><li>denik.txt</li><li>drt.txt</li><li>franta.txt</li><li>ja.txt</li><li>linka.txt</li><li>navod.txt</li><li>pas.txt</li><li>reset.txt</li><li>teplota.txt</li></ul><h4>~/git_kurz</h4><ul><li>hrad.git/</li><li>kolega/</li><li>projekt/</li></ul></div></div>
+  </section>
+
+  <section class="slide pohadka ukazka" id="r6-ty5-uk2">
+    <h2>Takhle to vypadá: Detektiv půlí <span class="mute">(2/2)</span></h2>
+    <div class="blok" data-k="0"><div class="term bash"><pre><span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ git bisect start HEAD HEAD~2</span>
+Bisecting: 0 revisions left to test after this (roughly 0 steps)
+[f6690e0414c976370823dc96333fe79e93d55887] Denik vadny
+<span class="cesta">~/git_kurz/projekt</span>
+<span class="p">$ grep CHYBA denik.txt</span>
+CHYBA
+<span class="cesta">~/git_kurz/projekt</span>
+<span class="p">$ git bisect bad</span>
+f6690e0414c976370823dc96333fe79e93d55887 is the first bad commit
+commit f6690e0414c976370823dc96333fe79e93d55887
+Author: Tvoje Jmeno &lt;ty@example.com&gt;
+Date:   Fri Dec 4 13:50:45 2026 +0100
+    Denik vadny
+ denik.txt | 1 +
+ 1 file changed, 1 insertion(+)
+<span class="cesta">~/git_kurz/projekt</span>
+<span class="p">$ git bisect reset</span>
+Your branch is ahead of &#x27;origin/main&#x27; by 4 commits.
+  (use &quot;git push&quot; to publish your local commits)
+Previous HEAD position was f6690e0 Denik vadny
+Switched to branch &#x27;main&#x27;</pre></div></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/git_kurz/projekt</h4><ul><li>.git/</li><li>denik.txt</li><li>drt.txt</li><li>franta.txt</li><li>ja.txt</li><li>linka.txt</li><li>navod.txt</li><li>pas.txt</li><li>reset.txt</li><li>teplota.txt</li></ul><h4>~/git_kurz</h4><ul><li>hrad.git/</li><li>kolega/</li><li>projekt/</li></ul></div></div>
+  </section>
+
   <section class="slide pohadka zastav" id="r6-ty6">
     <h2>⌨️ Teď ty: Přepínače v praxi <span class="mute">na svém PC</span></h2>
     <div class="blok" data-k="0"><div class="kvar ty"><code>git log --oneline -3</code><span>poslední tři → <i>Denik dalsi</i></span><code>git diff HEAD~1 --stat</code><span>co změnil poslední commit → <i>denik.txt</i></span><code>echo &quot;omyl&quot; &gt;&gt; denik.txt</code><span>nechtěná změna</span><code>git restore .</code><span>tečka = všechno v této složce</span><code>git status</code><span>čisto → <i>working tree clean</i></span><code>git push</code><span>odeslat → <i>main -&gt; main</i></span></div></div>
     <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Hrad je zase aktuální.</div></div>
+  </section>
+
+  <section class="slide pohadka ukazka" id="r6-ty6-uk">
+    <h2>Takhle to vypadá: Přepínače v praxi <span class="mute">Git Bash</span></h2>
+    <div class="blok" data-k="0"><div class="term bash"><pre><span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ git log --oneline -3</span>
+b846cad Denik dalsi
+f6690e0 Denik vadny
+5836e83 Denik dobry
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ git diff HEAD~1 --stat</span>
+ denik.txt | 1 +
+ 1 file changed, 1 insertion(+)
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ echo &quot;omyl&quot; &gt;&gt; denik.txt</span>
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ git restore .</span>
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ git status</span>
+On branch main
+Your branch is ahead of &#x27;origin/main&#x27; by 4 commits.
+  (use &quot;git push&quot; to publish your local commits)
+nothing to commit, working tree clean
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ git push</span>
+To ../hrad.git
+   8a5acc9..b846cad  main -&gt; main</pre></div></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/git_kurz/projekt</h4><ul><li>.git/</li><li>denik.txt</li><li>drt.txt</li><li>franta.txt</li><li>ja.txt</li><li>linka.txt</li><li>navod.txt</li><li>pas.txt</li><li>reset.txt</li><li>teplota.txt</li></ul><h4>~/git_kurz</h4><ul><li>hrad.git/</li><li>kolega/</li><li>projekt/</li></ul></div></div>
   </section>

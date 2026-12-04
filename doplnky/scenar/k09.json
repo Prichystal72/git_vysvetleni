@@ -43,11 +43,27 @@
   ]
  },
  {
+  "id": "r9-ty1-uk",
+  "titul": "Takhle to vypadá: Co se změnilo od vydání",
+  "vety": [
+   "Takhle to vypadá v Git Bash. Porovnej si to se svým oknem. Čísla commitů a datum budeš mít jiné.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
+  ]
+ },
+ {
   "id": "r9-ty2",
   "titul": "⌨️ Teď ty: Zabal verzi",
   "vety": [
    "Teď ty. Zabal verzi. Piš příkazy po jednom a porovnávej, co ti git odpoví.",
    "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."
+  ]
+ },
+ {
+  "id": "r9-ty2-uk",
+  "titul": "Takhle to vypadá: Zabal verzi",
+  "vety": [
+   "Takhle to vypadá v Git Bash. Porovnej si to se svým oknem. Čísla commitů a datum budeš mít jiné.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
   ]
  },
  {
@@ -59,11 +75,27 @@
   ]
  },
  {
+  "id": "r9-ty3-uk",
+  "titul": "Takhle to vypadá: Holubice",
+  "vety": [
+   "Takhle to vypadá v Git Bash. Porovnej si to se svým oknem. Čísla commitů a datum budeš mít jiné.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
+  ]
+ },
+ {
   "id": "r9-ty4",
   "titul": "⌨️ Teď ty: Stopař",
   "vety": [
    "Teď ty. Stopař. Piš příkazy po jednom a porovnávej, co ti git odpoví.",
    "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."
+  ]
+ },
+ {
+  "id": "r9-ty4-uk",
+  "titul": "Takhle to vypadá: Stopař",
+  "vety": [
+   "Takhle to vypadá v Git Bash. Porovnej si to se svým oknem. Čísla commitů a datum budeš mít jiné.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
   ]
  },
  {
@@ -75,6 +107,14 @@
   ]
  },
  {
+  "id": "r9-ty5-uk",
+  "titul": "Takhle to vypadá: Vrať smazaný soubor",
+  "vety": [
+   "Takhle to vypadá v Git Bash. Porovnej si to se svým oknem. Čísla commitů a datum budeš mít jiné.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
+  ]
+ },
+ {
   "id": "r9-ty6",
   "titul": "⌨️ Teď ty: Hledání a zkratky",
   "vety": [
@@ -83,11 +123,27 @@
   ]
  },
  {
+  "id": "r9-ty6-uk",
+  "titul": "Takhle to vypadá: Hledání a zkratky",
+  "vety": [
+   "Takhle to vypadá v Git Bash. Porovnej si to se svým oknem. Čísla commitů a datum budeš mít jiné.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
+  ]
+ },
+ {
   "id": "r9-ty7",
   "titul": "⌨️ Teď ty: Dva stoly naráz",
   "vety": [
    "Teď ty. Dva stoly naráz. Piš příkazy po jednom a porovnávej, co ti git odpoví.",
    "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."
+  ]
+ },
+ {
+  "id": "r9-ty7-uk",
+  "titul": "Takhle to vypadá: Dva stoly naráz",
+  "vety": [
+   "Takhle to vypadá v Git Bash. Porovnej si to se svým oknem. Čísla commitů a datum budeš mít jiné.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
   ]
  }
 ]

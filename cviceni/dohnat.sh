@@ -7,6 +7,7 @@ export GIT_SEQUENCE_EDITOR="sed -i -e '2,\$s/^pick/fixup/'"
 hotovo() { echo; echo "Hotovo. Remote je lokalni slozka ~/git_kurz/hrad.git. Pokracuj: cd ~/git_kurz/projekt"; exit 0; }
 [ "$1" -le 1 ] && hotovo
 echo "=== kapitola 1 ==="
+git --version
 mkdir ~/git_kurz
 cd ~/git_kurz
 git init -b main projekt

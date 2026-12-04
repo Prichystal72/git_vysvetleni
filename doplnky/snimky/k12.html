@@ -101,10 +101,84 @@ Cloning into &#x27;../melky&#x27;...</pre></div></div>
     <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> V historii je jen číslo commitu knihovny, ne její soubory.</div></div>
   </section>
 
+  <section class="slide pohadka ukazka" id="r12-ty1-uk">
+    <h2>Takhle to vypadá: Cizí knihovna uvnitř <span class="mute">(1/2)</span></h2>
+    <div class="blok" data-k="0"><div class="term bash"><pre><span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ cd ~/git_kurz</span>
+<span class="cesta">~/git_kurz</span>
+<span class="p">$ git init -b main knihovna</span>
+Initialized empty Git repository in ~/git_kurz/knihovna/.git/
+<span class="cesta">~/git_kurz</span>
+<span class="p">$ cd knihovna</span>
+<span class="cesta">~/git_kurz/knihovna</span> <span class="vet">(main)</span>
+<span class="p">$ git config user.name &quot;Tvoje Jmeno&quot;</span>
+<span class="cesta">~/git_kurz/knihovna</span> <span class="vet">(main)</span>
+<span class="p">$ git config user.email &quot;ty@example.com&quot;</span>
+<span class="cesta">~/git_kurz/knihovna</span> <span class="vet">(main)</span>
+<span class="p">$ echo &quot;ventil&quot; &gt; ventil.txt</span>
+<span class="cesta">~/git_kurz/knihovna</span> <span class="vet">(main)</span>
+<span class="p">$ git add ventil.txt</span>
+warning: in the working copy of &#x27;ventil.txt&#x27;, LF will be replaced by CRLF the next time Git touche
+<span class="cesta">~/git_kurz/knihovna</span> <span class="vet">(main)</span>
+<span class="p">$ git commit -m &quot;Knihovna&quot;</span>
+[main (root-commit) d1fe638] Knihovna
+ 1 file changed, 1 insertion(+)
+ create mode 100644 ventil.txt
+<span class="cesta">~/git_kurz/knihovna</span> <span class="vet">(main)</span>
+<span class="p">$ cd ..</span></pre></div></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/git_kurz/dilna</h4><ul><li>.git/</li><li>lib/</li><li>.gitignore</li><li>.gitmodules</li><li>celnik.txt</li><li>denik.txt</li><li>domov.txt</li><li>drt.txt</li><li>franta.txt</li><li>ja.txt</li><li>jine.txt</li><li>linka.txt</li><li>obsluha.txt</li><li>pas.txt</li><li>…</li></ul><h4>~/git_kurz</h4><ul><li>dilna/</li><li>hrad.git/</li><li>knihovna/</li><li>kolega/</li><li>projekt/</li><li>satna/</li><li>zbalicku/</li><li>balik.bundle</li><li>verze.zip</li><li>zaloha.bundle</li></ul></div></div>
+  </section>
+
+  <section class="slide pohadka ukazka" id="r12-ty1-uk2">
+    <h2>Takhle to vypadá: Cizí knihovna uvnitř <span class="mute">(2/2)</span></h2>
+    <div class="blok" data-k="0"><div class="term bash"><pre><span class="cesta">~/git_kurz</span>
+<span class="p">$ git clone projekt dilna</span>
+Cloning into &#x27;dilna&#x27;...
+done.
+<span class="cesta">~/git_kurz</span>
+<span class="p">$ cd dilna</span>
+<span class="cesta">~/git_kurz/dilna</span> <span class="vet">(main)</span>
+<span class="p">$ git config user.name &quot;Tvoje Jmeno&quot;</span>
+<span class="cesta">~/git_kurz/dilna</span> <span class="vet">(main)</span>
+<span class="p">$ git config user.email &quot;ty@example.com&quot;</span>
+<span class="cesta">~/git_kurz/dilna</span> <span class="vet">(main)</span>
+<span class="p">$ git -c protocol.file.allow=always submodule add ../knihovna lib</span>
+Cloning into &#x27;~/git_kurz/dilna/lib&#x27;...
+done.
+warning: in the working copy of &#x27;.gitmodules&#x27;, LF will be replaced by CRLF the next time Git touch
+<span class="cesta">~/git_kurz/dilna</span> <span class="vet">(main)</span>
+<span class="p">$ git commit -m &quot;Pridana knihovna&quot;</span>
+[main 9f70ae7] Pridana knihovna
+ 2 files changed, 4 insertions(+)
+ create mode 100644 .gitmodules
+ create mode 160000 lib
+<span class="cesta">~/git_kurz/dilna</span> <span class="vet">(main)</span>
+<span class="p">$ git submodule status</span>
+ d1fe638ca51f755f95057d493862796573488e91 lib (heads/main)</pre></div></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/git_kurz/dilna</h4><ul><li>.git/</li><li>lib/</li><li>.gitignore</li><li>.gitmodules</li><li>celnik.txt</li><li>denik.txt</li><li>domov.txt</li><li>drt.txt</li><li>franta.txt</li><li>ja.txt</li><li>jine.txt</li><li>linka.txt</li><li>obsluha.txt</li><li>pas.txt</li><li>…</li></ul><h4>~/git_kurz</h4><ul><li>dilna/</li><li>hrad.git/</li><li>knihovna/</li><li>kolega/</li><li>projekt/</li><li>satna/</li><li>zbalicku/</li><li>balik.bundle</li><li>verze.zip</li><li>zaloha.bundle</li></ul></div></div>
+  </section>
+
   <section class="slide pohadka zastav" id="r12-ty2">
     <h2>⌨️ Teď ty: Lísteček ke commitu <span class="mute">na svém PC</span></h2>
     <div class="blok" data-k="0"><div class="kvar ty"><code>cd ~/git_kurz/projekt</code><span>zpět do hlavního repa</span><code>git notes add -m &quot;Overeno na stroji&quot;</code><span>poznámka</span><code>git log -1</code><span>je u commitu → <i>Overeno na stroji</i></span></div></div>
     <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Číslo commitu se nezměnilo.</div></div>
+  </section>
+
+  <section class="slide pohadka ukazka" id="r12-ty2-uk">
+    <h2>Takhle to vypadá: Lísteček ke commitu <span class="mute">Git Bash</span></h2>
+    <div class="blok" data-k="0"><div class="term bash"><pre><span class="cesta">~/git_kurz/dilna</span> <span class="vet">(main)</span>
+<span class="p">$ cd ~/git_kurz/projekt</span>
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ git notes add -m &quot;Overeno na stroji&quot;</span>
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ git log -1</span>
+commit db2330d8adb0c9f901f2a06a628df5d717fa38ab
+Author: Tvoje Jmeno &lt;ty@example.com&gt;
+Date:   Fri Dec 4 13:51:19 2026 +0100
+    Vrsek
+Notes:
+    Overeno na stroji</pre></div></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/git_kurz/projekt</h4><ul><li>.git/</li><li>.gitignore</li><li>beh.log</li><li>cache.tmp</li><li>celnik.txt</li><li>denik.txt</li><li>domov.txt</li><li>drt.txt</li><li>franta.txt</li><li>ja.txt</li><li>jine.txt</li><li>linka.txt</li><li>obsluha.txt</li><li>pas.txt</li><li>…</li></ul><h4>~/git_kurz</h4><ul><li>dilna/</li><li>hrad.git/</li><li>knihovna/</li><li>kolega/</li><li>projekt/</li><li>satna/</li><li>zbalicku/</li><li>balik.bundle</li><li>verze.zip</li><li>zaloha.bundle</li></ul></div></div>
   </section>
 
   <section class="slide pohadka zastav" id="r12-ty3">
@@ -113,14 +187,77 @@ Cloning into &#x27;../melky&#x27;...</pre></div></div>
     <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Commit se přenesl jako soubor.</div><div class="potreba jinak"><b>Když to dopadne jinak:</b> <code>patch does not apply</code>: <code>git am --abort</code>.</div></div>
   </section>
 
+  <section class="slide pohadka ukazka" id="r12-ty3-uk">
+    <h2>Takhle to vypadá: Změna na flashce <span class="mute">Git Bash</span></h2>
+    <div class="blok" data-k="0"><div class="term bash"><pre><span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ git switch -c oprava</span>
+Switched to a new branch &#x27;oprava&#x27;
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(oprava)</span>
+<span class="p">$ echo &quot;oprava&quot; &gt; oprava.txt</span>
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(oprava)</span>
+<span class="p">$ git add oprava.txt</span>
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(oprava)</span>
+<span class="p">$ git commit -m &quot;Oprava&quot;</span>
+[oprava 3027777] Oprava
+ 1 file changed, 1 insertion(+)
+ create mode 100644 oprava.txt
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(oprava)</span>
+<span class="p">$ git format-patch -1 -o ../posta</span>
+../posta/0001-Oprava.patch
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(oprava)</span>
+<span class="p">$ git switch main</span>
+Your branch is up to date with &#x27;origin/main&#x27;.
+Switched to branch &#x27;main&#x27;
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ git am --keep-cr ../posta/0001-Oprava.patch</span>
+Applying: Oprava</pre></div></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/git_kurz/projekt</h4><ul><li>.git/</li><li>.gitignore</li><li>beh.log</li><li>cache.tmp</li><li>celnik.txt</li><li>denik.txt</li><li>domov.txt</li><li>drt.txt</li><li>franta.txt</li><li>ja.txt</li><li>jine.txt</li><li>linka.txt</li><li>obsluha.txt</li><li>oprava.txt</li><li>…</li></ul><h4>~/git_kurz</h4><ul><li>dilna/</li><li>hrad.git/</li><li>knihovna/</li><li>kolega/</li><li>posta/</li><li>projekt/</li><li>satna/</li><li>zbalicku/</li><li>balik.bundle</li><li>verze.zip</li><li>zaloha.bundle</li></ul></div></div>
+  </section>
+
   <section class="slide pohadka zastav" id="r12-ty4">
     <h2>⌨️ Teď ty: Jmenovka ručně <span class="mute">na svém PC</span></h2>
     <div class="blok" data-k="0"><div class="kvar ty"><code>git update-ref refs/heads/zalozni HEAD~1</code><span>zapsat ref</span><code>git branch</code><span>je tam → <i>zalozni</i></span><code>git branch -D zalozni oprava</code><span>ukliď → <i>Deleted branch</i></span></div></div>
     <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Branch je jen soubor s číslem commitu.</div></div>
   </section>
 
+  <section class="slide pohadka ukazka" id="r12-ty4-uk">
+    <h2>Takhle to vypadá: Jmenovka ručně <span class="mute">Git Bash</span></h2>
+    <div class="blok" data-k="0"><div class="term bash"><pre><span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ git update-ref refs/heads/zalozni HEAD~1</span>
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ git branch</span>
+  experiment
+* main
+  oprava
+  zalozni
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ git branch -D zalozni oprava</span>
+Deleted branch zalozni (was db2330d).
+Deleted branch oprava (was 3027777).</pre></div></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/git_kurz/projekt</h4><ul><li>.git/</li><li>.gitignore</li><li>beh.log</li><li>cache.tmp</li><li>celnik.txt</li><li>denik.txt</li><li>domov.txt</li><li>drt.txt</li><li>franta.txt</li><li>ja.txt</li><li>jine.txt</li><li>linka.txt</li><li>obsluha.txt</li><li>oprava.txt</li><li>…</li></ul><h4>~/git_kurz</h4><ul><li>dilna/</li><li>hrad.git/</li><li>knihovna/</li><li>kolega/</li><li>posta/</li><li>projekt/</li><li>satna/</li><li>zbalicku/</li><li>balik.bundle</li><li>verze.zip</li><li>zaloha.bundle</li></ul></div></div>
+  </section>
+
   <section class="slide pohadka zastav" id="r12-ty5">
     <h2>⌨️ Teď ty: Mělký klon <span class="mute">na svém PC</span></h2>
     <div class="blok" data-k="0"><div class="kvar ty"><code>cd ..</code><span>o složku výš</span><code>git clone --depth 1 --no-local projekt melky</code><span>jen poslední commit → <i>Cloning into &#x27;melky&#x27;</i></span><code>git -C melky log --oneline</code><span>jeden řádek → <i>Oprava</i></span><code>cd projekt</code><span>zpět</span><code>git push</code><span>a naposledy odeslat → <i>main -&gt; main</i></span></div></div>
     <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Máš za sebou celý kurz na vlastním repu.</div></div>
+  </section>
+
+  <section class="slide pohadka ukazka" id="r12-ty5-uk">
+    <h2>Takhle to vypadá: Mělký klon <span class="mute">Git Bash</span></h2>
+    <div class="blok" data-k="0"><div class="term bash"><pre><span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ cd ..</span>
+<span class="cesta">~/git_kurz</span>
+<span class="p">$ git clone --depth 1 --no-local projekt melky</span>
+Cloning into &#x27;melky&#x27;...
+<span class="cesta">~/git_kurz</span>
+<span class="p">$ git -C melky log --oneline</span>
+b4809d6 Oprava
+<span class="cesta">~/git_kurz</span>
+<span class="p">$ cd projekt</span>
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ git push</span>
+To ../hrad.git
+   db2330d..b4809d6  main -&gt; main</pre></div></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/git_kurz/projekt</h4><ul><li>.git/</li><li>.gitignore</li><li>beh.log</li><li>cache.tmp</li><li>celnik.txt</li><li>denik.txt</li><li>domov.txt</li><li>drt.txt</li><li>franta.txt</li><li>ja.txt</li><li>jine.txt</li><li>linka.txt</li><li>obsluha.txt</li><li>oprava.txt</li><li>…</li></ul><h4>~/git_kurz</h4><ul><li>dilna/</li><li>hrad.git/</li><li>knihovna/</li><li>kolega/</li><li>melky/</li><li>posta/</li><li>projekt/</li><li>satna/</li><li>zbalicku/</li><li>balik.bundle</li><li>verze.zip</li><li>zaloha.bundle</li></ul></div></div>
   </section>

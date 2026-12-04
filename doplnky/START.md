@@ -24,6 +24,7 @@ python doplnky/kontrola.py
 ```
 
 - `generuj.py` vyrobí snímky z `lekce_*.py` (rentgeny, karty) a z `kurz.py` (praktická část).
+- Po změně `kurz.py` spusť nejdřív `test_kurz.py` (zapíše `vypisy.json`), potom `generuj.py`.
 - `test_kurz.py` projde celý kurz v Git Bash v dočasné složce. Musí hlásit `chyb 0`. Trvá několik minut.
 - `vloz.py` vloží bloky za jejich snímky (`umisteni.json`) a opraví staré snímky (`opravy.py`). `POZOR` = zkontroluj.
 - `sestav.py` vyrobí i zvuk (`edge-tts`). `kontrola.py` potřebuje `playwright` a Chrome, hlásí `s problémem 0`.
@@ -44,10 +45,9 @@ Zadání uživatele z 2026-12-04:
    Návrh: jedním zdrojem pravdy je `kurz.py`; rentgeny a výpisy na snímcích generovat z běhu téhož řetězu,
    s výzvou jako v Git Bash. Jména sjednotit s pohádkou (postavy Pepa, Franta, hrad). Binárky `.pro` pohádky
    nejde psát přes `echo`; dát to uživateli na výběr dřív, než se přepíše pohádka.
-2. **Snímky se skutečným terminálem** k příkazům „Teď ty“: co účastník uvidí, ne jen krátký úryvek.
-3. **Co je v adresáři** po každém kroku (`ls -a`, strom složek, obsah změněných souborů).
-4. **Instalace a příprava** na začátku kapitoly 1: Git for Windows (odkud, co zaškrtnout), jak otevřít Git Bash,
-   `git --version`, jméno a e-mail; v kapitole 2 účet na GitHubu a SSH klíč.
+2. Snímky „Takhle to vypadá“ se skutečnými výpisy: **hotovo** (`vypisy.json` z `test_kurz.py`).
+3. Co je v adresáři po každém kroku: **hotovo** jen jako seznam souborů; obsah změněných souborů ne.
+4. Instalace: **hotovo** textově; obrázky instalátoru ne.
 5. **Git Bash**, ne `cmd` ani PowerShell.
 6. **Krok po kroku:** hned po probrané věci „Teď ty“ a hned jak na to. Jedno vlastní repo přes celý kurz.
 7. Příkazy a pojmy gitu nepřekládat. Příběhu se držet.

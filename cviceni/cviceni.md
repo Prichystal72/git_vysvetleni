@@ -6,6 +6,18 @@ Ztratil ses? `sh cviceni/dohnat.sh <číslo kapitoly>` vytvoří stav na začát
 
 ## Kapitola 1
 
+### Zkontroluj instalaci
+
+verze gitu – uvidíš `git version`
+
+```
+git --version
+```
+
+**Co se změnilo:** Nic se nemění, jen čteš.
+
+**Když to dopadne jinak:** <code>command not found</code>: Git for Windows není nainstalovaný.
+
 ### Založ si vlastní repo
 
 složka na celý kurz

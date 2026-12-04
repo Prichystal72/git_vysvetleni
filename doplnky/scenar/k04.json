@@ -79,11 +79,27 @@
   ]
  },
  {
+  "id": "r4-ty1-uk",
+  "titul": "Takhle to vypadá: Nový ponk",
+  "vety": [
+   "Takhle to vypadá v Git Bash. Porovnej si to se svým oknem. Čísla commitů a datum budeš mít jiné.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
+  ]
+ },
+ {
   "id": "r4-ty2",
   "titul": "⌨️ Teď ty: Sleduj, jak se mění složka",
   "vety": [
    "Teď ty. Sleduj, jak se mění složka. Piš příkazy po jednom a porovnávej, co ti git odpoví.",
    "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."
+  ]
+ },
+ {
+  "id": "r4-ty2-uk",
+  "titul": "Takhle to vypadá: Sleduj, jak se mění složka",
+  "vety": [
+   "Takhle to vypadá v Git Bash. Porovnej si to se svým oknem. Čísla commitů a datum budeš mít jiné.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
   ]
  },
  {
@@ -95,11 +111,27 @@
   ]
  },
  {
+  "id": "r4-ty3-uk",
+  "titul": "Takhle to vypadá: Ukliď ponky",
+  "vety": [
+   "Takhle to vypadá v Git Bash. Porovnej si to se svým oknem. Čísla commitů a datum budeš mít jiné.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
+  ]
+ },
+ {
   "id": "r4-ty4",
   "titul": "⌨️ Teď ty: Tlačítko zpět",
   "vety": [
    "Teď ty. Tlačítko zpět. Piš příkazy po jednom a porovnávej, co ti git odpoví.",
    "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."
+  ]
+ },
+ {
+  "id": "r4-ty4-uk",
+  "titul": "Takhle to vypadá: Tlačítko zpět",
+  "vety": [
+   "Takhle to vypadá v Git Bash. Porovnej si to se svým oknem. Čísla commitů a datum budeš mít jiné.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
   ]
  },
  {
@@ -111,6 +143,14 @@
   ]
  },
  {
+  "id": "r4-ty5-uk",
+  "titul": "Takhle to vypadá: Cesta do minulosti",
+  "vety": [
+   "Takhle to vypadá v Git Bash. Porovnej si to se svým oknem. Čísla commitů a datum budeš mít jiné.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
+  ]
+ },
+ {
   "id": "r4-ty6",
   "titul": "⌨️ Teď ty: Schovej rozdělanou práci",
   "vety": [
@@ -119,11 +159,27 @@
   ]
  },
  {
+  "id": "r4-ty6-uk",
+  "titul": "Takhle to vypadá: Schovej rozdělanou práci",
+  "vety": [
+   "Takhle to vypadá v Git Bash. Porovnej si to se svým oknem. Čísla commitů a datum budeš mít jiné.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
+  ]
+ },
+ {
   "id": "r4-ty7",
   "titul": "⌨️ Teď ty: Vytáhni ji zpátky",
   "vety": [
    "Teď ty. Vytáhni ji zpátky. Piš příkazy po jednom a porovnávej, co ti git odpoví.",
    "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."
+  ]
+ },
+ {
+  "id": "r4-ty7-uk",
+  "titul": "Takhle to vypadá: Vytáhni ji zpátky",
+  "vety": [
+   "Takhle to vypadá v Git Bash. Porovnej si to se svým oknem. Čísla commitů a datum budeš mít jiné.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
   ]
  }
 ]

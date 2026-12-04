@@ -88,10 +88,56 @@ Dropped refs/stash@{0} (216bac45a72f7d9a4bcd9d09681440342ffc67d2)</pre></div></d
     <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Commit je jen v <code>experiment</code>.</div></div>
   </section>
 
+  <section class="slide pohadka ukazka" id="r4-ty1-uk">
+    <h2>Takhle to vypadá: Nový ponk <span class="mute">Git Bash</span></h2>
+    <div class="blok" data-k="0"><div class="term bash"><pre><span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ cd ~/git_kurz/projekt</span>
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ git switch -c experiment</span>
+Switched to a new branch &#x27;experiment&#x27;
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(experiment)</span>
+<span class="p">$ echo &quot;filtr&quot; &gt; filtr.txt</span>
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(experiment)</span>
+<span class="p">$ git add filtr.txt</span>
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(experiment)</span>
+<span class="p">$ git commit -m &quot;Filtr&quot;</span>
+[experiment 03320e1] Filtr
+ 1 file changed, 1 insertion(+)
+ create mode 100644 filtr.txt</pre></div></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/git_kurz/projekt</h4><ul><li>.git/</li><li>filtr.txt</li><li>linka.txt</li><li>navod.txt</li><li>pas.txt</li></ul><h4>~/git_kurz</h4><ul><li>hrad.git/</li><li>kolega/</li><li>projekt/</li></ul></div></div>
+  </section>
+
   <section class="slide pohadka zastav" id="r4-ty2">
     <h2>⌨️ Teď ty: Sleduj, jak se mění složka <span class="mute">na svém PC</span></h2>
     <div class="blok" data-k="0"><div class="kvar ty"><code>git switch main</code><span>na main</span><code>ls</code><span>filtr.txt tu není</span><code>git switch experiment</code><span>na experiment</span><code>ls</code><span>a je zpátky → <i>filtr.txt</i></span><code>git switch main</code><span>zůstaň na main</span></div></div>
     <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Přepnutí branch přepisuje soubory ve working tree.</div></div>
+  </section>
+
+  <section class="slide pohadka ukazka" id="r4-ty2-uk">
+    <h2>Takhle to vypadá: Sleduj, jak se mění složka <span class="mute">Git Bash</span></h2>
+    <div class="blok" data-k="0"><div class="term bash"><pre><span class="cesta">~/git_kurz/projekt</span> <span class="vet">(experiment)</span>
+<span class="p">$ git switch main</span>
+Your branch is up to date with &#x27;origin/main&#x27;.
+Switched to branch &#x27;main&#x27;
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ ls</span>
+linka.txt
+navod.txt
+pas.txt
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ git switch experiment</span>
+Switched to branch &#x27;experiment&#x27;
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(experiment)</span>
+<span class="p">$ ls</span>
+filtr.txt
+linka.txt
+navod.txt
+pas.txt
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(experiment)</span>
+<span class="p">$ git switch main</span>
+Your branch is up to date with &#x27;origin/main&#x27;.
+Switched to branch &#x27;main&#x27;</pre></div></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/git_kurz/projekt</h4><ul><li>.git/</li><li>linka.txt</li><li>navod.txt</li><li>pas.txt</li></ul><h4>~/git_kurz</h4><ul><li>hrad.git/</li><li>kolega/</li><li>projekt/</li></ul></div></div>
   </section>
 
   <section class="slide pohadka zastav" id="r4-ty3">
@@ -100,10 +146,48 @@ Dropped refs/stash@{0} (216bac45a72f7d9a4bcd9d09681440342ffc67d2)</pre></div></d
     <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Zbyly <code>main</code> a <code>experiment</code>. Commity se smazáním branch neztratily.</div></div>
   </section>
 
+  <section class="slide pohadka ukazka" id="r4-ty3-uk">
+    <h2>Takhle to vypadá: Ukliď ponky <span class="mute">Git Bash</span></h2>
+    <div class="blok" data-k="0"><div class="term bash"><pre><span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ git branch</span>
+  experiment
+* main
+  navod
+  rychle
+  rychle2
+  rychlost
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ git branch --merged</span>
+* main
+  navod
+  rychle
+  rychle2
+  rychlost
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ git branch -d rychlost navod rychle rychle2</span>
+Deleted branch rychlost (was 80696c0).
+Deleted branch navod (was cb53253).
+Deleted branch rychle (was 6ce2051).
+Deleted branch rychle2 (was cc37d62).</pre></div></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/git_kurz/projekt</h4><ul><li>.git/</li><li>linka.txt</li><li>navod.txt</li><li>pas.txt</li></ul><h4>~/git_kurz</h4><ul><li>hrad.git/</li><li>kolega/</li><li>projekt/</li></ul></div></div>
+  </section>
+
   <section class="slide pohadka zastav" id="r4-ty4">
     <h2>⌨️ Teď ty: Tlačítko zpět <span class="mute">na svém PC</span></h2>
     <div class="blok" data-k="0"><div class="kvar ty"><code>git switch -</code><span>na předchozí branch</span><code>git switch -</code><span>a zase zpět → <i>Switched to branch &#x27;main&#x27;</i></span></div></div>
     <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Pomlčka znamená „kde jsem byl předtím“.</div></div>
+  </section>
+
+  <section class="slide pohadka ukazka" id="r4-ty4-uk">
+    <h2>Takhle to vypadá: Tlačítko zpět <span class="mute">Git Bash</span></h2>
+    <div class="blok" data-k="0"><div class="term bash"><pre><span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ git switch -</span>
+Switched to branch &#x27;experiment&#x27;
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(experiment)</span>
+<span class="p">$ git switch -</span>
+Your branch is up to date with &#x27;origin/main&#x27;.
+Switched to branch &#x27;main&#x27;</pre></div></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/git_kurz/projekt</h4><ul><li>.git/</li><li>linka.txt</li><li>navod.txt</li><li>pas.txt</li></ul><h4>~/git_kurz</h4><ul><li>hrad.git/</li><li>kolega/</li><li>projekt/</li></ul></div></div>
   </section>
 
   <section class="slide pohadka zastav" id="r4-ty5">
@@ -112,14 +196,80 @@ Dropped refs/stash@{0} (216bac45a72f7d9a4bcd9d09681440342ffc67d2)</pre></div></d
     <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Nic se neztratilo, jen ses díval jinam.</div></div>
   </section>
 
+  <section class="slide pohadka ukazka" id="r4-ty5-uk">
+    <h2>Takhle to vypadá: Cesta do minulosti <span class="mute">Git Bash</span></h2>
+    <div class="blok" data-k="0"><div class="term bash"><pre><span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ git switch --detach HEAD~2</span>
+HEAD is now at 187268a Merge branch &#x27;rychle&#x27;
+<span class="cesta">~/git_kurz/projekt</span>
+<span class="p">$ git status</span>
+HEAD detached at 187268a
+nothing to commit, working tree clean
+<span class="cesta">~/git_kurz/projekt</span>
+<span class="p">$ cat linka.txt</span>
+dopravnik = 480
+<span class="cesta">~/git_kurz/projekt</span>
+<span class="p">$ git switch main</span>
+Your branch is up to date with &#x27;origin/main&#x27;.
+Previous HEAD position was 187268a Merge branch &#x27;rychle&#x27;
+Switched to branch &#x27;main&#x27;</pre></div></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/git_kurz/projekt</h4><ul><li>.git/</li><li>linka.txt</li><li>navod.txt</li><li>pas.txt</li></ul><h4>~/git_kurz</h4><ul><li>hrad.git/</li><li>kolega/</li><li>projekt/</li></ul></div></div>
+  </section>
+
   <section class="slide pohadka zastav" id="r4-ty6">
     <h2>⌨️ Teď ty: Schovej rozdělanou práci <span class="mute">na svém PC</span></h2>
     <div class="blok" data-k="0"><div class="kvar ty"><code>echo &quot;dopravnik = 999&quot; &gt; linka.txt</code><span>rozdělaná změna</span><code>echo &quot;nove&quot; &gt; nove.txt</code><span>nový soubor</span><code>git stash -u</code><span>všechno do stash → <i>Saved working directory</i></span><code>git status</code><span>čisto → <i>working tree clean</i></span><code>git stash list</code><span>co je ve stash → <i>stash@{0}</i></span></div></div>
     <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Working tree je čistý, změny leží ve stash.</div></div>
   </section>
 
+  <section class="slide pohadka ukazka" id="r4-ty6-uk">
+    <h2>Takhle to vypadá: Schovej rozdělanou práci <span class="mute">Git Bash</span></h2>
+    <div class="blok" data-k="0"><div class="term bash"><pre><span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ echo &quot;dopravnik = 999&quot; &gt; linka.txt</span>
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ echo &quot;nove&quot; &gt; nove.txt</span>
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ git stash -u</span>
+Saved working directory and index state WIP on main: 1dec9be Merge branch &#x27;rychle2&#x27;
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ git status</span>
+On branch main
+Your branch is up to date with &#x27;origin/main&#x27;.
+nothing to commit, working tree clean
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ git stash list</span>
+stash@{0}: WIP on main: 1dec9be Merge branch &#x27;rychle2&#x27;</pre></div></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/git_kurz/projekt</h4><ul><li>.git/</li><li>linka.txt</li><li>navod.txt</li><li>pas.txt</li></ul><h4>~/git_kurz</h4><ul><li>hrad.git/</li><li>kolega/</li><li>projekt/</li></ul></div></div>
+  </section>
+
   <section class="slide pohadka zastav" id="r4-ty7">
     <h2>⌨️ Teď ty: Vytáhni ji zpátky <span class="mute">na svém PC</span></h2>
     <div class="blok" data-k="0"><div class="kvar ty"><code>git stash pop</code><span>obnovit a vyhodit ze stash → <i>Dropped</i></span><code>git status --short</code><span>změny jsou zpět → <i>linka.txt</i></span><code>git restore linka.txt</code><span>ukliď změnu</span><code>rm nove.txt</code><span>a nový soubor</span></div></div>
     <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Stash je prázdný a working tree čistý.</div></div>
+  </section>
+
+  <section class="slide pohadka ukazka" id="r4-ty7-uk">
+    <h2>Takhle to vypadá: Vytáhni ji zpátky <span class="mute">Git Bash</span></h2>
+    <div class="blok" data-k="0"><div class="term bash"><pre><span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ git stash pop</span>
+On branch main
+Your branch is up to date with &#x27;origin/main&#x27;.
+Changes not staged for commit:
+  (use &quot;git add &lt;file&gt;...&quot; to update what will be committed)
+  (use &quot;git restore &lt;file&gt;...&quot; to discard changes in working directory)
+    modified:   linka.txt
+Untracked files:
+  (use &quot;git add &lt;file&gt;...&quot; to include in what will be committed)
+    nove.txt
+no changes added to commit (use &quot;git add&quot; and/or &quot;git commit -a&quot;)
+Dropped refs/stash@{0} (0b857f3010129743e439b3ed44c0f6b8ecdb3257)
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ git status --short</span>
+ M linka.txt
+?? nove.txt
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ git restore linka.txt</span>
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ rm nove.txt</span></pre></div></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/git_kurz/projekt</h4><ul><li>.git/</li><li>linka.txt</li><li>navod.txt</li><li>pas.txt</li></ul><h4>~/git_kurz</h4><ul><li>hrad.git/</li><li>kolega/</li><li>projekt/</li></ul></div></div>
   </section>

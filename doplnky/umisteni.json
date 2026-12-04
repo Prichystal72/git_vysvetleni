@@ -1,29 +1,41 @@
 {
  "1": [
   [
-   "p-init",
+   "p-uvod",
    [
-    "r1-init",
-    "r1-ty1"
+    "r1-instalace",
+    "r1-ty1",
+    "r1-ty1-uk"
    ]
   ],
   [
    "p-init",
    [
-    "r1-ty2"
+    "r1-init",
+    "r1-ty2",
+    "r1-ty2-uk"
+   ]
+  ],
+  [
+   "p-init",
+   [
+    "r1-ty3",
+    "r1-ty3-uk"
    ]
   ],
   [
    "p-status",
    [
-    "r1-ty3"
+    "r1-ty4",
+    "r1-ty4-uk"
    ]
   ],
   [
    "p-add",
    [
     "r1-add",
-    "r1-ty4"
+    "r1-ty5",
+    "r1-ty5-uk"
    ]
   ],
   [
@@ -31,14 +43,17 @@
    [
     "r1-commit",
     "r1-commit-obsah",
-    "r1-ty5"
+    "r1-ty6",
+    "r1-ty6-uk"
    ]
   ],
   [
    "p-otisk",
    [
     "r1-diff",
-    "r1-ty6"
+    "r1-ty7",
+    "r1-ty7-uk",
+    "r1-ty7-uk2"
    ]
   ],
   [
@@ -46,7 +61,8 @@
    [
     "r1-amend",
     "r1-amend-obsah",
-    "r1-ty7"
+    "r1-ty8",
+    "r1-ty8-uk"
    ]
   ]
  ],
@@ -57,26 +73,30 @@
     "r2-github1",
     "r2-github2",
     "r2-remote",
-    "r2-ty1"
+    "r2-ty1",
+    "r2-ty1-uk"
    ]
   ],
   [
    "k2-push",
    [
     "r2-push",
-    "r2-ty2"
+    "r2-ty2",
+    "r2-ty2-uk"
    ]
   ],
   [
    "k2-clone",
    [
-    "r2-ty3"
+    "r2-ty3",
+    "r2-ty3-uk"
    ]
   ],
   [
    "k2-franta",
    [
-    "r2-ty4"
+    "r2-ty4",
+    "r2-ty4-uk"
    ]
   ],
   [
@@ -84,7 +104,8 @@
    [
     "r2-fetch",
     "r2-fetch-obsah",
-    "r2-ty5"
+    "r2-ty5",
+    "r2-ty5-uk"
    ]
   ],
   [
@@ -92,7 +113,8 @@
    [
     "r2-pull",
     "r2-pull-obsah",
-    "r2-ty6"
+    "r2-ty6",
+    "r2-ty6-uk"
    ]
   ],
   [
@@ -100,14 +122,18 @@
    [
     "r2-fetch-vetev",
     "r2-ty7",
-    "r2-ty7-2"
+    "r2-ty7-2",
+    "r2-ty7-uk",
+    "r2-ty7-uk2"
    ]
   ],
   [
    "r2-prune",
    [
     "r2-prune",
-    "r2-ty8"
+    "r2-ty8",
+    "r2-ty8-uk",
+    "r2-ty8-uk2"
    ]
   ]
  ],
@@ -117,7 +143,8 @@
    [
     "r3-ff",
     "r3-ff-obsah",
-    "r3-ty1"
+    "r3-ty1",
+    "r3-ty1-uk"
    ]
   ],
   [
@@ -126,7 +153,9 @@
     "r3-svatba",
     "r3-svatba-obsah",
     "r3-ty2",
-    "r3-ty2-2"
+    "r3-ty2-2",
+    "r3-ty2-uk",
+    "r3-ty2-uk2"
    ]
   ],
   [
@@ -135,13 +164,16 @@
     "r3-konflikt",
     "r3-konflikt-obsah",
     "r3-ty3",
-    "r3-ty3-2"
+    "r3-ty3-2",
+    "r3-ty3-uk",
+    "r3-ty3-uk2"
    ]
   ],
   [
    "k3-soudce",
    [
-    "r3-ty4"
+    "r3-ty4",
+    "r3-ty4-uk"
    ]
   ],
   [
@@ -149,7 +181,9 @@
    [
     "r3-abort",
     "r3-ty5",
-    "r3-ty5-2"
+    "r3-ty5-2",
+    "r3-ty5-uk",
+    "r3-ty5-uk2"
    ]
   ],
   [
@@ -157,7 +191,8 @@
    [
     "r3-theirs",
     "r3-theirs-obsah",
-    "r3-ty6"
+    "r3-ty6",
+    "r3-ty6-uk"
    ]
   ]
  ],
@@ -166,7 +201,8 @@
    "k4-ponk",
    [
     "r4-vetev",
-    "r4-ty1"
+    "r4-ty1",
+    "r4-ty1-uk"
    ]
   ],
   [
@@ -174,25 +210,29 @@
    [
     "r4-zpet",
     "r4-zpet-obsah",
-    "r4-ty2"
+    "r4-ty2",
+    "r4-ty2-uk"
    ]
   ],
   [
    "k4-seznam",
    [
-    "r4-ty3"
+    "r4-ty3",
+    "r4-ty3-uk"
    ]
   ],
   [
    "k4-minus",
    [
-    "r4-ty4"
+    "r4-ty4",
+    "r4-ty4-uk"
    ]
   ],
   [
    "k4-detached",
    [
-    "r4-ty5"
+    "r4-ty5",
+    "r4-ty5-uk"
    ]
   ],
   [
@@ -200,7 +240,8 @@
    [
     "r4-stash",
     "r4-stash-obsah",
-    "r4-ty6"
+    "r4-ty6",
+    "r4-ty6-uk"
    ]
   ],
   [
@@ -208,7 +249,8 @@
    [
     "r4-apply",
     "r4-drop",
-    "r4-ty7"
+    "r4-ty7",
+    "r4-ty7-uk"
    ]
   ]
  ],
@@ -218,13 +260,15 @@
    [
     "r5-restore",
     "r5-restore-source",
-    "r5-ty1"
+    "r5-ty1",
+    "r5-ty1-uk"
    ]
   ],
   [
    "k5-staged",
    [
-    "r5-ty2"
+    "r5-ty2",
+    "r5-ty2-uk"
    ]
   ],
   [
@@ -232,28 +276,34 @@
    [
     "r5-revert",
     "r5-revert-obsah",
-    "r5-ty3"
+    "r5-ty3",
+    "r5-ty3-uk"
    ]
   ],
   [
    "k5-hard",
    [
     "r5-reset",
-    "r5-ty4"
+    "r5-ty4",
+    "r5-ty4-uk",
+    "r5-ty4-uk2"
    ]
   ],
   [
    "k5-lano",
    [
     "r5-zachrana",
-    "r5-ty5"
+    "r5-ty5",
+    "r5-ty5-uk",
+    "r5-ty5-uk2"
    ]
   ],
   [
    "r5-clean",
    [
     "r5-clean",
-    "r5-ty6"
+    "r5-ty6",
+    "r5-ty6-uk"
    ]
   ]
  ],
@@ -263,14 +313,19 @@
    [
     "r6-cherry",
     "r6-cherry-obsah",
-    "r6-ty1"
+    "r6-ty1",
+    "r6-ty1-uk",
+    "r6-ty1-uk2"
    ]
   ],
   [
    "k6-zip",
    [
     "r6-ty2",
-    "r6-ty2-2"
+    "r6-ty2-2",
+    "r6-ty2-uk",
+    "r6-ty2-uk2",
+    "r6-ty2-uk3"
    ]
   ],
   [
@@ -279,7 +334,9 @@
     "r6-squash",
     "r6-squash-obsah",
     "r6-ty3",
-    "r6-ty3-2"
+    "r6-ty3-2",
+    "r6-ty3-uk",
+    "r6-ty3-uk2"
    ]
   ],
   [
@@ -287,20 +344,24 @@
    [
     "r6-tag",
     "r6-push-tag",
-    "r6-ty4"
+    "r6-ty4",
+    "r6-ty4-uk"
    ]
   ],
   [
    "k6-vyslech",
    [
     "r6-ty5",
-    "r6-ty5-2"
+    "r6-ty5-2",
+    "r6-ty5-uk",
+    "r6-ty5-uk2"
    ]
   ],
   [
    "k6-pomlcky",
    [
-    "r6-ty6"
+    "r6-ty6",
+    "r6-ty6-uk"
    ]
   ]
  ],
@@ -309,33 +370,39 @@
    "k7-kabela",
    [
     "r7-catfile",
-    "r7-ty1"
+    "r7-ty1",
+    "r7-ty1-uk",
+    "r7-ty1-uk2"
    ]
   ],
   [
    "k7-cele",
    [
-    "r7-ty2"
+    "r7-ty2",
+    "r7-ty2-uk"
    ]
   ],
   [
    "k7-gc",
    [
     "r7-gc",
-    "r7-ty3"
+    "r7-ty3",
+    "r7-ty3-uk"
    ]
   ],
   [
    "k7-poskozeni",
    [
     "r7-fsck",
-    "r7-ty4"
+    "r7-ty4",
+    "r7-ty4-uk"
    ]
   ],
   [
    "k7-cas",
    [
-    "r7-ty5"
+    "r7-ty5",
+    "r7-ty5-uk"
    ]
   ]
  ],
@@ -343,41 +410,49 @@
   [
    "k8-ignor",
    [
-    "r8-ty1"
+    "r8-ty1",
+    "r8-ty1-uk"
    ]
   ],
   [
    "k8-proc",
    [
     "r8-ignore",
-    "r8-ty2"
+    "r8-ty2",
+    "r8-ty2-uk"
    ]
   ],
   [
    "k8-vykopnout",
    [
     "r8-rm",
-    "r8-ty3"
+    "r8-ty3",
+    "r8-ty3-uk",
+    "r8-ty3-uk2"
    ]
   ],
   [
    "k8-smazat",
    [
     "r8-mv",
-    "r8-ty4"
+    "r8-ty4",
+    "r8-ty4-uk"
    ]
   ],
   [
    "k8-celnik",
    [
-    "r8-ty5"
+    "r8-ty5",
+    "r8-ty5-uk"
    ]
   ],
   [
    "k8-listek",
    [
     "r8-ty6",
-    "r8-ty6-2"
+    "r8-ty6-2",
+    "r8-ty6-uk",
+    "r8-ty6-uk2"
    ]
   ]
  ],
@@ -385,46 +460,53 @@
   [
    "k9-nahrani",
    [
-    "r9-ty1"
+    "r9-ty1",
+    "r9-ty1-uk"
    ]
   ],
   [
    "k9-zip",
    [
     "r9-archive",
-    "r9-ty2"
+    "r9-ty2",
+    "r9-ty2-uk"
    ]
   ],
   [
    "k9-novinky",
    [
-    "r9-ty3"
+    "r9-ty3",
+    "r9-ty3-uk"
    ]
   ],
   [
    "k9-stopar",
    [
     "r9-blame",
-    "r9-ty4"
+    "r9-ty4",
+    "r9-ty4-uk"
    ]
   ],
   [
    "k9-obnovit",
    [
-    "r9-ty5"
+    "r9-ty5",
+    "r9-ty5-uk"
    ]
   ],
   [
    "k9-hledat",
    [
-    "r9-ty6"
+    "r9-ty6",
+    "r9-ty6-uk"
    ]
   ],
   [
    "k9-stoly",
    [
     "r9-worktree",
-    "r9-ty7"
+    "r9-ty7",
+    "r9-ty7-uk"
    ]
   ]
  ],
@@ -433,25 +515,31 @@
    "r10-odmitnut",
    [
     "r10-ty1",
-    "r10-ty1-2"
+    "r10-ty1-2",
+    "r10-ty1-uk",
+    "r10-ty1-uk2",
+    "r10-ty1-uk3"
    ]
   ],
   [
    "r10-zaloha",
    [
-    "r10-ty2"
+    "r10-ty2",
+    "r10-ty2-uk"
    ]
   ],
   [
    "r10-fetch",
    [
-    "r10-ty3"
+    "r10-ty3",
+    "r10-ty3-uk"
    ]
   ],
   [
    "r10-push",
    [
-    "r10-ty4"
+    "r10-ty4",
+    "r10-ty4-uk"
    ]
   ]
  ],
@@ -460,20 +548,26 @@
    "r11-rebase",
    [
     "r11-ty1",
-    "r11-ty1-2"
+    "r11-ty1-2",
+    "r11-ty1-uk",
+    "r11-ty1-uk2"
    ]
   ],
   [
    "r11-interaktivni",
    [
-    "r11-ty2"
+    "r11-ty2",
+    "r11-ty2-uk"
    ]
   ],
   [
    "r11-onto",
    [
     "r11-ty3",
-    "r11-ty3-2"
+    "r11-ty3-2",
+    "r11-ty3-uk",
+    "r11-ty3-uk2",
+    "r11-ty3-uk3"
    ]
   ]
  ],
@@ -482,31 +576,37 @@
    "r12-submodule",
    [
     "r12-ty1",
-    "r12-ty1-2"
+    "r12-ty1-2",
+    "r12-ty1-uk",
+    "r12-ty1-uk2"
    ]
   ],
   [
    "r12-notes",
    [
-    "r12-ty2"
+    "r12-ty2",
+    "r12-ty2-uk"
    ]
   ],
   [
    "r12-patch",
    [
-    "r12-ty3"
+    "r12-ty3",
+    "r12-ty3-uk"
    ]
   ],
   [
    "r12-updateref",
    [
-    "r12-ty4"
+    "r12-ty4",
+    "r12-ty4-uk"
    ]
   ],
   [
    "r12-shallow",
    [
-    "r12-ty5"
+    "r12-ty5",
+    "r12-ty5-uk"
    ]
   ]
  ]

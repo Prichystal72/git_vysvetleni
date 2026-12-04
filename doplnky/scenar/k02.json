@@ -118,11 +118,27 @@
   ]
  },
  {
+  "id": "r2-ty1-uk",
+  "titul": "Takhle to vypadá: Založ si repo na GitHubu",
+  "vety": [
+   "Takhle to vypadá v Git Bash. Porovnej si to se svým oknem. Čísla commitů a datum budeš mít jiné.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
+  ]
+ },
+ {
   "id": "r2-ty2",
   "titul": "⌨️ Teď ty: Pošli svou práci na hrad",
   "vety": [
    "Teď ty. Pošli svou práci na hrad. Piš příkazy po jednom a porovnávej, co ti git odpoví.",
    "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."
+  ]
+ },
+ {
+  "id": "r2-ty2-uk",
+  "titul": "Takhle to vypadá: Pošli svou práci na hrad",
+  "vety": [
+   "Takhle to vypadá v Git Bash. Porovnej si to se svým oknem. Čísla commitů a datum budeš mít jiné.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
   ]
  },
  {
@@ -134,11 +150,27 @@
   ]
  },
  {
+  "id": "r2-ty3-uk",
+  "titul": "Takhle to vypadá: Naklonuj kolegu Frantu",
+  "vety": [
+   "Takhle to vypadá v Git Bash. Porovnej si to se svým oknem. Čísla commitů a datum budeš mít jiné.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
+  ]
+ },
+ {
   "id": "r2-ty4",
   "titul": "⌨️ Teď ty: Franta něco opraví",
   "vety": [
    "Teď ty. Franta něco opraví. Piš příkazy po jednom a porovnávej, co ti git odpoví.",
    "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."
+  ]
+ },
+ {
+  "id": "r2-ty4-uk",
+  "titul": "Takhle to vypadá: Franta něco opraví",
+  "vety": [
+   "Takhle to vypadá v Git Bash. Porovnej si to se svým oknem. Čísla commitů a datum budeš mít jiné.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
   ]
  },
  {
@@ -150,11 +182,27 @@
   ]
  },
  {
+  "id": "r2-ty5-uk",
+  "titul": "Takhle to vypadá: Zeptej se na novinky",
+  "vety": [
+   "Takhle to vypadá v Git Bash. Porovnej si to se svým oknem. Čísla commitů a datum budeš mít jiné.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
+  ]
+ },
+ {
   "id": "r2-ty6",
   "titul": "⌨️ Teď ty: Stáhni novinky i na stůl",
   "vety": [
    "Teď ty. Stáhni novinky i na stůl. Piš příkazy po jednom a porovnávej, co ti git odpoví.",
    "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."
+  ]
+ },
+ {
+  "id": "r2-ty6-uk",
+  "titul": "Takhle to vypadá: Stáhni novinky i na stůl",
+  "vety": [
+   "Takhle to vypadá v Git Bash. Porovnej si to se svým oknem. Čísla commitů a datum budeš mít jiné.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
   ]
  },
  {
@@ -174,11 +222,43 @@
   ]
  },
  {
+  "id": "r2-ty7-uk",
+  "titul": "Takhle to vypadá: Nová branch od kolegy",
+  "vety": [
+   "Takhle to vypadá v Git Bash. Porovnej si to se svým oknem. Čísla commitů a datum budeš mít jiné.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
+  ]
+ },
+ {
+  "id": "r2-ty7-uk2",
+  "titul": "Takhle to vypadá: Nová branch od kolegy",
+  "vety": [
+   "Pokračování výpisu.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
+  ]
+ },
+ {
   "id": "r2-ty8",
   "titul": "⌨️ Teď ty: Kolega branch smaže",
   "vety": [
    "Teď ty. Kolega branch smaže. Piš příkazy po jednom a porovnávej, co ti git odpoví.",
    "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."
+  ]
+ },
+ {
+  "id": "r2-ty8-uk",
+  "titul": "Takhle to vypadá: Kolega branch smaže",
+  "vety": [
+   "Takhle to vypadá v Git Bash. Porovnej si to se svým oknem. Čísla commitů a datum budeš mít jiné.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
+  ]
+ },
+ {
+  "id": "r2-ty8-uk2",
+  "titul": "Takhle to vypadá: Kolega branch smaže",
+  "vety": [
+   "Pokračování výpisu.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
   ]
  }
 ]

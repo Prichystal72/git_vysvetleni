@@ -14,6 +14,9 @@ def u(po, titul, kroky, zmena, jinak="", rentgen=()):
 
 KURZ = {
  1: [
+  u('p-uvod', 'Zkontroluj instalaci', [
+      ('git --version', 'verze gitu', 'git version'),
+    ], 'Nic se nemění, jen čteš.', '<code>command not found</code>: Git for Windows není nainstalovaný.', ['r1-instalace']),
   u('p-init', 'Založ si vlastní repo', [
       ('mkdir ~/git_kurz', 'složka na celý kurz'),
       ('cd ~/git_kurz', 'vejdi do ní'),

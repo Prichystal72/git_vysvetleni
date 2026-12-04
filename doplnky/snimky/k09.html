@@ -39,10 +39,50 @@ C:/dilna/druhy-stul  824f000 (detached HEAD)</pre></div></div>
     <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Jen čteš.</div></div>
   </section>
 
+  <section class="slide pohadka ukazka" id="r9-ty1-uk">
+    <h2>Takhle to vypadá: Co se změnilo od vydání <span class="mute">Git Bash</span></h2>
+    <div class="blok" data-k="0"><div class="term bash"><pre><span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ cd ~/git_kurz/projekt</span>
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ git log --oneline v1.0..HEAD</span>
+b8ec544 Povoleno
+b56e6ae Bez teploty
+62ab033 Prejmenovani
+a5d9514 Cache ven
+9e8c3bc Omylem cache
+2f5fc10 Ignorovat logy
+b846cad Denik dalsi
+f6690e0 Denik vadny
+5836e83 Denik dobry
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ git diff --stat v1.0..HEAD</span>
+ .gitignore               | 2 ++
+ celnik.txt               | 1 +
+ denik.txt                | 3 +++
+ navod.txt =&gt; obsluha.txt | 0
+ teplota.txt              | 1 -
+ 5 files changed, 6 insertions(+), 1 deletion(-)</pre></div></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/git_kurz/projekt</h4><ul><li>.git/</li><li>.gitignore</li><li>beh.log</li><li>cache.tmp</li><li>celnik.txt</li><li>denik.txt</li><li>drt.txt</li><li>franta.txt</li><li>ja.txt</li><li>linka.txt</li><li>obsluha.txt</li><li>pas.txt</li><li>reset.txt</li></ul><h4>~/git_kurz</h4><ul><li>hrad.git/</li><li>kolega/</li><li>projekt/</li><li>satna/</li></ul></div></div>
+  </section>
+
   <section class="slide pohadka zastav" id="r9-ty2">
     <h2>⌨️ Teď ty: Zabal verzi <span class="mute">na svém PC</span></h2>
     <div class="blok" data-k="0"><div class="kvar ty"><code>git archive -o ../verze.zip v1.0</code><span>zip bez historie</span><code>ls ..</code><span>je vedle repa → <i>verze.zip</i></span></div></div>
     <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Zip obsahuje jen soubory verze v1.0.</div></div>
+  </section>
+
+  <section class="slide pohadka ukazka" id="r9-ty2-uk">
+    <h2>Takhle to vypadá: Zabal verzi <span class="mute">Git Bash</span></h2>
+    <div class="blok" data-k="0"><div class="term bash"><pre><span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ git archive -o ../verze.zip v1.0</span>
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ ls ..</span>
+hrad.git
+kolega
+projekt
+satna
+verze.zip</pre></div></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/git_kurz/projekt</h4><ul><li>.git/</li><li>.gitignore</li><li>beh.log</li><li>cache.tmp</li><li>celnik.txt</li><li>denik.txt</li><li>drt.txt</li><li>franta.txt</li><li>ja.txt</li><li>linka.txt</li><li>obsluha.txt</li><li>pas.txt</li><li>reset.txt</li></ul><h4>~/git_kurz</h4><ul><li>hrad.git/</li><li>kolega/</li><li>projekt/</li><li>satna/</li><li>verze.zip</li></ul></div></div>
   </section>
 
   <section class="slide pohadka zastav" id="r9-ty3">
@@ -51,10 +91,36 @@ C:/dilna/druhy-stul  824f000 (detached HEAD)</pre></div></div>
     <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Takhle se repo přenese na stroj bez sítě.</div></div>
   </section>
 
+  <section class="slide pohadka ukazka" id="r9-ty3-uk">
+    <h2>Takhle to vypadá: Holubice <span class="mute">Git Bash</span></h2>
+    <div class="blok" data-k="0"><div class="term bash"><pre><span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ git bundle create ../balik.bundle --all</span>
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ cd ..</span>
+<span class="cesta">~/git_kurz</span>
+<span class="p">$ git clone balik.bundle zbalicku</span>
+Cloning into &#x27;zbalicku&#x27;...
+<span class="cesta">~/git_kurz</span>
+<span class="p">$ cd projekt</span></pre></div></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/git_kurz/projekt</h4><ul><li>.git/</li><li>.gitignore</li><li>beh.log</li><li>cache.tmp</li><li>celnik.txt</li><li>denik.txt</li><li>drt.txt</li><li>franta.txt</li><li>ja.txt</li><li>linka.txt</li><li>obsluha.txt</li><li>pas.txt</li><li>reset.txt</li></ul><h4>~/git_kurz</h4><ul><li>hrad.git/</li><li>kolega/</li><li>projekt/</li><li>satna/</li><li>zbalicku/</li><li>balik.bundle</li><li>verze.zip</li></ul></div></div>
+  </section>
+
   <section class="slide pohadka zastav" id="r9-ty4">
     <h2>⌨️ Teď ty: Stopař <span class="mute">na svém PC</span></h2>
     <div class="blok" data-k="0"><div class="kvar ty"><code>git blame linka.txt</code><span>kdo změnil řádek → <i>dopravnik</i></span><code>git log -S &quot;dopravnik = 900&quot; --oneline</code><span>kde se hodnota objevila a zmizela → <i>Chyba 900</i></span></div></div>
     <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Jen čteš.</div></div>
+  </section>
+
+  <section class="slide pohadka ukazka" id="r9-ty4-uk">
+    <h2>Takhle to vypadá: Stopař <span class="mute">Git Bash</span></h2>
+    <div class="blok" data-k="0"><div class="term bash"><pre><span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ git blame linka.txt</span>
+d8470689 (Tvoje Jmeno 2026-12-04 13:50:31 +0100 1) dopravnik = 600
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ git log -S &quot;dopravnik = 900&quot; --oneline</span>
+d847068 Revert &quot;Chyba 900&quot;
+ca4fee5 Chyba 900</pre></div></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/git_kurz/projekt</h4><ul><li>.git/</li><li>.gitignore</li><li>beh.log</li><li>cache.tmp</li><li>celnik.txt</li><li>denik.txt</li><li>drt.txt</li><li>franta.txt</li><li>ja.txt</li><li>linka.txt</li><li>obsluha.txt</li><li>pas.txt</li><li>reset.txt</li></ul><h4>~/git_kurz</h4><ul><li>hrad.git/</li><li>kolega/</li><li>projekt/</li><li>satna/</li><li>zbalicku/</li><li>balik.bundle</li><li>verze.zip</li></ul></div></div>
   </section>
 
   <section class="slide pohadka zastav" id="r9-ty5">
@@ -63,14 +129,77 @@ C:/dilna/druhy-stul  824f000 (detached HEAD)</pre></div></div>
     <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Smazaný soubor je zpátky jako nový commit.</div></div>
   </section>
 
+  <section class="slide pohadka ukazka" id="r9-ty5-uk">
+    <h2>Takhle to vypadá: Vrať smazaný soubor <span class="mute">Git Bash</span></h2>
+    <div class="blok" data-k="0"><div class="term bash"><pre><span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ git log --diff-filter=D --oneline -- teplota.txt</span>
+b56e6ae Bez teploty
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ git restore --source=v1.0 teplota.txt</span>
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ git add teplota.txt</span>
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ git commit -m &quot;Teplota zpet&quot;</span>
+[main fc30215] Teplota zpet
+ 1 file changed, 1 insertion(+)
+ create mode 100644 teplota.txt</pre></div></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/git_kurz/projekt</h4><ul><li>.git/</li><li>.gitignore</li><li>beh.log</li><li>cache.tmp</li><li>celnik.txt</li><li>denik.txt</li><li>drt.txt</li><li>franta.txt</li><li>ja.txt</li><li>linka.txt</li><li>obsluha.txt</li><li>pas.txt</li><li>reset.txt</li><li>teplota.txt</li></ul><h4>~/git_kurz</h4><ul><li>hrad.git/</li><li>kolega/</li><li>projekt/</li><li>satna/</li><li>zbalicku/</li><li>balik.bundle</li><li>verze.zip</li></ul></div></div>
+  </section>
+
   <section class="slide pohadka zastav" id="r9-ty6">
     <h2>⌨️ Teď ty: Hledání a zkratky <span class="mute">na svém PC</span></h2>
     <div class="blok" data-k="0"><div class="kvar ty"><code>git grep -n dopravnik</code><span>hledat v souborech → <i>linka.txt</i></span><code>git config alias.graf &quot;log --oneline --graph --all&quot;</code><span>vlastní zkratka</span><code>git graf -5</code><span>a použít ji → <i>Teplota zpet</i></span></div></div>
     <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Zkratka je v <code>.git/config</code>.</div></div>
   </section>
 
+  <section class="slide pohadka ukazka" id="r9-ty6-uk">
+    <h2>Takhle to vypadá: Hledání a zkratky <span class="mute">Git Bash</span></h2>
+    <div class="blok" data-k="0"><div class="term bash"><pre><span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ git grep -n dopravnik</span>
+linka.txt:1:dopravnik = 600
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ git config alias.graf &quot;log --oneline --graph --all&quot;</span>
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ git graf -5</span>
+* fc30215 Teplota zpet
+* b8ec544 Povoleno
+* b56e6ae Bez teploty
+* 62ab033 Prejmenovani
+* a5d9514 Cache ven</pre></div></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/git_kurz/projekt</h4><ul><li>.git/</li><li>.gitignore</li><li>beh.log</li><li>cache.tmp</li><li>celnik.txt</li><li>denik.txt</li><li>drt.txt</li><li>franta.txt</li><li>ja.txt</li><li>linka.txt</li><li>obsluha.txt</li><li>pas.txt</li><li>reset.txt</li><li>teplota.txt</li></ul><h4>~/git_kurz</h4><ul><li>hrad.git/</li><li>kolega/</li><li>projekt/</li><li>satna/</li><li>zbalicku/</li><li>balik.bundle</li><li>verze.zip</li></ul></div></div>
+  </section>
+
   <section class="slide pohadka zastav" id="r9-ty7">
     <h2>⌨️ Teď ty: Dva stoly naráz <span class="mute">na svém PC</span></h2>
     <div class="blok" data-k="0"><div class="kvar ty"><code>git worktree add ../druhy-stul v1.0</code><span>druhá složka → <i>HEAD is now at</i></span><code>ls ../druhy-stul</code><span>stará verze vedle → <i>linka.txt</i></span><code>git worktree list</code><span>obě složky → <i>druhy-stul</i></span><code>git worktree remove ../druhy-stul</code><span>ukliď</span><code>git push</code><span>odeslat → <i>main -&gt; main</i></span></div></div>
     <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Hlavní složka se po celou dobu nezměnila.</div></div>
+  </section>
+
+  <section class="slide pohadka ukazka" id="r9-ty7-uk">
+    <h2>Takhle to vypadá: Dva stoly naráz <span class="mute">Git Bash</span></h2>
+    <div class="blok" data-k="0"><div class="term bash"><pre><span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ git worktree add ../druhy-stul v1.0</span>
+Preparing worktree (detached HEAD f39ffd0)
+HEAD is now at f39ffd0 Drtic hotovo
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ ls ../druhy-stul</span>
+drt.txt
+franta.txt
+ja.txt
+linka.txt
+navod.txt
+pas.txt
+reset.txt
+teplota.txt
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ git worktree list</span>
+~/git_kurz/projekt     fc30215 [main]
+~/git_kurz/druhy-stul  f39ffd0 (detached HEAD)
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ git worktree remove ../druhy-stul</span>
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ git push</span>
+To ../hrad.git
+   b8ec544..fc30215  main -&gt; main</pre></div></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/git_kurz/projekt</h4><ul><li>.git/</li><li>.gitignore</li><li>beh.log</li><li>cache.tmp</li><li>celnik.txt</li><li>denik.txt</li><li>drt.txt</li><li>franta.txt</li><li>ja.txt</li><li>linka.txt</li><li>obsluha.txt</li><li>pas.txt</li><li>reset.txt</li><li>teplota.txt</li></ul><h4>~/git_kurz</h4><ul><li>hrad.git/</li><li>kolega/</li><li>projekt/</li><li>satna/</li><li>zbalicku/</li><li>balik.bundle</li><li>verze.zip</li></ul></div></div>
   </section>

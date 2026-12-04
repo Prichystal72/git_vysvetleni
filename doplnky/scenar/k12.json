@@ -94,11 +94,35 @@
   ]
  },
  {
+  "id": "r12-ty1-uk",
+  "titul": "Takhle to vypadá: Cizí knihovna uvnitř",
+  "vety": [
+   "Takhle to vypadá v Git Bash. Porovnej si to se svým oknem. Čísla commitů a datum budeš mít jiné.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
+  ]
+ },
+ {
+  "id": "r12-ty1-uk2",
+  "titul": "Takhle to vypadá: Cizí knihovna uvnitř",
+  "vety": [
+   "Pokračování výpisu.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
+  ]
+ },
+ {
   "id": "r12-ty2",
   "titul": "⌨️ Teď ty: Lísteček ke commitu",
   "vety": [
    "Teď ty. Lísteček ke commitu. Piš příkazy po jednom a porovnávej, co ti git odpoví.",
    "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."
+  ]
+ },
+ {
+  "id": "r12-ty2-uk",
+  "titul": "Takhle to vypadá: Lísteček ke commitu",
+  "vety": [
+   "Takhle to vypadá v Git Bash. Porovnej si to se svým oknem. Čísla commitů a datum budeš mít jiné.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
   ]
  },
  {
@@ -110,6 +134,14 @@
   ]
  },
  {
+  "id": "r12-ty3-uk",
+  "titul": "Takhle to vypadá: Změna na flashce",
+  "vety": [
+   "Takhle to vypadá v Git Bash. Porovnej si to se svým oknem. Čísla commitů a datum budeš mít jiné.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
+  ]
+ },
+ {
   "id": "r12-ty4",
   "titul": "⌨️ Teď ty: Jmenovka ručně",
   "vety": [
@@ -118,11 +150,27 @@
   ]
  },
  {
+  "id": "r12-ty4-uk",
+  "titul": "Takhle to vypadá: Jmenovka ručně",
+  "vety": [
+   "Takhle to vypadá v Git Bash. Porovnej si to se svým oknem. Čísla commitů a datum budeš mít jiné.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
+  ]
+ },
+ {
   "id": "r12-ty5",
   "titul": "⌨️ Teď ty: Mělký klon",
   "vety": [
    "Teď ty. Mělký klon. Piš příkazy po jednom a porovnávej, co ti git odpoví.",
    "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."
+  ]
+ },
+ {
+  "id": "r12-ty5-uk",
+  "titul": "Takhle to vypadá: Mělký klon",
+  "vety": [
+   "Takhle to vypadá v Git Bash. Porovnej si to se svým oknem. Čísla commitů a datum budeš mít jiné.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
   ]
  }
 ]

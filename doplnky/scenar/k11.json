@@ -94,11 +94,35 @@
   ]
  },
  {
+  "id": "r11-ty1-uk",
+  "titul": "Takhle to vypadá: Přestěhuj branch",
+  "vety": [
+   "Takhle to vypadá v Git Bash. Porovnej si to se svým oknem. Čísla commitů a datum budeš mít jiné.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
+  ]
+ },
+ {
+  "id": "r11-ty1-uk2",
+  "titul": "Takhle to vypadá: Přestěhuj branch",
+  "vety": [
+   "Pokračování výpisu.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
+  ]
+ },
+ {
   "id": "r11-ty2",
   "titul": "⌨️ Teď ty: Slij dva commity",
   "vety": [
    "Teď ty. Slij dva commity. Piš příkazy po jednom a porovnávej, co ti git odpoví.",
    "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."
+  ]
+ },
+ {
+  "id": "r11-ty2-uk",
+  "titul": "Takhle to vypadá: Slij dva commity",
+  "vety": [
+   "Takhle to vypadá v Git Bash. Porovnej si to se svým oknem. Čísla commitů a datum budeš mít jiné.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
   ]
  },
  {
@@ -115,6 +139,30 @@
   "vety": [
    "Pokračuj dalšími příkazy.",
    "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."
+  ]
+ },
+ {
+  "id": "r11-ty3-uk",
+  "titul": "Takhle to vypadá: Vezmi jen kus",
+  "vety": [
+   "Takhle to vypadá v Git Bash. Porovnej si to se svým oknem. Čísla commitů a datum budeš mít jiné.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
+  ]
+ },
+ {
+  "id": "r11-ty3-uk2",
+  "titul": "Takhle to vypadá: Vezmi jen kus",
+  "vety": [
+   "Pokračování výpisu.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
+  ]
+ },
+ {
+  "id": "r11-ty3-uk3",
+  "titul": "Takhle to vypadá: Vezmi jen kus",
+  "vety": [
+   "Pokračování výpisu.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
   ]
  }
 ]

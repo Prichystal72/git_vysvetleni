@@ -64,6 +64,7 @@ def cviceni_md():
 def praxe(kap, cislo):
     """Prida snimky Ted ty a vrati umisteni: [[za_ktery_snimek, [id, ...]], ...]."""
     mista = []
+    vypisy = json.loads((TADY / "vypisy.json").read_text(encoding="utf-8"))
     for n, blok in enumerate(KURZ.get(cislo, []), 1):
         ids = [i for r in blok["rentgen"] for i in (r, r + "-obsah")]
         existuje = {s["id"] for s in kap.scenar}
@@ -78,6 +79,12 @@ def praxe(kap, cislo):
             kap.ted_ty(ident, blok["titul"], kroky, blok["zmena"] if posledni else "pokračuje na dalším snímku.",
                        blok["jinak"] if posledni else "", c, len(casti))
             ids.append(ident)
+        zaznam = vypisy[f"{cislo}-{n}"]
+        if [z["prikaz"] for z in zaznam["kroky"]] != [k[0] for k in blok["kroky"]]:
+            raise SystemExit("vypisy.json neodpovídá kurz.py: spusť nejdřív doplnky/test_kurz.py")
+        od = len(kap.scenar)
+        kap.ukazka(f"r{cislo}-ty{n}", blok["titul"], zaznam)
+        ids += [s["id"] for s in kap.scenar[od:]]
         mista.append([blok["po"], ids])
     return mista
 

@@ -70,6 +70,22 @@
   ]
  },
  {
+  "id": "r6-ty1-uk",
+  "titul": "Takhle to vypadá: Utrhni třešeň",
+  "vety": [
+   "Takhle to vypadá v Git Bash. Porovnej si to se svým oknem. Čísla commitů a datum budeš mít jiné.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
+  ]
+ },
+ {
+  "id": "r6-ty1-uk2",
+  "titul": "Takhle to vypadá: Utrhni třešeň",
+  "vety": [
+   "Pokračování výpisu.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
+  ]
+ },
+ {
   "id": "r6-ty2",
   "titul": "⌨️ Teď ty: Zip na silnici",
   "vety": [
@@ -83,6 +99,30 @@
   "vety": [
    "Pokračuj dalšími příkazy.",
    "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."
+  ]
+ },
+ {
+  "id": "r6-ty2-uk",
+  "titul": "Takhle to vypadá: Zip na silnici",
+  "vety": [
+   "Takhle to vypadá v Git Bash. Porovnej si to se svým oknem. Čísla commitů a datum budeš mít jiné.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
+  ]
+ },
+ {
+  "id": "r6-ty2-uk2",
+  "titul": "Takhle to vypadá: Zip na silnici",
+  "vety": [
+   "Pokračování výpisu.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
+  ]
+ },
+ {
+  "id": "r6-ty2-uk3",
+  "titul": "Takhle to vypadá: Zip na silnici",
+  "vety": [
+   "Pokračování výpisu.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
   ]
  },
  {
@@ -102,11 +142,35 @@
   ]
  },
  {
+  "id": "r6-ty3-uk",
+  "titul": "Takhle to vypadá: Drtič",
+  "vety": [
+   "Takhle to vypadá v Git Bash. Porovnej si to se svým oknem. Čísla commitů a datum budeš mít jiné.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
+  ]
+ },
+ {
+  "id": "r6-ty3-uk2",
+  "titul": "Takhle to vypadá: Drtič",
+  "vety": [
+   "Pokračování výpisu.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
+  ]
+ },
+ {
   "id": "r6-ty4",
   "titul": "⌨️ Teď ty: Zlatá hvězda",
   "vety": [
    "Teď ty. Zlatá hvězda. Piš příkazy po jednom a porovnávej, co ti git odpoví.",
    "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."
+  ]
+ },
+ {
+  "id": "r6-ty4-uk",
+  "titul": "Takhle to vypadá: Zlatá hvězda",
+  "vety": [
+   "Takhle to vypadá v Git Bash. Porovnej si to se svým oknem. Čísla commitů a datum budeš mít jiné.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
   ]
  },
  {
@@ -126,11 +190,35 @@
   ]
  },
  {
+  "id": "r6-ty5-uk",
+  "titul": "Takhle to vypadá: Detektiv půlí",
+  "vety": [
+   "Takhle to vypadá v Git Bash. Porovnej si to se svým oknem. Čísla commitů a datum budeš mít jiné.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
+  ]
+ },
+ {
+  "id": "r6-ty5-uk2",
+  "titul": "Takhle to vypadá: Detektiv půlí",
+  "vety": [
+   "Pokračování výpisu.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
+  ]
+ },
+ {
   "id": "r6-ty6",
   "titul": "⌨️ Teď ty: Přepínače v praxi",
   "vety": [
    "Teď ty. Přepínače v praxi. Piš příkazy po jednom a porovnávej, co ti git odpoví.",
    "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."
+  ]
+ },
+ {
+  "id": "r6-ty6-uk",
+  "titul": "Takhle to vypadá: Přepínače v praxi",
+  "vety": [
+   "Takhle to vypadá v Git Bash. Porovnej si to se svým oknem. Čísla commitů a datum budeš mít jiné.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
   ]
  }
 ]

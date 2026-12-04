@@ -100,10 +100,74 @@ Successfully rebased and updated refs/heads/filtr-jemny.</pre></div></div>
     <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Commity A a B mají nová čísla a stojí nad <code>main</code>.</div></div>
   </section>
 
+  <section class="slide pohadka ukazka" id="r11-ty1-uk">
+    <h2>Takhle to vypadá: Přestěhuj branch <span class="mute">(1/2)</span></h2>
+    <div class="blok" data-k="0"><div class="term bash"><pre><span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ cd ~/git_kurz/projekt</span>
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ git switch -c prestavba</span>
+Switched to a new branch &#x27;prestavba&#x27;
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(prestavba)</span>
+<span class="p">$ echo &quot;krok A&quot; &gt; kroky.txt</span>
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(prestavba)</span>
+<span class="p">$ git add kroky.txt</span>
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(prestavba)</span>
+<span class="p">$ git commit -m &quot;Krok A&quot;</span>
+[prestavba 63ef53f] Krok A
+ 1 file changed, 1 insertion(+)
+ create mode 100644 kroky.txt
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(prestavba)</span>
+<span class="p">$ echo &quot;krok B&quot; &gt;&gt; kroky.txt</span>
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(prestavba)</span>
+<span class="p">$ git commit -am &quot;Krok B&quot;</span>
+[prestavba a69112e] Krok B
+ 1 file changed, 1 insertion(+)
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(prestavba)</span>
+<span class="p">$ git switch main</span>
+Your branch is up to date with &#x27;origin/main&#x27;.
+Switched to branch &#x27;main&#x27;</pre></div></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/git_kurz/projekt</h4><ul><li>.git/</li><li>.gitignore</li><li>beh.log</li><li>cache.tmp</li><li>celnik.txt</li><li>denik.txt</li><li>domov.txt</li><li>drt.txt</li><li>franta.txt</li><li>ja.txt</li><li>jine.txt</li><li>kroky.txt</li><li>linka.txt</li><li>obsluha.txt</li><li>…</li></ul><h4>~/git_kurz</h4><ul><li>hrad.git/</li><li>kolega/</li><li>projekt/</li><li>satna/</li><li>zbalicku/</li><li>balik.bundle</li><li>verze.zip</li><li>zaloha.bundle</li></ul></div></div>
+  </section>
+
+  <section class="slide pohadka ukazka" id="r11-ty1-uk2">
+    <h2>Takhle to vypadá: Přestěhuj branch <span class="mute">(2/2)</span></h2>
+    <div class="blok" data-k="0"><div class="term bash"><pre><span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ echo &quot;jina prace&quot; &gt; jine.txt</span>
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ git add jine.txt</span>
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ git commit -m &quot;Jina prace&quot;</span>
+[main 18d9ad4] Jina prace
+ 1 file changed, 1 insertion(+)
+ create mode 100644 jine.txt
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ git switch prestavba</span>
+Switched to branch &#x27;prestavba&#x27;
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(prestavba)</span>
+<span class="p">$ git rebase main</span>
+Rebasing (1/2)
+Rebasing (2/2)
+Successfully rebased and updated refs/heads/prestavba.</pre></div></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/git_kurz/projekt</h4><ul><li>.git/</li><li>.gitignore</li><li>beh.log</li><li>cache.tmp</li><li>celnik.txt</li><li>denik.txt</li><li>domov.txt</li><li>drt.txt</li><li>franta.txt</li><li>ja.txt</li><li>jine.txt</li><li>kroky.txt</li><li>linka.txt</li><li>obsluha.txt</li><li>…</li></ul><h4>~/git_kurz</h4><ul><li>hrad.git/</li><li>kolega/</li><li>projekt/</li><li>satna/</li><li>zbalicku/</li><li>balik.bundle</li><li>verze.zip</li><li>zaloha.bundle</li></ul></div></div>
+  </section>
+
   <section class="slide pohadka zastav" id="r11-ty2">
     <h2>⌨️ Teď ty: Slij dva commity <span class="mute">na svém PC</span></h2>
     <div class="blok" data-k="0"><div class="kvar ty"><code>git -c sequence.editor=notepad rebase -i main</code><span>v Notepadu přepiš u druhého řádku pick na fixup, ulož, zavři → <i>Successfully rebased</i></span><code>git log --oneline -2</code><span>z A a B je jeden → <i>Krok A</i></span></div></div>
     <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Zůstal commit „Krok A“ s obsahem obou kroků.</div><div class="potreba jinak"><b>Když to dopadne jinak:</b> Chceš to zrušit? Smaž v Notepadu všechny řádky.</div></div>
+  </section>
+
+  <section class="slide pohadka ukazka" id="r11-ty2-uk">
+    <h2>Takhle to vypadá: Slij dva commity <span class="mute">Git Bash</span></h2>
+    <div class="blok" data-k="0"><div class="term bash"><pre><span class="cesta">~/git_kurz/projekt</span> <span class="vet">(prestavba)</span>
+<span class="p">$ git -c sequence.editor=notepad rebase -i main</span>
+Rebasing (2/2)
+Successfully rebased and updated refs/heads/prestavba.
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(prestavba)</span>
+<span class="p">$ git log --oneline -2</span>
+5e2cb3a Krok A
+18d9ad4 Jina prace</pre></div></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/git_kurz/projekt</h4><ul><li>.git/</li><li>.gitignore</li><li>beh.log</li><li>cache.tmp</li><li>celnik.txt</li><li>denik.txt</li><li>domov.txt</li><li>drt.txt</li><li>franta.txt</li><li>ja.txt</li><li>jine.txt</li><li>kroky.txt</li><li>linka.txt</li><li>obsluha.txt</li><li>…</li></ul><h4>~/git_kurz</h4><ul><li>hrad.git/</li><li>kolega/</li><li>projekt/</li><li>satna/</li><li>zbalicku/</li><li>balik.bundle</li><li>verze.zip</li><li>zaloha.bundle</li></ul></div></div>
   </section>
 
   <section class="slide pohadka zastav" id="r11-ty3">
@@ -116,4 +180,82 @@ Successfully rebased and updated refs/heads/filtr-jemny.</pre></div></div>
     <h2>⌨️ Teď ty: Vezmi jen kus <span class="mute">(2/2)</span></h2>
     <div class="blok" data-k="0"><div class="kvar ty"><code>git rebase --onto main spodni horni</code><span>jen horní commit na main → <i>Successfully rebased</i></span><code>ls</code><span>vrsek ano, spodek ne → <i>vrsek.txt</i></span><code>git switch main</code><span>zpět</span><code>git merge horni</code><span>převzít → <i>Fast-forward</i></span><code>git branch -D prestavba spodni horni</code><span>ukliď → <i>Deleted branch</i></span><code>git push</code><span>odeslat → <i>main -&gt; main</i></span></div></div>
     <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Do <code>main</code> se dostal jen „Vrsek“.</div></div>
+  </section>
+
+  <section class="slide pohadka ukazka" id="r11-ty3-uk">
+    <h2>Takhle to vypadá: Vezmi jen kus <span class="mute">(1/3)</span></h2>
+    <div class="blok" data-k="0"><div class="term bash"><pre><span class="cesta">~/git_kurz/projekt</span> <span class="vet">(prestavba)</span>
+<span class="p">$ git switch -c spodni main</span>
+Switched to a new branch &#x27;spodni&#x27;
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(spodni)</span>
+<span class="p">$ echo &quot;spodek&quot; &gt; spodek.txt</span>
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(spodni)</span>
+<span class="p">$ git add spodek.txt</span>
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(spodni)</span>
+<span class="p">$ git commit -m &quot;Spodek&quot;</span>
+[spodni 739c81a] Spodek
+ 1 file changed, 1 insertion(+)
+ create mode 100644 spodek.txt
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(spodni)</span>
+<span class="p">$ git switch -c horni</span>
+Switched to a new branch &#x27;horni&#x27;
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(horni)</span>
+<span class="p">$ echo &quot;vrsek&quot; &gt; vrsek.txt</span>
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(horni)</span>
+<span class="p">$ git add vrsek.txt</span>
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(horni)</span>
+<span class="p">$ git commit -m &quot;Vrsek&quot;</span>
+[horni a5c57d0] Vrsek
+ 1 file changed, 1 insertion(+)
+ create mode 100644 vrsek.txt</pre></div></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/git_kurz/projekt</h4><ul><li>.git/</li><li>.gitignore</li><li>beh.log</li><li>cache.tmp</li><li>celnik.txt</li><li>denik.txt</li><li>domov.txt</li><li>drt.txt</li><li>franta.txt</li><li>ja.txt</li><li>jine.txt</li><li>linka.txt</li><li>obsluha.txt</li><li>pas.txt</li><li>…</li></ul><h4>~/git_kurz</h4><ul><li>hrad.git/</li><li>kolega/</li><li>projekt/</li><li>satna/</li><li>zbalicku/</li><li>balik.bundle</li><li>verze.zip</li><li>zaloha.bundle</li></ul></div></div>
+  </section>
+
+  <section class="slide pohadka ukazka" id="r11-ty3-uk2">
+    <h2>Takhle to vypadá: Vezmi jen kus <span class="mute">(2/3)</span></h2>
+    <div class="blok" data-k="0"><div class="term bash"><pre><span class="cesta">~/git_kurz/projekt</span> <span class="vet">(horni)</span>
+<span class="p">$ git rebase --onto main spodni horni</span>
+Rebasing (1/1)
+Successfully rebased and updated refs/heads/horni.
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(horni)</span>
+<span class="p">$ ls</span>
+beh.log
+cache.tmp
+celnik.txt
+denik.txt
+domov.txt
+drt.txt
+franta.txt
+ja.txt
+… (5 řádků vynecháno)
+reset.txt
+teplota.txt
+vrsek.txt
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(horni)</span>
+<span class="p">$ git switch main</span>
+Your branch is ahead of &#x27;origin/main&#x27; by 1 commit.
+  (use &quot;git push&quot; to publish your local commits)
+Switched to branch &#x27;main&#x27;</pre></div></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/git_kurz/projekt</h4><ul><li>.git/</li><li>.gitignore</li><li>beh.log</li><li>cache.tmp</li><li>celnik.txt</li><li>denik.txt</li><li>domov.txt</li><li>drt.txt</li><li>franta.txt</li><li>ja.txt</li><li>jine.txt</li><li>linka.txt</li><li>obsluha.txt</li><li>pas.txt</li><li>…</li></ul><h4>~/git_kurz</h4><ul><li>hrad.git/</li><li>kolega/</li><li>projekt/</li><li>satna/</li><li>zbalicku/</li><li>balik.bundle</li><li>verze.zip</li><li>zaloha.bundle</li></ul></div></div>
+  </section>
+
+  <section class="slide pohadka ukazka" id="r11-ty3-uk3">
+    <h2>Takhle to vypadá: Vezmi jen kus <span class="mute">(3/3)</span></h2>
+    <div class="blok" data-k="0"><div class="term bash"><pre><span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ git merge horni</span>
+Updating 18d9ad4..db2330d
+Fast-forward
+ vrsek.txt | 1 +
+ 1 file changed, 1 insertion(+)
+ create mode 100644 vrsek.txt
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ git branch -D prestavba spodni horni</span>
+Deleted branch prestavba (was 5e2cb3a).
+Deleted branch spodni (was 739c81a).
+Deleted branch horni (was db2330d).
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ git push</span>
+To ../hrad.git
+   4414a75..db2330d  main -&gt; main</pre></div></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/git_kurz/projekt</h4><ul><li>.git/</li><li>.gitignore</li><li>beh.log</li><li>cache.tmp</li><li>celnik.txt</li><li>denik.txt</li><li>domov.txt</li><li>drt.txt</li><li>franta.txt</li><li>ja.txt</li><li>jine.txt</li><li>linka.txt</li><li>obsluha.txt</li><li>pas.txt</li><li>…</li></ul><h4>~/git_kurz</h4><ul><li>hrad.git/</li><li>kolega/</li><li>projekt/</li><li>satna/</li><li>zbalicku/</li><li>balik.bundle</li><li>verze.zip</li><li>zaloha.bundle</li></ul></div></div>
   </section>

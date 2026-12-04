@@ -76,10 +76,45 @@ Removing smeti.tmp</pre></div></div>
     <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Neuložená změna je nenávratně pryč.</div></div>
   </section>
 
+  <section class="slide pohadka ukazka" id="r5-ty1-uk">
+    <h2>Takhle to vypadá: Guma <span class="mute">Git Bash</span></h2>
+    <div class="blok" data-k="0"><div class="term bash"><pre><span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ cd ~/git_kurz/projekt</span>
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ echo &quot;omyl&quot; &gt; linka.txt</span>
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ git restore linka.txt</span>
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ cat linka.txt</span>
+dopravnik = 600</pre></div></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/git_kurz/projekt</h4><ul><li>.git/</li><li>linka.txt</li><li>navod.txt</li><li>pas.txt</li></ul><h4>~/git_kurz</h4><ul><li>hrad.git/</li><li>kolega/</li><li>projekt/</li></ul></div></div>
+  </section>
+
   <section class="slide pohadka zastav" id="r5-ty2">
     <h2>⌨️ Teď ty: Vyndej ze stage <span class="mute">na svém PC</span></h2>
     <div class="blok" data-k="0"><div class="kvar ty"><code>echo &quot;tajne&quot; &gt; heslo.txt</code><span>tohle commitnout nechceš</span><code>git add heslo.txt</code><span>omylem do stage</span><code>git restore --staged heslo.txt</code><span>vyndat</span><code>git status</code><span>jen untracked → <i>Untracked files</i></span><code>rm heslo.txt</code><span>ukliď</span></div></div>
     <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Soubor na disku zůstal, zmizel jen ze stage.</div></div>
+  </section>
+
+  <section class="slide pohadka ukazka" id="r5-ty2-uk">
+    <h2>Takhle to vypadá: Vyndej ze stage <span class="mute">Git Bash</span></h2>
+    <div class="blok" data-k="0"><div class="term bash"><pre><span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ echo &quot;tajne&quot; &gt; heslo.txt</span>
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ git add heslo.txt</span>
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ git restore --staged heslo.txt</span>
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ git status</span>
+On branch main
+Your branch is up to date with &#x27;origin/main&#x27;.
+Untracked files:
+  (use &quot;git add &lt;file&gt;...&quot; to include in what will be committed)
+    heslo.txt
+nothing added to commit but untracked files present (use &quot;git add&quot; to track)
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ rm heslo.txt</span></pre></div></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/git_kurz/projekt</h4><ul><li>.git/</li><li>linka.txt</li><li>navod.txt</li><li>pas.txt</li></ul><h4>~/git_kurz</h4><ul><li>hrad.git/</li><li>kolega/</li><li>projekt/</li></ul></div></div>
   </section>
 
   <section class="slide pohadka zastav" id="r5-ty3">
@@ -88,10 +123,76 @@ Removing smeti.tmp</pre></div></div>
     <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Historie zůstala celá, soubor je opravený.</div></div>
   </section>
 
+  <section class="slide pohadka ukazka" id="r5-ty3-uk">
+    <h2>Takhle to vypadá: Protikouzlo <span class="mute">Git Bash</span></h2>
+    <div class="blok" data-k="0"><div class="term bash"><pre><span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ echo &quot;dopravnik = 900&quot; &gt; linka.txt</span>
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ git commit -am &quot;Chyba 900&quot;</span>
+[main ca4fee5] Chyba 900
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ git revert --no-edit HEAD</span>
+[main d847068] Revert &quot;Chyba 900&quot;
+ Date: Fri Dec 4 13:50:31 2026 +0100
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ git log --oneline -3</span>
+d847068 Revert &quot;Chyba 900&quot;
+ca4fee5 Chyba 900
+1dec9be Merge branch &#x27;rychle2&#x27;</pre></div></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/git_kurz/projekt</h4><ul><li>.git/</li><li>linka.txt</li><li>navod.txt</li><li>pas.txt</li></ul><h4>~/git_kurz</h4><ul><li>hrad.git/</li><li>kolega/</li><li>projekt/</li></ul></div></div>
+  </section>
+
   <section class="slide pohadka zastav" id="r5-ty4">
     <h2>⌨️ Teď ty: Tři síly resetu <span class="mute">na svém PC</span></h2>
     <div class="blok" data-k="0"><div class="kvar ty husty"><code>echo &quot;pokus&quot; &gt; reset.txt</code><span>soubor</span><code>git add reset.txt</code><span>do stage</span><code>git commit -m &quot;Reset pokus&quot;</code><span>commit</span><code>git reset --soft HEAD~1</code><span>commit zrušen</span><code>git status</code><span>soubor ve stage → <i>Changes to be committed</i></span><code>git commit -m &quot;Reset pokus&quot;</code><span>znovu</span><code>git reset --mixed HEAD~1</code><span>commit i stage</span><code>git status</code><span>soubor untracked → <i>Untracked files</i></span></div></div>
     <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> <code>soft</code> nechá stage, <code>mixed</code> jen working tree.</div></div>
+  </section>
+
+  <section class="slide pohadka ukazka" id="r5-ty4-uk">
+    <h2>Takhle to vypadá: Tři síly resetu <span class="mute">(1/2)</span></h2>
+    <div class="blok" data-k="0"><div class="term bash"><pre><span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ echo &quot;pokus&quot; &gt; reset.txt</span>
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ git add reset.txt</span>
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ git commit -m &quot;Reset pokus&quot;</span>
+[main dc4b966] Reset pokus
+ 1 file changed, 1 insertion(+)
+ create mode 100644 reset.txt
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ git reset --soft HEAD~1</span>
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ git status</span>
+On branch main
+Your branch is ahead of &#x27;origin/main&#x27; by 2 commits.
+  (use &quot;git push&quot; to publish your local commits)
+Changes to be committed:
+  (use &quot;git restore --staged &lt;file&gt;...&quot; to unstage)
+    new file:   reset.txt
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ git commit -m &quot;Reset pokus&quot;</span>
+[main dc4b966] Reset pokus
+ 1 file changed, 1 insertion(+)
+ create mode 100644 reset.txt</pre></div></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/git_kurz/projekt</h4><ul><li>.git/</li><li>linka.txt</li><li>navod.txt</li><li>pas.txt</li><li>reset.txt</li></ul><h4>~/git_kurz</h4><ul><li>hrad.git/</li><li>kolega/</li><li>projekt/</li></ul></div></div>
+  </section>
+
+  <section class="slide pohadka ukazka" id="r5-ty4-uk2">
+    <h2>Takhle to vypadá: Tři síly resetu <span class="mute">(2/2)</span></h2>
+    <div class="blok" data-k="0"><div class="term bash"><pre><span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ git reset --mixed HEAD~1</span>
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ git status</span>
+On branch main
+Your branch is ahead of &#x27;origin/main&#x27; by 2 commits.
+  (use &quot;git push&quot; to publish your local commits)
+Untracked files:
+  (use &quot;git add &lt;file&gt;...&quot; to include in what will be committed)
+    reset.txt
+nothing added to commit but untracked files present (use &quot;git add&quot; to track)</pre></div></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/git_kurz/projekt</h4><ul><li>.git/</li><li>linka.txt</li><li>navod.txt</li><li>pas.txt</li><li>reset.txt</li></ul><h4>~/git_kurz</h4><ul><li>hrad.git/</li><li>kolega/</li><li>projekt/</li></ul></div></div>
   </section>
 
   <section class="slide pohadka zastav" id="r5-ty5">
@@ -100,8 +201,64 @@ Removing smeti.tmp</pre></div></div>
     <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Commitnutá práce se dá zachránit, necommitnutá ne.</div></div>
   </section>
 
+  <section class="slide pohadka ukazka" id="r5-ty5-uk">
+    <h2>Takhle to vypadá: Smaž a zachraň <span class="mute">(1/2)</span></h2>
+    <div class="blok" data-k="0"><div class="term bash"><pre><span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ git add reset.txt</span>
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ git commit -m &quot;Reset pokus&quot;</span>
+[main d25feec] Reset pokus
+ 1 file changed, 1 insertion(+)
+ create mode 100644 reset.txt
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ git reset --hard HEAD~1</span>
+HEAD is now at d847068 Revert &quot;Chyba 900&quot;
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ ls</span>
+linka.txt
+navod.txt
+pas.txt
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ git reflog -3</span>
+d847068 HEAD@{0}: reset: moving to HEAD~1
+d25feec HEAD@{1}: commit: Reset pokus
+d847068 HEAD@{2}: reset: moving to HEAD~1
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ git reset --hard ORIG_HEAD</span>
+HEAD is now at d25feec Reset pokus</pre></div></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/git_kurz/projekt</h4><ul><li>.git/</li><li>linka.txt</li><li>navod.txt</li><li>pas.txt</li><li>reset.txt</li></ul><h4>~/git_kurz</h4><ul><li>hrad.git/</li><li>kolega/</li><li>projekt/</li></ul></div></div>
+  </section>
+
+  <section class="slide pohadka ukazka" id="r5-ty5-uk2">
+    <h2>Takhle to vypadá: Smaž a zachraň <span class="mute">(2/2)</span></h2>
+    <div class="blok" data-k="0"><div class="term bash"><pre><span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ ls</span>
+linka.txt
+navod.txt
+pas.txt
+reset.txt</pre></div></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/git_kurz/projekt</h4><ul><li>.git/</li><li>linka.txt</li><li>navod.txt</li><li>pas.txt</li><li>reset.txt</li></ul><h4>~/git_kurz</h4><ul><li>hrad.git/</li><li>kolega/</li><li>projekt/</li></ul></div></div>
+  </section>
+
   <section class="slide pohadka zastav" id="r5-ty6">
     <h2>⌨️ Teď ty: Vymeť smetí <span class="mute">na svém PC</span></h2>
     <div class="blok" data-k="0"><div class="kvar ty"><code>echo &quot;smeti&quot; &gt; smeti.tmp</code><span>nepořádek</span><code>git clean -n</code><span>nejdřív nanečisto → <i>Would remove smeti.tmp</i></span><code>git clean -f</code><span>teprve teď doopravdy → <i>Removing smeti.tmp</i></span><code>git push</code><span>odeslat → <i>main -&gt; main</i></span></div></div>
     <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Co smaže <code>clean</code>, git nevrátí.</div></div>
+  </section>
+
+  <section class="slide pohadka ukazka" id="r5-ty6-uk">
+    <h2>Takhle to vypadá: Vymeť smetí <span class="mute">Git Bash</span></h2>
+    <div class="blok" data-k="0"><div class="term bash"><pre><span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ echo &quot;smeti&quot; &gt; smeti.tmp</span>
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ git clean -n</span>
+Would remove smeti.tmp
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ git clean -f</span>
+Removing smeti.tmp
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ git push</span>
+To ../hrad.git
+   1dec9be..d25feec  main -&gt; main</pre></div></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/git_kurz/projekt</h4><ul><li>.git/</li><li>linka.txt</li><li>navod.txt</li><li>pas.txt</li><li>reset.txt</li></ul><h4>~/git_kurz</h4><ul><li>hrad.git/</li><li>kolega/</li><li>projekt/</li></ul></div></div>
   </section>

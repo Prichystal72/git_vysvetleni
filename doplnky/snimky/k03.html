@@ -135,6 +135,32 @@ pas = 170</pre></div></div></div>
     <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> <code>main</code> se jen posunula, nový commit nevznikl.</div></div>
   </section>
 
+  <section class="slide pohadka ukazka" id="r3-ty1-uk">
+    <h2>Takhle to vypadá: Merge bez svatby <span class="mute">Git Bash</span></h2>
+    <div class="blok" data-k="0"><div class="term bash"><pre><span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ cd ~/git_kurz/projekt</span>
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ git switch -c rychlost</span>
+Switched to a new branch &#x27;rychlost&#x27;
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(rychlost)</span>
+<span class="p">$ echo &quot;dopravnik = 450&quot; &gt; linka.txt</span>
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(rychlost)</span>
+<span class="p">$ git commit -am &quot;Rychlost 450&quot;</span>
+[rychlost 80696c0] Rychlost 450
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(rychlost)</span>
+<span class="p">$ git switch main</span>
+Your branch is up to date with &#x27;origin/main&#x27;.
+Switched to branch &#x27;main&#x27;
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ git merge rychlost</span>
+Updating 0b543bc..80696c0
+Fast-forward
+ linka.txt | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)</pre></div></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/git_kurz/projekt</h4><ul><li>.git/</li><li>linka.txt</li><li>navod.txt</li></ul><h4>~/git_kurz</h4><ul><li>hrad.git/</li><li>kolega/</li><li>projekt/</li></ul></div></div>
+  </section>
+
   <section class="slide pohadka zastav" id="r3-ty2">
     <h2>⌨️ Teď ty: Opravdová svatba <span class="mute">(1/2)</span></h2>
     <div class="blok" data-k="0"><div class="kvar ty husty"><code>git switch -c navod</code><span>nová branch</span><code>echo &quot;zkontroluj tlak&quot; &gt;&gt; navod.txt</code><span>doplnit návod</span><code>git commit -am &quot;Navod: tlak&quot;</code><span>commit</span><code>git switch main</code><span>zpět</span><code>echo &quot;pas = 170&quot; &gt; pas.txt</code><span>jiný soubor</span><code>git add pas.txt</code><span>do stage</span><code>git commit -m &quot;Pas&quot;</code><span>linie se rozjely</span><code>git merge --no-edit navod</code><span>sloučit → <i>Merge made</i></span></div></div>
@@ -145,6 +171,53 @@ pas = 170</pre></div></div></div>
     <h2>⌨️ Teď ty: Opravdová svatba <span class="mute">(2/2)</span></h2>
     <div class="blok" data-k="0"><div class="kvar ty"><code>git log --oneline --graph -5</code><span>podívej se na uzel</span></div></div>
     <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Vznikl merge commit se dvěma rodiči.</div><div class="potreba jinak"><b>Když to dopadne jinak:</b> Otevřel se editor <code>vim</code>: napiš <code>:wq</code> a Enter.</div></div>
+  </section>
+
+  <section class="slide pohadka ukazka" id="r3-ty2-uk">
+    <h2>Takhle to vypadá: Opravdová svatba <span class="mute">(1/2)</span></h2>
+    <div class="blok" data-k="0"><div class="term bash"><pre><span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ git switch -c navod</span>
+Switched to a new branch &#x27;navod&#x27;
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(navod)</span>
+<span class="p">$ echo &quot;zkontroluj tlak&quot; &gt;&gt; navod.txt</span>
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(navod)</span>
+<span class="p">$ git commit -am &quot;Navod: tlak&quot;</span>
+[navod cb53253] Navod: tlak
+ 1 file changed, 1 insertion(+)
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(navod)</span>
+<span class="p">$ git switch main</span>
+Your branch is ahead of &#x27;origin/main&#x27; by 1 commit.
+  (use &quot;git push&quot; to publish your local commits)
+Switched to branch &#x27;main&#x27;
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ echo &quot;pas = 170&quot; &gt; pas.txt</span>
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ git add pas.txt</span>
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ git commit -m &quot;Pas&quot;</span>
+[main fd8ae8a] Pas
+ 1 file changed, 1 insertion(+)
+ create mode 100644 pas.txt</pre></div></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/git_kurz/projekt</h4><ul><li>.git/</li><li>linka.txt</li><li>navod.txt</li><li>pas.txt</li></ul><h4>~/git_kurz</h4><ul><li>hrad.git/</li><li>kolega/</li><li>projekt/</li></ul></div></div>
+  </section>
+
+  <section class="slide pohadka ukazka" id="r3-ty2-uk2">
+    <h2>Takhle to vypadá: Opravdová svatba <span class="mute">(2/2)</span></h2>
+    <div class="blok" data-k="0"><div class="term bash"><pre><span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ git merge --no-edit navod</span>
+Merge made by the &#x27;ort&#x27; strategy.
+ navod.txt | 1 +
+ 1 file changed, 1 insertion(+)
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ git log --oneline --graph -5</span>
+*   6404506 Merge branch &#x27;navod&#x27;
+|\  
+| * cb53253 Navod: tlak
+* | fd8ae8a Pas
+|/  
+* 80696c0 Rychlost 450
+* 0b543bc Franta: dopravnik 400</pre></div></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/git_kurz/projekt</h4><ul><li>.git/</li><li>linka.txt</li><li>navod.txt</li><li>pas.txt</li></ul><h4>~/git_kurz</h4><ul><li>hrad.git/</li><li>kolega/</li><li>projekt/</li></ul></div></div>
   </section>
 
   <section class="slide pohadka zastav" id="r3-ty3">
@@ -159,10 +232,82 @@ pas = 170</pre></div></div></div>
     <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Merge stojí v půlce. Commit ještě nevznikl.</div><div class="potreba jinak"><b>Když to dopadne jinak:</b> Nic nepanikař, na dalším kroku ho vyřešíš.</div></div>
   </section>
 
+  <section class="slide pohadka ukazka" id="r3-ty3-uk">
+    <h2>Takhle to vypadá: Vyvolej konflikt <span class="mute">(1/2)</span></h2>
+    <div class="blok" data-k="0"><div class="term bash"><pre><span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ git switch -c rychle</span>
+Switched to a new branch &#x27;rychle&#x27;
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(rychle)</span>
+<span class="p">$ echo &quot;dopravnik = 500&quot; &gt; linka.txt</span>
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(rychle)</span>
+<span class="p">$ git commit -am &quot;Rychle 500&quot;</span>
+[rychle 6ce2051] Rychle 500
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(rychle)</span>
+<span class="p">$ git switch main</span>
+Your branch is ahead of &#x27;origin/main&#x27; by 4 commits.
+  (use &quot;git push&quot; to publish your local commits)
+Switched to branch &#x27;main&#x27;
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ echo &quot;dopravnik = 200&quot; &gt; linka.txt</span>
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ git commit -am &quot;Opatrne 200&quot;</span>
+[main 37249b2] Opatrne 200
+ 1 file changed, 1 insertion(+), 1 deletion(-)</pre></div></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/git_kurz/projekt</h4><ul><li>.git/</li><li>linka.txt</li><li>navod.txt</li><li>pas.txt</li></ul><h4>~/git_kurz</h4><ul><li>hrad.git/</li><li>kolega/</li><li>projekt/</li></ul></div></div>
+  </section>
+
+  <section class="slide pohadka ukazka" id="r3-ty3-uk2">
+    <h2>Takhle to vypadá: Vyvolej konflikt <span class="mute">(2/2)</span></h2>
+    <div class="blok" data-k="0"><div class="term bash"><pre><span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ git merge rychle</span>
+Auto-merging linka.txt
+CONFLICT (content): Merge conflict in linka.txt
+Automatic merge failed; fix conflicts and then commit the result.
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ cat linka.txt</span>
+&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+dopravnik = 200
+=======
+dopravnik = 500
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; rychle
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ git status</span>
+On branch main
+Your branch is ahead of &#x27;origin/main&#x27; by 5 commits.
+  (use &quot;git push&quot; to publish your local commits)
+You have unmerged paths.
+  (fix conflicts and run &quot;git commit&quot;)
+  (use &quot;git merge --abort&quot; to abort the merge)
+Unmerged paths:
+  (use &quot;git add &lt;file&gt;...&quot; to mark resolution)
+    both modified:   linka.txt
+no changes added to commit (use &quot;git add&quot; and/or &quot;git commit -a&quot;)</pre></div></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/git_kurz/projekt</h4><ul><li>.git/</li><li>linka.txt</li><li>navod.txt</li><li>pas.txt</li></ul><h4>~/git_kurz</h4><ul><li>hrad.git/</li><li>kolega/</li><li>projekt/</li></ul></div></div>
+  </section>
+
   <section class="slide pohadka zastav" id="r3-ty4">
     <h2>⌨️ Teď ty: Rozhodni konflikt <span class="mute">na svém PC</span></h2>
     <div class="blok" data-k="0"><div class="kvar ty"><code>echo &quot;dopravnik = 480&quot; &gt; linka.txt</code><span>tvoje rozhodnutí (bez značek)</span><code>git add linka.txt</code><span>vyřešeno</span><code>git commit --no-edit</code><span>dokončit merge</span><code>git status</code><span>čisto → <i>working tree clean</i></span></div></div>
     <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Konflikt je uzavřený merge commitem.</div></div>
+  </section>
+
+  <section class="slide pohadka ukazka" id="r3-ty4-uk">
+    <h2>Takhle to vypadá: Rozhodni konflikt <span class="mute">Git Bash</span></h2>
+    <div class="blok" data-k="0"><div class="term bash"><pre><span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ echo &quot;dopravnik = 480&quot; &gt; linka.txt</span>
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ git add linka.txt</span>
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ git commit --no-edit</span>
+[main 187268a] Merge branch &#x27;rychle&#x27;
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ git status</span>
+On branch main
+Your branch is ahead of &#x27;origin/main&#x27; by 7 commits.
+  (use &quot;git push&quot; to publish your local commits)
+nothing to commit, working tree clean</pre></div></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/git_kurz/projekt</h4><ul><li>.git/</li><li>linka.txt</li><li>navod.txt</li><li>pas.txt</li></ul><h4>~/git_kurz</h4><ul><li>hrad.git/</li><li>kolega/</li><li>projekt/</li></ul></div></div>
   </section>
 
   <section class="slide pohadka zastav" id="r3-ty5">
@@ -177,8 +322,69 @@ pas = 170</pre></div></div></div>
     <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Všechno je jako před pokusem o merge.</div></div>
   </section>
 
+  <section class="slide pohadka ukazka" id="r3-ty5-uk">
+    <h2>Takhle to vypadá: Uteč z konfliktu <span class="mute">(1/2)</span></h2>
+    <div class="blok" data-k="0"><div class="term bash"><pre><span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ git switch -c rychle2</span>
+Switched to a new branch &#x27;rychle2&#x27;
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(rychle2)</span>
+<span class="p">$ echo &quot;dopravnik = 600&quot; &gt; linka.txt</span>
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(rychle2)</span>
+<span class="p">$ git commit -am &quot;Rychle 600&quot;</span>
+[rychle2 cc37d62] Rychle 600
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(rychle2)</span>
+<span class="p">$ git switch main</span>
+Your branch is ahead of &#x27;origin/main&#x27; by 7 commits.
+  (use &quot;git push&quot; to publish your local commits)
+Switched to branch &#x27;main&#x27;
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ echo &quot;dopravnik = 150&quot; &gt; linka.txt</span>
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ git commit -am &quot;Opatrne 150&quot;</span>
+[main 8460340] Opatrne 150
+ 1 file changed, 1 insertion(+), 1 deletion(-)</pre></div></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/git_kurz/projekt</h4><ul><li>.git/</li><li>linka.txt</li><li>navod.txt</li><li>pas.txt</li></ul><h4>~/git_kurz</h4><ul><li>hrad.git/</li><li>kolega/</li><li>projekt/</li></ul></div></div>
+  </section>
+
+  <section class="slide pohadka ukazka" id="r3-ty5-uk2">
+    <h2>Takhle to vypadá: Uteč z konfliktu <span class="mute">(2/2)</span></h2>
+    <div class="blok" data-k="0"><div class="term bash"><pre><span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ git merge rychle2</span>
+Auto-merging linka.txt
+CONFLICT (content): Merge conflict in linka.txt
+Automatic merge failed; fix conflicts and then commit the result.
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ git merge --abort</span>
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ git status</span>
+On branch main
+Your branch is ahead of &#x27;origin/main&#x27; by 8 commits.
+  (use &quot;git push&quot; to publish your local commits)
+nothing to commit, working tree clean</pre></div></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/git_kurz/projekt</h4><ul><li>.git/</li><li>linka.txt</li><li>navod.txt</li><li>pas.txt</li></ul><h4>~/git_kurz</h4><ul><li>hrad.git/</li><li>kolega/</li><li>projekt/</li></ul></div></div>
+  </section>
+
   <section class="slide pohadka zastav" id="r3-ty6">
     <h2>⌨️ Teď ty: Nech vyhrát druhou stranu <span class="mute">na svém PC</span></h2>
     <div class="blok" data-k="0"><div class="kvar ty"><code>git merge -X theirs --no-edit rychle2</code><span>sporná místa vyhraje rychle2 → <i>Merge made</i></span><code>cat linka.txt</code><span>výsledek vždy zkontroluj → <i>600</i></span><code>git push</code><span>odeslat vše → <i>main -&gt; main</i></span></div></div>
     <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Hrad má celou kapitolu 3.</div></div>
+  </section>
+
+  <section class="slide pohadka ukazka" id="r3-ty6-uk">
+    <h2>Takhle to vypadá: Nech vyhrát druhou stranu <span class="mute">Git Bash</span></h2>
+    <div class="blok" data-k="0"><div class="term bash"><pre><span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ git merge -X theirs --no-edit rychle2</span>
+Auto-merging linka.txt
+Merge made by the &#x27;ort&#x27; strategy.
+ linka.txt | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ cat linka.txt</span>
+dopravnik = 600
+<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
+<span class="p">$ git push</span>
+To ../hrad.git
+   0b543bc..1dec9be  main -&gt; main</pre></div></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/git_kurz/projekt</h4><ul><li>.git/</li><li>linka.txt</li><li>navod.txt</li><li>pas.txt</li></ul><h4>~/git_kurz</h4><ul><li>hrad.git/</li><li>kolega/</li><li>projekt/</li></ul></div></div>
   </section>

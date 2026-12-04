@@ -238,3 +238,42 @@ class Kapitola:
                     [f"Teď ty. {titul}. Piš příkazy po jednom a porovnávej, co ti git odpoví." if cast == 1
                      else "Pokračuj dalšími příkazy.",
                      "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."], trida="pohadka zastav")
+
+    def ukazka(self, ident, titul, zaznam):
+        """Skutecne vypisy z Git Bash (z behu test_kurz.py) a obsah slozek po bloku."""
+        radky = []
+        for z in zaznam["kroky"]:
+            vetev = f' <span class="vet">({E(z["vetev"])})</span>' if z["vetev"] else ""
+            radky.append(f'<span class="cesta">{E(z["slozka"])}</span>{vetev}')
+            radky.append(f'<span class="p">$ {E(z["prikaz"][:96])}</span>')
+            vystup = [r.expandtabs(4) for r in z["vystup"].splitlines() if r.strip()]
+            if len(vystup) > 12:
+                vystup = vystup[:8] + [f"… ({len(vystup) - 11} řádků vynecháno)"] + vystup[-3:]
+            radky += [E(r[:98]) for r in vystup]
+        strany = []
+        while radky:
+            rez = min(len(radky), 24)
+            while rez < len(radky) and rez > 12 and not radky[rez].startswith('<span class="cesta">'):
+                rez -= 1
+            strany.append(radky[:rez])
+            radky = radky[rez:]
+
+        def seznam(nadpis, polozky):
+            obsah = "".join(f"<li>{E(p)}</li>" for p in polozky[:14]) + ("<li>…</li>" if len(polozky) > 14 else "")
+            return f"<h4>{E(nadpis)}</h4><ul>{obsah or '<li>(prázdné)</li>'}</ul>"
+
+        if not zaznam["kde"].startswith("~/git_kurz"):
+            slozky = seznam("složka kurzu", ["ještě neexistuje"])
+        else:
+            slozky = seznam(zaznam["kde"], zaznam["obsah"])
+            if zaznam["kde"] != "~/git_kurz":
+                slozky += seznam("~/git_kurz", zaznam["kurz"])
+        for n, strana in enumerate(strany, 1):
+            znacka = f"({n}/{len(strany)})" if len(strany) > 1 else "Git Bash"
+            self.snimek(f"{ident}-uk" + (str(n) if n > 1 else ""), "Takhle to vypadá: " + titul if len(titul) < 28
+                        else "Takhle to vypadá", znacka,
+                        ['<div class="term bash"><pre>' + "\n".join(strana) + "</pre></div>",
+                         f'<div class="slozky">{slozky}</div>'],
+                        ["Takhle to vypadá v Git Bash. Porovnej si to se svým oknem. Čísla commitů a datum budeš mít jiné."
+                         if n == 1 else "Pokračování výpisu.",
+                         "Vpravo je, co po tomhle kroku leží ve složce."], trida="pohadka ukazka")

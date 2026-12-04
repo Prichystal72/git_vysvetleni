@@ -4,6 +4,15 @@ from rentgen import obsah_linky as linka
 
 # ---------------------------------------------------------------- kapitola 1: zaklady
 def kap1(k):
+    k.prepinace("r1-instalace", "Co nainstalovat, než začneme", [
+        ("git-scm.com/download/win", "stáhni Git for Windows a spusť instalátor"),
+        ("výchozí volby instalátoru", "stačí potvrzovat, nic se nemusí měnit"),
+        ("nabídka Start → Git Bash", "okno, do kterého se píšou všechny příkazy kurzu"),
+        ("git --version", "ověření: vypíše číslo verze (aspoň 2.28)"),
+        ("~ (vlnka)", "tvoje domovská složka, třeba C:/Users/jmeno"),
+        ("Shift+Insert", "vložení textu do Git Bash")],
+        ["Nejdřív nainstaluj Git for Windows z webu git scm. V instalátoru stačí potvrzovat výchozí volby.",
+         "Pak otevři Git Bash a ověř verzi. Vlnka znamená tvoji domovskou složku."])
     (k.d.koren / "pc").mkdir()
     k.rentgen("r1-init", "Rentgen: git init", [["init", "-b", "main"]], [
         "Teď se podíváme Gitíkovi pod ruce. Začínáme prázdnou složkou a příkazem init.",

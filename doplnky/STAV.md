@@ -11,10 +11,14 @@ Co dál: [START.md](START.md).
 - `tahak.html`: všechny příkazy a přepínače, popisy česky (stručné, bez korektury).
 - `video/export.py`, `vloz.py`, `opravy.py`, `kontrola.py`.
 
+- Za každým „Teď ty“ snímek „Takhle to vypadá“: skutečné výpisy z Git Bash a obsah složek (`vypisy.json`).
+- Instalace Git for Windows na začátku kapitoly 1.
+- Náhledy kapitoly 1: `nahledy/`.
+
 ## Ověřeno
 
-- `test_kurz.py`: 373 kroků v Git Bash, 0 chyb; `dohnat.sh` pro 2, 7 a 12 doběhl.
-- `generuj.py` → `vloz.py` → `sestav.py --bez-zvuku` → `kontrola.py`: 178 nových snímků bez přetékání.
+- `test_kurz.py`: 374 kroků v Git Bash, 0 chyb; `dohnat.sh` pro 2, 7 a 12 doběhl.
+- `generuj.py` → `vloz.py` → `sestav.py --bez-zvuku` → `kontrola.py`: 273 nových snímků bez přetékání.
 - `tahak.html`: 2566 přepínačů, žádný bez českého popisu.
 
 ## Neověřeno
@@ -27,4 +31,4 @@ Co dál: [START.md](START.md).
 ## Známé nedostatky (zadání v START.md, bod 2)
 
 - Rentgeny a pohádka používají jiná jména a složky než praktická část.
-- Chybí snímky s instalací, se skutečným terminálem a s obsahem adresáře.
+- Okno terminálu na snímcích kreslí prezentace (text je skutečný); nejsou to fotky okna Git Bash ani instalátoru.

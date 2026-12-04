@@ -43,11 +43,27 @@
   ]
  },
  {
+  "id": "r8-ty1-uk",
+  "titul": "Takhle to vypadá: Vyhazovač",
+  "vety": [
+   "Takhle to vypadá v Git Bash. Porovnej si to se svým oknem. Čísla commitů a datum budeš mít jiné.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
+  ]
+ },
+ {
   "id": "r8-ty2",
   "titul": "⌨️ Teď ty: Proč ho vyhodil",
   "vety": [
    "Teď ty. Proč ho vyhodil. Piš příkazy po jednom a porovnávej, co ti git odpoví.",
    "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."
+  ]
+ },
+ {
+  "id": "r8-ty2-uk",
+  "titul": "Takhle to vypadá: Proč ho vyhodil",
+  "vety": [
+   "Takhle to vypadá v Git Bash. Porovnej si to se svým oknem. Čísla commitů a datum budeš mít jiné.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
   ]
  },
  {
@@ -59,6 +75,22 @@
   ]
  },
  {
+  "id": "r8-ty3-uk",
+  "titul": "Takhle to vypadá: Už je uvnitř",
+  "vety": [
+   "Takhle to vypadá v Git Bash. Porovnej si to se svým oknem. Čísla commitů a datum budeš mít jiné.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
+  ]
+ },
+ {
+  "id": "r8-ty3-uk2",
+  "titul": "Takhle to vypadá: Už je uvnitř",
+  "vety": [
+   "Pokračování výpisu.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
+  ]
+ },
+ {
   "id": "r8-ty4",
   "titul": "⌨️ Teď ty: Přejmenuj a smaž",
   "vety": [
@@ -67,11 +99,27 @@
   ]
  },
  {
+  "id": "r8-ty4-uk",
+  "titul": "Takhle to vypadá: Přejmenuj a smaž",
+  "vety": [
+   "Takhle to vypadá v Git Bash. Porovnej si to se svým oknem. Čísla commitů a datum budeš mít jiné.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
+  ]
+ },
+ {
   "id": "r8-ty5",
   "titul": "⌨️ Teď ty: Postav celníka",
   "vety": [
    "Teď ty. Postav celníka. Piš příkazy po jednom a porovnávej, co ti git odpoví.",
    "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."
+  ]
+ },
+ {
+  "id": "r8-ty5-uk",
+  "titul": "Takhle to vypadá: Postav celníka",
+  "vety": [
+   "Takhle to vypadá v Git Bash. Porovnej si to se svým oknem. Čísla commitů a datum budeš mít jiné.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
   ]
  },
  {
@@ -88,6 +136,22 @@
   "vety": [
    "Pokračuj dalšími příkazy.",
    "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."
+  ]
+ },
+ {
+  "id": "r8-ty6-uk",
+  "titul": "Takhle to vypadá: Šatna na velké kufry",
+  "vety": [
+   "Takhle to vypadá v Git Bash. Porovnej si to se svým oknem. Čísla commitů a datum budeš mít jiné.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
+  ]
+ },
+ {
+  "id": "r8-ty6-uk2",
+  "titul": "Takhle to vypadá: Šatna na velké kufry",
+  "vety": [
+   "Pokračování výpisu.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
   ]
  }
 ]
