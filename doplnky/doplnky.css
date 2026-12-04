@@ -28,3 +28,7 @@
 .blok .sloupy { align-items: flex-start; }
 .kvar.github { max-width: 1600px; gap: 14px 30px; }
 .kvar.github code { font-size: 21px; }
+.kvar.ty { max-width: 1720px; gap: 7px 26px; } .kvar.ty code { font-size: 22px; white-space: nowrap; } .kvar.ty span { font-size: 22px; }
+.kvar.ty i { font: 19px Consolas, monospace; color: var(--zel); font-style: normal; }
+.kvar.ty.husty { gap: 3px 22px; padding: 8px 20px; } .kvar.ty.husty code, .kvar.ty.husty span { font-size: 19px; } .kvar.ty.husty i { font-size: 17px; }
+.potreba.jinak { border-style: dashed; } .blok .potreba { font-size: 24px; padding: 10px 20px; max-width: 1700px; }

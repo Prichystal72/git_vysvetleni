@@ -76,15 +76,44 @@ index 3847e22..7a57879 100644
     <div class="blok" data-k="1"><div class="kvar"><code>git add -A / git add -u</code><span>všechno / jen už sledované</span><code>git add -p</code><span>vybírat po kouskách</span><code>git commit -am &quot;zpráva&quot;</code><span>add sledovaných + commit</span><code>git commit --amend --no-edit</code><span>doplnit poslední commit</span><code>git diff --staged</code><span>co půjde do commitu</span><code>git diff HEAD~1</code><span>rozdíl proti starší verzi</span><code>git config --global user.name</code><span>jméno pro všechna repa</span><code>git config --list --show-origin</code><span>odkud které nastavení je</span></div></div>
   </section>
 
-  <section class="slide pohadka zastav" id="r1-ukol">
-    <h2>⏸️ Zastav a vyzkoušej <span class="mute">První fotky</span></h2>
-    <div class="blok" data-k="0"><div class="term velke"><pre><span class="p">cviceni\priprav.cmd 1</span></pre></div></div>
-    <div class="blok" data-k="1"><ol class="seznam ukoly"><li>V prázdném repu vytvoř soubor a vyfoť ho.</li><li>Změň ho a podívej se na rozdíl.</li><li>Vyfoť změnu a pak oprav zprávu posledního commitu.</li></ol></div>
-    <div class="blok" data-k="2"><div class="hlaska">Zastav si prezentaci. Mezerníkem pokračuješ na řešení.</div></div>
+  <section class="slide pohadka zastav" id="r1-ty1">
+    <h2>⌨️ Teď ty: Založ si vlastní repo <span class="mute">na svém PC</span></h2>
+    <div class="blok" data-k="0"><div class="kvar ty"><code>mkdir ~/git_kurz</code><span>složka na celý kurz</span><code>cd ~/git_kurz</code><span>vejdi do ní</span><code>git init -b main projekt</code><span>tvoje repo → <i>Initialized empty Git repository</i></span><code>cd projekt</code><span>vejdi do repa</span></div></div>
+    <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Vznikla složka <code>projekt</code> a v ní skrytá složka <code>.git</code>.</div><div class="potreba jinak"><b>Když to dopadne jinak:</b> <code>mkdir</code> hlásí, že složka existuje: kurz už jsi začal. Starou složku přejmenuj.</div></div>
   </section>
 
-  <section class="slide pohadka" id="r1-reseni">
-    <h2>Řešení a kontrola <span class="mute">První fotky</span></h2>
-    <div class="blok" data-k="0"><div class="kvar siroka"><code>cd pc</code><span>vejdi do repa</span><code>echo ahoj&gt; pozdrav.txt</code><span>nový soubor</span><code>git add pozdrav.txt</code><span>do krabice</span><code>git commit -m &quot;Pozdrav&quot;</code><span>cvak</span><code>echo nazdar&gt; pozdrav.txt</code><span>změna</span><code>git diff</code><span>-ahoj +nazdar</span><code>git commit -am &quot;Zmena&quot;</code><span>druhá fotka</span><code>git commit --amend -m &quot;Jiny pozdrav&quot;</code><span>opravená zpráva</span></div></div>
-    <div class="blok" data-k="1"><div class="potreba"><b>Kontrola:</b> <code>git log --oneline</code> ukazuje dva commity, horní se jmenuje Jiny pozdrav.</div></div>
+  <section class="slide pohadka zastav" id="r1-ty2">
+    <h2>⌨️ Teď ty: Řekni Gitíkovi, kdo jsi <span class="mute">na svém PC</span></h2>
+    <div class="blok" data-k="0"><div class="kvar ty"><code>git config user.name &quot;Tvoje Jmeno&quot;</code><span>svoje jméno</span><code>git config user.email &quot;ty@example.com&quot;</code><span>svůj e-mail</span><code>git config core.autocrlf false</code><span>git nebude měnit konce řádků</span><code>git config --list --local</code><span>kontrola → <i>user.name=Tvoje Jmeno</i></span></div></div>
+    <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Zapsalo se do <code>.git/config</code>, jen pro tohle repo.</div></div>
+  </section>
+
+  <section class="slide pohadka zastav" id="r1-ty3">
+    <h2>⌨️ Teď ty: Zeptej se na stav <span class="mute">na svém PC</span></h2>
+    <div class="blok" data-k="0"><div class="kvar ty"><code>echo &quot;dopravnik = 300&quot; &gt; linka.txt</code><span>první soubor</span><code>git status</code><span>zeptej se → <i>Untracked files</i></span></div></div>
+    <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Soubor leží ve working tree. Git ho vidí, ale nesleduje.</div></div>
+  </section>
+
+  <section class="slide pohadka zastav" id="r1-ty4">
+    <h2>⌨️ Teď ty: Přidej soubor do stage <span class="mute">na svém PC</span></h2>
+    <div class="blok" data-k="0"><div class="kvar ty"><code>git add linka.txt</code><span>do stage</span><code>git status</code><span>znovu se zeptej → <i>Changes to be committed</i></span></div></div>
+    <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Obsah je uložený v <code>.git</code> a zapsaný v indexu.</div><div class="potreba jinak"><b>Když to dopadne jinak:</b> Chceš ho vyndat? <code>git rm --cached linka.txt</code> a pak znovu <code>git add</code>.</div></div>
+  </section>
+
+  <section class="slide pohadka zastav" id="r1-ty5">
+    <h2>⌨️ Teď ty: Udělej první commit <span class="mute">na svém PC</span></h2>
+    <div class="blok" data-k="0"><div class="kvar ty"><code>git commit -m &quot;Prvni verze&quot;</code><span>cvak → <i>root-commit</i></span><code>git log --oneline</code><span>historie → <i>Prvni verze</i></span><code>git status</code><span>čisto → <i>working tree clean</i></span></div></div>
+    <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Vznikla branch <code>main</code> s prvním commitem. Tvoje číslo commitu bude jiné než na snímcích.</div><div class="potreba jinak"><b>Když to dopadne jinak:</b> <code>Author identity unknown</code>: vrať se ke jménu a e-mailu.</div></div>
+  </section>
+
+  <section class="slide pohadka zastav" id="r1-ty6">
+    <h2>⌨️ Teď ty: Uprav soubor a porovnej <span class="mute">na svém PC</span></h2>
+    <div class="blok" data-k="0"><div class="kvar ty"><code>echo &quot;dopravnik = 350&quot; &gt; linka.txt</code><span>změna</span><code>git diff</code><span>working tree proti stage → <i>+dopravnik = 350</i></span><code>git add linka.txt</code><span>do stage</span><code>git diff --staged</code><span>stage proti commitu → <i>+dopravnik = 350</i></span><code>git commit -m &quot;Dopravnik 350&quot;</code><span>druhý commit</span></div></div>
+    <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> V historii jsou dva commity.</div><div class="potreba jinak"><b>Když to dopadne jinak:</b> Prázdný <code>git diff</code> po <code>add</code> je správně.</div></div>
+  </section>
+
+  <section class="slide pohadka zastav" id="r1-ty7">
+    <h2>⌨️ Teď ty: Oprav poslední commit <span class="mute">na svém PC</span></h2>
+    <div class="blok" data-k="0"><div class="kvar ty"><code>echo &quot;zapni vypinac&quot; &gt; navod.txt</code><span>zapomenutý soubor</span><code>git add navod.txt</code><span>do stage</span><code>git commit --amend -m &quot;Dopravnik 350 a navod&quot;</code><span>nahradí poslední commit</span><code>git log --oneline</code><span>pořád dva commity → <i>Dopravnik 350 a navod</i></span></div></div>
+    <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Poslední commit nahradil nový s jiným číslem.</div></div>
   </section>

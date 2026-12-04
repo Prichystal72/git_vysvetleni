@@ -89,15 +89,38 @@ Cloning into &#x27;../melky&#x27;...</pre></div></div>
     <div class="blok" data-k="1"><div class="kvar"><code>git clone --recurse-submodules</code><span>klon i se submoduly</span><code>git submodule update --init</code><span>dorozbalit submoduly</span><code>git submodule update --remote</code><span>posunout na novější</span><code>git apply zmena.patch</code><span>použít bez commitu</span><code>git am --keep-cr</code><span>Windows: zachovat konce řádků CRLF</span><code>git fetch --unshallow</code><span>doplnit historii</span><code>git push origin refs/notes/*</code><span>odeslat poznámky</span><code>git sparse-checkout disable</code><span>zase všechno</span></div></div>
   </section>
 
-  <section class="slide pohadka zastav" id="r12-ukol">
-    <h2>⏸️ Zastav a vyzkoušej <span class="mute">Změna na flashce</span></h2>
-    <div class="blok" data-k="0"><div class="term velke"><pre><span class="p">cviceni\priprav.cmd 12</span></pre></div></div>
-    <div class="blok" data-k="1"><ol class="seznam ukoly"><li>Z commitu ve větvi <code>oprava</code> udělej soubor.</li><li>Použij ho na <code>main</code>.</li></ol></div>
-    <div class="blok" data-k="2"><div class="hlaska">Zastav si prezentaci. Mezerníkem pokračuješ na řešení.</div></div>
+  <section class="slide pohadka zastav" id="r12-ty1">
+    <h2>⌨️ Teď ty: Cizí knihovna uvnitř <span class="mute">(1/2)</span></h2>
+    <div class="blok" data-k="0"><div class="kvar ty husty"><code>cd ~/git_kurz</code><span>do složky kurzu</span><code>git init -b main knihovna</code><span>repo knihovny</span><code>cd knihovna</code><span>vejdi</span><code>git config user.name &quot;Tvoje Jmeno&quot;</code><span>jméno</span><code>git config user.email &quot;ty@example.com&quot;</code><span>e-mail</span><code>echo &quot;ventil&quot; &gt; ventil.txt</code><span>soubor knihovny</span><code>git add ventil.txt</code><span>do stage</span><code>git commit -m &quot;Knihovna&quot;</code><span>commit</span></div></div>
+    <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> pokračuje na dalším snímku.</div></div>
   </section>
 
-  <section class="slide pohadka" id="r12-reseni">
-    <h2>Řešení a kontrola <span class="mute">Změna na flashce</span></h2>
-    <div class="blok" data-k="0"><div class="kvar siroka"><code>cd pc</code><span>stojíš na main</span><code>git format-patch -1 oprava -o ../posta</code><span>vznikne 0001-Oprava.patch</span><code>git am --keep-cr ../posta/0001-Oprava.patch</code><span>Applying: Oprava</span><code>type linka.txt</code><span>dopravnik = 320</span></div></div>
-    <div class="blok" data-k="1"><div class="potreba"><b>Kontrola:</b> <code>git log --oneline</code> na main ukazuje commit Oprava.</div></div>
+  <section class="slide pohadka zastav" id="r12-ty1-2">
+    <h2>⌨️ Teď ty: Cizí knihovna uvnitř <span class="mute">(2/2)</span></h2>
+    <div class="blok" data-k="0"><div class="kvar ty husty"><code>cd ..</code><span>zpět</span><code>git clone projekt dilna</code><span>cvičná kopie → <i>Cloning into &#x27;dilna&#x27;</i></span><code>cd dilna</code><span>vejdi</span><code>git config user.name &quot;Tvoje Jmeno&quot;</code><span>jméno</span><code>git config user.email &quot;ty@example.com&quot;</code><span>e-mail</span><code>git -c protocol.file.allow=always submodule add ../knihovna lib</code><span>vložit knihovnu → <i>Cloning into</i></span><code>git commit -m &quot;Pridana knihovna&quot;</code><span>commit</span><code>git submodule status</code><span>na jakém je commitu → <i>lib</i></span></div></div>
+    <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> V historii je jen číslo commitu knihovny, ne její soubory.</div></div>
+  </section>
+
+  <section class="slide pohadka zastav" id="r12-ty2">
+    <h2>⌨️ Teď ty: Lísteček ke commitu <span class="mute">na svém PC</span></h2>
+    <div class="blok" data-k="0"><div class="kvar ty"><code>cd ~/git_kurz/projekt</code><span>zpět do hlavního repa</span><code>git notes add -m &quot;Overeno na stroji&quot;</code><span>poznámka</span><code>git log -1</code><span>je u commitu → <i>Overeno na stroji</i></span></div></div>
+    <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Číslo commitu se nezměnilo.</div></div>
+  </section>
+
+  <section class="slide pohadka zastav" id="r12-ty3">
+    <h2>⌨️ Teď ty: Změna na flashce <span class="mute">na svém PC</span></h2>
+    <div class="blok" data-k="0"><div class="kvar ty"><code>git switch -c oprava</code><span>nová branch</span><code>echo &quot;oprava&quot; &gt; oprava.txt</code><span>soubor</span><code>git add oprava.txt</code><span>do stage</span><code>git commit -m &quot;Oprava&quot;</code><span>commit</span><code>git format-patch -1 -o ../posta</code><span>commit do souboru → <i>0001-Oprava.patch</i></span><code>git switch main</code><span>na main</span><code>git am --keep-cr ../posta/0001-Oprava.patch</code><span>ze souboru commit → <i>Applying: Oprava</i></span></div></div>
+    <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Commit se přenesl jako soubor.</div><div class="potreba jinak"><b>Když to dopadne jinak:</b> <code>patch does not apply</code>: <code>git am --abort</code>.</div></div>
+  </section>
+
+  <section class="slide pohadka zastav" id="r12-ty4">
+    <h2>⌨️ Teď ty: Jmenovka ručně <span class="mute">na svém PC</span></h2>
+    <div class="blok" data-k="0"><div class="kvar ty"><code>git update-ref refs/heads/zalozni HEAD~1</code><span>zapsat ref</span><code>git branch</code><span>je tam → <i>zalozni</i></span><code>git branch -D zalozni oprava</code><span>ukliď → <i>Deleted branch</i></span></div></div>
+    <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Branch je jen soubor s číslem commitu.</div></div>
+  </section>
+
+  <section class="slide pohadka zastav" id="r12-ty5">
+    <h2>⌨️ Teď ty: Mělký klon <span class="mute">na svém PC</span></h2>
+    <div class="blok" data-k="0"><div class="kvar ty"><code>cd ..</code><span>o složku výš</span><code>git clone --depth 1 --no-local projekt melky</code><span>jen poslední commit → <i>Cloning into &#x27;melky&#x27;</i></span><code>git -C melky log --oneline</code><span>jeden řádek → <i>Oprava</i></span><code>cd projekt</code><span>zpět</span><code>git push</code><span>a naposledy odeslat → <i>main -&gt; main</i></span></div></div>
+    <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Máš za sebou celý kurz na vlastním repu.</div></div>
   </section>

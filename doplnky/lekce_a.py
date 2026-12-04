@@ -2,10 +2,46 @@
 from rentgen import obsah_linky as linka
 
 
+# Postup pro GitHub: do snimku i do cviceni.md. Neda se vyzkouset automaticky (ucet, web).
+GITHUB = [
+    ("1. Účet", "Založ si účet na github.com a přihlas se.", None),
+    ("2. Prázdné repo", "Na webu vpravo nahoře + a New repository. Zadej jméno, zvol Private. "
+                        "Nezaškrtávej README, .gitignore ani licenci – repo musí být prázdné.", None),
+    ("3. Klíč", "Jen když ještě žádný nemáš (na dotaz o přepsání odpověz n). Dotazy potvrď Enterem, "
+                "heslo ke klíči je doporučené.", 'ssh-keygen -t ed25519 -C "tvuj@email"'),
+    ("4. Veřejná část", "Vypiš a zkopíruj celý řádek. Soubor bez .pub nikomu neposílej.",
+     "cat ~/.ssh/id_ed25519.pub"),
+    ("5. Vložit na GitHub", "Settings → SSH and GPG keys → New SSH key, vlož řádek a ulož.", None),
+    ("6. Ověřit", "Poprvé potvrď yes. Správná odpověď začíná Hi a tvým jménem.", "ssh -T git@github.com"),
+    ("7. Adresa", "Ve složce svého repa. Místo UZIVATEL a REPO dej svoje.",
+     "git remote add github git@github.com:UZIVATEL/REPO.git"),
+    ("8. Odeslat", "Potom obnov stránku repa na webu a uvidíš své soubory.", "git push -u github main"),
+]
+
+
 # ---------------------------------------------------------------- kapitola 2: server
 def kap2(k):
     k.zaklad(server=False)
     k.g(".", "init", "-q", "--bare", "-b", "main", "hrad.git")
+    for cast, od, do in (("1", 0, 4), ("2", 4, 8)):
+        radky = "".join(
+            f"<code>{n}</code><span>{t}{'<br><code>' + p + '</code>' if p else ''}</span>"
+            for n, t, p in GITHUB[od:do])
+        k.snimek(f"r2-github{cast}", f"Hrad na GitHubu ({cast}/2)", "skutečný server", [
+            f'<div class="kvar siroka github">{radky}</div>'],
+            ["Totéž na GitHubu. Založ si účet a prázdné repo, vytvoř klíč a vypiš jeho veřejnou část."
+             if cast == "1" else
+             "Klíč vlož na GitHub, ověř spojení, přidej adresu a odešli. Remote jsme tentokrát nazvali github."])
+    k.prepinace("r2-potize", "Když to nejde", [
+        ("Permission denied (publickey)", "klíč na GitHubu chybí nebo je to jiný"),
+        ("rejected (fetch first)", "repo na webu není prázdné: git pull --rebase github main, pak push"),
+        ("remote github already exists", "oprav adresu: git remote set-url github ADRESA"),
+        ("Repository not found", "překlep v adrese nebo nemáš přístup"),
+        ("src refspec main does not match any", "ještě nemáš commit, nebo se branch jmenuje jinak"),
+        ("git@github.com místo https://", "https nepoužije klíč; přihlásí tě okno v prohlížeči")],
+        ["Nejčastější hlášky: špatný klíč, neprázdné repo a už existující adresa.",
+         "Dál překlep v adrese, chybějící commit a rozdíl mezi ssh a https."])
+
     k.rentgen("r2-remote", "Rentgen: zapsat adresu hradu", [["remote", "add", "origin", "../hrad.git"], ["remote", "-v"]], [
         "Teď se podíváme Gitíkovi pod ruce. Nejdřív zapíšeme adresu hradu.",
         "V tabulce se nezměnilo vůbec nic, protože adresa se zapsala jen do souboru config.",
@@ -73,19 +109,6 @@ def kap2(k):
                   ("git branch -u origin/main", "nastavit upstream dodatečně"),
                   ("git remote set-url origin ADRESA", "změnit adresu serveru"),
                   ("git clone --branch main ADRESA slozka", "klon s vybranou větví")])
-    k.ted_ty("Hrad na vlastním disku", [
-        "Ve složce <code>pc</code> zjisti, kde bydlí hrad.",
-        "Zeptej se na novinky a <b>nic</b> si nenech přepsat. Zkontroluj, že <code>linka.txt</code> je pořád stará.",
-        "Teprve potom novinky stáhni na stůl."],
-        ["call :repo pc", ">pc\\linka.txt echo dopravnik = 300", "git -C pc add -A", 'git -C pc commit -qm "Prvni verze"',
-         "git init -q --bare -b main hrad.git", "git -C pc remote add origin ../hrad.git",
-         "git -C pc push -q -u origin main", "git clone -q hrad.git franta", "git -C franta config core.autocrlf false",
-         ">franta\\linka.txt echo dopravnik = 350", 'git -C franta commit -qam "Franta: dopravnik 350"',
-         "git -C franta push -q"],
-        [("cd pc", "vejdi do svého repa"), ("git remote -v", "origin ukazuje na ../hrad.git"),
-         ("git fetch", "stáhne Frantovu fotku"), ("git status", "behind 'origin/main' by 1 commit"),
-         ("type linka.txt", "pořád 300"), ("git pull --ff-only", "Fast-forward"), ("type linka.txt", "teď 350")],
-        "<code>git status -sb</code> ukazuje <code>## main...origin/main</code> bez čísel.")
 
 
 # ---------------------------------------------------------------- kapitola 3: spojovani
@@ -148,17 +171,6 @@ def kap3(k):
                   ("git merge -s ours vetev", "zapsat spojení, obsah nechat celý náš"),
                   ("git merge a b c", "více větví naráz (octopus), jen bez konfliktů"),
                   ("git merge --continue", "dokončit po vyřešení")])
-    k.ted_ty("Vyvolej a vyřeš konflikt", [
-        "Spoj větev <code>rychle</code> do <code>main</code>.", "Podívej se na značky v souboru a pak spojení zruš.",
-        "Spoj znovu, nech v souboru <code>dopravnik = 400</code> a svatbu dokonči."],
-        ["call :repo pc", ">pc\\linka.txt echo dopravnik = 300", "git -C pc add -A", 'git -C pc commit -qm "Prvni verze"',
-         "git -C pc switch -q -c rychle", ">pc\\linka.txt echo dopravnik = 500", 'git -C pc commit -qam "Rychle"',
-         "git -C pc switch -q main", ">pc\\linka.txt echo dopravnik = 200", 'git -C pc commit -qam "Opatrne"'],
-        [("cd pc", "vejdi do repa"), ("git merge rychle", "CONFLICT (content)"), ("type linka.txt", "obě verze a značky"),
-         ("git merge --abort", "všechno zpátky"), ("git merge rychle", "znovu konflikt"),
-         ("echo dopravnik = 400> linka.txt", "přepíše soubor tvým rozhodnutím"), ("git add linka.txt", "konflikt je vyřešen"),
-         ("git commit --no-edit", "vznikne svatební commit")],
-        "<code>git log --oneline --graph</code> ukazuje uzel se dvěma větvemi a <code>git status</code> hlásí čistý strom.")
 
 
 # ---------------------------------------------------------------- kapitola 4: vetve a stash
@@ -202,16 +214,6 @@ def kap4(k):
                   ("git branch --merged", "co už je spojené a lze smazat"), ("git switch --detach v1", "prohlížet starou verzi"),
                   ("git stash list / show -p", "co v šuplíku je"), ("git stash push -- soubor", "odložit jen jeden soubor"),
                   ("git stash branch nova", "ze šuplíku udělat větev"), ("git switch --merge vetev", "přenést rozdělané s sebou")])
-    k.ted_ty("Ponk a šuplík", [
-        "Založ větev <code>pokus</code> a udělej v ní commit s novým souborem.",
-        "Vrať se na <code>main</code> a ověř, že nový soubor zmizel.",
-        "Rozdělej změnu v <code>linka.txt</code>, schovej ji do šuplíku a zase vytáhni."],
-        ["call :repo pc", ">pc\\linka.txt echo dopravnik = 300", "git -C pc add -A", 'git -C pc commit -qm "Prvni verze"'],
-        [("cd pc", "vejdi do repa"), ("git switch -c pokus", "Switched to a new branch"),
-         ("echo filtr> filtr.txt", "nový soubor"), ("git add filtr.txt", "do krabice"), ('git commit -m "Filtr"', "cvak"),
-         ("git switch main", "a pak dir: filtr.txt tu není"), ("echo dopravnik = 999> linka.txt", "rozdělaná práce"),
-         ("git stash", "čistý stůl"), ("git stash pop", "změna je zpátky")],
-        "<code>git status --short</code> ukazuje <code> M linka.txt</code> a <code>git stash list</code> nic.")
 
 
 # ---------------------------------------------------------------- kapitola 5: navraty
@@ -256,15 +258,6 @@ def kap5(k):
                   ("git reset --mixed HEAD~1", "změny nechat jen na stole"), ("git reset --keep SHA", "zpět bez ztráty rozdělaného"),
                   ("git revert -m 1 SHA", "vrátit svatební commit"), ("git clean -n -d -x", "ukázat i ignorované soubory"),
                   ("git reflog show main", "kde všude větev byla")])
-    k.ted_ty("Ztrať a najdi", [
-        "Smaž poslední commit tvrdým resetem.", "Ověř, že <code>linka.txt</code> je stará.",
-        "Zachraň commit zpátky."],
-        ["call :repo pc", ">pc\\linka.txt echo dopravnik = 300", "git -C pc add -A", 'git -C pc commit -qm "Prvni verze"',
-         ">pc\\linka.txt echo dopravnik = 350", 'git -C pc commit -qam "Rychlejsi dopravnik"'],
-        [("cd pc", "vejdi do repa"), ("git log --oneline", "dva commity"), ("git reset --hard HEAD~1", "jeden zmizel"),
-         ("type linka.txt", "300"), ("git reflog", "zmizelý commit je tu pořád"),
-         ("git reset --hard ORIG_HEAD", "zpátky")],
-        "<code>git log --oneline</code> ukazuje zase dva commity a v souboru je 350.")
 
 
 # ---------------------------------------------------------------- kapitola 10: dve kroniky
@@ -303,19 +296,6 @@ def kap10(k):
         ("git push origin main", "odeslat spojené"), ("git merge --abort", "únik, když se spojení nepovede")],
         ["Recept na první čtyři kroky: podívat se, zálohovat, zkusit odeslat a stáhnout.",
          "Druhá polovina: prohlédnout, spojit, odeslat. A únikový východ."])
-    k.ted_ty("Spoj dvě kroniky", [
-        "Ve složce <code>pc</code> zkus push a přečti si, proč neprošel.", "Zjisti, o kolik jsi napřed a pozadu.",
-        "Spoj obě práce a odešli."],
-        ["call :repo pc", ">pc\\linka.txt echo dopravnik = 300", "git -C pc add -A", 'git -C pc commit -qm "Prvni verze"',
-         "git init -q --bare -b main hrad.git", "git -C pc remote add origin ../hrad.git",
-         "git -C pc push -q -u origin main", "git clone -q hrad.git franta",
-         ">franta\\navod.txt echo zapni vypinac", "git -C franta add -A",
-         'git -C franta commit -qm "Prace: navod"', "git -C franta push -q",
-         ">pc\\linka.txt echo dopravnik = 360", 'git -C pc commit -qam "Doma: dopravnik"'],
-        [("cd pc", "vejdi do repa"), ("git push", "rejected (fetch first)"), ("git fetch", "stáhne cizí commit"),
-         ("git status -sb", "[ahead 1, behind 1]"), ("git merge --no-edit origin/main", "spojovací commit"),
-         ("git push", "projde")],
-        "<code>git status -sb</code> je bez čísel a <code>git log --oneline --graph</code> ukazuje obě práce.")
 
 
 LEKCE = {2: kap2, 3: kap3, 4: kap4, 5: kap5, 10: kap10}

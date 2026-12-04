@@ -75,15 +75,56 @@ pas = 160</pre></div></div></div>
     <div class="blok" data-k="1"><div class="kvar"><code>git cherry-pick -x SHA</code><span>zapsat do zprávy, odkud je kopie</span><code>git cherry-pick A^..B</code><span>rozsah commitů</span><code>git cherry-pick --abort</code><span>utéct z konfliktu</span><code>git tag -l &quot;v1.*&quot;</code><span>vypsat štítky</span><code>git tag -d v1.0</code><span>smazat u sebe</span><code>git push origin --delete v1.0</code><span>smazat na serveru</span><code>git describe --tags</code><span>nejbližší štítek a vzdálenost</span><code>git bisect start / good / bad</code><span>půlením najít vadný commit</span></div></div>
   </section>
 
-  <section class="slide pohadka zastav" id="r6-ukol">
-    <h2>⏸️ Zastav a vyzkoušej <span class="mute">Najdi vadný commit</span></h2>
-    <div class="blok" data-k="0"><div class="term velke"><pre><span class="p">cviceni\priprav.cmd 6</span></pre></div></div>
-    <div class="blok" data-k="1"><ol class="seznam ukoly"><li>Repo má šest commitů. V jednom se do <code>linka.txt</code> dostalo <code>CHYBA</code>.</li><li>Najdi ho pomocí <code>git bisect</code>.</li><li>Bisect ukonči.</li></ol></div>
-    <div class="blok" data-k="2"><div class="hlaska">Zastav si prezentaci. Mezerníkem pokračuješ na řešení.</div></div>
+  <section class="slide pohadka zastav" id="r6-ty1">
+    <h2>⌨️ Teď ty: Utrhni třešeň <span class="mute">na svém PC</span></h2>
+    <div class="blok" data-k="0"><div class="kvar ty husty"><code>cd ~/git_kurz/projekt</code><span>vejdi do svého repa</span><code>git switch experiment</code><span>na experiment</span><code>echo &quot;hlidat teplotu&quot; &gt; teplota.txt</code><span>oprava</span><code>git add teplota.txt</code><span>do stage</span><code>git commit -m &quot;Teplota&quot;</code><span>commit</span><code>git switch main</code><span>na main</span><code>git cherry-pick experiment</code><span>jen poslední commit → <i>Teplota</i></span><code>ls</code><span>teplota ano, filtr ne → <i>teplota.txt</i></span></div></div>
+    <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Do <code>main</code> se zkopíroval jeden commit.</div></div>
   </section>
 
-  <section class="slide pohadka" id="r6-reseni">
-    <h2>Řešení a kontrola <span class="mute">Najdi vadný commit</span></h2>
-    <div class="blok" data-k="0"><div class="kvar siroka"><code>cd pc</code><span>vejdi do repa</span><code>git bisect start HEAD HEAD~5</code><span>špatná je teď, dobrá první</span><code>type linka.txt</code><span>je tam CHYBA?</span><code>git bisect good  /  git bisect bad</code><span>odpovídej, dokud nenajde viníka</span><code>git bisect reset</code><span>zpátky na main</span></div></div>
-    <div class="blok" data-k="1"><div class="potreba"><b>Kontrola:</b> Git napíše <code>... is the first bad commit</code> a pod tím <code>Verze 4</code>.</div></div>
+  <section class="slide pohadka zastav" id="r6-ty2">
+    <h2>⌨️ Teď ty: Zip na silnici <span class="mute">(1/2)</span></h2>
+    <div class="blok" data-k="0"><div class="kvar ty husty"><code>cd ../kolega</code><span>jsi Franta</span><code>git pull</code><span>nejdřív dorovnat</span><code>echo &quot;od Franty&quot; &gt; franta.txt</code><span>jeho práce</span><code>git add franta.txt</code><span>do stage</span><code>git commit -m &quot;Franta: poznamka&quot;</code><span>commit</span><code>git push</code><span>na hrad → <i>main -&gt; main</i></span><code>cd ../projekt</code><span>jsi to ty</span><code>echo &quot;ode mne&quot; &gt; ja.txt</code><span>tvoje práce</span></div></div>
+    <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> pokračuje na dalším snímku.</div></div>
+  </section>
+
+  <section class="slide pohadka zastav" id="r6-ty2-2">
+    <h2>⌨️ Teď ty: Zip na silnici <span class="mute">(2/2)</span></h2>
+    <div class="blok" data-k="0"><div class="kvar ty"><code>git add ja.txt</code><span>do stage</span><code>git commit -m &quot;Moje poznamka&quot;</code><span>commit</span><code>git pull --rebase</code><span>tvůj commit nahoru → <i>Successfully rebased</i></span><code>git log --oneline --graph -3</code><span>rovná linie</span><code>git push</code><span>odeslat → <i>main -&gt; main</i></span></div></div>
+    <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Historie je bez merge commitu.</div></div>
+  </section>
+
+  <section class="slide pohadka zastav" id="r6-ty3">
+    <h2>⌨️ Teď ty: Drtič <span class="mute">(1/2)</span></h2>
+    <div class="blok" data-k="0"><div class="kvar ty husty"><code>git switch -c drtic</code><span>nová branch</span><code>echo &quot;krok prvni&quot; &gt; drt.txt</code><span>první krok</span><code>git add drt.txt</code><span>do stage</span><code>git commit -m &quot;Drt prvni&quot;</code><span>commit</span><code>echo &quot;krok druhy&quot; &gt;&gt; drt.txt</code><span>druhý krok</span><code>git commit -am &quot;Drt druhy&quot;</code><span>commit</span><code>git switch main</code><span>zpět</span><code>git merge --squash drtic</code><span>jen změny → <i>Squash commit</i></span></div></div>
+    <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> pokračuje na dalším snímku.</div></div>
+  </section>
+
+  <section class="slide pohadka zastav" id="r6-ty3-2">
+    <h2>⌨️ Teď ty: Drtič <span class="mute">(2/2)</span></h2>
+    <div class="blok" data-k="0"><div class="kvar ty"><code>git commit -m &quot;Drtic hotovo&quot;</code><span>jeden commit</span><code>git branch -D drtic</code><span>ukliď → <i>Deleted branch</i></span></div></div>
+    <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Dva commity se slily do jednoho.</div></div>
+  </section>
+
+  <section class="slide pohadka zastav" id="r6-ty4">
+    <h2>⌨️ Teď ty: Zlatá hvězda <span class="mute">na svém PC</span></h2>
+    <div class="blok" data-k="0"><div class="kvar ty"><code>git tag -a v1.0 -m &quot;Prvni vydani&quot;</code><span>anotovaný tag</span><code>git tag</code><span>seznam → <i>v1.0</i></span><code>git push origin v1.0</code><span>tag se posílá zvlášť → <i>new tag</i></span></div></div>
+    <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Na GitHubu je tag vidět u repa v části Tags.</div></div>
+  </section>
+
+  <section class="slide pohadka zastav" id="r6-ty5">
+    <h2>⌨️ Teď ty: Detektiv půlí <span class="mute">(1/2)</span></h2>
+    <div class="blok" data-k="0"><div class="kvar ty husty"><code>echo &quot;v poradku&quot; &gt; denik.txt</code><span>dobrý stav</span><code>git add denik.txt</code><span>do stage</span><code>git commit -m &quot;Denik dobry&quot;</code><span>commit</span><code>echo &quot;CHYBA&quot; &gt;&gt; denik.txt</code><span>tady vznikne vada</span><code>git commit -am &quot;Denik vadny&quot;</code><span>commit</span><code>echo &quot;dalsi zapis&quot; &gt;&gt; denik.txt</code><span>a práce pokračuje</span><code>git commit -am &quot;Denik dalsi&quot;</code><span>commit</span><code>git bisect start HEAD HEAD~2</code><span>špatný je teď, dobrý před dvěma → <i>Bisecting</i></span></div></div>
+    <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> pokračuje na dalším snímku.</div></div>
+  </section>
+
+  <section class="slide pohadka zastav" id="r6-ty5-2">
+    <h2>⌨️ Teď ty: Detektiv půlí <span class="mute">(2/2)</span></h2>
+    <div class="blok" data-k="0"><div class="kvar ty"><code>grep CHYBA denik.txt</code><span>je tu vada? → <i>CHYBA</i></span><code>git bisect bad</code><span>ano, je → <i>is the first bad commit</i></span><code>git bisect reset</code><span>konec pátrání</span></div></div>
+    <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Git ukázal na commit <code>Denik vadny</code>.</div><div class="potreba jinak"><b>Když to dopadne jinak:</b> Kdyby <code>grep</code> nic nevypsal, odpovídá se <code>git bisect good</code>.</div></div>
+  </section>
+
+  <section class="slide pohadka zastav" id="r6-ty6">
+    <h2>⌨️ Teď ty: Přepínače v praxi <span class="mute">na svém PC</span></h2>
+    <div class="blok" data-k="0"><div class="kvar ty"><code>git log --oneline -3</code><span>poslední tři → <i>Denik dalsi</i></span><code>git diff HEAD~1 --stat</code><span>co změnil poslední commit → <i>denik.txt</i></span><code>echo &quot;omyl&quot; &gt;&gt; denik.txt</code><span>nechtěná změna</span><code>git restore .</code><span>tečka = všechno v této složce</span><code>git status</code><span>čisto → <i>working tree clean</i></span><code>git push</code><span>odeslat → <i>main -&gt; main</i></span></div></div>
+    <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Hrad je zase aktuální.</div></div>
   </section>

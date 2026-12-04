@@ -25,12 +25,6 @@ def kap7(k):
                   ("git ls-files -s", "obsah krabice"), ("git count-objects -vH", "kolik místa objekty zabírají"),
                   ("git for-each-ref", "všechny reference"), ("git hash-object -w soubor", "uložit obsah jako blob"),
                   ("git fsck --lost-found", "vytáhnout osiřelé"), ("git maintenance start", "údržba na pozadí")])
-    k.ted_ty("Najdi svůj soubor v kabele", ["Zjisti číslo seznamu a obsahu souboru <code>linka.txt</code>.",
-                                           "Vypiš obsah přímo z objektu."],
-             ["call :repo pc", ">pc\\linka.txt echo dopravnik = 300", "git -C pc add -A", 'git -C pc commit -qm "Prvni verze"'],
-             [("cd pc", "vejdi do repa"), ("git cat-file -p HEAD", "řádek tree"), ("git ls-tree HEAD", "řádek blob"),
-              ("git rev-parse HEAD:linka.txt", "číslo obsahu"), ("git cat-file -p HEAD:linka.txt", "dopravnik = 300")],
-             "Číslo z <code>rev-parse</code> je stejné jako u řádku blob v <code>ls-tree</code>.")
 
 
 # ---------------------------------------------------------------- kapitola 8: poradek
@@ -59,13 +53,6 @@ def kap8(k):
                   (".git/info/exclude", "ignorovat jen u mě"), ("git add -f soubor", "přidat i ignorovaný"),
                   ("*.pro binary", "v .gitattributes: nesahat na bajty"), ("git add --renormalize .", "přepočítat konce řádků"),
                   ("git config core.hooksPath hooks", "hooky sdílené v repu"), ("git commit --no-verify", "hook přeskočit")])
-    k.ted_ty("Vyhoď nezvaného hosta", ["Zjisti, proč git sleduje <code>tmp.log</code>, i když je v gitignore.",
-                                      "Přestaň ho sledovat, ale nesmaž ho."],
-             ["call :repo pc", ">pc\\tmp.log echo log", "git -C pc add -A", 'git -C pc commit -qm "S logem"',
-              ">pc\\.gitignore echo *.log", "git -C pc add .gitignore", 'git -C pc commit -qm "Ignore"'],
-             [("cd pc", "vejdi do repa"), ("git ls-files", "tmp.log je sledovaný"), ("git rm --cached tmp.log", "vyřadit"),
-              ('git commit -m "Log ven"', "cvak"), ("dir", "soubor na disku je"), ("git status --short", "nic")],
-             "<code>git ls-files</code> už <code>tmp.log</code> neukazuje, ale <code>dir</code> ano.")
 
 
 # ---------------------------------------------------------------- kapitola 9: finty
@@ -89,11 +76,6 @@ def kap9(k):
                   ("git log --follow soubor", "i přes přejmenování"), ("git log --since=\"2 weeks\"", "za poslední dobu"),
                   ("git shortlog -sn", "kdo kolik commitů"), ("git grep -n text v1.0", "hledat ve staré verzi"),
                   ("git bundle create x.bundle --all", "repo do jednoho souboru"), ("git clone x.bundle slozka", "obnovit z balíku")])
-    k.ted_ty("Přenes repo bez sítě", ["Zabal repo do jednoho souboru.", "Naklonuj ho do složky <code>kopie</code>."],
-             ["call :repo pc", ">pc\\linka.txt echo dopravnik = 300", "git -C pc add -A", 'git -C pc commit -qm "Prvni verze"'],
-             [("cd pc", "vejdi do repa"), ("git bundle create ../balik.bundle --all", "zabalit"), ("cd ..", "o složku výš"),
-              ("git clone balik.bundle kopie", "obnovit"), ("git -C kopie log --oneline", "stejná historie")],
-             "Číslo commitu v <code>kopie</code> je stejné jako v <code>pc</code>.")
 
 
 # ---------------------------------------------------------------- kapitola 12: pokrocila kouzla
@@ -145,13 +127,6 @@ def kap12(k):
                   ("git submodule update --remote", "posunout na novější"), ("git apply zmena.patch", "použít bez commitu"),
                   ("git am --keep-cr", "Windows: zachovat konce řádků CRLF"), ("git fetch --unshallow", "doplnit historii"),
                   ("git push origin refs/notes/*", "odeslat poznámky"), ("git sparse-checkout disable", "zase všechno")])
-    k.ted_ty("Změna na flashce", ["Z commitu ve větvi <code>oprava</code> udělej soubor.", "Použij ho na <code>main</code>."],
-             ["call :repo pc", ">pc\\linka.txt echo dopravnik = 300", "git -C pc add -A", 'git -C pc commit -qm "Prvni verze"',
-              "git -C pc switch -q -c oprava", ">pc\\linka.txt echo dopravnik = 320", 'git -C pc commit -qam "Oprava"',
-              "git -C pc switch -q main"],
-             [("cd pc", "stojíš na main"), ("git format-patch -1 oprava -o ../posta", "vznikne 0001-Oprava.patch"),
-              ("git am --keep-cr ../posta/0001-Oprava.patch", "Applying: Oprava"), ("type linka.txt", "dopravnik = 320")],
-             "<code>git log --oneline</code> na main ukazuje commit Oprava.")
 
 
 LEKCE = {7: kap7, 8: kap8, 9: kap9, 12: kap12}

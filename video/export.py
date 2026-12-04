@@ -23,7 +23,7 @@ REPO = Path(__file__).resolve().parent.parent
 PREZ = REPO / "prezentace"
 CIL = REPO / "build" / "video"
 SR = 48000
-PAUZA_VETA, PAUZA_SNIMEK, CEKANI_CVICENI, PLNE = 0.45, 0.7, 10.0, 3.0
+PAUZA_VETA, PAUZA_SNIMEK, CEKANI_CVICENI, PLNE = 0.45, 0.7, 8.0, 3.0
 
 NAHRADA_ZVUKU = """
 window.__efekty = [];

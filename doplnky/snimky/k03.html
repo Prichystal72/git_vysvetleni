@@ -129,15 +129,56 @@ pas = 170</pre></div></div></div>
     <div class="blok" data-k="1"><div class="kvar"><code>git merge --no-ff vetev</code><span>svatební commit i když to jde hladce</span><code>git merge --ff-only vetev</code><span>jen hladce, jinak nic</span><code>git merge --squash vetev</code><span>změny do krabice, bez spojení historie</span><code>git merge --no-commit vetev</code><span>spojit a nechat zkontrolovat</span><code>git merge -X ours / -X theirs</code><span>sporná místa vyhraje jedna strana</span><code>git merge -s ours vetev</code><span>zapsat spojení, obsah nechat celý náš</span><code>git merge a b c</code><span>více větví naráz (octopus), jen bez konfliktů</span><code>git merge --continue</code><span>dokončit po vyřešení</span></div></div>
   </section>
 
-  <section class="slide pohadka zastav" id="r3-ukol">
-    <h2>⏸️ Zastav a vyzkoušej <span class="mute">Vyvolej a vyřeš konflikt</span></h2>
-    <div class="blok" data-k="0"><div class="term velke"><pre><span class="p">cviceni\priprav.cmd 3</span></pre></div></div>
-    <div class="blok" data-k="1"><ol class="seznam ukoly"><li>Spoj větev <code>rychle</code> do <code>main</code>.</li><li>Podívej se na značky v souboru a pak spojení zruš.</li><li>Spoj znovu, nech v souboru <code>dopravnik = 400</code> a svatbu dokonči.</li></ol></div>
-    <div class="blok" data-k="2"><div class="hlaska">Zastav si prezentaci. Mezerníkem pokračuješ na řešení.</div></div>
+  <section class="slide pohadka zastav" id="r3-ty1">
+    <h2>⌨️ Teď ty: Merge bez svatby <span class="mute">na svém PC</span></h2>
+    <div class="blok" data-k="0"><div class="kvar ty"><code>cd ~/git_kurz/projekt</code><span>vejdi do svého repa</span><code>git switch -c rychlost</code><span>nová branch</span><code>echo &quot;dopravnik = 450&quot; &gt; linka.txt</code><span>změna</span><code>git commit -am &quot;Rychlost 450&quot;</code><span>commit</span><code>git switch main</code><span>zpět</span><code>git merge rychlost</code><span>sloučit → <i>Fast-forward</i></span></div></div>
+    <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> <code>main</code> se jen posunula, nový commit nevznikl.</div></div>
   </section>
 
-  <section class="slide pohadka" id="r3-reseni">
-    <h2>Řešení a kontrola <span class="mute">Vyvolej a vyřeš konflikt</span></h2>
-    <div class="blok" data-k="0"><div class="kvar siroka"><code>cd pc</code><span>vejdi do repa</span><code>git merge rychle</code><span>CONFLICT (content)</span><code>type linka.txt</code><span>obě verze a značky</span><code>git merge --abort</code><span>všechno zpátky</span><code>git merge rychle</code><span>znovu konflikt</span><code>echo dopravnik = 400&gt; linka.txt</code><span>přepíše soubor tvým rozhodnutím</span><code>git add linka.txt</code><span>konflikt je vyřešen</span><code>git commit --no-edit</code><span>vznikne svatební commit</span></div></div>
-    <div class="blok" data-k="1"><div class="potreba"><b>Kontrola:</b> <code>git log --oneline --graph</code> ukazuje uzel se dvěma větvemi a <code>git status</code> hlásí čistý strom.</div></div>
+  <section class="slide pohadka zastav" id="r3-ty2">
+    <h2>⌨️ Teď ty: Opravdová svatba <span class="mute">(1/2)</span></h2>
+    <div class="blok" data-k="0"><div class="kvar ty husty"><code>git switch -c navod</code><span>nová branch</span><code>echo &quot;zkontroluj tlak&quot; &gt;&gt; navod.txt</code><span>doplnit návod</span><code>git commit -am &quot;Navod: tlak&quot;</code><span>commit</span><code>git switch main</code><span>zpět</span><code>echo &quot;pas = 170&quot; &gt; pas.txt</code><span>jiný soubor</span><code>git add pas.txt</code><span>do stage</span><code>git commit -m &quot;Pas&quot;</code><span>linie se rozjely</span><code>git merge --no-edit navod</code><span>sloučit → <i>Merge made</i></span></div></div>
+    <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> pokračuje na dalším snímku.</div></div>
+  </section>
+
+  <section class="slide pohadka zastav" id="r3-ty2-2">
+    <h2>⌨️ Teď ty: Opravdová svatba <span class="mute">(2/2)</span></h2>
+    <div class="blok" data-k="0"><div class="kvar ty"><code>git log --oneline --graph -5</code><span>podívej se na uzel</span></div></div>
+    <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Vznikl merge commit se dvěma rodiči.</div><div class="potreba jinak"><b>Když to dopadne jinak:</b> Otevřel se editor <code>vim</code>: napiš <code>:wq</code> a Enter.</div></div>
+  </section>
+
+  <section class="slide pohadka zastav" id="r3-ty3">
+    <h2>⌨️ Teď ty: Vyvolej konflikt <span class="mute">(1/2)</span></h2>
+    <div class="blok" data-k="0"><div class="kvar ty husty"><code>git switch -c rychle</code><span>nová branch</span><code>echo &quot;dopravnik = 500&quot; &gt; linka.txt</code><span>Franta chce rychle</span><code>git commit -am &quot;Rychle 500&quot;</code><span>commit</span><code>git switch main</code><span>zpět</span><code>echo &quot;dopravnik = 200&quot; &gt; linka.txt</code><span>ty chceš pomalu</span><code>git commit -am &quot;Opatrne 200&quot;</code><span>commit</span><code>git merge rychle</code><span>střet → <i>CONFLICT</i></span><code>cat linka.txt</code><span>značky v souboru → <i>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</i></span></div></div>
+    <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> pokračuje na dalším snímku.</div></div>
+  </section>
+
+  <section class="slide pohadka zastav" id="r3-ty3-2">
+    <h2>⌨️ Teď ty: Vyvolej konflikt <span class="mute">(2/2)</span></h2>
+    <div class="blok" data-k="0"><div class="kvar ty"><code>git status</code><span>co se po tobě chce → <i>both modified</i></span></div></div>
+    <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Merge stojí v půlce. Commit ještě nevznikl.</div><div class="potreba jinak"><b>Když to dopadne jinak:</b> Nic nepanikař, na dalším kroku ho vyřešíš.</div></div>
+  </section>
+
+  <section class="slide pohadka zastav" id="r3-ty4">
+    <h2>⌨️ Teď ty: Rozhodni konflikt <span class="mute">na svém PC</span></h2>
+    <div class="blok" data-k="0"><div class="kvar ty"><code>echo &quot;dopravnik = 480&quot; &gt; linka.txt</code><span>tvoje rozhodnutí (bez značek)</span><code>git add linka.txt</code><span>vyřešeno</span><code>git commit --no-edit</code><span>dokončit merge</span><code>git status</code><span>čisto → <i>working tree clean</i></span></div></div>
+    <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Konflikt je uzavřený merge commitem.</div></div>
+  </section>
+
+  <section class="slide pohadka zastav" id="r3-ty5">
+    <h2>⌨️ Teď ty: Uteč z konfliktu <span class="mute">(1/2)</span></h2>
+    <div class="blok" data-k="0"><div class="kvar ty husty"><code>git switch -c rychle2</code><span>nová branch</span><code>echo &quot;dopravnik = 600&quot; &gt; linka.txt</code><span>změna</span><code>git commit -am &quot;Rychle 600&quot;</code><span>commit</span><code>git switch main</code><span>zpět</span><code>echo &quot;dopravnik = 150&quot; &gt; linka.txt</code><span>jiná změna</span><code>git commit -am &quot;Opatrne 150&quot;</code><span>commit</span><code>git merge rychle2</code><span>střet → <i>CONFLICT</i></span><code>git merge --abort</code><span>útěk</span></div></div>
+    <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> pokračuje na dalším snímku.</div></div>
+  </section>
+
+  <section class="slide pohadka zastav" id="r3-ty5-2">
+    <h2>⌨️ Teď ty: Uteč z konfliktu <span class="mute">(2/2)</span></h2>
+    <div class="blok" data-k="0"><div class="kvar ty"><code>git status</code><span>jako před merge → <i>working tree clean</i></span></div></div>
+    <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Všechno je jako před pokusem o merge.</div></div>
+  </section>
+
+  <section class="slide pohadka zastav" id="r3-ty6">
+    <h2>⌨️ Teď ty: Nech vyhrát druhou stranu <span class="mute">na svém PC</span></h2>
+    <div class="blok" data-k="0"><div class="kvar ty"><code>git merge -X theirs --no-edit rychle2</code><span>sporná místa vyhraje rychle2 → <i>Merge made</i></span><code>cat linka.txt</code><span>výsledek vždy zkontroluj → <i>600</i></span><code>git push</code><span>odeslat vše → <i>main -&gt; main</i></span></div></div>
+    <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Hrad má celou kapitolu 3.</div></div>
   </section>

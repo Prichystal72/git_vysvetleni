@@ -97,15 +97,32 @@ To ../hrad.git
     <div class="blok" data-k="1"><div class="kvar siroka"><code>git log --oneline --graph --all</code><span>podívat se na rozcestí</span><code>git merge origin/main</code><span>spojit (nebo rebase)</span><code>git push origin main</code><span>odeslat spojené</span><code>git merge --abort</code><span>únik, když se spojení nepovede</span></div></div>
   </section>
 
-  <section class="slide pohadka zastav" id="r10-ukol">
-    <h2>⏸️ Zastav a vyzkoušej <span class="mute">Spoj dvě kroniky</span></h2>
-    <div class="blok" data-k="0"><div class="term velke"><pre><span class="p">cviceni\priprav.cmd 10</span></pre></div></div>
-    <div class="blok" data-k="1"><ol class="seznam ukoly"><li>Ve složce <code>pc</code> zkus push a přečti si, proč neprošel.</li><li>Zjisti, o kolik jsi napřed a pozadu.</li><li>Spoj obě práce a odešli.</li></ol></div>
-    <div class="blok" data-k="2"><div class="hlaska">Zastav si prezentaci. Mezerníkem pokračuješ na řešení.</div></div>
+  <section class="slide pohadka zastav" id="r10-ty1">
+    <h2>⌨️ Teď ty: Vyrob dvě kroniky <span class="mute">(1/2)</span></h2>
+    <div class="blok" data-k="0"><div class="kvar ty husty"><code>cd ~/git_kurz/projekt</code><span>vejdi do svého repa</span><code>cd ../kolega</code><span>jsi Franta (práce)</span><code>git pull</code><span>dorovnat</span><code>echo &quot;z prace&quot; &gt; prace.txt</code><span>změna v práci</span><code>git add prace.txt</code><span>do stage</span><code>git commit -m &quot;Z prace&quot;</code><span>commit</span><code>git push</code><span>na hrad → <i>main -&gt; main</i></span><code>cd ../projekt</code><span>jsi doma</span></div></div>
+    <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> pokračuje na dalším snímku.</div></div>
   </section>
 
-  <section class="slide pohadka" id="r10-reseni">
-    <h2>Řešení a kontrola <span class="mute">Spoj dvě kroniky</span></h2>
-    <div class="blok" data-k="0"><div class="kvar siroka"><code>cd pc</code><span>vejdi do repa</span><code>git push</code><span>rejected (fetch first)</span><code>git fetch</code><span>stáhne cizí commit</span><code>git status -sb</code><span>[ahead 1, behind 1]</span><code>git merge --no-edit origin/main</code><span>spojovací commit</span><code>git push</code><span>projde</span></div></div>
-    <div class="blok" data-k="1"><div class="potreba"><b>Kontrola:</b> <code>git status -sb</code> je bez čísel a <code>git log --oneline --graph</code> ukazuje obě práce.</div></div>
+  <section class="slide pohadka zastav" id="r10-ty1-2">
+    <h2>⌨️ Teď ty: Vyrob dvě kroniky <span class="mute">(2/2)</span></h2>
+    <div class="blok" data-k="0"><div class="kvar ty"><code>echo &quot;z domova&quot; &gt; domov.txt</code><span>změna doma</span><code>git add domov.txt</code><span>do stage</span><code>git commit -m &quot;Z domova&quot;</code><span>commit</span><code>git push</code><span>pošťák se vrací → <i>rejected</i></span></div></div>
+    <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Odmítnutý push nic nezměnil ani u tebe, ani na hradě.</div></div>
+  </section>
+
+  <section class="slide pohadka zastav" id="r10-ty2">
+    <h2>⌨️ Teď ty: Nejdřív záloha <span class="mute">na svém PC</span></h2>
+    <div class="blok" data-k="0"><div class="kvar ty"><code>git bundle create ../zaloha.bundle --all</code><span>vše do souboru</span><code>git bundle verify ../zaloha.bundle</code><span>ověřit → <i>is okay</i></span></div></div>
+    <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Kdyby se spojování nepovedlo, máš z čeho obnovit.</div></div>
+  </section>
+
+  <section class="slide pohadka zastav" id="r10-ty3">
+    <h2>⌨️ Teď ty: Podívej se na rozcestí <span class="mute">na svém PC</span></h2>
+    <div class="blok" data-k="0"><div class="kvar ty"><code>git fetch</code><span>stáhnout</span><code>git status -sb</code><span>obě strany → <i>ahead 1, behind 1</i></span></div></div>
+    <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Posunula se jen <code>origin/main</code>.</div></div>
+  </section>
+
+  <section class="slide pohadka zastav" id="r10-ty4">
+    <h2>⌨️ Teď ty: Spoj a odešli <span class="mute">na svém PC</span></h2>
+    <div class="blok" data-k="0"><div class="kvar ty"><code>git merge --no-edit origin/main</code><span>sloučit → <i>Merge made</i></span><code>git push</code><span>teď projde → <i>main -&gt; main</i></span><code>git status -sb</code><span>bez ahead i behind → <i>## main...origin/main</i></span></div></div>
+    <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Obě práce jsou v jedné historii.</div><div class="potreba jinak"><b>Když to dopadne jinak:</b> Konflikt: vyřeš ho jako v kapitole 3.</div></div>
   </section>

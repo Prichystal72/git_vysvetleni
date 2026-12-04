@@ -78,20 +78,51 @@
   ]
  },
  {
-  "id": "r12-ukol",
-  "titul": "⏸️ Zastav a vyzkoušej",
+  "id": "r12-ty1",
+  "titul": "⌨️ Teď ty: Cizí knihovna uvnitř",
   "vety": [
-   "Teď ty. Na svém počítači spusť přípravu cvičení číslo 12.",
-   "Splň tyhle úkoly. Nic nepokazíš, cvičné repo je jen na hraní.",
-   "Zastav si video. Až to zkusíš, pokračuj na řešení."
+   "Teď ty. Cizí knihovna uvnitř. Piš příkazy po jednom a porovnávej, co ti git odpoví.",
+   "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."
   ]
  },
  {
-  "id": "r12-reseni",
-  "titul": "Řešení a kontrola",
+  "id": "r12-ty1-2",
+  "titul": "⌨️ Teď ty: Cizí knihovna uvnitř",
   "vety": [
-   "Tady je řešení krok za krokem. Porovnej si, co ti git napsal.",
-   "A nakonec kontrola. Pokud ti to sedí, máš splněno."
+   "Pokračuj dalšími příkazy.",
+   "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."
+  ]
+ },
+ {
+  "id": "r12-ty2",
+  "titul": "⌨️ Teď ty: Lísteček ke commitu",
+  "vety": [
+   "Teď ty. Lísteček ke commitu. Piš příkazy po jednom a porovnávej, co ti git odpoví.",
+   "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."
+  ]
+ },
+ {
+  "id": "r12-ty3",
+  "titul": "⌨️ Teď ty: Změna na flashce",
+  "vety": [
+   "Teď ty. Změna na flashce. Piš příkazy po jednom a porovnávej, co ti git odpoví.",
+   "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."
+  ]
+ },
+ {
+  "id": "r12-ty4",
+  "titul": "⌨️ Teď ty: Jmenovka ručně",
+  "vety": [
+   "Teď ty. Jmenovka ručně. Piš příkazy po jednom a porovnávej, co ti git odpoví.",
+   "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."
+  ]
+ },
+ {
+  "id": "r12-ty5",
+  "titul": "⌨️ Teď ty: Mělký klon",
+  "vety": [
+   "Teď ty. Mělký klon. Piš příkazy po jednom a porovnávej, co ti git odpoví.",
+   "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."
   ]
  }
 ]

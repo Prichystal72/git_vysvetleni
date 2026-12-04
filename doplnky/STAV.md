@@ -1,33 +1,30 @@
-# Stav doplňků (2026-12-04)
+# Stav doplňků (2026-12-04, večer)
+
+Co dál: [START.md](START.md).
 
 ## Hotovo
 
-- 114 snímků: rentgeny, karty a cvičení pro kapitoly 1–9 a nové 10 (dvě kroniky), 11 (rebase), 12 (pokročilé).
-- 12 cvičení: `cviceni/priprav.cmd`, `cviceni/cviceni.md`.
-- `video/export.py` – export pro YouTube.
-- `doplnky/tahak.html` – 151 příkazů, 2566 přepínačů z dokumentace gitu 2.48.1, všechny popisy česky (stručné překlady,
-  neprošly korekturou; příkazy a pojmy gitu zůstávají anglicky). Překlady: `popisy_cs.txt`, `preklad/`.
-  S jinou verzí gitu spusť `python doplnky/soupis.py` a zkontroluj počet chybějících.
-- `vloz.py`, `kontrola.py`, `opravy.md`, `obrazky.md`, `START.md`.
+- Rentgeny a technické karty pro kapitoly 1–9 a nové 10 (dvě kroniky), 11 (rebase), 12 (pokročilé).
+- Praktická část `kurz.py`: jedno vlastní repo od kapitoly 1 do 12, bloky „Teď ty“ za probíranou věcí, Git Bash.
+- `cviceni/cviceni.md` (tytéž kroky k tisku), `cviceni/dohnat.sh <kapitola>`.
+- Postup pro GitHub v kapitole 2.
+- `tahak.html`: všechny příkazy a přepínače, popisy česky (stručné, bez korektury).
+- `video/export.py`, `vloz.py`, `opravy.py`, `kontrola.py`.
 
-- Kapitola 13 (`lekce_d.py`): od prázdné složky po vlastní remote + postup pro GitHub, cvičení 13.
-  Kroky na GitHubu (účet, web, SSH klíč) nejsou vyzkoušené.
+## Ověřeno
 
-## Vyzkoušeno (na kopii repa)
+- `test_kurz.py`: 373 kroků v Git Bash, 0 chyb; `dohnat.sh` pro 2, 7 a 12 doběhl.
+- `generuj.py` → `vloz.py` → `sestav.py --bez-zvuku` → `kontrola.py`: 178 nových snímků bez přetékání.
+- `tahak.html`: 2566 přepínačů, žádný bez českého popisu.
 
-- `generuj.py` → `vloz.py` (i dvakrát) → `sestav.py --bez-zvuku` → `kontrola.py` bez problému.
-- Všech 12 cvičení prošlo v `cmd.exe`.
-- Přehrávač se na cvičení zastaví a mezerník pokračuje na řešení.
-- Export zkoušen jen na krátkých úsecích, celé video ne. Rychlost asi 2,3× délka videa.
+## Neověřeno
 
-## Zbývá
+- Kroky na GitHubu (účet, SSH klíč, push); test GitHub nahrazuje lokálním bare repem.
+- Interaktivní `rebase -i` v Notepadu (test editor nahrazuje).
+- Zvuk nových vět (v práci není `edge-tts`), celý export videa.
+- Auto-zastavení přehrávače bylo zkoušeno jen na starší podobě cvičení.
 
-- Zvuk nových vět (na pracovním PC není `edge-tts`) a poslech výslovnosti.
-- Obrázky z `obrazky.md`.
-- Bez rentgenu, jen v kartě nebo přehledu: `add -p`, `rerere`, strategie mimo `-X theirs`, `sparse-checkout`,
-  `subtree`, `filter-repo`, podpisy, `maintenance`, hooky a LFS (ty mají kapitoly 8 už z dřívějška).
-- Před zveřejněním videa ověřit licenci `znelka.mp3` (nebo `--bez-znelky`), podmínky hlasu `edge-tts`, logo EPT.
+## Známé nedostatky (zadání v START.md, bod 2)
 
-## Nezkoušeno
-
-- Přehrávání a export se skutečným zvukem nových vět.
+- Rentgeny a pohádka používají jiná jména a složky než praktická část.
+- Chybí snímky s instalací, se skutečným terminálem a s obsahem adresáře.

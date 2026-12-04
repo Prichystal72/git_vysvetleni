@@ -36,15 +36,44 @@ R  navod.txt -&gt; obsluha.txt</pre></div></div>
     <div class="blok" data-k="1"><div class="kvar"><code>!dulezity.log</code><span>výjimka z pravidla</span><code>slozka/</code><span>ignorovat celou složku</span><code>.git/info/exclude</code><span>ignorovat jen u mě</span><code>git add -f soubor</code><span>přidat i ignorovaný</span><code>*.pro binary</code><span>v .gitattributes: nesahat na bajty</span><code>git add --renormalize .</code><span>přepočítat konce řádků</span><code>git config core.hooksPath hooks</code><span>hooky sdílené v repu</span><code>git commit --no-verify</code><span>hook přeskočit</span></div></div>
   </section>
 
-  <section class="slide pohadka zastav" id="r8-ukol">
-    <h2>⏸️ Zastav a vyzkoušej <span class="mute">Vyhoď nezvaného hosta</span></h2>
-    <div class="blok" data-k="0"><div class="term velke"><pre><span class="p">cviceni\priprav.cmd 8</span></pre></div></div>
-    <div class="blok" data-k="1"><ol class="seznam ukoly"><li>Zjisti, proč git sleduje <code>tmp.log</code>, i když je v gitignore.</li><li>Přestaň ho sledovat, ale nesmaž ho.</li></ol></div>
-    <div class="blok" data-k="2"><div class="hlaska">Zastav si prezentaci. Mezerníkem pokračuješ na řešení.</div></div>
+  <section class="slide pohadka zastav" id="r8-ty1">
+    <h2>⌨️ Teď ty: Vyhazovač <span class="mute">na svém PC</span></h2>
+    <div class="blok" data-k="0"><div class="kvar ty"><code>cd ~/git_kurz/projekt</code><span>vejdi do svého repa</span><code>echo &quot;*.log&quot; &gt; .gitignore</code><span>pravidlo</span><code>echo &quot;zaznam&quot; &gt; beh.log</code><span>nezvaný host</span><code>git status</code><span>beh.log tu není → <i>.gitignore</i></span><code>git add .gitignore</code><span>pravidla patří do repa</span><code>git commit -m &quot;Ignorovat logy&quot;</code><span>commit</span></div></div>
+    <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> <code>beh.log</code> je na disku, ale git ho nevidí.</div></div>
   </section>
 
-  <section class="slide pohadka" id="r8-reseni">
-    <h2>Řešení a kontrola <span class="mute">Vyhoď nezvaného hosta</span></h2>
-    <div class="blok" data-k="0"><div class="kvar siroka"><code>cd pc</code><span>vejdi do repa</span><code>git ls-files</code><span>tmp.log je sledovaný</span><code>git rm --cached tmp.log</code><span>vyřadit</span><code>git commit -m &quot;Log ven&quot;</code><span>cvak</span><code>dir</code><span>soubor na disku je</span><code>git status --short</code><span>nic</span></div></div>
-    <div class="blok" data-k="1"><div class="potreba"><b>Kontrola:</b> <code>git ls-files</code> už <code>tmp.log</code> neukazuje, ale <code>dir</code> ano.</div></div>
+  <section class="slide pohadka zastav" id="r8-ty2">
+    <h2>⌨️ Teď ty: Proč ho vyhodil <span class="mute">na svém PC</span></h2>
+    <div class="blok" data-k="0"><div class="kvar ty"><code>git check-ignore -v beh.log</code><span>které pravidlo → <i>.gitignore:1</i></span></div></div>
+    <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Vypíše soubor, řádek a pravidlo.</div></div>
+  </section>
+
+  <section class="slide pohadka zastav" id="r8-ty3">
+    <h2>⌨️ Teď ty: Už je uvnitř <span class="mute">na svém PC</span></h2>
+    <div class="blok" data-k="0"><div class="kvar ty husty"><code>echo &quot;docasne&quot; &gt; cache.tmp</code><span>dočasný soubor</span><code>git add cache.tmp</code><span>omylem</span><code>git commit -m &quot;Omylem cache&quot;</code><span>commit</span><code>echo &quot;*.tmp&quot; &gt;&gt; .gitignore</code><span>pravidlo nestačí</span><code>git rm --cached cache.tmp</code><span>přestat sledovat → <i>rm &#x27;cache.tmp&#x27;</i></span><code>git add .gitignore</code><span>pravidlo</span><code>git commit -m &quot;Cache ven&quot;</code><span>commit</span><code>ls</code><span>soubor na disku zůstal → <i>cache.tmp</i></span></div></div>
+    <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Git soubor nesleduje, disk si ho nechal.</div></div>
+  </section>
+
+  <section class="slide pohadka zastav" id="r8-ty4">
+    <h2>⌨️ Teď ty: Přejmenuj a smaž <span class="mute">na svém PC</span></h2>
+    <div class="blok" data-k="0"><div class="kvar ty"><code>git mv navod.txt obsluha.txt</code><span>přejmenovat</span><code>git status --short</code><span>git to pozná → <i>navod.txt -&gt; obsluha.txt</i></span><code>git commit -m &quot;Prejmenovani&quot;</code><span>commit</span><code>git rm teplota.txt</code><span>smazat ze složky i ze sledování → <i>rm &#x27;teplota.txt&#x27;</i></span><code>git commit -m &quot;Bez teploty&quot;</code><span>commit</span></div></div>
+    <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Obě změny jsou v historii a jdou vrátit.</div></div>
+  </section>
+
+  <section class="slide pohadka zastav" id="r8-ty5">
+    <h2>⌨️ Teď ty: Postav celníka <span class="mute">na svém PC</span></h2>
+    <div class="blok" data-k="0"><div class="kvar ty"><code>printf &#x27;#!/bin/sh\nexit 1\n&#x27; &gt; .git/hooks/pre-commit</code><span>hook, který vždy odmítne</span><code>echo &quot;zkouska&quot; &gt; celnik.txt</code><span>soubor</span><code>git add celnik.txt</code><span>do stage</span><code>git commit -m &quot;Zakazano&quot;</code><span>neprojde</span><code>git status --short</code><span>pořád jen ve stage → <i>A  celnik.txt</i></span><code>rm .git/hooks/pre-commit</code><span>celník domů</span><code>git commit -m &quot;Povoleno&quot;</code><span>teď projde → <i>Povoleno</i></span></div></div>
+    <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Hook je jen u tebe, klonováním se nepřenáší.</div><div class="potreba jinak"><b>Když to dopadne jinak:</b> Commit „Zakazano“ prošel: zkontroluj příkaz printf.</div></div>
+  </section>
+
+  <section class="slide pohadka zastav" id="r8-ty6">
+    <h2>⌨️ Teď ty: Šatna na velké kufry <span class="mute">(1/2)</span></h2>
+    <div class="blok" data-k="0"><div class="kvar ty husty"><code>cd ..</code><span>bokem, ať nezatížíš hlavní repo</span><code>git init -b main satna</code><span>cvičné repo</span><code>cd satna</code><span>vejdi</span><code>git config user.name &quot;Tvoje Jmeno&quot;</code><span>jméno</span><code>git config user.email &quot;ty@example.com&quot;</code><span>e-mail</span><code>git lfs install --local</code><span>zapnout LFS → <i>initialized</i></span><code>git lfs track &quot;*.bin&quot;</code><span>co patří do šatny → <i>Tracking</i></span><code>echo &quot;velka data&quot; &gt; kufr.bin</code><span>kufr</span></div></div>
+    <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> pokračuje na dalším snímku.</div></div>
+  </section>
+
+  <section class="slide pohadka zastav" id="r8-ty6-2">
+    <h2>⌨️ Teď ty: Šatna na velké kufry <span class="mute">(2/2)</span></h2>
+    <div class="blok" data-k="0"><div class="kvar ty"><code>git add .gitattributes kufr.bin</code><span>do stage</span><code>git commit -m &quot;Kufr&quot;</code><span>commit</span><code>git cat-file -p HEAD:kufr.bin</code><span>v gitu je jen lísteček → <i>git-lfs</i></span><code>cd ../projekt</code><span>zpět</span><code>git push</code><span>odeslat hlavní repo → <i>main -&gt; main</i></span></div></div>
+    <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Skutečný obsah drží LFS, v historii je ukazatel.</div><div class="potreba jinak"><b>Když to dopadne jinak:</b> <code>git: 'lfs' is not a git command</code>: chybí Git LFS.</div></div>
   </section>

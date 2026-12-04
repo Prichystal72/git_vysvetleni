@@ -45,13 +45,6 @@ def kap1(k):
                   ("git diff --staged", "co půjde do commitu"), ("git diff HEAD~1", "rozdíl proti starší verzi"),
                   ("git config --global user.name", "jméno pro všechna repa"),
                   ("git config --list --show-origin", "odkud které nastavení je")])
-    k.ted_ty("První fotky", ["V prázdném repu vytvoř soubor a vyfoť ho.", "Změň ho a podívej se na rozdíl.",
-                             "Vyfoť změnu a pak oprav zprávu posledního commitu."],
-             ["call :repo pc"],
-             [("cd pc", "vejdi do repa"), ("echo ahoj> pozdrav.txt", "nový soubor"), ("git add pozdrav.txt", "do krabice"),
-              ('git commit -m "Pozdrav"', "cvak"), ("echo nazdar> pozdrav.txt", "změna"), ("git diff", "-ahoj +nazdar"),
-              ('git commit -am "Zmena"', "druhá fotka"), ('git commit --amend -m "Jiny pozdrav"', "opravená zpráva")],
-             "<code>git log --oneline</code> ukazuje dva commity, horní se jmenuje Jiny pozdrav.")
 
 
 # ---------------------------------------------------------------- kapitola 6: tresne a stitky
@@ -88,18 +81,6 @@ def kap6(k):
                   ("git cherry-pick --abort", "utéct z konfliktu"), ("git tag -l \"v1.*\"", "vypsat štítky"),
                   ("git tag -d v1.0", "smazat u sebe"), ("git push origin --delete v1.0", "smazat na serveru"),
                   ("git describe --tags", "nejbližší štítek a vzdálenost"), ("git bisect start / good / bad", "půlením najít vadný commit")])
-    k.ted_ty("Najdi vadný commit", [
-        "Repo má šest commitů. V jednom se do <code>linka.txt</code> dostalo <code>CHYBA</code>.",
-        "Najdi ho pomocí <code>git bisect</code>.", "Bisect ukonči."],
-        ["call :repo pc", ">pc\\linka.txt echo verze 1", "git -C pc add -A", 'git -C pc commit -qm "Verze 1"',
-         ">>pc\\linka.txt echo verze 2", 'git -C pc commit -qam "Verze 2"', ">>pc\\linka.txt echo verze 3",
-         'git -C pc commit -qam "Verze 3"', ">>pc\\linka.txt echo CHYBA", 'git -C pc commit -qam "Verze 4"',
-         ">>pc\\linka.txt echo verze 5", 'git -C pc commit -qam "Verze 5"', ">>pc\\linka.txt echo verze 6",
-         'git -C pc commit -qam "Verze 6"'],
-        [("cd pc", "vejdi do repa"), ("git bisect start HEAD HEAD~5", "špatná je teď, dobrá první"),
-         ("type linka.txt", "je tam CHYBA?"), ("git bisect good  /  git bisect bad", "odpovídej, dokud nenajde viníka"),
-         ("git bisect reset", "zpátky na main")],
-        "Git napíše <code>... is the first bad commit</code> a pod tím <code>Verze 4</code>.")
 
 
 # ---------------------------------------------------------------- kapitola 11: rebase
@@ -158,16 +139,6 @@ def kap11(k):
                   ("git commit --fixup SHA", "připravit opravu staršího"),
                   ("git config rerere.enabled true", "pamatovat řešení konfliktů"),
                   ("git range-diff main A B", "porovnat sérii před a po")])
-    k.ted_ty("Přestěhuj větev", ["Přenes větev <code>navod</code> na konec <code>main</code>.",
-                                 "Prohlédni graf před a po.", "Vrať to zpátky."],
-             ["call :repo pc", ">pc\\linka.txt echo dopravnik = 300", "git -C pc add -A", 'git -C pc commit -qm "Prvni verze"',
-              "git -C pc switch -q -c navod", ">pc\\navod.txt echo navod", "git -C pc add -A", 'git -C pc commit -qm "Navod"',
-              "git -C pc switch -q main", ">pc\\linka.txt echo dopravnik = 350", 'git -C pc commit -qam "Rychleji"',
-              "git -C pc switch -q navod"],
-             [("cd pc", "stojíš na větvi navod"), ("git log --oneline --graph --all", "rozcestí"),
-              ("git rebase main", "Successfully rebased"), ("git log --oneline --graph --all", "rovná linie"),
-              ("git reset --keep ORIG_HEAD", "zpátky"), ("git log --oneline --graph --all", "zase rozcestí")],
-             "Po posledním kroku má commit Navod stejné číslo jako na začátku.")
 
 
 LEKCE = {1: kap1, 6: kap6, 11: kap11}

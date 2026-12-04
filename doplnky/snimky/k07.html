@@ -37,15 +37,32 @@ unreachable tree 49048429412d17e347cc9979d89303d6bdef3fd7</pre></div></div>
     <div class="blok" data-k="1"><div class="kvar"><code>git cat-file -t / -s SHA</code><span>typ a velikost objektu</span><code>git rev-parse HEAD~2</code><span>přeložit jméno na číslo</span><code>git ls-files -s</code><span>obsah krabice</span><code>git count-objects -vH</code><span>kolik místa objekty zabírají</span><code>git for-each-ref</code><span>všechny reference</span><code>git hash-object -w soubor</code><span>uložit obsah jako blob</span><code>git fsck --lost-found</code><span>vytáhnout osiřelé</span><code>git maintenance start</code><span>údržba na pozadí</span></div></div>
   </section>
 
-  <section class="slide pohadka zastav" id="r7-ukol">
-    <h2>⏸️ Zastav a vyzkoušej <span class="mute">Najdi svůj soubor v kabele</span></h2>
-    <div class="blok" data-k="0"><div class="term velke"><pre><span class="p">cviceni\priprav.cmd 7</span></pre></div></div>
-    <div class="blok" data-k="1"><ol class="seznam ukoly"><li>Zjisti číslo seznamu a obsahu souboru <code>linka.txt</code>.</li><li>Vypiš obsah přímo z objektu.</li></ol></div>
-    <div class="blok" data-k="2"><div class="hlaska">Zastav si prezentaci. Mezerníkem pokračuješ na řešení.</div></div>
+  <section class="slide pohadka zastav" id="r7-ty1">
+    <h2>⌨️ Teď ty: Podívej se do kabely <span class="mute">na svém PC</span></h2>
+    <div class="blok" data-k="0"><div class="kvar ty"><code>cd ~/git_kurz/projekt</code><span>vejdi do svého repa</span><code>ls .git</code><span>co Gitík nosí → <i>objects</i></span><code>git cat-file -p HEAD</code><span>commit zevnitř → <i>tree</i></span><code>git ls-tree HEAD</code><span>seznam souborů → <i>blob</i></span></div></div>
+    <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Jen čteš, nic se nemění.</div></div>
   </section>
 
-  <section class="slide pohadka" id="r7-reseni">
-    <h2>Řešení a kontrola</h2>
-    <div class="blok" data-k="0"><div class="kvar siroka"><code>cd pc</code><span>vejdi do repa</span><code>git cat-file -p HEAD</code><span>řádek tree</span><code>git ls-tree HEAD</code><span>řádek blob</span><code>git rev-parse HEAD:linka.txt</code><span>číslo obsahu</span><code>git cat-file -p HEAD:linka.txt</code><span>dopravnik = 300</span></div></div>
-    <div class="blok" data-k="1"><div class="potreba"><b>Kontrola:</b> Číslo z <code>rev-parse</code> je stejné jako u řádku blob v <code>ls-tree</code>.</div></div>
+  <section class="slide pohadka zastav" id="r7-ty2">
+    <h2>⌨️ Teď ty: Obsah přímo z objektu <span class="mute">na svém PC</span></h2>
+    <div class="blok" data-k="0"><div class="kvar ty"><code>git rev-parse HEAD:linka.txt</code><span>číslo obsahu</span><code>git cat-file -p HEAD:linka.txt</code><span>celý soubor → <i>dopravnik</i></span></div></div>
+    <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> V <code>.git</code> je uložený celý soubor, ne rozdíl.</div></div>
+  </section>
+
+  <section class="slide pohadka zastav" id="r7-ty3">
+    <h2>⌨️ Teď ty: Ukliď kabelu <span class="mute">na svém PC</span></h2>
+    <div class="blok" data-k="0"><div class="kvar ty"><code>git count-objects -v</code><span>před → <i>count:</i></span><code>git gc</code><span>zabalit</span><code>git count-objects -v</code><span>po → <i>in-pack:</i></span></div></div>
+    <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Objekty se přesunuly do balíku. Historie je stejná.</div></div>
+  </section>
+
+  <section class="slide pohadka zastav" id="r7-ty4">
+    <h2>⌨️ Teď ty: Zkontroluj zdraví <span class="mute">na svém PC</span></h2>
+    <div class="blok" data-k="0"><div class="kvar ty"><code>git fsck</code><span>kontrola všech objektů</span></div></div>
+    <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Žádné <code>error</code> ani <code>missing</code> = repo je v pořádku. Řádky <code>dangling</code> nevadí.</div></div>
+  </section>
+
+  <section class="slide pohadka zastav" id="r7-ty5">
+    <h2>⌨️ Teď ty: Stroj času a důkaz <span class="mute">na svém PC</span></h2>
+    <div class="blok" data-k="0"><div class="kvar ty"><code>sha256sum linka.txt</code><span>otisk teď, opiš si začátek → <i>linka.txt</i></span><code>git switch --detach v1.0</code><span>do minulosti → <i>HEAD is now at</i></span><code>ls</code><span>tehdejší soubory</span><code>git switch main</code><span>zpátky</span><code>sha256sum linka.txt</code><span>stejný otisk jako na začátku → <i>linka.txt</i></span></div></div>
+    <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Po návratu jsou soubory bajt po bajtu stejné.</div></div>
   </section>

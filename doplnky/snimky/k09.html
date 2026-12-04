@@ -33,15 +33,44 @@ C:/dilna/druhy-stul  824f000 (detached HEAD)</pre></div></div>
     <div class="blok" data-k="1"><div class="kvar"><code>git log -p -- soubor</code><span>historie souboru se změnami</span><code>git log -S text</code><span>kdy se text objevil nebo zmizel</span><code>git log --follow soubor</code><span>i přes přejmenování</span><code>git log --since=&quot;2 weeks&quot;</code><span>za poslední dobu</span><code>git shortlog -sn</code><span>kdo kolik commitů</span><code>git grep -n text v1.0</code><span>hledat ve staré verzi</span><code>git bundle create x.bundle --all</code><span>repo do jednoho souboru</span><code>git clone x.bundle slozka</code><span>obnovit z balíku</span></div></div>
   </section>
 
-  <section class="slide pohadka zastav" id="r9-ukol">
-    <h2>⏸️ Zastav a vyzkoušej <span class="mute">Přenes repo bez sítě</span></h2>
-    <div class="blok" data-k="0"><div class="term velke"><pre><span class="p">cviceni\priprav.cmd 9</span></pre></div></div>
-    <div class="blok" data-k="1"><ol class="seznam ukoly"><li>Zabal repo do jednoho souboru.</li><li>Naklonuj ho do složky <code>kopie</code>.</li></ol></div>
-    <div class="blok" data-k="2"><div class="hlaska">Zastav si prezentaci. Mezerníkem pokračuješ na řešení.</div></div>
+  <section class="slide pohadka zastav" id="r9-ty1">
+    <h2>⌨️ Teď ty: Co se změnilo od vydání <span class="mute">na svém PC</span></h2>
+    <div class="blok" data-k="0"><div class="kvar ty"><code>cd ~/git_kurz/projekt</code><span>vejdi do svého repa</span><code>git log --oneline v1.0..HEAD</code><span>commity po v1.0 → <i>Povoleno</i></span><code>git diff --stat v1.0..HEAD</code><span>dotčené soubory → <i>changed</i></span></div></div>
+    <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Jen čteš.</div></div>
   </section>
 
-  <section class="slide pohadka" id="r9-reseni">
-    <h2>Řešení a kontrola <span class="mute">Přenes repo bez sítě</span></h2>
-    <div class="blok" data-k="0"><div class="kvar siroka"><code>cd pc</code><span>vejdi do repa</span><code>git bundle create ../balik.bundle --all</code><span>zabalit</span><code>cd ..</code><span>o složku výš</span><code>git clone balik.bundle kopie</code><span>obnovit</span><code>git -C kopie log --oneline</code><span>stejná historie</span></div></div>
-    <div class="blok" data-k="1"><div class="potreba"><b>Kontrola:</b> Číslo commitu v <code>kopie</code> je stejné jako v <code>pc</code>.</div></div>
+  <section class="slide pohadka zastav" id="r9-ty2">
+    <h2>⌨️ Teď ty: Zabal verzi <span class="mute">na svém PC</span></h2>
+    <div class="blok" data-k="0"><div class="kvar ty"><code>git archive -o ../verze.zip v1.0</code><span>zip bez historie</span><code>ls ..</code><span>je vedle repa → <i>verze.zip</i></span></div></div>
+    <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Zip obsahuje jen soubory verze v1.0.</div></div>
+  </section>
+
+  <section class="slide pohadka zastav" id="r9-ty3">
+    <h2>⌨️ Teď ty: Holubice <span class="mute">na svém PC</span></h2>
+    <div class="blok" data-k="0"><div class="kvar ty"><code>git bundle create ../balik.bundle --all</code><span>celé repo do souboru</span><code>cd ..</code><span>o složku výš</span><code>git clone balik.bundle zbalicku</code><span>obnovit ze souboru → <i>Cloning into &#x27;zbalicku&#x27;</i></span><code>cd projekt</code><span>zpět</span></div></div>
+    <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Takhle se repo přenese na stroj bez sítě.</div></div>
+  </section>
+
+  <section class="slide pohadka zastav" id="r9-ty4">
+    <h2>⌨️ Teď ty: Stopař <span class="mute">na svém PC</span></h2>
+    <div class="blok" data-k="0"><div class="kvar ty"><code>git blame linka.txt</code><span>kdo změnil řádek → <i>dopravnik</i></span><code>git log -S &quot;dopravnik = 900&quot; --oneline</code><span>kde se hodnota objevila a zmizela → <i>Chyba 900</i></span></div></div>
+    <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Jen čteš.</div></div>
+  </section>
+
+  <section class="slide pohadka zastav" id="r9-ty5">
+    <h2>⌨️ Teď ty: Vrať smazaný soubor <span class="mute">na svém PC</span></h2>
+    <div class="blok" data-k="0"><div class="kvar ty"><code>git log --diff-filter=D --oneline -- teplota.txt</code><span>kdy zmizel → <i>Bez teploty</i></span><code>git restore --source=v1.0 teplota.txt</code><span>vzít z v1.0</span><code>git add teplota.txt</code><span>do stage</span><code>git commit -m &quot;Teplota zpet&quot;</code><span>commit</span></div></div>
+    <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Smazaný soubor je zpátky jako nový commit.</div></div>
+  </section>
+
+  <section class="slide pohadka zastav" id="r9-ty6">
+    <h2>⌨️ Teď ty: Hledání a zkratky <span class="mute">na svém PC</span></h2>
+    <div class="blok" data-k="0"><div class="kvar ty"><code>git grep -n dopravnik</code><span>hledat v souborech → <i>linka.txt</i></span><code>git config alias.graf &quot;log --oneline --graph --all&quot;</code><span>vlastní zkratka</span><code>git graf -5</code><span>a použít ji → <i>Teplota zpet</i></span></div></div>
+    <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Zkratka je v <code>.git/config</code>.</div></div>
+  </section>
+
+  <section class="slide pohadka zastav" id="r9-ty7">
+    <h2>⌨️ Teď ty: Dva stoly naráz <span class="mute">na svém PC</span></h2>
+    <div class="blok" data-k="0"><div class="kvar ty"><code>git worktree add ../druhy-stul v1.0</code><span>druhá složka → <i>HEAD is now at</i></span><code>ls ../druhy-stul</code><span>stará verze vedle → <i>linka.txt</i></span><code>git worktree list</code><span>obě složky → <i>druhy-stul</i></span><code>git worktree remove ../druhy-stul</code><span>ukliď</span><code>git push</code><span>odeslat → <i>main -&gt; main</i></span></div></div>
+    <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Hlavní složka se po celou dobu nezměnila.</div></div>
   </section>

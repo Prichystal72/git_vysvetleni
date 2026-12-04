@@ -1,5 +1,27 @@
 [
  {
+  "id": "r2-github1",
+  "titul": "Hrad na GitHubu (1/2)",
+  "vety": [
+   "Totéž na GitHubu. Založ si účet a prázdné repo, vytvoř klíč a vypiš jeho veřejnou část."
+  ]
+ },
+ {
+  "id": "r2-github2",
+  "titul": "Hrad na GitHubu (2/2)",
+  "vety": [
+   "Klíč vlož na GitHub, ověř spojení, přidej adresu a odešli. Remote jsme tentokrát nazvali github."
+  ]
+ },
+ {
+  "id": "r2-potize",
+  "titul": "Když to nejde",
+  "vety": [
+   "Nejčastější hlášky: špatný klíč, neprázdné repo a už existující adresa.",
+   "Dál překlep v adrese, chybějící commit a rozdíl mezi ssh a https."
+  ]
+ },
+ {
   "id": "r2-remote",
   "titul": "Rentgen: zapsat adresu hradu",
   "vety": [
@@ -88,20 +110,75 @@
   ]
  },
  {
-  "id": "r2-ukol",
-  "titul": "⏸️ Zastav a vyzkoušej",
+  "id": "r2-ty1",
+  "titul": "⌨️ Teď ty: Založ si repo na GitHubu",
   "vety": [
-   "Teď ty. Na svém počítači spusť přípravu cvičení číslo 2.",
-   "Splň tyhle úkoly. Nic nepokazíš, cvičné repo je jen na hraní.",
-   "Zastav si video. Až to zkusíš, pokračuj na řešení."
+   "Teď ty. Založ si repo na GitHubu. Piš příkazy po jednom a porovnávej, co ti git odpoví.",
+   "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."
   ]
  },
  {
-  "id": "r2-reseni",
-  "titul": "Řešení a kontrola",
+  "id": "r2-ty2",
+  "titul": "⌨️ Teď ty: Pošli svou práci na hrad",
   "vety": [
-   "Tady je řešení krok za krokem. Porovnej si, co ti git napsal.",
-   "A nakonec kontrola. Pokud ti to sedí, máš splněno."
+   "Teď ty. Pošli svou práci na hrad. Piš příkazy po jednom a porovnávej, co ti git odpoví.",
+   "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."
+  ]
+ },
+ {
+  "id": "r2-ty3",
+  "titul": "⌨️ Teď ty: Naklonuj kolegu Frantu",
+  "vety": [
+   "Teď ty. Naklonuj kolegu Frantu. Piš příkazy po jednom a porovnávej, co ti git odpoví.",
+   "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."
+  ]
+ },
+ {
+  "id": "r2-ty4",
+  "titul": "⌨️ Teď ty: Franta něco opraví",
+  "vety": [
+   "Teď ty. Franta něco opraví. Piš příkazy po jednom a porovnávej, co ti git odpoví.",
+   "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."
+  ]
+ },
+ {
+  "id": "r2-ty5",
+  "titul": "⌨️ Teď ty: Zeptej se na novinky",
+  "vety": [
+   "Teď ty. Zeptej se na novinky. Piš příkazy po jednom a porovnávej, co ti git odpoví.",
+   "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."
+  ]
+ },
+ {
+  "id": "r2-ty6",
+  "titul": "⌨️ Teď ty: Stáhni novinky i na stůl",
+  "vety": [
+   "Teď ty. Stáhni novinky i na stůl. Piš příkazy po jednom a porovnávej, co ti git odpoví.",
+   "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."
+  ]
+ },
+ {
+  "id": "r2-ty7",
+  "titul": "⌨️ Teď ty: Nová branch od kolegy",
+  "vety": [
+   "Teď ty. Nová branch od kolegy. Piš příkazy po jednom a porovnávej, co ti git odpoví.",
+   "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."
+  ]
+ },
+ {
+  "id": "r2-ty7-2",
+  "titul": "⌨️ Teď ty: Nová branch od kolegy",
+  "vety": [
+   "Pokračuj dalšími příkazy.",
+   "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."
+  ]
+ },
+ {
+  "id": "r2-ty8",
+  "titul": "⌨️ Teď ty: Kolega branch smaže",
+  "vety": [
+   "Teď ty. Kolega branch smaže. Piš příkazy po jednom a porovnávej, co ti git odpoví.",
+   "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."
   ]
  }
 ]

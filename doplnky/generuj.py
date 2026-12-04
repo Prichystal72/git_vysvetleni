@@ -1,7 +1,8 @@
 """Spusti lekce (lekce_*.py) nad skutecnym gitem a vygeneruje:
 
   snimky/kNN.html, scenar/kNN.json   (vklada je vloz.py)
-  ../cviceni/priprav.cmd, cviceni.md
+  umisteni.json (kam v kapitole co patri)
+  ../cviceni/dohnat.sh, cviceni.md
   ../priklad/vystupy5.txt            (protokol vsech spustenych prikazu)
 
 Spusteni: python doplnky/generuj.py
@@ -11,45 +12,74 @@ import json
 import tempfile
 from pathlib import Path
 
+from kurz import KURZ
+from lekce_a import GITHUB
 from rentgen import Kapitola
 
 TADY = Path(__file__).parent
 REPO = TADY.parent
 
 
-def priprav_cmd(cviceni):
-    """Davka pro ucastnika kurzu: potrebuje jen git, vzdy zalozi novou slozku."""
-    r = ["@echo off", "rem Cvicna repa ke kurzu. Nic existujiciho nemaze ani nemeni.", "setlocal",
-         'if "%~1"=="" (echo Pouziti: priprav.cmd cislo_kapitoly & pause & exit /b 1)',
-         "where git >nul 2>nul || (echo Chybi git. & pause & exit /b 1)",
-         "findstr /x /c:\":kap%~1\" \"%~f0\" >nul || (echo Neznama kapitola %~1 & pause & exit /b 1)",
-         'set "KDE=%USERPROFILE%\\git_cviceni\\kap%~1"', "set N=1", ":hledej",
-         'if exist "%KDE%_%N%" (set /a N+=1 & goto hledej)', 'set "KDE=%KDE%_%N%"',
-         'mkdir "%KDE%" || (echo Nelze vytvorit %KDE% & pause & exit /b 1)', 'cd /d "%KDE%"',
-         "set GIT_AUTHOR_NAME=Ucastnik", "set GIT_AUTHOR_EMAIL=ucastnik@kurz.local",
-         "set GIT_COMMITTER_NAME=Ucastnik", "set GIT_COMMITTER_EMAIL=ucastnik@kurz.local",
-         "call :kap%~1", "echo.", "echo Cvicne repo je pripravene: %CD%",
-         'if /i "%~2"=="test" (endlocal & cd /d "%KDE%" & exit /b 0)', "cmd /k", "exit /b 0", "",
-         ":repo", "rem %1 = slozka", "git init -q -b main %1", "git -C %1 config core.autocrlf false",
-         "git -C %1 config user.name Ucastnik", "git -C %1 config user.email ucastnik@kurz.local", "exit /b 0", ""]
-    for c in cviceni:
-        r += [f":kap{c['cislo']}", *c["priprava"], "exit /b 0", ""]
-    return "\r\n".join(r)
+def dohnat_sh():
+    """Skript pro Git Bash, ktery zopakuje vsechny kroky pred zadanou kapitolou."""
+    r = ["#!/bin/sh", "# Dohnani kurzu: sh dohnat.sh <cislo kapitoly>. Existujici ~/git_kurz neprepisuje ani nemaze.",
+         '[ -n "$1" ] || { echo "Pouziti: sh dohnat.sh cislo_kapitoly"; exit 1; }',
+         '[ -e ~/git_kurz ] && { echo "Slozka ~/git_kurz uz existuje. Prejmenuj ji a spust znovu."; exit 1; }',
+         "export GIT_EDITOR=true GIT_PAGER=cat",
+         """export GIT_SEQUENCE_EDITOR="sed -i -e '2,\\$s/^pick/fixup/'" """.strip(),
+         'hotovo() { echo; echo "Hotovo. Remote je lokalni slozka ~/git_kurz/hrad.git. Pokracuj: cd ~/git_kurz/projekt"; exit 0; }']
+    for kapitola, bloky in sorted(KURZ.items()):
+        r += [f'[ "$1" -le {kapitola} ] && hotovo', f'echo "=== kapitola {kapitola} ==="']
+        for blok in bloky:
+            for krok in blok["kroky"]:
+                p = krok[0]
+                if p == "git remote add origin ADRESA":
+                    r.append("git init -q --bare -b main ~/git_kurz/hrad.git")
+                    p = "git remote add origin ../hrad.git"
+                r.append(p.replace("ADRESA", "hrad.git").replace("git -c sequence.editor=notepad ", "git "))
+    return "\n".join(r + ["hotovo"]) + "\n"
 
 
-def cviceni_md(cviceni):
-    r = ["# Cvičení ke kurzu gitu", "",
-         "Spusťte `cviceni\\priprav.cmd <číslo>`. Otevře příkazový řádek v nové cvičné složce "
-         "(`%USERPROFILE%\\git_cviceni`). Příkazy pište do něj, ne do PowerShellu.", ""]
-    for c in cviceni:
-        r += [f"## {c['cislo']}. {c['nazev']}", "", *[f"{i}. {z}" for i, z in enumerate(c["zadani"], 1)], "",
-              "<details><summary>Řešení</summary>", ""]
-        for p, t in c["kroky"]:
-            r += [f"```\n{p}\n```", f"{t}", ""]
-        r += [f"**Kontrola:** {c['kontrola']}", "", "</details>", ""]
-        if c.get("dodatek"):
-            r += [c["dodatek"], ""]
+def cviceni_md():
+    r = ["# Praktická část kurzu", "",
+         "Jedno vlastní repo od kapitoly 1 do 12. Příkazy piš do **Git Bash**, po jednom. `ADRESA` nahraď adresou svého repa.", "",
+         "Ztratil ses? `sh cviceni/dohnat.sh <číslo kapitoly>` vytvoří stav na začátku té kapitoly.", ""]
+    for kapitola, bloky in sorted(KURZ.items()):
+        r += [f"## Kapitola {kapitola}", ""]
+        for blok in bloky:
+            r += [f"### {blok['titul']}", ""]
+            for krok in blok["kroky"]:
+                uvidis = f" – uvidíš `{krok[2]}`" if len(krok) > 2 else ""
+                r += [f"{krok[1]}{uvidis}", "", f"```\n{krok[0]}\n```", ""]
+            r += [f"**Co se změnilo:** {blok['zmena']}", ""]
+            if blok["jinak"]:
+                r += [f"**Když to dopadne jinak:** {blok['jinak']}", ""]
+        if kapitola == 2:
+            r += ["### Postup pro GitHub", ""]
+            for n, text, prikaz in GITHUB:
+                r += [f"**{n}.** {text}", ""] + ([f"```\n{prikaz}\n```", ""] if prikaz else [])
     return "\n".join(r)
+
+
+def praxe(kap, cislo):
+    """Prida snimky Ted ty a vrati umisteni: [[za_ktery_snimek, [id, ...]], ...]."""
+    mista = []
+    for n, blok in enumerate(KURZ.get(cislo, []), 1):
+        ids = [i for r in blok["rentgen"] for i in (r, r + "-obsah")]
+        existuje = {s["id"] for s in kap.scenar}
+        chybi = [r for r in blok["rentgen"] if r not in existuje]
+        if chybi:
+            raise SystemExit(f"kurz.py: neznámý rentgen {chybi}")
+        ids = [i for i in ids if i in existuje]
+        casti = [blok["kroky"][i:i + 8] for i in range(0, len(blok["kroky"]), 8)]
+        for c, kroky in enumerate(casti, 1):
+            ident = f"r{cislo}-ty{n}" + (f"-{c}" if c > 1 else "")
+            posledni = c == len(casti)
+            kap.ted_ty(ident, blok["titul"], kroky, blok["zmena"] if posledni else "pokračuje na dalším snímku.",
+                       blok["jinak"] if posledni else "", c, len(casti))
+            ids.append(ident)
+        mista.append([blok["po"], ids])
+    return mista
 
 
 def main():
@@ -64,8 +94,11 @@ def main():
             print(f"kapitola {cislo}: {len(kap.snimky)} snímků", flush=True)
     for slozka in ("snimky", "scenar"):
         (TADY / slozka).mkdir(exist_ok=True)
-    protokol, cviceni = [], []
+        for stary in (TADY / slozka).glob("k*.*"):
+            stary.unlink()  # zrusene kapitoly nesmi zustat
+    protokol, umisteni = [], {}
     for cislo, kap in sorted(kapitoly.items()):
+        umisteni[cislo] = praxe(kap, cislo)
         (TADY / "snimky" / f"k{cislo:02}.html").write_text("\n".join(kap.snimky), encoding="utf-8")
         (TADY / "scenar" / f"k{cislo:02}.json").write_text(
             json.dumps(kap.scenar, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
@@ -74,16 +107,18 @@ def main():
         for tvar in (str(kap.d.koren), kap.d.koren.as_posix()):
             text = text.replace(tvar, "C:/dilna")
         protokol.append(text)
-        if kap.cviceni:
-            cviceni.append(kap.cviceni)
     ids = [s["id"] for k in kapitoly.values() for s in k.scenar]
     if len(ids) != len(set(ids)):
         raise SystemExit("Opakující se id snímků: " + str({i for i in ids if ids.count(i) > 1}))
     (REPO / "priklad" / "vystupy5.txt").write_text("\n".join(protokol) + "\n", encoding="utf-8")
+    (TADY / "umisteni.json").write_text(json.dumps(umisteni, indent=1) + "\n", encoding="utf-8")
     (REPO / "cviceni").mkdir(exist_ok=True)
-    (REPO / "cviceni" / "priprav.cmd").write_bytes(priprav_cmd(cviceni).encode("ascii"))
-    (REPO / "cviceni" / "cviceni.md").write_text(cviceni_md(cviceni), encoding="utf-8")
-    print(f"celkem {len(ids)} snímků, {len(cviceni)} cvičení; cvičná repa: {koren}")
+    (REPO / "cviceni" / "dohnat.sh").write_bytes(dohnat_sh().encode("utf-8"))
+    (REPO / "cviceni" / "dohnat.cmd").unlink(missing_ok=True)
+    (REPO / "cviceni" / "cviceni.md").write_text(cviceni_md(), encoding="utf-8")
+    (REPO / "cviceni" / "priprav.cmd").unlink(missing_ok=True)
+    praktickych = sum(1 for k in kapitoly.values() for s in k.scenar if "-ty" in s["id"])
+    print(f"celkem {len(ids)} snímků, z toho {praktickych} praktických; cvičná repa: {koren}")
 
 
 if __name__ == "__main__":

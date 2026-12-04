@@ -70,15 +70,38 @@ Removing smeti.tmp</pre></div></div>
     <div class="blok" data-k="1"><div class="kvar"><code>git restore --staged soubor</code><span>vyndat z krabice</span><code>git restore -p</code><span>vracet po kouskách</span><code>git reset --soft HEAD~1</code><span>zrušit commit, změny nechat v krabici</span><code>git reset --mixed HEAD~1</code><span>změny nechat jen na stole</span><code>git reset --keep SHA</code><span>zpět bez ztráty rozdělaného</span><code>git revert -m 1 SHA</code><span>vrátit svatební commit</span><code>git clean -n -d -x</code><span>ukázat i ignorované soubory</span><code>git reflog show main</code><span>kde všude větev byla</span></div></div>
   </section>
 
-  <section class="slide pohadka zastav" id="r5-ukol">
-    <h2>⏸️ Zastav a vyzkoušej <span class="mute">Ztrať a najdi</span></h2>
-    <div class="blok" data-k="0"><div class="term velke"><pre><span class="p">cviceni\priprav.cmd 5</span></pre></div></div>
-    <div class="blok" data-k="1"><ol class="seznam ukoly"><li>Smaž poslední commit tvrdým resetem.</li><li>Ověř, že <code>linka.txt</code> je stará.</li><li>Zachraň commit zpátky.</li></ol></div>
-    <div class="blok" data-k="2"><div class="hlaska">Zastav si prezentaci. Mezerníkem pokračuješ na řešení.</div></div>
+  <section class="slide pohadka zastav" id="r5-ty1">
+    <h2>⌨️ Teď ty: Guma <span class="mute">na svém PC</span></h2>
+    <div class="blok" data-k="0"><div class="kvar ty"><code>cd ~/git_kurz/projekt</code><span>vejdi do svého repa</span><code>echo &quot;omyl&quot; &gt; linka.txt</code><span>zničený soubor</span><code>git restore linka.txt</code><span>vrátit z indexu</span><code>cat linka.txt</code><span>je zpátky → <i>dopravnik</i></span></div></div>
+    <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Neuložená změna je nenávratně pryč.</div></div>
   </section>
 
-  <section class="slide pohadka" id="r5-reseni">
-    <h2>Řešení a kontrola <span class="mute">Ztrať a najdi</span></h2>
-    <div class="blok" data-k="0"><div class="kvar siroka"><code>cd pc</code><span>vejdi do repa</span><code>git log --oneline</code><span>dva commity</span><code>git reset --hard HEAD~1</code><span>jeden zmizel</span><code>type linka.txt</code><span>300</span><code>git reflog</code><span>zmizelý commit je tu pořád</span><code>git reset --hard ORIG_HEAD</code><span>zpátky</span></div></div>
-    <div class="blok" data-k="1"><div class="potreba"><b>Kontrola:</b> <code>git log --oneline</code> ukazuje zase dva commity a v souboru je 350.</div></div>
+  <section class="slide pohadka zastav" id="r5-ty2">
+    <h2>⌨️ Teď ty: Vyndej ze stage <span class="mute">na svém PC</span></h2>
+    <div class="blok" data-k="0"><div class="kvar ty"><code>echo &quot;tajne&quot; &gt; heslo.txt</code><span>tohle commitnout nechceš</span><code>git add heslo.txt</code><span>omylem do stage</span><code>git restore --staged heslo.txt</code><span>vyndat</span><code>git status</code><span>jen untracked → <i>Untracked files</i></span><code>rm heslo.txt</code><span>ukliď</span></div></div>
+    <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Soubor na disku zůstal, zmizel jen ze stage.</div></div>
+  </section>
+
+  <section class="slide pohadka zastav" id="r5-ty3">
+    <h2>⌨️ Teď ty: Protikouzlo <span class="mute">na svém PC</span></h2>
+    <div class="blok" data-k="0"><div class="kvar ty"><code>echo &quot;dopravnik = 900&quot; &gt; linka.txt</code><span>chyba</span><code>git commit -am &quot;Chyba 900&quot;</code><span>commit</span><code>git revert --no-edit HEAD</code><span>opačný commit → <i>Revert</i></span><code>git log --oneline -3</code><span>chyba i oprava → <i>Chyba 900</i></span></div></div>
+    <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Historie zůstala celá, soubor je opravený.</div></div>
+  </section>
+
+  <section class="slide pohadka zastav" id="r5-ty4">
+    <h2>⌨️ Teď ty: Tři síly resetu <span class="mute">na svém PC</span></h2>
+    <div class="blok" data-k="0"><div class="kvar ty husty"><code>echo &quot;pokus&quot; &gt; reset.txt</code><span>soubor</span><code>git add reset.txt</code><span>do stage</span><code>git commit -m &quot;Reset pokus&quot;</code><span>commit</span><code>git reset --soft HEAD~1</code><span>commit zrušen</span><code>git status</code><span>soubor ve stage → <i>Changes to be committed</i></span><code>git commit -m &quot;Reset pokus&quot;</code><span>znovu</span><code>git reset --mixed HEAD~1</code><span>commit i stage</span><code>git status</code><span>soubor untracked → <i>Untracked files</i></span></div></div>
+    <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> <code>soft</code> nechá stage, <code>mixed</code> jen working tree.</div></div>
+  </section>
+
+  <section class="slide pohadka zastav" id="r5-ty5">
+    <h2>⌨️ Teď ty: Smaž a zachraň <span class="mute">na svém PC</span></h2>
+    <div class="blok" data-k="0"><div class="kvar ty"><code>git add reset.txt</code><span>do stage</span><code>git commit -m &quot;Reset pokus&quot;</code><span>commit</span><code>git reset --hard HEAD~1</code><span>smazat i ze složky → <i>HEAD is now at</i></span><code>ls</code><span>reset.txt je pryč</span><code>git reflog -3</code><span>ale reflog si pamatuje → <i>reset: moving</i></span><code>git reset --hard ORIG_HEAD</code><span>zpátky → <i>HEAD is now at</i></span><code>ls</code><span>reset.txt je tady → <i>reset.txt</i></span></div></div>
+    <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Commitnutá práce se dá zachránit, necommitnutá ne.</div></div>
+  </section>
+
+  <section class="slide pohadka zastav" id="r5-ty6">
+    <h2>⌨️ Teď ty: Vymeť smetí <span class="mute">na svém PC</span></h2>
+    <div class="blok" data-k="0"><div class="kvar ty"><code>echo &quot;smeti&quot; &gt; smeti.tmp</code><span>nepořádek</span><code>git clean -n</code><span>nejdřív nanečisto → <i>Would remove smeti.tmp</i></span><code>git clean -f</code><span>teprve teď doopravdy → <i>Removing smeti.tmp</i></span><code>git push</code><span>odeslat → <i>main -&gt; main</i></span></div></div>
+    <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Co smaže <code>clean</code>, git nevrátí.</div></div>
   </section>

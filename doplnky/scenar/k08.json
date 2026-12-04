@@ -35,20 +35,59 @@
   ]
  },
  {
-  "id": "r8-ukol",
-  "titul": "⏸️ Zastav a vyzkoušej",
+  "id": "r8-ty1",
+  "titul": "⌨️ Teď ty: Vyhazovač",
   "vety": [
-   "Teď ty. Na svém počítači spusť přípravu cvičení číslo 8.",
-   "Splň tyhle úkoly. Nic nepokazíš, cvičné repo je jen na hraní.",
-   "Zastav si video. Až to zkusíš, pokračuj na řešení."
+   "Teď ty. Vyhazovač. Piš příkazy po jednom a porovnávej, co ti git odpoví.",
+   "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."
   ]
  },
  {
-  "id": "r8-reseni",
-  "titul": "Řešení a kontrola",
+  "id": "r8-ty2",
+  "titul": "⌨️ Teď ty: Proč ho vyhodil",
   "vety": [
-   "Tady je řešení krok za krokem. Porovnej si, co ti git napsal.",
-   "A nakonec kontrola. Pokud ti to sedí, máš splněno."
+   "Teď ty. Proč ho vyhodil. Piš příkazy po jednom a porovnávej, co ti git odpoví.",
+   "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."
+  ]
+ },
+ {
+  "id": "r8-ty3",
+  "titul": "⌨️ Teď ty: Už je uvnitř",
+  "vety": [
+   "Teď ty. Už je uvnitř. Piš příkazy po jednom a porovnávej, co ti git odpoví.",
+   "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."
+  ]
+ },
+ {
+  "id": "r8-ty4",
+  "titul": "⌨️ Teď ty: Přejmenuj a smaž",
+  "vety": [
+   "Teď ty. Přejmenuj a smaž. Piš příkazy po jednom a porovnávej, co ti git odpoví.",
+   "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."
+  ]
+ },
+ {
+  "id": "r8-ty5",
+  "titul": "⌨️ Teď ty: Postav celníka",
+  "vety": [
+   "Teď ty. Postav celníka. Piš příkazy po jednom a porovnávej, co ti git odpoví.",
+   "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."
+  ]
+ },
+ {
+  "id": "r8-ty6",
+  "titul": "⌨️ Teď ty: Šatna na velké kufry",
+  "vety": [
+   "Teď ty. Šatna na velké kufry. Piš příkazy po jednom a porovnávej, co ti git odpoví.",
+   "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."
+  ]
+ },
+ {
+  "id": "r8-ty6-2",
+  "titul": "⌨️ Teď ty: Šatna na velké kufry",
+  "vety": [
+   "Pokračuj dalšími příkazy.",
+   "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."
   ]
  }
 ]

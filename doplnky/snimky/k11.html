@@ -88,15 +88,32 @@ Successfully rebased and updated refs/heads/filtr-jemny.</pre></div></div>
     <div class="blok" data-k="1"><div class="kvar"><code>git rebase --continue / --skip</code><span>po konfliktu dál / commit vynechat</span><code>git rebase -i HEAD~3</code><span>upravit poslední tři</span><code>git rebase --autosquash -i</code><span>zařadit fixup! commity</span><code>git rebase --rebase-merges</code><span>zachovat svatby</span><code>git rebase --update-refs</code><span>posunout i mezivětve</span><code>git commit --fixup SHA</code><span>připravit opravu staršího</span><code>git config rerere.enabled true</code><span>pamatovat řešení konfliktů</span><code>git range-diff main A B</code><span>porovnat sérii před a po</span></div></div>
   </section>
 
-  <section class="slide pohadka zastav" id="r11-ukol">
-    <h2>⏸️ Zastav a vyzkoušej <span class="mute">Přestěhuj větev</span></h2>
-    <div class="blok" data-k="0"><div class="term velke"><pre><span class="p">cviceni\priprav.cmd 11</span></pre></div></div>
-    <div class="blok" data-k="1"><ol class="seznam ukoly"><li>Přenes větev <code>navod</code> na konec <code>main</code>.</li><li>Prohlédni graf před a po.</li><li>Vrať to zpátky.</li></ol></div>
-    <div class="blok" data-k="2"><div class="hlaska">Zastav si prezentaci. Mezerníkem pokračuješ na řešení.</div></div>
+  <section class="slide pohadka zastav" id="r11-ty1">
+    <h2>⌨️ Teď ty: Přestěhuj branch <span class="mute">(1/2)</span></h2>
+    <div class="blok" data-k="0"><div class="kvar ty husty"><code>cd ~/git_kurz/projekt</code><span>vejdi do svého repa</span><code>git switch -c prestavba</code><span>nová branch</span><code>echo &quot;krok A&quot; &gt; kroky.txt</code><span>první krok</span><code>git add kroky.txt</code><span>do stage</span><code>git commit -m &quot;Krok A&quot;</code><span>commit</span><code>echo &quot;krok B&quot; &gt;&gt; kroky.txt</code><span>druhý krok</span><code>git commit -am &quot;Krok B&quot;</code><span>commit</span><code>git switch main</code><span>zpět</span></div></div>
+    <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> pokračuje na dalším snímku.</div></div>
   </section>
 
-  <section class="slide pohadka" id="r11-reseni">
-    <h2>Řešení a kontrola <span class="mute">Přestěhuj větev</span></h2>
-    <div class="blok" data-k="0"><div class="kvar siroka"><code>cd pc</code><span>stojíš na větvi navod</span><code>git log --oneline --graph --all</code><span>rozcestí</span><code>git rebase main</code><span>Successfully rebased</span><code>git log --oneline --graph --all</code><span>rovná linie</span><code>git reset --keep ORIG_HEAD</code><span>zpátky</span><code>git log --oneline --graph --all</code><span>zase rozcestí</span></div></div>
-    <div class="blok" data-k="1"><div class="potreba"><b>Kontrola:</b> Po posledním kroku má commit Navod stejné číslo jako na začátku.</div></div>
+  <section class="slide pohadka zastav" id="r11-ty1-2">
+    <h2>⌨️ Teď ty: Přestěhuj branch <span class="mute">(2/2)</span></h2>
+    <div class="blok" data-k="0"><div class="kvar ty"><code>echo &quot;jina prace&quot; &gt; jine.txt</code><span>main jde dál</span><code>git add jine.txt</code><span>do stage</span><code>git commit -m &quot;Jina prace&quot;</code><span>commit</span><code>git switch prestavba</code><span>na branch</span><code>git rebase main</code><span>přenést na konec main → <i>Successfully rebased</i></span></div></div>
+    <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Commity A a B mají nová čísla a stojí nad <code>main</code>.</div></div>
+  </section>
+
+  <section class="slide pohadka zastav" id="r11-ty2">
+    <h2>⌨️ Teď ty: Slij dva commity <span class="mute">na svém PC</span></h2>
+    <div class="blok" data-k="0"><div class="kvar ty"><code>git -c sequence.editor=notepad rebase -i main</code><span>v Notepadu přepiš u druhého řádku pick na fixup, ulož, zavři → <i>Successfully rebased</i></span><code>git log --oneline -2</code><span>z A a B je jeden → <i>Krok A</i></span></div></div>
+    <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Zůstal commit „Krok A“ s obsahem obou kroků.</div><div class="potreba jinak"><b>Když to dopadne jinak:</b> Chceš to zrušit? Smaž v Notepadu všechny řádky.</div></div>
+  </section>
+
+  <section class="slide pohadka zastav" id="r11-ty3">
+    <h2>⌨️ Teď ty: Vezmi jen kus <span class="mute">(1/2)</span></h2>
+    <div class="blok" data-k="0"><div class="kvar ty husty"><code>git switch -c spodni main</code><span>spodní branch</span><code>echo &quot;spodek&quot; &gt; spodek.txt</code><span>soubor</span><code>git add spodek.txt</code><span>do stage</span><code>git commit -m &quot;Spodek&quot;</code><span>commit</span><code>git switch -c horni</code><span>nad ní další</span><code>echo &quot;vrsek&quot; &gt; vrsek.txt</code><span>soubor</span><code>git add vrsek.txt</code><span>do stage</span><code>git commit -m &quot;Vrsek&quot;</code><span>commit</span></div></div>
+    <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> pokračuje na dalším snímku.</div></div>
+  </section>
+
+  <section class="slide pohadka zastav" id="r11-ty3-2">
+    <h2>⌨️ Teď ty: Vezmi jen kus <span class="mute">(2/2)</span></h2>
+    <div class="blok" data-k="0"><div class="kvar ty"><code>git rebase --onto main spodni horni</code><span>jen horní commit na main → <i>Successfully rebased</i></span><code>ls</code><span>vrsek ano, spodek ne → <i>vrsek.txt</i></span><code>git switch main</code><span>zpět</span><code>git merge horni</code><span>převzít → <i>Fast-forward</i></span><code>git branch -D prestavba spodni horni</code><span>ukliď → <i>Deleted branch</i></span><code>git push</code><span>odeslat → <i>main -&gt; main</i></span></div></div>
+    <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Do <code>main</code> se dostal jen „Vrsek“.</div></div>
   </section>

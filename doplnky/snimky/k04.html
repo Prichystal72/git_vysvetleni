@@ -82,15 +82,44 @@ Dropped refs/stash@{0} (216bac45a72f7d9a4bcd9d09681440342ffc67d2)</pre></div></d
     <div class="blok" data-k="1"><div class="kvar"><code>git switch -c nova origin/nova</code><span>větev podle serveru</span><code>git branch -m stare nove</code><span>přejmenovat</span><code>git branch --merged</code><span>co už je spojené a lze smazat</span><code>git switch --detach v1</code><span>prohlížet starou verzi</span><code>git stash list / show -p</code><span>co v šuplíku je</span><code>git stash push -- soubor</code><span>odložit jen jeden soubor</span><code>git stash branch nova</code><span>ze šuplíku udělat větev</span><code>git switch --merge vetev</code><span>přenést rozdělané s sebou</span></div></div>
   </section>
 
-  <section class="slide pohadka zastav" id="r4-ukol">
-    <h2>⏸️ Zastav a vyzkoušej <span class="mute">Ponk a šuplík</span></h2>
-    <div class="blok" data-k="0"><div class="term velke"><pre><span class="p">cviceni\priprav.cmd 4</span></pre></div></div>
-    <div class="blok" data-k="1"><ol class="seznam ukoly"><li>Založ větev <code>pokus</code> a udělej v ní commit s novým souborem.</li><li>Vrať se na <code>main</code> a ověř, že nový soubor zmizel.</li><li>Rozdělej změnu v <code>linka.txt</code>, schovej ji do šuplíku a zase vytáhni.</li></ol></div>
-    <div class="blok" data-k="2"><div class="hlaska">Zastav si prezentaci. Mezerníkem pokračuješ na řešení.</div></div>
+  <section class="slide pohadka zastav" id="r4-ty1">
+    <h2>⌨️ Teď ty: Nový ponk <span class="mute">na svém PC</span></h2>
+    <div class="blok" data-k="0"><div class="kvar ty"><code>cd ~/git_kurz/projekt</code><span>vejdi do svého repa</span><code>git switch -c experiment</code><span>nová branch → <i>Switched to a new branch</i></span><code>echo &quot;filtr&quot; &gt; filtr.txt</code><span>nový soubor</span><code>git add filtr.txt</code><span>do stage</span><code>git commit -m &quot;Filtr&quot;</code><span>commit</span></div></div>
+    <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Commit je jen v <code>experiment</code>.</div></div>
   </section>
 
-  <section class="slide pohadka" id="r4-reseni">
-    <h2>Řešení a kontrola <span class="mute">Ponk a šuplík</span></h2>
-    <div class="blok" data-k="0"><div class="kvar siroka"><code>cd pc</code><span>vejdi do repa</span><code>git switch -c pokus</code><span>Switched to a new branch</span><code>echo filtr&gt; filtr.txt</code><span>nový soubor</span><code>git add filtr.txt</code><span>do krabice</span><code>git commit -m &quot;Filtr&quot;</code><span>cvak</span><code>git switch main</code><span>a pak dir: filtr.txt tu není</span><code>echo dopravnik = 999&gt; linka.txt</code><span>rozdělaná práce</span><code>git stash</code><span>čistý stůl</span><code>git stash pop</code><span>změna je zpátky</span></div></div>
-    <div class="blok" data-k="1"><div class="potreba"><b>Kontrola:</b> <code>git status --short</code> ukazuje <code> M linka.txt</code> a <code>git stash list</code> nic.</div></div>
+  <section class="slide pohadka zastav" id="r4-ty2">
+    <h2>⌨️ Teď ty: Sleduj, jak se mění složka <span class="mute">na svém PC</span></h2>
+    <div class="blok" data-k="0"><div class="kvar ty"><code>git switch main</code><span>na main</span><code>ls</code><span>filtr.txt tu není</span><code>git switch experiment</code><span>na experiment</span><code>ls</code><span>a je zpátky → <i>filtr.txt</i></span><code>git switch main</code><span>zůstaň na main</span></div></div>
+    <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Přepnutí branch přepisuje soubory ve working tree.</div></div>
+  </section>
+
+  <section class="slide pohadka zastav" id="r4-ty3">
+    <h2>⌨️ Teď ty: Ukliď ponky <span class="mute">na svém PC</span></h2>
+    <div class="blok" data-k="0"><div class="kvar ty"><code>git branch</code><span>seznam → <i>experiment</i></span><code>git branch --merged</code><span>co už je sloučené → <i>rychlost</i></span><code>git branch -d rychlost navod rychle rychle2</code><span>smazat sloučené → <i>Deleted branch</i></span></div></div>
+    <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Zbyly <code>main</code> a <code>experiment</code>. Commity se smazáním branch neztratily.</div></div>
+  </section>
+
+  <section class="slide pohadka zastav" id="r4-ty4">
+    <h2>⌨️ Teď ty: Tlačítko zpět <span class="mute">na svém PC</span></h2>
+    <div class="blok" data-k="0"><div class="kvar ty"><code>git switch -</code><span>na předchozí branch</span><code>git switch -</code><span>a zase zpět → <i>Switched to branch &#x27;main&#x27;</i></span></div></div>
+    <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Pomlčka znamená „kde jsem byl předtím“.</div></div>
+  </section>
+
+  <section class="slide pohadka zastav" id="r4-ty5">
+    <h2>⌨️ Teď ty: Cesta do minulosti <span class="mute">na svém PC</span></h2>
+    <div class="blok" data-k="0"><div class="kvar ty"><code>git switch --detach HEAD~2</code><span>o dva commity zpět → <i>HEAD is now at</i></span><code>git status</code><span>odpojená hlava → <i>HEAD detached</i></span><code>cat linka.txt</code><span>starý obsah</span><code>git switch main</code><span>zpátky do přítomnosti</span></div></div>
+    <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Nic se neztratilo, jen ses díval jinam.</div></div>
+  </section>
+
+  <section class="slide pohadka zastav" id="r4-ty6">
+    <h2>⌨️ Teď ty: Schovej rozdělanou práci <span class="mute">na svém PC</span></h2>
+    <div class="blok" data-k="0"><div class="kvar ty"><code>echo &quot;dopravnik = 999&quot; &gt; linka.txt</code><span>rozdělaná změna</span><code>echo &quot;nove&quot; &gt; nove.txt</code><span>nový soubor</span><code>git stash -u</code><span>všechno do stash → <i>Saved working directory</i></span><code>git status</code><span>čisto → <i>working tree clean</i></span><code>git stash list</code><span>co je ve stash → <i>stash@{0}</i></span></div></div>
+    <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Working tree je čistý, změny leží ve stash.</div></div>
+  </section>
+
+  <section class="slide pohadka zastav" id="r4-ty7">
+    <h2>⌨️ Teď ty: Vytáhni ji zpátky <span class="mute">na svém PC</span></h2>
+    <div class="blok" data-k="0"><div class="kvar ty"><code>git stash pop</code><span>obnovit a vyhodit ze stash → <i>Dropped</i></span><code>git status --short</code><span>změny jsou zpět → <i>linka.txt</i></span><code>git restore linka.txt</code><span>ukliď změnu</span><code>rm nove.txt</code><span>a nový soubor</span></div></div>
+    <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Stash je prázdný a working tree čistý.</div></div>
   </section>

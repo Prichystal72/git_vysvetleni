@@ -224,27 +224,17 @@ class Kapitola:
                  for cast in (radky[:pul], radky[pul:]) if cast]
         self.snimek(ident, nadpis, "přehled", bloky, vety[:len(bloky)])
 
-    def ted_ty(self, nazev, zadani, priprava, kroky, kontrola):
-        """Cviceni: priprava = radky pro priprav.cmd, kroky = [(prikaz, co ma ucastnik videt)]."""
-        k = self.cislo
-        self.cviceni = dict(cislo=k, nazev=nazev, zadani=zadani, priprava=priprava, kroky=kroky, kontrola=kontrola)
-        ukoly = "".join(f"<li>{z}</li>" for z in zadani)
-        self.snimek(f"r{k}-ukol", "⏸️ Zastav a vyzkoušej", nazev, [
-            f'<div class="term velke"><pre><span class="p">cviceni\\priprav.cmd {k}</span></pre></div>',
-            f'<ol class="seznam ukoly">{ukoly}</ol>',
-            '<div class="hlaska">Zastav si prezentaci. Mezerníkem pokračuješ na řešení.</div>'],
-            [f"Teď ty. Na svém počítači spusť přípravu cvičení číslo {k}.",
-             "Splň tyhle úkoly. Nic nepokazíš, cvičné repo je jen na hraní.",
-             "Zastav si video. Až to zkusíš, pokračuj na řešení."], trida="pohadka zastav")
-        strany = [kroky[i:i + 9] for i in range(0, len(kroky), 9)]
-        for n, cast in enumerate(strany, 1):
-            radky = "".join(f"<code>{E(p)}</code><span>{t}</span>" for p, t in cast)
-            posledni = n == len(strany)
-            bloky = [f'<div class="kvar siroka">{radky}</div>']
-            vety = ["Tady je řešení krok za krokem. Porovnej si, co ti git napsal." if n == 1 else "Řešení pokračuje."]
-            if posledni:
-                bloky.append(f'<div class="potreba"><b>Kontrola:</b> {kontrola}</div>')
-                vety.append("A nakonec kontrola. Pokud ti to sedí, máš splněno.")
-            self.snimek(f"r{k}-reseni" + (str(n) if n > 1 else ""),
-                        "Řešení a kontrola" + (f" ({n}/{len(strany)})" if len(strany) > 1 else ""),
-                        nazev if len(nazev) < 25 else "", bloky, vety)
+    def ted_ty(self, ident, titul, kroky, zmena, jinak, cast, celkem):
+        """Prakticky krok: prikazy po jednom, co git vypise, co se zmenilo. Prehravac se zde zastavi."""
+        radky = "".join(
+            f"<code>{E(k[0])}</code><span>{E(k[1])}" + (f" → <i>{E(k[2])}</i>" if len(k) > 2 else "") + "</span>"
+            for k in kroky)
+        spodek = f'<div class="potreba"><b>Co se změnilo:</b> {zmena}</div>'
+        if jinak:
+            spodek += f'<div class="potreba jinak"><b>Když to dopadne jinak:</b> {jinak}</div>'
+        znacka = f"({cast}/{celkem})" if celkem > 1 else "na svém PC"
+        self.snimek(ident, "⌨️ Teď ty: " + titul, znacka,
+                    [f'<div class="kvar ty{" husty" if len(kroky) > 7 else ""}">{radky}</div>', spodek],
+                    [f"Teď ty. {titul}. Piš příkazy po jednom a porovnávej, co ti git odpoví." if cast == 1
+                     else "Pokračuj dalšími příkazy.",
+                     "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."], trida="pohadka zastav")

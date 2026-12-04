@@ -254,27 +254,3 @@ Applying: Oprava navodu
 pc> git update-ref refs/heads/zaloha HEAD~1
 pc> git clone --depth 1 file://C:/dilna/hrad.git ../melky
 Cloning into '../melky'...
-
-##### KAPITOLA 13 #####
-projekt> git init -b main
-Initialized empty Git repository in C:/dilna/projekt/.git/
-projekt> git config user.name "Jan Novak"
-projekt> git config user.email jan@example.com
-projekt> git commit -m "Prvni verze"
-[main (root-commit) 13f126a] Prvni verze
- 1 file changed, 1 insertion(+)
- create mode 100644 readme.txt
-projekt> git init --bare -b main ../muj-hrad.git
-Initialized empty Git repository in C:/dilna/muj-hrad.git/
-projekt> git remote add origin ../muj-hrad.git
-projekt> git push -u origin main
-branch 'main' set up to track 'origin/main'.
-To ../muj-hrad.git
- * [new branch]      main -> main
-projekt> git pull
-Updating 13f126a..7d07ecc
-Fast-forward
- readme.txt | 1 +
- 1 file changed, 1 insertion(+)
-From ../muj-hrad
-   13f126a..7d07ecc  main       -> origin/main
