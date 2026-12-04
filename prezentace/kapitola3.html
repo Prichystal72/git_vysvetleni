@@ -144,6 +144,7 @@ Merge made by the &#x27;ort&#x27; strategy.
 |/  </pre></div>
     </div>
     <div class="hlaska" data-k="2">Spojovací commit má dva rodiče. Jako svatba: obě rodiny zůstanou v rodokmenu.</div>
+    <div class="preklad" data-k="2"><code>Merge made by the 'ort' strategy</code><span>svatbu vedl kněz ort (výchozí způsob spojení)</span><code>*   169ddb7 Receptura hotova</code><span>svatební fotka, má 2 rodiče</span><code>|\  …  |/</code><span>tady se linie rozešla a zase sešla</span></div>
   </section>
 
   <section class="slide pohadka" id="k3-moznosti">
@@ -209,6 +210,7 @@ From ../server
 &lt;/TcSmProject&gt;</pre></div>
     </div>
     <div class="hlaska" data-k="2">Jeden solí polévku, druhý sladí kafe. Žádná hádka.</div>
+    <div class="preklad" data-k="2"><code>Auto-merging linka.tsm</code><span>spojuji soubor sám, řádek po řádku</span><code>Merge made by the 'ort' strategy</code><span>povedlo se bez konfliktu</span><code>&lt;Velo&gt;250 … &lt;Velo&gt;120</code><span>v souboru je změna od obou</span></div>
   </section>
 
   <section class="slide pohadka" id="k3-kucharci">
@@ -260,6 +262,7 @@ From ../server
 100644 396ca56d561d1d064e923eeec77fcc8670fe713a 1   linka.tsm
 100644 9296b5a7cd60be26686bea8643f6d62c490be0c9 2   linka.tsm
 100644 47d7300b951d274291a096aa881d428dfb8431cb 3   linka.tsm</pre></div>
+    <div class="preklad" data-k="2"><code>… 1 linka.tsm</code><span>verze 1: společný předek</span><code>… 2 linka.tsm</code><span>verze 2: tvoje (ours)</span><code>… 3 linka.tsm</code><span>verze 3: jejich (theirs)</span></div>
   </section>
 
   <section class="slide pohadka" id="k3-soudce">
@@ -320,10 +323,12 @@ c2d3ff2fbcdf4c22f5416e608fe63ead7bb8c897</pre></div>
       <div class="karta mod" data-k="1"><div class="hlav"><b>--theirs</b><span>„jejich“</span></div><p>Frantův dort,<br>z hradu</p></div>
     </div>
     <div class="hlaska" data-k="2">Druhou ozdobu pak musíš na dort dát ručně v PLC Control. Binární konflikt se platí časem.</div>
+    <div class="preklad" data-k="2"><code>--theirs</code><span>vezmi jejich verzi celou</span><code>Updated 1 path from the index</code><span>1 soubor přepsán z krabice</span><code>hash-object</code><span>otisk ověří, že je to přesně jejich verze</span></div>
   </section>
 
   <section class="slide pohadka" id="k3-shrnuti">
     <h2>Shrnutí: graf před a po svatbě <span class="mute">log --graph --all --decorate</span></h2>
+    <img class="obr roh vyskoc" data-k="0" src="obrazky/mapa_vetvi.png" alt="">
     <div class="sloupy"><div class="term male" data-k="0"><pre><span class="p">album&gt; git log --oneline --graph --all --decorate</span>
 * 947a839 (HEAD -&gt; main) Svatba: datum
 | * 5ad4bad (kuchar) Kuchar: polevka
@@ -343,7 +348,8 @@ c2d3ff2fbcdf4c22f5416e608fe63ead7bb8c897</pre></div>
 <span class="p">album&gt; git branch --merged</span>
   kuchar
 * main
-<span class="p">album&gt; git status -sb</span></pre></div></div>
+<span class="p">album&gt; git status -sb</span>
+## main...origin/main [ahead 3]</pre></div></div>
     <div class="preklad" data-k="2"><code>|/</code><span>tady se linie rozdělila</span><code>main..kuchar</code><span>co má kuchař navíc proti main</span><code>|\</code><span>svatba: commit se dvěma rodiči</span><code>branch --merged</code><span>větve už spojené s main, smí se smazat</span></div>
   </section>
 

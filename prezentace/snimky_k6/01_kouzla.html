@@ -72,6 +72,7 @@
       <div class="term male" data-k="1"><pre><!--vystup 3:ROZDRTIT VLASTNI COMMITY: reset --soft | pc> git reset --soft | 7--></pre></div>
     </div>
     <div class="hlaska" data-k="2">Pamatuješ na soft z kapitoly 5? Vytrhne 3 fotky, změny nechá v krabici, Cvakoš je vyfotí jednou.</div>
+    <div class="preklad" data-k="2"><code>HEAD~3</code><span>o 3 fotky zpátky</span><code>M  linka.tsm</code><span>změny všech 3 pokusů čekají v krabici</span><code>27d2d86 Zdvih 115</code><span>3 pokusy → 1 fotka</span></div>
   </section>
 
   <section class="slide pohadka" id="k6-hvezda">
@@ -105,19 +106,22 @@
 
   <section class="slide pohadka" id="k6-shrnuti">
     <h2>Shrnutí: třešeň a hvězda v grafu <span class="mute">log --graph, cherry, tag</span></h2>
+    <img class="obr roh vyskoc" data-k="0" src="obrazky/mapa_vetvi.png" alt="">
     <div class="term male" data-k="0"><pre><!--vystup 2:SHRNUTI K6 | album> git log --oneline --graph --all --decorate -6 | 17--></pre></div>
     <div class="preklad" data-k="1"><code>tag: hotovo</code><span>zlatá hvězda nalepená na fotce</span><code>refs/stash</code><span>i šuplík je v grafu vidět</span><code>- 0d59c2d</code><span>mínus = stejná změna už na main je (cherry-pick)</span><code>ls-remote (prázdné)</code><span>hrad hvězdu nemá, nebyla poslána</span></div>
   </section>
 
   <section class="slide pohadka" id="k6-prepinace">
     <h2>Přepínače: tečka, pomlčka, dvě pomlčky <span class="mute">prakticky</span></h2>
-    <div class="sloupy"><div class="term male" data-k="0"><pre><!--vystup 2:PREPINACE | album> git status --short | 13--></pre></div><div class="term male" data-k="1"><pre><!--vystup 2:PREPINACE | album> git switch - | 4--></pre></div></div>
+    <img class="obr roh vyskoc" data-k="0" src="obrazky/ukazatele.png" alt="">
+    <div class="sloupy"><div class="term male" data-k="0"><pre><!--vystup 2:PREPINACE | album> git status --short | 10--></pre></div><div class="term male" data-k="1"><pre><!--vystup 2:PREPINACE | album> git switch pokus | 6--></pre></div></div>
     <div class="preklad" data-k="2"><code>.</code><span>tečka = tahle složka i se vším uvnitř (i sklep/)</span><code>-a -m → -am</code><span>krátké přepínače jdou slepit: všechno změněné + zpráva</span><code>switch -</code><span>samotná pomlčka = předchozí větev (jako cd -)</span></div>
   </section>
 
   <section class="slide pohadka" id="k6-pomlcky">
     <h2>Dvě pomlčky, vlnka a dvě tečky <span class="mute">prakticky</span></h2>
-    <div class="sloupy"><div class="term male" data-k="0"><pre><!--vystup 2:PREPINACE | album> git checkout main | 7--></pre></div><div class="term male" data-k="1"><pre><!--vystup 2:PREPINACE | album> git log --oneline -1 HEAD~1 | 8--></pre></div></div>
+    <img class="obr roh vyskoc" data-k="0" src="obrazky/ukazatele.png" alt="">
+    <div class="sloupy"><div class="term male" data-k="0"><pre><!--vystup 2:PREPINACE | album> git checkout main | 8--></pre></div><div class="term male" data-k="1"><pre><!--vystup 2:PREPINACE | album> git log --oneline -1 HEAD~1 | 9--></pre></div></div>
     <div class="tabulka" data-k="2" style="grid-template-columns: 300px 1100px;"><div class="td" data-k="2"><code>--</code></div><div class="td" data-k="2">konec přepínačů, dál jsou jen soubory (checkout main = větev, checkout -- pec.txt = soubor)</div><div class="td" data-k="2"><code>--max-count=1</code></div><div class="td" data-k="2">dlouhý přepínač celým slovem, hodnota za rovnítkem; stejné jako -n 1</div><div class="td" data-k="2"><code>HEAD~1</code></div><div class="td" data-k="2">vlnka: o 1 fotku zpět od místa, kde stojíš</div><div class="td" data-k="2"><code>A..B</code></div><div class="td" data-k="2">dvě tečky: co má B navíc proti A</div></div>
   </section>
 

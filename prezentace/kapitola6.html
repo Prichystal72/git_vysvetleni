@@ -133,6 +133,7 @@ M  linka.tsm
 a36e76a Dopravnik doladen na 218</pre></div>
     </div>
     <div class="hlaska" data-k="2">Pamatuješ na soft z kapitoly 5? Vytrhne 3 fotky, změny nechá v krabici, Cvakoš je vyfotí jednou.</div>
+    <div class="preklad" data-k="2"><code>HEAD~3</code><span>o 3 fotky zpátky</span><code>M  linka.tsm</code><span>změny všech 3 pokusů čekají v krabici</span><code>27d2d86 Zdvih 115</code><span>3 pokusy → 1 fotka</span></div>
   </section>
 
   <section class="slide pohadka" id="k6-hvezda">
@@ -192,6 +193,7 @@ Date:   Sat Mar 14 09:06:00 2026 +0100
 
   <section class="slide pohadka" id="k6-shrnuti">
     <h2>Shrnutí: třešeň a hvězda v grafu <span class="mute">log --graph, cherry, tag</span></h2>
+    <img class="obr roh vyskoc" data-k="0" src="obrazky/mapa_vetvi.png" alt="">
     <div class="term male" data-k="0"><pre><span class="p">album&gt; git log --oneline --graph --all --decorate -6</span>
 * ee0fd2d (HEAD -&gt; main, tag: hotovo) Pokus: modry drak
 * 83a6300 Revert &quot;Omyl: fialovy drak&quot;
@@ -214,6 +216,7 @@ hotovo          Pokus: modry drak
 
   <section class="slide pohadka" id="k6-prepinace">
     <h2>Přepínače: tečka, pomlčka, dvě pomlčky <span class="mute">prakticky</span></h2>
+    <img class="obr roh vyskoc" data-k="0" src="obrazky/ukazatele.png" alt="">
     <div class="sloupy"><div class="term male" data-k="0"><pre><span class="p">album&gt; git status --short</span>
 ?? pec.txt
 ?? sklep/
@@ -223,10 +226,9 @@ A  pec.txt
 A  sklep/sud.txt
 <span class="p">album&gt; git commit -am &quot;Pec vychladla&quot;</span>
 [main 3f30255] Pec vychladla
- 1 file changed, 1 insertion(+), 1 deletion(-)
-<span class="p">album&gt; git switch pokus</span>
+ 1 file changed, 1 insertion(+), 1 deletion(-)</pre></div><div class="term male" data-k="1"><pre><span class="p">album&gt; git switch pokus</span>
 Switched to branch &#x27;pokus&#x27;
-<span class="p">album&gt; git switch -</span></pre></div><div class="term male" data-k="1"><pre><span class="p">album&gt; git switch -</span>
+<span class="p">album&gt; git switch -</span>
 Your branch is ahead of &#x27;origin/main&#x27; by 8 commits.
   (use &quot;git push&quot; to publish your local commits)
 Switched to branch &#x27;main&#x27;</pre></div></div>
@@ -235,20 +237,23 @@ Switched to branch &#x27;main&#x27;</pre></div></div>
 
   <section class="slide pohadka" id="k6-pomlcky">
     <h2>Dvě pomlčky, vlnka a dvě tečky <span class="mute">prakticky</span></h2>
+    <img class="obr roh vyskoc" data-k="0" src="obrazky/ukazatele.png" alt="">
     <div class="sloupy"><div class="term male" data-k="0"><pre><span class="p">album&gt; git checkout main</span>
 M   pec.txt
 Your branch is ahead of &#x27;origin/main&#x27; by 8 commits.
   (use &quot;git push&quot; to publish your local commits)
 Already on &#x27;main&#x27;
 <span class="p">album&gt; git checkout -- pec.txt</span>
-<span class="p">album&gt; git status --short</span></pre></div><div class="term male" data-k="1"><pre><span class="p">album&gt; git log --oneline -1 HEAD~1</span>
+<span class="p">album&gt; git status --short</span>
+?? main</pre></div><div class="term male" data-k="1"><pre><span class="p">album&gt; git log --oneline -1 HEAD~1</span>
 b953ca9 Pec a sud
 <span class="p">album&gt; git log --oneline HEAD~2..HEAD</span>
 3f30255 Pec vychladla
 b953ca9 Pec a sud
 <span class="p">album&gt; git log --oneline -n 1</span>
 3f30255 Pec vychladla
-<span class="p">album&gt; git log --oneline --max-count=1</span></pre></div></div>
+<span class="p">album&gt; git log --oneline --max-count=1</span>
+3f30255 Pec vychladla</pre></div></div>
     <div class="tabulka" data-k="2" style="grid-template-columns: 300px 1100px;"><div class="td" data-k="2"><code>--</code></div><div class="td" data-k="2">konec přepínačů, dál jsou jen soubory (checkout main = větev, checkout -- pec.txt = soubor)</div><div class="td" data-k="2"><code>--max-count=1</code></div><div class="td" data-k="2">dlouhý přepínač celým slovem, hodnota za rovnítkem; stejné jako -n 1</div><div class="td" data-k="2"><code>HEAD~1</code></div><div class="td" data-k="2">vlnka: o 1 fotku zpět od místa, kde stojíš</div><div class="td" data-k="2"><code>A..B</code></div><div class="td" data-k="2">dvě tečky: co má B navíc proti A</div></div>
   </section>
 

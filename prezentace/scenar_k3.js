@@ -170,7 +170,8 @@ window.SCENAR = [
    "Shrnutí. Před svatbou graf ukazuje dvě čáry: main a kuchař.",
    "Po svatbě se čáry spojí v jednom komitu se dvěma rodiči. Branch merged řekne, které větve už jsou spojené.",
    "Přepínač decorate je důležitý: bez něj log jména větví nevypíše."
-  ]
+  ],
+  "titul": "Shrnutí: graf před a po svatbě"
  },
  {
   "id": "k3-konec",

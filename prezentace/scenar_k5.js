@@ -101,7 +101,8 @@ window.SCENAR = [
   "vety": [
    "Shrnutí. Log ukáže omyl i protikouzlo, kronika zůstala celá.",
    "Reflog ukáže kroky Gitíka a prázdný diff dokazuje, že omyl a protikouzlo se vyrušily."
-  ]
+  ],
+  "titul": "Shrnutí: co se vrátilo"
  },
  {
   "id": "k5-konec",

@@ -120,7 +120,8 @@ window.SCENAR = [
    "Shrnutí. Remote mínus vé ukáže, kde bydlí hrad.",
    "Po feči status a branch mínus vé vé řeknou: behind jedna, hrad je o fotku napřed. V grafu vidíš origin main výš než tvůj main.",
    "Ahead znamená, že jsi napřed ty a máš co poslat. Behind, že máš co stáhnout."
-  ]
+  ],
+  "titul": "Shrnutí: kde je hrad a kdo je napřed"
  },
  {
   "id": "k2-konec",

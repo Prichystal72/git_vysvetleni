@@ -4,7 +4,8 @@ window.SCENAR = [
   "vety": [
    "Kapitola šestá. O třešních, zipu a drtiči.",
    "Dnes se Pepa naučí kouzla pro pokročilé. Pozor, některá jsou ostrá!"
-  ]
+  ],
+  "titul": "O třešních, zipu a drtiči"
  },
  {
   "id": "k6-tresne",
@@ -13,7 +14,8 @@ window.SCENAR = [
    "Nejdřív se podívá, co má zkouška navíc.",
    "Pak utrhne jedinou třešeň: git cherry-pick a otisk té fotky.",
    "Git hlásí: na main je nová fotka se stejnou změnou a přibyl soubor Snimac.lib."
-  ]
+  ],
+  "titul": "Utrhnout jednu třešeň"
  },
  {
   "id": "k6-kopie",
@@ -22,7 +24,8 @@ window.SCENAR = [
    "A na zkoušce? Původní fotka tam visí pořád.",
    "Stejná změna, ale jiný otisk. Nová fotka má jiného rodiče, a tak i jiný otisk.",
    "Cherry-pick je kopírka, ne stěhovák. Třešeň visí na stromě dál."
-  ]
+  ],
+  "titul": "Kopie, ne přesun"
  },
  {
   "id": "k6-zip",
@@ -30,7 +33,8 @@ window.SCENAR = [
    "Zip na silnici. Dvě řady aut se střídavě zařadí do jedné.",
    "Graf ukazuje rozjetou linii: Franta poslal svou fotku, Pepa má svou.",
    "Pull s přepínačem rebase nespojuje svatbou, ale zařadí Pepovu fotku až za Frantovu."
-  ]
+  ],
+  "titul": "Zip na silnici"
  },
  {
   "id": "k6-zip-uvnitr",
@@ -40,7 +44,8 @@ window.SCENAR = [
    "Krok dva: main popojede až za Frantu.",
    "Krok tři: Pepova změna se znovu přehraje. Vznikne nový vagon s novým otiskem.",
    "Zipuj jen auta, která ještě nikdo neviděl. Odeslaný komit už mají kolegové."
-  ]
+  ],
+  "titul": "Co zip dělá uvnitř"
  },
  {
   "id": "k6-drtic",
@@ -49,7 +54,8 @@ window.SCENAR = [
    "Tady jsou: čtyři malé fotky.",
    "Merge s přepínačem squash je slisuje do krabice.",
    "Git říká: slisoval jsem to, fotku udělej sám. Ze čtyř pokusů je jedna úhledná fotka."
-  ]
+  ],
+  "titul": "Drtič"
  },
  {
   "id": "k6-soft",
@@ -57,7 +63,8 @@ window.SCENAR = [
    "Drtič jde i bez větve. Tři vlastní fotky za sebou.",
    "Reset soft je vytrhne z alba a změny nechá v krabici. Jeden komit a hotovo.",
    "Pamatuješ na soft z kapitoly pět? Tady se hodí."
-  ]
+  ],
+  "titul": "Drtič bez větve"
  },
  {
   "id": "k6-hvezda",
@@ -66,7 +73,8 @@ window.SCENAR = [
    "Git tag přilepí hvězdu na fotku.",
    "Ale pozor! Obyčejný puš hvězdu nepošle. Musí se poslat zvlášť.",
    "Git řekne: všechno aktuální. Jenže hrad hvězdu nemá. Teprve puš se jménem štítku ji tam dostane."
-  ]
+  ],
+  "titul": "Zlatá hvězda"
  },
  {
   "id": "k6-detektiv",
@@ -74,7 +82,8 @@ window.SCENAR = [
    "Stroj zlobí a nikdo neví, od které verze. Přichází detektiv bisect.",
    "Řekneš mu, kde bylo dobře a kde špatně, a on položí na stůl verzi uprostřed.",
    "Git píše: zbývají čtyři podezřelí, stačí asi dva výslechy."
-  ]
+  ],
+  "titul": "Detektiv půlí"
  },
  {
   "id": "k6-vyslech",
@@ -83,14 +92,16 @@ window.SCENAR = [
    "A detektiv ukáže prstem: tohle je první špatná fotka. Pachatel!",
    "Nakonec nezapomeň bisect rízet, ať se vrátíš do přítomnosti.",
    "Tisíc komitů znamená jen deset výslechů. Půlení je detektivova supersíla."
-  ]
+  ],
+  "titul": "Výslech"
  },
  {
   "id": "k6-shrnuti",
   "vety": [
    "Shrnutí. V grafu vidíš hvězdu, šuplík i ponk pokus.",
    "Git cherry s mínusem říká: tahle změna už na main je. A prázdný ls-remote: hrad hvězdu ještě nemá."
-  ]
+  ],
+  "titul": "Shrnutí: třešeň a hvězda v grafu"
  },
  {
   "id": "k6-prepinace",
@@ -98,7 +109,8 @@ window.SCENAR = [
    "Přepínače. Tečka znamená tuhle složku i se vším, co je uvnitř. Add tečka vzal i složku sklep.",
    "Krátký přepínač má jednu pomlčku a jedno písmeno. Dají se slepit: mínus a em je mínus a a mínus em. A samotná pomlčka u sviče znamená předchozí větev.",
    "Pamatuj: tečka je tady, pomlčka je zpátky."
-  ]
+  ],
+  "titul": "Přepínače: tečka, pomlčka, dvě pomlčky"
  },
  {
   "id": "k6-pomlcky",
@@ -106,7 +118,8 @@ window.SCENAR = [
    "Dvě pomlčky říkají: konec přepínačů, dál jsou jen soubory. Bez nich git vzal main jako větev, i když existuje soubor main.",
    "Vlnka jedna je o fotku zpátky, dvě tečky říkají, co má druhá strana navíc. A mínus en jedna je totéž co max count rovná se jedna.",
    "Jedna pomlčka, jedno písmeno. Dvě pomlčky, celé slovo. Dvě pomlčky samotné: konec přepínačů."
-  ]
+  ],
+  "titul": "Dvě pomlčky, vlnka a dvě tečky"
  },
  {
   "id": "k6-mapa",
@@ -117,13 +130,15 @@ window.SCENAR = [
    "Ponky, portál a šuplík: svič a steš.",
    "Guma, protikouzlo a lano: ristór, rivért, rízet a reflog.",
    "A kouzla pro pokročilé: třešně, zip, drtič, hvězda a detektiv."
-  ]
+  ],
+  "titul": "Kouzelná mapa"
  },
  {
   "id": "k6-konec",
   "vety": [
    "Zazvonil zvonec a pohádky je konec.",
    "A kdo chce vidět, co Gitík nosí v kabele, ať jde do posledního bajtu."
-  ]
+  ],
+  "titul": "Zazvonil zvonec a pohádky je konec"
  }
 ];

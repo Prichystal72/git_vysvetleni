@@ -4,7 +4,8 @@ window.SCENAR = [
   "vety": [
    "Kapitola devátá, poslední. O holubici a stopaři.",
    "Finty, které v dílně ušetří hodiny."
-  ]
+  ],
+  "titul": "O holubici a stopaři"
  },
  {
   "id": "k9-nahrani",
@@ -12,7 +13,8 @@ window.SCENAR = [
    "Co je nového od posledního nahrání do stroje? Dvě tečky mezi hvězdou a hedem ukážou fotky, které přibyly. Diff stat řekne, kterých souborů se to týká, a describe spočítá, kolik fotek je za hvězdou.",
    "Čtyři fotky za hvězdou, poslední má otisk dé šest e cé.",
    "Hvězda při každém nahrání znamená, že vždycky víš, co ve stroji běží."
-  ]
+  ],
+  "titul": "Co je nového od nahrání do stroje?"
  },
  {
   "id": "k9-zip",
@@ -20,7 +22,8 @@ window.SCENAR = [
    "Potřebuješ jen soubory bez alba? Git archive udělá zip přesně té verze.",
    "Bez složky tečka git a bez nepořádku ze stolu.",
    "Pro zákazníka zip, pro dílnu album."
-  ]
+  ],
+  "titul": "Jen soubory, bez alba"
  },
  {
   "id": "k9-holubice",
@@ -29,14 +32,16 @@ window.SCENAR = [
    "Celé album se vejde do jednoho souboru a verify ho zkontroluje.",
    "Git říká: balíček obsahuje celou historii a je v pořádku.",
    "Tohle je jediná správná flashka. Nese album, ne jeden soubor."
-  ]
+  ],
+  "titul": "Stroj bez sítě"
  },
  {
   "id": "k9-novinky",
   "vety": [
    "Příště stačí poslat jen novinky. Stroj si je stáhne pulem přímo ze souboru.",
    "Fast forward: stroj se posunul a linie zůstala celá."
-  ]
+  ],
+  "titul": "Jen novinky"
  },
  {
   "id": "k9-stopar",
@@ -46,14 +51,16 @@ window.SCENAR = [
    "Blame řekne, kdo naposled změnil konkrétní řádky.",
    "A log mínus es najde fotku, kde se text objevil nebo zmizel.",
    "Procento h je otisk, procento a en autor, procento es zpráva."
-  ]
+  ],
+  "titul": "Stopař"
  },
  {
   "id": "k9-obnovit",
   "vety": [
    "Smazaný soubor zpátky. Log s filtrem dé najde fotku, kde soubor zmizel. Ristór se source ho vezme z fotky před ní.",
    "A je zpátky v krabici, stačí komit."
-  ]
+  ],
+  "titul": "Smazaný soubor zpátky"
  },
  {
   "id": "k9-hledat",
@@ -61,7 +68,8 @@ window.SCENAR = [
    "Git grep hledá v souborech, i ve staré verzi, bez přepínání.",
    "A alias je vlastní zkratka. Git graf místo dlouhého logu.",
    "Zkratky si napiš jednou a používej pořád."
-  ]
+  ],
+  "titul": "Hledání a zkratky"
  },
  {
   "id": "k9-stoly",
@@ -69,7 +77,8 @@ window.SCENAR = [
    "Dva stoly naráz. Potřebuješ starou verzi vedle aktuální?",
    "Git vorktrí add postaví druhý stůl se starou verzí.",
    "Vorktrí list ukáže oba stoly. Na aktuální práci se nesáhne."
-  ]
+  ],
+  "titul": "Dva stoly naráz"
  },
  {
   "id": "k9-shrnuti",
@@ -78,13 +87,15 @@ window.SCENAR = [
    "Stroj bez sítě: bundle.",
    "Kdo a proč: blame a log mínus es.",
    "Smazaný soubor zpátky ristór, stará verze vedle vorktrí."
-  ]
+  ],
+  "titul": "Shrnutí"
  },
  {
   "id": "k9-konec",
   "vety": [
    "Zazvonil zvonec a pohádky je konec.",
    "Gitík s kabelou ti přeje, ať se ti v dílně nic neztratí."
-  ]
+  ],
+  "titul": "Zazvonil zvonec a pohádky je konec"
  }
 ];

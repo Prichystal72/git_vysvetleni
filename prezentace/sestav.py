@@ -113,6 +113,10 @@ def nacti_kapitoly(snimky_dir, scenar_dir, vystupy):
         if [i for i, _ in snimky] != [t["id"] for t in texty]:
             raise SystemExit(f"{soubor.name}: pořadí snímků nesedí se {cesta.name}.")
         for (ident, telo), t in zip(snimky, texty):
+            # titulek do vyberu snimku: kdyz ho scenar nema, vezme se nadpis snimku bez znacek
+            nadpis = re.search(r"<h[12][^>]*>(.*?)</h[12]>", telo, re.S)
+            t.setdefault("titul", re.sub(r"<span class=\"mute\">.*?</span>|<[^>]+>", "", nadpis.group(1)).strip()
+                         if nadpis else ident)
             kroky = max(int(k) for k in re.findall(r'data-k="(\d+)"', telo)) + 1
             if kroky != len(t["vety"]):
                 raise SystemExit(f"{ident}: {kroky} kroků data-k, ale {len(t['vety'])} vět.")

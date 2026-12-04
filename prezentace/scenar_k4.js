@@ -14,7 +14,8 @@ window.SCENAR = [
    "Teprve git verze dva celá dvacet tři v srpnu dva tisíce devatenáct přinesl svič pro ponky a ristór pro soubory.",
    "Dnes fungují oba. Staré návody, skripty a kolegové pořád píšou checkout.",
    "Uvidíš-li checkout, nelekni se, je to dědeček sviče. A na hodně starém gitu svič vůbec není, ověříš to příkazem git mínus mínus verze."
-  ]
+  ],
+  "titul": "Pozor: dřív byl jen checkout"
  },
  {
   "id": "k4-ponk",
@@ -131,7 +132,8 @@ window.SCENAR = [
    "Shrnutí. Branch mínus vé vé ukáže všechny ponky a hvězdičkou ten, u kterého stojíš.",
    "Stash list ukáže šuplík. A status hlášení HEAD no branch znamená, že jsi v portálu do minulosti.",
    "Než se do něčeho pustíš, mrkni na status. Ušetří to spoustu slz."
-  ]
+  ],
+  "titul": "Shrnutí: kde jsem a co mám schované"
  },
  {
   "id": "k4-konec",

@@ -127,7 +127,8 @@ window.SCENAR = [
   "vety": [
    "Shrnutí. Jak si ověřit, co se děje? Status s přepínači es bé a log s grafem.",
    "Otazníky znamenají neznámý soubor, A je v krabici, a závorka HEAD šipka main říká: tady stojíš."
-  ]
+  ],
+  "titul": "Shrnutí: jak si to ověřit"
  },
  {
   "id": "p-konec",

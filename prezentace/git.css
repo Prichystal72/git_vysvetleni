@@ -98,3 +98,5 @@ a.odznak { text-decoration: none; }
 .preklad code { font: 20px Consolas, monospace; color: var(--tlumena); }
 .preklad span { font-size: 26px; color: var(--zel); }
 .preklad span::before { content: "🗣️ "; }
+/* maly obrazek v rohu vedle nadpisu, nezabira misto obsahu */
+.obr.roh { position: absolute; top: 150px; right: 50px; width: 200px; height: 156px; }

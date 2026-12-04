@@ -10,7 +10,7 @@
  {"id": "k8-satna", "vety": ["Obrovské kufry nepatří do alba, ale do šatny. To je git LFS.", "Git LFS track hvězdička tečka pro pošle všechny projekty do šatny.", "Pravidlo se zapíše do tečka git atribjůts a s repem putuje ke kolegům."]},
  {"id": "k8-listek", "vety": ["V albu je pak jen lísteček se sto třiceti bajty: číslo kufru a jeho váha. Kufr sám leží v šatně.", "Šedesát tisíc bajtů v šatně, sto třicet v albu.", "Album zůstane lehké, i když projekt váží gigabajty."]},
  {"id": "k8-bez-lfs", "vety": ["Teď pozor! Stroj s git LFS dostane pravý projekt. Stroj bez git LFS dostane jen lísteček.", "Soubor tečka pro má najednou sto třicet bajtů.", "Než nahraješ do stroje, mrkni na velikost. Sto třicet bajtů není projekt."]},
- {"id": "k8-zamek", "vety": ["Šatna umí i zámek: kdo si kufr zamkne, ten ho jediný mění. Binárky totiž spojit nejde.", "Cvičný server zamykat neumí. Na naší gitýa je to zatím neověřené."]},
+ {"id": "k8-zamek", "vety": ["Šatna umí i zámek: kdo si kufr zamkne, ten ho jediný mění. Binárky totiž spojit nejde.", "Cvičný server zamykat neumí. Na naší gitýa je to zatím neověřené.", "Dva lidi a jeden projekt bez zámku? Ráno se pohádají, kdo přepsal koho."]},
  {"id": "k8-shrnuti", "vety": ["Shrnutí. Vyhazovač je git ignór, ověříš ho statusem s ignored a check ignór.", "Vykopnout jde rm cached, ověříš to ls files a logem souboru.", "Celník je hook, ověříš core hooks path.", "A šatna je LFS. Ověř LFS ls files a velikost souboru."]},
  {"id": "k8-konec", "vety": ["V dílně je konečně pořádek.", "V poslední kapitole přijdou finty do práce."]}
 ]

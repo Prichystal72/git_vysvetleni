@@ -41,6 +41,7 @@
       <div class="misto slozka" data-k="2" data-soubory="rozdělané na stole|chybi|push ho neposílá"><h4>🧑‍🔧 stůl</h4></div>
     </div>
     <div class="pozn" data-k="3"><code>-u</code> = „zapamatuj si, že main patří k origin/main“. Příště stačí jen <code>git push</code>.</div>
+    <div class="preklad" data-k="2"><code>-u origin main</code><span>origin = jméno hradu, -u = pamatuj si, kam patříš</span><code>set up to track 'origin/main'</code><span>main je teď spárovaný s hradem</span><code>* [new branch] main -&gt; main</code><span>na hradě vznikl nový main</span><code>--tags / [new tag]</code><span>hvězdy jen když řekneš</span></div>
   </section>
 
   <section class="slide pohadka" id="k2-zrcadlo">
@@ -63,6 +64,7 @@
     <div class="term male" data-k="1"><pre><!--vystup SERVER A STROJ | stroj> git log | 4--></pre></div>
     <div class="term male" data-k="2"><pre><!--vystup SERVER A STROJ | stroj> git status | 5--></pre></div>
     <div class="pozn" data-k="1"><b>origin/main</b> = jak vypadal hrad, když se Gitík díval naposledy.</div>
+    <div class="preklad" data-k="2"><code>Cloning into 'stroj'...</code><span>dělám kopii do složky stroj</span><code>origin/HEAD</code><span>hrad: tady je hlavní linie</span><code>up to date with 'origin/main'</code><span>máš totéž co hrad (podle poslední zprávy)</span></div>
   </section>
 
   <section class="slide pohadka" id="k2-franta">
@@ -99,6 +101,7 @@
       <div class="misto repo" data-soubory="main → 8aaee5f; origin/main → 9bc092d|novy|Frantova fotka"><h4>📔 album</h4></div>
       <div class="misto server" data-soubory="9bc092d|novy|Franta"><h4>🏰 hrad</h4></div>
     </div>
+    <div class="preklad" data-k="2"><code>8aaee5f..9bc092d main -&gt; origin/main</code><span>hradní main se posunul z 8aaee5f na 9bc092d</span><code>behind 'origin/main' by 1 commit</code><span>jsi 1 fotku pozadu</span><code>can be fast-forwarded</code><span>stačí popojet, žádná svatba</span></div>
   </section>
 
   <section class="slide pohadka" id="k2-kopirka">
@@ -131,10 +134,12 @@
       <div class="term male" data-k="1"><pre><!--vystup DVE VERZE: PUSH ODMITNUT A BINARNI KONFLIKT | pc> git push | 8--></pre></div>
     </div>
     <div class="hlaska" data-k="2">Sova na bráně neříká „nikdy“. Říká „nejdřív si vezmi, co mám já“. Takže pull, pak push.</div>
+    <div class="preklad" data-k="2"><code>! [rejected] (fetch first)</code><span>zamítnuto: nejdřív si stáhni novinky</span><code>remote contains work that you do not have</code><span>na hradě je práce, kterou nemáš</span><code>use 'git pull' before pushing again</code><span>nejdřív pull, pak znovu push</span></div>
   </section>
 
   <section class="slide pohadka" id="k2-shrnuti">
     <h2>Shrnutí: kde je hrad a kdo je napřed <span class="mute">remote, status, branch -vv</span></h2>
+    <img class="obr roh vyskoc" data-k="0" src="obrazky/mapa_vetvi.png" alt="">
     <div class="sloupy"><div class="term male" data-k="0"><pre><!--vystup 2:SHRNUTI K2 | album> git remote -v | 3--></pre></div><div class="term male" data-k="1"><pre><!--vystup 2:SHRNUTI K2 | ## main...origin/main [behind 1] | 7--></pre></div></div>
     <div class="preklad" data-k="2"><code>origin ../hrad.git</code><span>hrad se jmenuje origin a bydlí tady</span><code>[behind 1]</code><span>hrad má 1 fotku, kterou ty nemáš</span><code>(origin/main) Franta: hrad</code><span>Ptalka přinesla zprávu: hrad je o fotku dál</span><code>(HEAD -> main)</code><span>ty stojíš o fotku níž; pull tě dotáhne</span></div>
   </section>
