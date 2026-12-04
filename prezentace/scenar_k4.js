@@ -67,7 +67,7 @@ window.SCENAR = [
   "vety": [
    "Vracíme se na main. Teď se bude hýbat se stolem.",
    "Soubor linka se přepsal starší verzí a soubor filtr ze stolu zmizel.",
-   "Větev pokus se nezměnila. Filtr je pořád uložený v ní."
+   "Větev zkouška rychlost se nezměnila. Filtr je pořád uložený v ní."
   ]
  },
  {
@@ -92,6 +92,14 @@ window.SCENAR = [
   "titul": "Takhle to vypadá: Sleduj, jak se mění složka",
   "vety": [
    "Takhle to vypadá v Git Bash. Porovnej si to se svým oknem. Čísla commitů a datum budeš mít jiné.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
+  ]
+ },
+ {
+  "id": "r4-ty2-uk2",
+  "titul": "Takhle to vypadá: Sleduj, jak se mění složka",
+  "vety": [
+   "Pokračování výpisu.",
    "Vpravo je, co po tomhle kroku leží ve složce."
   ]
  },
@@ -197,6 +205,14 @@ window.SCENAR = [
   "titul": "Takhle to vypadá: Cesta do minulosti",
   "vety": [
    "Takhle to vypadá v Git Bash. Porovnej si to se svým oknem. Čísla commitů a datum budeš mít jiné.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
+  ]
+ },
+ {
+  "id": "r4-ty5-uk2",
+  "titul": "Takhle to vypadá: Cesta do minulosti",
+  "vety": [
+   "Pokračování výpisu.",
    "Vpravo je, co po tomhle kroku leží ve složce."
   ]
  },

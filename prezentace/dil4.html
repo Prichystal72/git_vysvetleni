@@ -43,9 +43,9 @@ d4e99cd Verze 2: Dopravnik 210
     <h2>git bisect <span class="mute">ty zkoušíš, git půlí</span></h2>
     <div class="sloupy">
       <div class="term male" data-k="0"><pre><span class="p">pc $ git bisect start</span>
-status: waiting for both good and bad commits
+status: waiting for both &#x27;good&#x27; and &#x27;bad&#x27; commits
 <span class="p">pc $ git bisect bad</span>
-status: waiting for good commit(s), bad commit known
+status: waiting for &#x27;good&#x27; commit(s), &#x27;bad&#x27; commit known
 <span class="p">pc $ git bisect good HEAD~9</span>
 Bisecting: 4 revisions left to test after this (roughly 2 steps)
 [7267c6f1d3a41f4694f668e327f446b8dd8926e4] Verze 5: Pas 155</pre></div>
@@ -63,7 +63,7 @@ Bisecting: 0 revisions left to test after this (roughly 0 steps)
 
   <section class="slide" id="bisect-nalez">
     <h2>Pachatel dopaden</h2>
-    <div class="term velke trese" data-k="0"><pre>0b2843662a4c0f877f2069988a3cc6f9b08cfe72 is the first bad commit
+    <div class="term velke trese" data-k="0"><pre>0b2843662a4c0f877f2069988a3cc6f9b08cfe72 is the first &#x27;bad&#x27; commit
 commit 0b2843662a4c0f877f2069988a3cc6f9b08cfe72
 Author: Kancelar &lt;technik@dilna.local&gt;
 Date:   Sat Mar 14 09:06:00 2026 +0100
@@ -93,7 +93,7 @@ Bisecting: 0 revisions left to test after this (roughly 0 steps)
 [0b2843662a4c0f877f2069988a3cc6f9b08cfe72] Verze 4: Zdvih 60
 running &#x27;python&#x27; &#x27;../test_zdvih.py&#x27;
 zdvih 60
-0b2843662a4c0f877f2069988a3cc6f9b08cfe72 is the first bad commit</pre></div>
+0b2843662a4c0f877f2069988a3cc6f9b08cfe72 is the first &#x27;bad&#x27; commit</pre></div>
     </div>
     <div class="hlaska" data-k="2">Co umíš ověřit skriptem, nezkoušej rukama.</div>
   </section>
@@ -103,7 +103,7 @@ zdvih 60
     <div class="sloupy">
       <img class="obr" data-k="0" src="obrazky/celnik.png" alt="">
       <div class="svisle">
-        <div class="term male" data-k="1"><pre><span class="p">pc $ dir .git\hooks   (git je pri init naplni ukazkami)</span>
+        <div class="term male" data-k="1"><pre><span class="p">pc $ ls .git/hooks   # git je při init naplní ukázkami</span>
   applypatch-msg.sample
   commit-msg.sample
   fsmonitor-watchman.sample

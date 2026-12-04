@@ -99,18 +99,18 @@ Pridan snimac a jeho knihovna
  3 files changed, 1 insertion(+)
 
 ===== UVNITR .git =====
-pc> dir .git
+pc> ls -1F .git
+  COMMIT_EDITMSG
+  HEAD
+  config
+  description
   hooks/
+  index
   info/
   logs/
   objects/
   refs/
-  COMMIT_EDITMSG
-  config
-  description
-  HEAD
-  index
-pc> dir /s .git\objects   (22 souboru, prvnich 8)
+pc> find .git/objects -type f   # 22 souborů, tady prvních 8
   objects/35/0777345f6ab9f09bae4dc23462f2edd650d058
   objects/4e/b81c5059dc56a7fc883572b839832518d78258
   objects/59/d2375e6f03fb3b267a545aa7ca3d8a205ad42f
@@ -240,7 +240,7 @@ size-pack: 95
 prune-packable: 0
 garbage: 0
 size-garbage: 0
-pc> dir .git\objects\pack
+pc> find .git/objects/pack -type f -printf '%s B  %f\n'
   pack-217a454ec30c985d6818189ccdbc043c66e7c6bb.idx  1688 B
   pack-217a454ec30c985d6818189ccdbc043c66e7c6bb.pack  96093 B
   pack-217a454ec30c985d6818189ccdbc043c66e7c6bb.rev  140 B
@@ -273,7 +273,7 @@ stroj> git log --oneline --decorate
 8aaee5f (HEAD -> main, tag: stroj-2026-03-14, origin/main, origin/HEAD) Pridan snimac a jeho knihovna
 a385d74 Zrychlen dopravnik na 250
 a621959 Prvni verze linky
-stroj> dir /s   (bez .git)
+stroj> bash ~/kurz/cviceni/vypis.sh
   .gitattributes                   132 B  sha256 f4c793e34d814ee1
   .gitignore                        14 B  sha256 61ab235ad61ed65c
   knihovny/Pohony.lib            12000 B  sha256 4028689a09530216
@@ -313,7 +313,7 @@ Fast-forward
  1 file changed, 0 insertions(+), 0 deletions(-)
 
 ===== NAVRAT NA STARY COMMIT =====
-pc> dir /s   (bez .git)
+pc> bash ~/kurz/cviceni/vypis.sh
   .gitattributes                   132 B  sha256 f4c793e34d814ee1
   .gitignore                        14 B  sha256 61ab235ad61ed65c
   knihovny/Pohony.lib            12000 B  sha256 4028689a09530216
@@ -326,7 +326,7 @@ pc> dir /s   (bez .git)
   moje_poznamka.txt                 20 B  sha256 b59b4359a1fd390d
 pc> git switch --detach a621959
 HEAD is now at a621959 Prvni verze linky
-pc> dir /s   (bez .git)
+pc> bash ~/kurz/cviceni/vypis.sh
   .gitattributes                   132 B  sha256 f4c793e34d814ee1
   .gitignore                        14 B  sha256 61ab235ad61ed65c
   knihovny/Pohony.lib            12000 B  sha256 4028689a09530216
@@ -392,9 +392,9 @@ pc> git worktree add --detach ../linka_stara stroj-2026-03-14
 HEAD is now at 8aaee5f Pridan snimac a jeho knihovna
 Preparing worktree (detached HEAD 8aaee5f)
 pc> git worktree list
-C:/dilna/pc           9bc092d [main]
-C:/dilna/linka_stara  8aaee5f (detached HEAD)
-linka_stara> dir /s   (bez .git)
+C:/dilna/pc          9bc092d [main]
+C:/dilna/linka_stara 8aaee5f (detached HEAD)
+linka_stara> bash ~/kurz/cviceni/vypis.sh
   .gitattributes                   132 B  sha256 f4c793e34d814ee1
   .gitignore                        14 B  sha256 61ab235ad61ed65c
   knihovny/Pohony.lib            12000 B  sha256 4028689a09530216
@@ -542,27 +542,27 @@ pc> git status -sb
 
 ===== POKUS: core.autocrlf=true BEZ .gitattributes =====
 pokus> git config core.autocrlf true
-pokus> dir /s   (bez .git)
+pokus> bash ~/kurz/cviceni/vypis.sh
   data_bez_nul.bin                   9 B  sha256 a4f48a43f5963957
   export.exp                        32 B  sha256 7847a10e0593795e
 pokus> git add .
 warning: in the working copy of 'export.exp', LF will be replaced by CRLF the next time Git touches it
 pokus> git commit -qm pokus
 pokus> git restore .
-pokus> dir /s   (bez .git)
+pokus> bash ~/kurz/cviceni/vypis.sh
   data_bez_nul.bin                   9 B  sha256 a4f48a43f5963957
   export.exp                        33 B  sha256 eda9092fcff7a358
 
 ===== TOTEZ S .gitattributes: * -text =====
 pokus2> git config core.autocrlf true
-pokus2> dir /s   (bez .git)
+pokus2> bash ~/kurz/cviceni/vypis.sh
   .gitattributes                     8 B  sha256 705fd4d6451a31d3
   data_bez_nul.bin                   9 B  sha256 a4f48a43f5963957
   export.exp                        32 B  sha256 7847a10e0593795e
 pokus2> git add .
 pokus2> git commit -qm pokus
 pokus2> git restore .
-pokus2> dir /s   (bez .git)
+pokus2> bash ~/kurz/cviceni/vypis.sh
   .gitattributes                     8 B  sha256 705fd4d6451a31d3
   data_bez_nul.bin                   9 B  sha256 a4f48a43f5963957
   export.exp                        32 B  sha256 7847a10e0593795e

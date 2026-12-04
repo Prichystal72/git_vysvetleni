@@ -52,7 +52,7 @@ def bisect(d):
 
 def hooky(d):
     d.nadpis("HOOK PRE-COMMIT")
-    d.text("pc> dir .git\\hooks   (git je pri init naplni ukazkami)")
+    d.text("pc> ls .git/hooks   # git je při init naplní ukázkami")
     d.text("\n".join("  " + c.name for c in sorted((d.koren / "pc" / ".git" / "hooks").iterdir())[:4]) + "\n  ...")
     d.zapis("pc/.githooks/pre-commit", PRE_COMMIT)
     d.zapis("pc/.githooks/commit-msg", COMMIT_MSG)
@@ -102,7 +102,7 @@ def lfs(d):
     d.git("lfs_pc", "cat-file", "-p", "HEAD:linka.pro")
     oid = d.git("lfs_pc", "lfs", "ls-files", "--long", tise=True).split()[0]
     cesta = f".git/lfs/objects/{oid[:2]}/{oid[2:4]}/{oid}"
-    d.text(f"lfs_pc> dir {cesta[:30]}...")
+    d.text("lfs_pc> find .git/lfs/objects -type f -printf '%s B\\n'")
     d.text(f"  {(d.koren / 'lfs_pc' / cesta).stat().st_size} B")
     d.text("hex> skutecny soubor v .git/lfs/objects")
     d.text("\n".join(hex_radky((d.koren / "lfs_pc" / cesta).read_bytes(), 0, 2)))

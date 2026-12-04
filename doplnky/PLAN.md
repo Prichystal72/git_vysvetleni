@@ -120,7 +120,7 @@ Před předáním tady vše vyzkouším na **kopii** repa (`sestav.py --bez-zvuk
 - Volby: jedna kapitola / vše. Nahrání na YouTube uděláte ručně.
 - Potřebuje Python, `playwright`, `ffmpeg`. Dlouhý export (odhad hodiny pro vše).
 
-**Před zveřejněním ověřit:** původ a licence `znelka.mp3`, podmínky použití hlasu z `edge-tts`, zda smí být ve videu logo EPT a firemní reálie.
+**Před zveřejněním ověřit:** licence modelu, kterym vznikla `znelka.mp3` (lokalni AI, `ai.py hudba`, varianta hrad), podmínky použití hlasu z `edge-tts`, zda smí být ve videu logo EPT a firemní reálie.
 
 ## 7. Spojení GitHub a domácího `main`
 - Pracuji ve větvi `priprava/rentgen`, na `main` nesahám. Domácí push tím nic nezablokuje.

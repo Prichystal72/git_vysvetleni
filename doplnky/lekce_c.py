@@ -1,6 +1,4 @@
 """Lekce C: vnitrek (kap. 7), poradek (8), finty (9), pokrocila kouzla (12)."""
-from rentgen import obsah_linky as linka
-
 
 # ---------------------------------------------------------------- kapitola 7: vnitrek
 def kap7(k):
@@ -30,14 +28,14 @@ def kap7(k):
 # ---------------------------------------------------------------- kapitola 8: poradek
 def kap8(k):
     k.zaklad(server=False)
-    k.commit("pc", "Omylem i vystup", beh__log="stary log\n")
-    k.zapis("pc/.gitignore", "*.log\n")
-    k.rentgen("r8-ignore", "Rentgen: .gitignore nestačí", [["status", "--short"], ["check-ignore", "-v", "--no-index", "beh.log"]], [
-        "Do gitignore jsme napsali hvězdička tečka log. Soubor beh log už ale v gitu je.",
+    k.commit("pc", "Omylem cache", cache__tmp="docasne\n")
+    k.zapis("pc/.gitignore", b"*.log\r\n*.bak\r\n*.tmp\r\n")
+    k.rentgen("r8-ignore", "Rentgen: .gitignore nestačí", [["status", "--short"], ["check-ignore", "-v", "--no-index", "cache.tmp"]], [
+        "Do gitignore jsme přidali hvězdička tečka tmp. Soubor cache tmp už ale v gitu je.",
         "Nezměnilo se nic. Check ignore potvrdí, které pravidlo sedí.",
         "Na už sledované soubory gitignore neplatí."])
-    k.rentgen("r8-rm", "Rentgen: git rm --cached", [["rm", "--cached", "beh.log"], ["add", ".gitignore"],
-                                                    ["commit", "-m", "Log uz nesledovat"]], [
+    k.rentgen("r8-rm", "Rentgen: git rm --cached", [["rm", "--cached", "cache.tmp"], ["add", ".gitignore"],
+                                                    ["commit", "-m", "Cache ven"]], [
         "Rm s přepínačem cached vyřadí soubor ze sledování.", "Z krabice zmizel, na stole zůstal.",
         "Pozor, ostatním ho příští pull ze stolu smaže."])
     k.rentgen("r8-mv", "Rentgen: git mv", [["mv", "poznamky.txt", "obsluha.txt"], ["status", "--short"]], [
@@ -58,7 +56,6 @@ def kap8(k):
 # ---------------------------------------------------------------- kapitola 9: finty
 def kap9(k):
     k.zaklad(server=False)
-    k.commit("pc", "Zrychlen dopravnik na 250", linka__tsm=linka(dopravnik=250))
     k.rentgen("r9-blame", "Rentgen: kdo a kdy", [["blame", "linka.tsm"]], [
         "Blame u každého řádku ukáže commit, který ho naposledy změnil.", "Jen čte.", "Hledání konkrétní hodnoty umí log mínus velké S."])
     k.rentgen("r9-archive", "Rentgen: git archive", [["archive", "-o", "../verze.zip", "HEAD"]], [
@@ -98,7 +95,7 @@ def kap12(k):
         "Poznámka ke commitu, která nezmění jeho číslo.", "Přibyly objekty a skrytá reference pro poznámky. Commit zůstal stejný.",
         "Poznámky se samy neposílají."], limit=11)
     k.g("pc", "switch", "-q", "-c", "oprava")
-    k.commit("pc", "Oprava navodu", poznamky__txt="1. zapni hlavni vypinac\n2. zkontroluj tlak\n")
+    k.commit("pc", "Oprava navodu", poznamky__txt="zapni vypinac\nzkontroluj tlak\n")
     k.rentgen("r12-patch", "Rentgen: poslat změnu jako soubor", [["format-patch", "-1", "-o", "../posta"],
                                                                  ["switch", "main"], ["am", "../posta/0001-Oprava-navodu.patch"]], [
         "Format patch udělá z commitu soubor. Am ho jinde zase promění v commit.",

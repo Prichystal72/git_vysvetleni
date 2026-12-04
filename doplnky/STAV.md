@@ -15,21 +15,22 @@ Co dál: [START.md](START.md).
 - Instalace Git for Windows na začátku kapitoly 1.
 - Náhledy kapitoly 1: `nahledy/`.
 
-## Ověřeno
+## Ověřeno (2026-12-04, Git 2.56.1)
 
-- `test_kurz.py`: 374 kroků v Git Bash, 0 chyb; `dohnat.sh` pro 2, 7 a 12 doběhl.
-- `generuj.py` → `vloz.py` → `sestav.py --bez-zvuku` → `kontrola.py`: 273 nových snímků bez přetékání.
-- `tahak.html`: 2566 přepínačů, žádný bez českého popisu.
+- `test_kurz.py`: 425 kroků v Git Bash, 0 chyb; `dohnat.sh` 2, 7 a 12 doběhl.
+- `kontrola.py`: 293 nových snímků, 0 s problémem; `otisky.py` 0 neznámých.
+- Cvičení, rentgeny i pohádka používají soubory z `cviceni/soubory` (`pc`, `stroj`, `linka.tsm`).
+- Zvuk (`edge-tts`) odpovídá textům.
 
 ## Neověřeno
 
 - Kroky na GitHubu (účet, SSH klíč, push); test GitHub nahrazuje lokálním bare repem.
 - Interaktivní `rebase -i` v Notepadu (test editor nahrazuje).
-- Zvuk nových vět (v práci není `edge-tts`), celý export videa.
+- Poslech zvuku a znělky, export videa.
 - Auto-zastavení přehrávače bylo zkoušeno jen na starší podobě cvičení.
 
-## Známé nedostatky (zadání v START.md, bod 2)
+## Známé nedostatky
 
-- Pohádka (záměrně ponechaná) používá `pc`, `linka.pro`; rentgeny a praktická část `projekt`, `kolega`, `linka.txt`.
-- Rentgeny mají jiný obsah souborů, zprávy commitů a čísla než praktická část.
-- Fotky okna Git Bash: `screeny/` (`screeny.py`, jen Windows). Prompt `student@PC` vypisuje skript. Instalátor bez obrázků.
+- `test_snimky.py` končí chybou: část příkazů ze snímků cvičení nespustí (`nesrovnalosti.md`).
+  Rozhodnout: doplnit do cvičení, nebo na snímku označit jako ukázku (mění zadání „vše si vyzkouší“).
+- Fotky instalátoru Git chybí (díl 0). Prompt `student@PC` na fotkách vypisuje `screeny.py`.

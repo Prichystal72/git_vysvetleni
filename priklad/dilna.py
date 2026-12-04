@@ -9,6 +9,8 @@ import random
 import subprocess
 from pathlib import Path
 
+BASH = r"C:\Program Files\Git\bin\bash.exe"
+VYPIS = Path(__file__).resolve().parent.parent / "cviceni" / "vypis.sh"
 SKUTECNY_VZHLED = "C:/dilna"   # cesta k docasne slozce se ve vystupu nahradi timto
 
 
@@ -53,12 +55,10 @@ class Dilna:
         c.write_bytes(data)
 
     def vypis_slozku(self, slozka):
-        """Obsah pracovni slozky (bez .git): jmeno, velikost, zacatek SHA-256."""
-        zaklad = self.koren / slozka
-        self.radky.append(f"{slozka}> dir /s   (bez .git)")
-        for jmeno, otisk in sorted(self.otisky(slozka).items()):
-            velikost = (zaklad / jmeno).stat().st_size
-            self.radky.append(f"  {jmeno:28} {velikost:7} B  sha256 {otisk[:16]}")
+        """Obsah pracovni slozky (bez .git) skutecnym skriptem, ktery ma i ucastnik."""
+        r = subprocess.run([BASH, VYPIS.as_posix()], cwd=self.koren / slozka, capture_output=True, check=True)
+        self.radky.append(f"{slozka}> bash ~/kurz/cviceni/vypis.sh")
+        self.radky.append(r.stdout.decode("utf-8").rstrip())
 
     def otisky(self, slozka):
         zaklad = self.koren / slozka

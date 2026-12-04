@@ -2,6 +2,7 @@
 # Dohnani kurzu: sh dohnat.sh <cislo kapitoly>. Existujici ~/dilna neprepisuje ani nemaze.
 [ -n "$1" ] || { echo "Pouziti: sh dohnat.sh cislo_kapitoly"; exit 1; }
 [ -e ~/dilna ] && { echo "Slozka ~/dilna uz existuje. Prejmenuj ji a spust znovu."; exit 1; }
+KURZ="$(cd "$(dirname "$0")" && pwd)"
 export GIT_EDITOR=true GIT_PAGER=cat
 export GIT_SEQUENCE_EDITOR="sed -i -e '2,\$s/^pick/fixup/'"
 hotovo() { echo; echo "Hotovo. Remote je lokalni slozka ~/dilna/server.git. Pokracuj: cd ~/dilna/pc"; exit 0; }
@@ -16,22 +17,30 @@ git config user.name "Tvoje Jmeno"
 git config user.email "ty@example.com"
 git config core.autocrlf false
 git config --list --local
-echo '<Axis Name="Dopravnik" Velo="200"/>' > linka.tsm
+bash "$KURZ"/priprav.sh 1
 git status
-git add linka.tsm
+git add .
 git status
 git commit -m "Prvni verze linky"
 git log --oneline
 git status
-echo '<Axis Name="Dopravnik" Velo="250"/>' > linka.tsm
-git diff
-git add linka.tsm
-git diff --staged
+bash "$KURZ"/priprav.sh 2
+git diff linka.tsm
+git add .
+git diff --staged --stat
 git commit -m "Zrychlen dopravnik na 250"
+bash "$KURZ"/priprav.sh 3
+git add .
+git commit -m "Pridan snimac a jeho knihovna"
 echo "zapni vypinac" > poznamky.txt
 git add poznamky.txt
-git commit --amend -m "Zrychlen dopravnik na 250 a navod"
+git commit --amend --no-edit
 git log --oneline
+cd ~/dilna/pc
+echo "omyl" > linka.tsm
+git checkout -- linka.tsm
+cat linka.tsm
+git status
 [ "$1" -le 2 ] && hotovo
 echo "=== kapitola 2 ==="
 cd ~/dilna/pc
@@ -45,7 +54,7 @@ git clone -c core.autocrlf=false server.git stroj
 cd stroj
 git config user.name "Franta"
 git config user.email "franta@example.com"
-echo '<Axis Name="Dopravnik" Velo="400"/>' > linka.tsm
+sed -b -i 's/Velo="[0-9]*"/Velo="400"/' linka.tsm
 git commit -am "Franta: dopravnik 400"
 git push
 cd ../pc
@@ -73,11 +82,16 @@ cd ../pc
 git fetch --prune
 git branch -vv
 git branch -D pokus
+cd ~/dilna/pc
+git checkout -b postaru-2
+git checkout main
+git branch -d postaru-2
+git status
 [ "$1" -le 3 ] && hotovo
 echo "=== kapitola 3 ==="
 cd ~/dilna/pc
 git switch -c rychlost
-echo '<Axis Name="Dopravnik" Velo="450"/>' > linka.tsm
+sed -b -i 's/Velo="[0-9]*"/Velo="450"/' linka.tsm
 git commit -am "Rychlost 450"
 git switch main
 git merge rychlost
@@ -91,23 +105,24 @@ git commit -m "Pas"
 git merge --no-edit navod
 git log --oneline --graph -5
 git switch -c rychle
-echo '<Axis Name="Dopravnik" Velo="500"/>' > linka.tsm
+sed -b -i 's/Velo="[0-9]*"/Velo="500"/' linka.tsm
 git commit -am "Rychle 500"
 git switch main
-echo '<Axis Name="Dopravnik" Velo="200"/>' > linka.tsm
+sed -b -i 's/Velo="[0-9]*"/Velo="200"/' linka.tsm
 git commit -am "Opatrne 200"
 git merge rychle
 cat linka.tsm
 git status
-echo '<Axis Name="Dopravnik" Velo="480"/>' > linka.tsm
+git checkout --ours linka.tsm
+sed -b -i 's/Velo="[0-9]*"/Velo="480"/' linka.tsm
 git add linka.tsm
 git commit --no-edit
 git status
 git switch -c rychle2
-echo '<Axis Name="Dopravnik" Velo="600"/>' > linka.tsm
+sed -b -i 's/Velo="[0-9]*"/Velo="600"/' linka.tsm
 git commit -am "Rychle 600"
 git switch main
-echo '<Axis Name="Dopravnik" Velo="150"/>' > linka.tsm
+sed -b -i 's/Velo="[0-9]*"/Velo="150"/' linka.tsm
 git commit -am "Opatrne 150"
 git merge rychle2
 git merge --abort
@@ -135,8 +150,9 @@ git switch -
 git switch --detach HEAD~2
 git status
 cat linka.tsm
+bash "$KURZ"/vypis.sh
 git switch main
-echo '<Axis Name="Dopravnik" Velo="999"/>' > linka.tsm
+sed -b -i 's/Velo="[0-9]*"/Velo="999"/' linka.tsm
 echo "nove" > nove.txt
 git stash -u
 git status
@@ -156,7 +172,7 @@ git add heslo.txt
 git restore --staged heslo.txt
 git status
 rm heslo.txt
-echo '<Axis Name="Dopravnik" Velo="900"/>' > linka.tsm
+sed -b -i 's/Velo="[0-9]*"/Velo="900"/' linka.tsm
 git commit -am "Chyba 900"
 git revert --no-edit HEAD
 git log --oneline -3
@@ -179,6 +195,13 @@ echo "smeti" > smeti.tmp
 git clean -n
 git clean -f
 git push
+cd ~/dilna/pc
+echo "omyl" > linka.tsm
+git checkout -- linka.tsm
+cat linka.tsm
+git checkout HEAD~1 -- linka.tsm
+git checkout HEAD -- linka.tsm
+git status
 [ "$1" -le 6 ] && hotovo
 echo "=== kapitola 6 ==="
 cd ~/dilna/pc
@@ -235,7 +258,8 @@ git push
 [ "$1" -le 7 ] && hotovo
 echo "=== kapitola 7 ==="
 cd ~/dilna/pc
-ls .git
+ls -1F .git
+find .git/objects -type f
 git cat-file -p HEAD
 git ls-tree HEAD
 git rev-parse HEAD:linka.tsm
@@ -246,17 +270,23 @@ git count-objects -v
 git fsck
 sha256sum linka.tsm
 git switch --detach v1.0
-ls
+bash "$KURZ"/vypis.sh
 git switch main
 sha256sum linka.tsm
+cd ~/dilna/pc
+git checkout -b postaru-7
+git checkout main
+git branch -d postaru-7
+echo "omyl" > linka.tsm
+git checkout -- linka.tsm
+cat linka.tsm
+git status
 [ "$1" -le 8 ] && hotovo
 echo "=== kapitola 8 ==="
 cd ~/dilna/pc
-echo "*.log" > .gitignore
+cat .gitignore
 echo "zaznam" > beh.log
 git status
-git add .gitignore
-git commit -m "Ignorovat logy"
 git check-ignore -v beh.log
 echo "docasne" > cache.tmp
 git add cache.tmp
@@ -291,6 +321,11 @@ git commit -m "Kufr"
 git cat-file -p HEAD:kufr.bin
 cd ../pc
 git push
+cd ~/dilna/pc
+echo "omyl" > linka.tsm
+git checkout -- linka.tsm
+cat linka.tsm
+git status
 [ "$1" -le 9 ] && hotovo
 echo "=== kapitola 9 ==="
 cd ~/dilna/pc
@@ -316,6 +351,13 @@ ls ../druhy-stul
 git worktree list
 git worktree remove ../druhy-stul
 git push
+cd ~/dilna/pc
+echo "omyl" > linka.tsm
+git checkout -- linka.tsm
+cat linka.tsm
+git checkout HEAD~1 -- linka.tsm
+git checkout HEAD -- linka.tsm
+git status
 [ "$1" -le 10 ] && hotovo
 echo "=== kapitola 10 ==="
 cd ~/dilna/pc
@@ -368,6 +410,11 @@ git switch main
 git merge horni
 git branch -D prestavba spodni horni
 git push
+cd ~/dilna/pc
+git checkout -b postaru-11
+git checkout main
+git branch -d postaru-11
+git status
 [ "$1" -le 12 ] && hotovo
 echo "=== kapitola 12 ==="
 cd ~/dilna
@@ -404,4 +451,9 @@ git clone --depth 1 --no-local pc melky
 git -C melky log --oneline
 cd pc
 git push
+cd ~/dilna/pc
+git checkout -b postaru-12
+git checkout main
+git branch -d postaru-12
+git status
 hotovo

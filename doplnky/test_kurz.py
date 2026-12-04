@@ -7,6 +7,7 @@ Nic mimo docasnou slozku nemeni.
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -23,6 +24,7 @@ def main():
     tmp = Path(tempfile.mkdtemp(prefix="kurz_"))
     env = dict(os.environ, USERPROFILE=str(tmp), HOME=str(tmp), GIT_PAGER="cat", GIT_EDITOR="true",
                GIT_SEQUENCE_EDITOR=EDITOR, LANG="C", LC_ALL="C")
+    shutil.copytree(REPO / "cviceni", tmp / "kurz" / "cviceni")  # ucastnik ma kurz v ~/kurz (dil 0)
     kde, chyby, pocet = str(tmp), [], 0
     zaznam = {}  # "kapitola-blok" -> kroky se skutecnym vystupem a obsah slozek po bloku
     domov = [str(tmp), tmp.as_posix(), "/" + tmp.as_posix().replace(":", "", 1), "/tmp/" + tmp.name]

@@ -38,4 +38,4 @@
 .slozky { border: 1px solid var(--cara); border-radius: var(--r); background: var(--panel); padding: 8px 20px 12px; min-width: 330px; }
 .slozky h4 { margin: 8px 0 4px; font: 600 20px Consolas, monospace; color: var(--ora); }
 .slozky ul { margin: 0; padding: 0; list-style: none; font: 18px/1.35 Consolas, monospace; }
-img.foto { width: 1040px; height: auto; display: block; border: 1px solid var(--cara); border-radius: 4px; }
+img.foto { max-width: 1040px; max-height: 770px; width: auto; height: auto; display: block; border: 1px solid var(--cara); border-radius: 4px; }

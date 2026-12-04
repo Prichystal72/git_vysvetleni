@@ -61,6 +61,14 @@ window.SCENAR = [
   ]
  },
  {
+  "id": "r7-ty1-uk3",
+  "titul": "Takhle to vypadá: Podívej se do kabely",
+  "vety": [
+   "Pokračování výpisu.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
+  ]
+ },
+ {
   "id": "k7-blob",
   "vety": [
    "Podívejme se do kabely lupou, až na bajty.",
@@ -161,6 +169,38 @@ window.SCENAR = [
   "titul": "Takhle to vypadá: Stroj času a důkaz",
   "vety": [
    "Takhle to vypadá v Git Bash. Porovnej si to se svým oknem. Čísla commitů a datum budeš mít jiné.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
+  ]
+ },
+ {
+  "id": "r7-ty5-uk2",
+  "titul": "Takhle to vypadá: Stroj času a důkaz",
+  "vety": [
+   "Pokračování výpisu.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
+  ]
+ },
+ {
+  "id": "r7-ty6",
+  "titul": "⌨️ Teď ty: Totéž postaru: checkout",
+  "vety": [
+   "Teď ty. Totéž postaru: checkout. Piš příkazy po jednom a porovnávej, co ti git odpoví.",
+   "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."
+  ]
+ },
+ {
+  "id": "r7-ty6-uk",
+  "titul": "Takhle to vypadá: Totéž postaru: checkout",
+  "vety": [
+   "Takhle to vypadá v Git Bash. Porovnej si to se svým oknem. Čísla commitů a datum budeš mít jiné.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
+  ]
+ },
+ {
+  "id": "r7-ty6-uk2",
+  "titul": "Takhle to vypadá: Totéž postaru: checkout",
+  "vety": [
+   "Pokračování výpisu.",
    "Vpravo je, co po tomhle kroku leží ve složce."
   ]
  },

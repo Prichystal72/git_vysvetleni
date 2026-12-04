@@ -78,10 +78,10 @@ git config --list --local
 
 ### Zeptej se na stav
 
-první soubor
+soubory linky z pohádky – uvidíš `Hotovo`
 
 ```
-echo '<Axis Name="Dopravnik" Velo="200"/>' > linka.tsm
+bash ~/kurz/cviceni/priprav.sh 1
 ```
 
 zeptej se – uvidíš `Untracked files`
@@ -90,14 +90,16 @@ zeptej se – uvidíš `Untracked files`
 git status
 ```
 
-**Co se změnilo:** Soubor leží ve working tree. Git ho vidí, ale nesleduje.
+**Co se změnilo:** Soubory leží ve working tree. Git je vidí, ale nesleduje.
 
-### Přidej soubor do stage
+**Když to dopadne jinak:** <code>No such file</code>: stáhni soubory kurzu podle dílu 0.
 
-do stage
+### Přidej soubory do stage
+
+všechno do stage
 
 ```
-git add linka.tsm
+git add .
 ```
 
 znovu se zeptej – uvidíš `Changes to be committed`
@@ -106,9 +108,9 @@ znovu se zeptej – uvidíš `Changes to be committed`
 git status
 ```
 
-**Co se změnilo:** Obsah je uložený v <code>.git</code> a zapsaný v indexu.
+**Co se změnilo:** Obsah je uložený v <code>.git</code> a zapsaný v indexu. <code>linka.log</code> tam není, je ignorovaný.
 
-**Když to dopadne jinak:** Chceš ho vyndat? <code>git rm --cached linka.tsm</code> a pak znovu <code>git add</code>.
+**Když to dopadne jinak:** Chceš soubor vyndat? <code>git rm --cached linka.tsm</code> a pak znovu <code>git add linka.tsm</code>.
 
 ### Udělej první commit
 
@@ -134,30 +136,30 @@ git status
 
 **Když to dopadne jinak:** <code>Author identity unknown</code>: vrať se ke jménu a e-mailu.
 
-### Uprav soubor a porovnej
+### Zrychli dopravník a porovnej
 
-změna
+druhá verze z pohádky – uvidíš `Hotovo`
 
 ```
-echo '<Axis Name="Dopravnik" Velo="250"/>' > linka.tsm
+bash ~/kurz/cviceni/priprav.sh 2
 ```
 
 working tree proti stage – uvidíš `Velo="250"`
 
 ```
-git diff
+git diff linka.tsm
 ```
 
 do stage
 
 ```
-git add linka.tsm
+git add .
 ```
 
-stage proti commitu – uvidíš `Velo="250"`
+stage proti commitu – uvidíš `linka.pro`
 
 ```
-git diff --staged
+git diff --staged --stat
 ```
 
 druhý commit
@@ -170,9 +172,27 @@ git commit -m "Zrychlen dopravnik na 250"
 
 **Když to dopadne jinak:** Prázdný <code>git diff</code> po <code>add</code> je správně.
 
-### Oprav poslední commit
+### Přidej snímač a oprav commit
 
-zapomenutý soubor
+třetí verze z pohádky – uvidíš `Hotovo`
+
+```
+bash ~/kurz/cviceni/priprav.sh 3
+```
+
+do stage
+
+```
+git add .
+```
+
+třetí commit
+
+```
+git commit -m "Pridan snimac a jeho knihovna"
+```
+
+zapomenutý návod
 
 ```
 echo "zapni vypinac" > poznamky.txt
@@ -184,19 +204,53 @@ do stage
 git add poznamky.txt
 ```
 
-nahradí poslední commit
+přibalit do posledního commitu
 
 ```
-git commit --amend -m "Zrychlen dopravnik na 250 a navod"
+git commit --amend --no-edit
 ```
 
-pořád dva commity – uvidíš `Zrychlen dopravnik na 250 a navod`
+pořád tři commity – uvidíš `Pridan snimac a jeho knihovna`
 
 ```
 git log --oneline
 ```
 
-**Co se změnilo:** Poslední commit nahradil nový s jiným číslem.
+**Co se změnilo:** Poslední commit nahradil nový s jiným číslem a stejnou zprávou.
+
+### Totéž postaru: checkout
+
+do svého repa
+
+```
+cd ~/dilna/pc
+```
+
+zničený soubor
+
+```
+echo "omyl" > linka.tsm
+```
+
+totéž co git restore linka.tsm
+
+```
+git checkout -- linka.tsm
+```
+
+je zpátky – uvidíš `Dopravnik`
+
+```
+cat linka.tsm
+```
+
+čisto – uvidíš `working tree clean`
+
+```
+git status
+```
+
+**Co se změnilo:** <code>checkout</code> umí obojí: se jménem branch přepíná, za <code>--</code> vrací soubory. <code>switch</code> a <code>restore</code> jsou od gitu 2.23.
 
 ## Kapitola 2
 
@@ -283,7 +337,7 @@ git config user.email "franta@example.com"
 změna u Franty
 
 ```
-echo '<Axis Name="Dopravnik" Velo="400"/>' > linka.tsm
+sed -b -i 's/Velo="[0-9]*"/Velo="400"/' linka.tsm
 ```
 
 commit
@@ -468,6 +522,40 @@ git branch -D pokus
 
 **Když to dopadne jinak:** <code>[deleted]</code> už mohl uklidit sám push; to nevadí.
 
+### Totéž postaru: checkout
+
+do svého repa
+
+```
+cd ~/dilna/pc
+```
+
+totéž co git switch -c postaru-2 – uvidíš `Switched to a new branch`
+
+```
+git checkout -b postaru-2
+```
+
+totéž co git switch main – uvidíš `Switched to branch 'main'`
+
+```
+git checkout main
+```
+
+ukliď – uvidíš `Deleted branch`
+
+```
+git branch -d postaru-2
+```
+
+čisto – uvidíš `working tree clean`
+
+```
+git status
+```
+
+**Co se změnilo:** <code>checkout</code> umí obojí: se jménem branch přepíná, za <code>--</code> vrací soubory. <code>switch</code> a <code>restore</code> jsou od gitu 2.23.
+
 ### Postup pro GitHub
 
 **1. Účet.** Založ si účet na github.com a přihlas se.
@@ -525,7 +613,7 @@ git switch -c rychlost
 změna
 
 ```
-echo '<Axis Name="Dopravnik" Velo="450"/>' > linka.tsm
+sed -b -i 's/Velo="[0-9]*"/Velo="450"/' linka.tsm
 ```
 
 commit
@@ -619,7 +707,7 @@ git switch -c rychle
 Franta chce rychle
 
 ```
-echo '<Axis Name="Dopravnik" Velo="500"/>' > linka.tsm
+sed -b -i 's/Velo="[0-9]*"/Velo="500"/' linka.tsm
 ```
 
 commit
@@ -637,7 +725,7 @@ git switch main
 ty chceš pomalu
 
 ```
-echo '<Axis Name="Dopravnik" Velo="200"/>' > linka.tsm
+sed -b -i 's/Velo="[0-9]*"/Velo="200"/' linka.tsm
 ```
 
 commit
@@ -670,10 +758,16 @@ git status
 
 ### Rozhodni konflikt
 
-tvoje rozhodnutí (bez značek)
+vezmi svou verzi (bez značek)
 
 ```
-echo '<Axis Name="Dopravnik" Velo="480"/>' > linka.tsm
+git checkout --ours linka.tsm
+```
+
+tvoje rozhodnutí
+
+```
+sed -b -i 's/Velo="[0-9]*"/Velo="480"/' linka.tsm
 ```
 
 vyřešeno
@@ -707,7 +801,7 @@ git switch -c rychle2
 změna
 
 ```
-echo '<Axis Name="Dopravnik" Velo="600"/>' > linka.tsm
+sed -b -i 's/Velo="[0-9]*"/Velo="600"/' linka.tsm
 ```
 
 commit
@@ -725,7 +819,7 @@ git switch main
 jiná změna
 
 ```
-echo '<Axis Name="Dopravnik" Velo="150"/>' > linka.tsm
+sed -b -i 's/Velo="[0-9]*"/Velo="150"/' linka.tsm
 ```
 
 commit
@@ -904,6 +998,12 @@ starý obsah
 cat linka.tsm
 ```
 
+co teď leží ve složce – uvidíš `sha256`
+
+```
+bash ~/kurz/cviceni/vypis.sh
+```
+
 zpátky do přítomnosti
 
 ```
@@ -917,7 +1017,7 @@ git switch main
 rozdělaná změna
 
 ```
-echo '<Axis Name="Dopravnik" Velo="999"/>' > linka.tsm
+sed -b -i 's/Velo="[0-9]*"/Velo="999"/' linka.tsm
 ```
 
 nový soubor
@@ -1043,7 +1143,7 @@ rm heslo.txt
 chyba
 
 ```
-echo '<Axis Name="Dopravnik" Velo="900"/>' > linka.tsm
+sed -b -i 's/Velo="[0-9]*"/Velo="900"/' linka.tsm
 ```
 
 commit
@@ -1191,6 +1291,52 @@ git push
 ```
 
 **Co se změnilo:** Co smaže <code>clean</code>, git nevrátí.
+
+### Totéž postaru: checkout
+
+do svého repa
+
+```
+cd ~/dilna/pc
+```
+
+zničený soubor
+
+```
+echo "omyl" > linka.tsm
+```
+
+totéž co git restore linka.tsm
+
+```
+git checkout -- linka.tsm
+```
+
+je zpátky – uvidíš `Dopravnik`
+
+```
+cat linka.tsm
+```
+
+jako git restore --source=HEAD~1 --staged --worktree linka.tsm
+
+```
+git checkout HEAD~1 -- linka.tsm
+```
+
+a zpátky z posledního commitu
+
+```
+git checkout HEAD -- linka.tsm
+```
+
+čisto – uvidíš `working tree clean`
+
+```
+git status
+```
+
+**Co se změnilo:** <code>checkout</code> umí obojí: se jménem branch přepíná, za <code>--</code> vrací soubory. <code>switch</code> a <code>restore</code> jsou od gitu 2.23.
 
 ## Kapitola 6
 
@@ -1470,7 +1616,7 @@ je tu vada? – uvidíš `CHYBA`
 grep CHYBA denik.txt
 ```
 
-ano, je – uvidíš `is the first bad commit`
+ano, je – uvidíš `is the first`
 
 ```
 git bisect bad
@@ -1536,10 +1682,16 @@ vejdi do svého repa
 cd ~/dilna/pc
 ```
 
-co Gitík nosí – uvidíš `objects`
+co Gitík nosí – uvidíš `objects/`
 
 ```
-ls .git
+ls -1F .git
+```
+
+uložené objekty
+
+```
+find .git/objects -type f
 ```
 
 commit zevnitř – uvidíš `tree`
@@ -1618,10 +1770,10 @@ do minulosti – uvidíš `HEAD is now at`
 git switch --detach v1.0
 ```
 
-tehdejší soubory
+tehdejší soubory, velikosti a otisky – uvidíš `sha256`
 
 ```
-ls
+bash ~/kurz/cviceni/vypis.sh
 ```
 
 zpátky
@@ -1638,6 +1790,58 @@ sha256sum linka.tsm
 
 **Co se změnilo:** Po návratu jsou soubory bajt po bajtu stejné.
 
+### Totéž postaru: checkout
+
+do svého repa
+
+```
+cd ~/dilna/pc
+```
+
+totéž co git switch -c postaru-7 – uvidíš `Switched to a new branch`
+
+```
+git checkout -b postaru-7
+```
+
+totéž co git switch main – uvidíš `Switched to branch 'main'`
+
+```
+git checkout main
+```
+
+ukliď – uvidíš `Deleted branch`
+
+```
+git branch -d postaru-7
+```
+
+zničený soubor
+
+```
+echo "omyl" > linka.tsm
+```
+
+totéž co git restore linka.tsm
+
+```
+git checkout -- linka.tsm
+```
+
+je zpátky – uvidíš `Dopravnik`
+
+```
+cat linka.tsm
+```
+
+čisto – uvidíš `working tree clean`
+
+```
+git status
+```
+
+**Co se změnilo:** <code>checkout</code> umí obojí: se jménem branch přepíná, za <code>--</code> vrací soubory. <code>switch</code> a <code>restore</code> jsou od gitu 2.23.
+
 ## Kapitola 8
 
 ### Vyhazovač
@@ -1648,10 +1852,10 @@ vejdi do svého repa
 cd ~/dilna/pc
 ```
 
-pravidlo
+pravidla z pohádky – uvidíš `*.log`
 
 ```
-echo "*.log" > .gitignore
+cat .gitignore
 ```
 
 nezvaný host
@@ -1660,22 +1864,10 @@ nezvaný host
 echo "zaznam" > beh.log
 ```
 
-beh.log tu není – uvidíš `.gitignore`
+beh.log tu není – uvidíš `working tree clean`
 
 ```
 git status
-```
-
-pravidla patří do repa
-
-```
-git add .gitignore
-```
-
-commit
-
-```
-git commit -m "Ignorovat logy"
 ```
 
 **Co se změnilo:** <code>beh.log</code> je na disku, ale git ho nevidí.
@@ -1908,6 +2100,40 @@ git push
 
 **Když to dopadne jinak:** <code>git: 'lfs' is not a git command</code>: chybí Git LFS.
 
+### Totéž postaru: checkout
+
+do svého repa
+
+```
+cd ~/dilna/pc
+```
+
+zničený soubor
+
+```
+echo "omyl" > linka.tsm
+```
+
+totéž co git restore linka.tsm
+
+```
+git checkout -- linka.tsm
+```
+
+je zpátky – uvidíš `Dopravnik`
+
+```
+cat linka.tsm
+```
+
+čisto – uvidíš `working tree clean`
+
+```
+git status
+```
+
+**Co se změnilo:** <code>checkout</code> umí obojí: se jménem branch přepíná, za <code>--</code> vrací soubory. <code>switch</code> a <code>restore</code> jsou od gitu 2.23.
+
 ## Kapitola 9
 
 ### Co se změnilo od vydání
@@ -2075,6 +2301,52 @@ git push
 ```
 
 **Co se změnilo:** Hlavní složka se po celou dobu nezměnila.
+
+### Totéž postaru: checkout
+
+do svého repa
+
+```
+cd ~/dilna/pc
+```
+
+zničený soubor
+
+```
+echo "omyl" > linka.tsm
+```
+
+totéž co git restore linka.tsm
+
+```
+git checkout -- linka.tsm
+```
+
+je zpátky – uvidíš `Dopravnik`
+
+```
+cat linka.tsm
+```
+
+jako git restore --source=HEAD~1 --staged --worktree linka.tsm
+
+```
+git checkout HEAD~1 -- linka.tsm
+```
+
+a zpátky z posledního commitu
+
+```
+git checkout HEAD -- linka.tsm
+```
+
+čisto – uvidíš `working tree clean`
+
+```
+git status
+```
+
+**Co se změnilo:** <code>checkout</code> umí obojí: se jménem branch přepíná, za <code>--</code> vrací soubory. <code>switch</code> a <code>restore</code> jsou od gitu 2.23.
 
 ## Kapitola 10
 
@@ -2400,6 +2672,40 @@ git push
 
 **Co se změnilo:** Do <code>main</code> se dostal jen „Vrsek“.
 
+### Totéž postaru: checkout
+
+do svého repa
+
+```
+cd ~/dilna/pc
+```
+
+totéž co git switch -c postaru-11 – uvidíš `Switched to a new branch`
+
+```
+git checkout -b postaru-11
+```
+
+totéž co git switch main – uvidíš `Switched to branch 'main'`
+
+```
+git checkout main
+```
+
+ukliď – uvidíš `Deleted branch`
+
+```
+git branch -d postaru-11
+```
+
+čisto – uvidíš `working tree clean`
+
+```
+git status
+```
+
+**Co se změnilo:** <code>checkout</code> umí obojí: se jménem branch přepíná, za <code>--</code> vrací soubory. <code>switch</code> a <code>restore</code> jsou od gitu 2.23.
+
 ## Kapitola 12
 
 ### Cizí knihovna uvnitř
@@ -2627,3 +2933,37 @@ git push
 ```
 
 **Co se změnilo:** Máš za sebou celý kurz na vlastním repu.
+
+### Totéž postaru: checkout
+
+do svého repa
+
+```
+cd ~/dilna/pc
+```
+
+totéž co git switch -c postaru-12 – uvidíš `Switched to a new branch`
+
+```
+git checkout -b postaru-12
+```
+
+totéž co git switch main – uvidíš `Switched to branch 'main'`
+
+```
+git checkout main
+```
+
+ukliď – uvidíš `Deleted branch`
+
+```
+git branch -d postaru-12
+```
+
+čisto – uvidíš `working tree clean`
+
+```
+git status
+```
+
+**Co se změnilo:** <code>checkout</code> umí obojí: se jménem branch přepíná, za <code>--</code> vrací soubory. <code>switch</code> a <code>restore</code> jsou od gitu 2.23.

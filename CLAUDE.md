@@ -51,12 +51,19 @@ Vysvetlit git totalne do podrobnosti, pochopitelne i pro male dite. Vystup: prez
 - `prezentace/efekty.py` syntetizuje efekty (numpy + ffmpeg) do `audio/efekty/` (sestav.py je nemaze, maze jen audio/*.mp3).
 - prezentace.js hraje efekt podle tridy animace noveho prvku (vyskoc=boing, bouchni=bum, ...), `data-zvuk="jmeno"` prepise; uvodni snimek = tada.
 
+## Pozor
+- Instalator Git for Windows NIKDY nespoustet skriptem: 2026-12-04 se tak omylem nainstaloval Git 2.56.1.
+- Vypis slozky ve snimcich = cviceni/vypis.sh (misto dir).
+
 ## Cil: kurz (zadani 2026-12-04, zavazne)
 - Pohadka zanechava emoci; kurz ma obsahnout vse bezne i malokde vykladane prikazy a prepinace.
 - Jmena, slozky, soubory, obsah a zpravy commitu v prikladech sedi s pohadkou. Zadna nesrovnalost neni pripustna.
 - Vse, co je ve snimcich, si ucastnik vyzkousi a jede to. Vse se ukazuje v Git Bash (ne cmd, ne PowerShell).
 - switch/restore vzdy vysvetlit i s checkout (starsi systemy).
-- Na zacatku "dil 0": instalace Gitu, spusteni Git Bash, GitHub (ucet, SSH). Pruvodce instalaci zatim chybi.
+- Na zacatku "dil 0": instalace Gitu, spusteni Git Bash, GitHub (ucet, SSH). Dil 0 = prezentace/kapitola0.html (fotky instalatoru chybi, doda uzivatel do prezentace/obrazky/instalator/).
 - Vse ma navazovat (nit) a jit exportovat po dilech na YouTube (bez monetizace, autorstvi AI nevadi).
 - `python priklad/otisky.py` = otisky ve snimcich/komentari, ktere v dilne nejsou; po zmene dilny `prepis SLOZKA_se_starymi_vystupy`. Hlaskovane otisky v komentari prepsat rucne.
-- `cviceni/priprav.sh 1|2|3` da ucastnikovi soubory linky bajt po bajtu jako v pohadce (zdroj cviceni/soubory, generuje `python priklad/soubory_kurzu.py`, overeni `... test`). Zatim neni zapojen do kurz.py.
+- `cviceni/priprav.sh 1|2|3` da ucastnikovi soubory linky bajt po bajtu jako v pohadce (zdroj cviceni/soubory, generuje `python priklad/soubory_kurzu.py`, overeni `... test`). Zapojen do kurz.py (kap. 1, ucastnik ma kurz v ~/kurz); rychlost se meni `sed -b -i`, bez -b by sed zahodil CRLF. Rentgeny (rentgen.py) berou tytez soubory z cviceni/soubory; po zmene kurz.py sladit i lekce_*.py (hodnoty, zpravy, jmena souboru).
+- `python doplnky/test_snimky.py` = nesrovnalosti snimky x cviceni (switch/restore bez checkout, necvicene prikazy a soubory), vypis doplnky/nesrovnalosti.md. Cil: navratovy kod 0. Zvuk a video generovat az potom.
+- Varianty s checkout pro cviceni jsou v doplnky/kurz_checkout.py (kazda kapitola se switch/restore musi mit i checkout).
+- Zvuk: edge-tts (puvodni hlas). Lokalni Piper (Kasandra) uzivatel 2026-12-04 odmitl jako hrozny, nezkouset znovu.

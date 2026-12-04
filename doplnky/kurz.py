@@ -30,31 +30,34 @@ KURZ = {
       ('git config --list --local', 'kontrola', 'user.name=Tvoje Jmeno'),
     ], 'Zapsalo se do <code>.git/config</code>, jen pro tohle repo.', '', []),
   u('p-status', 'Zeptej se na stav', [
-      ('echo \'<Axis Name="Dopravnik" Velo="200"/>\' > linka.tsm', 'první soubor'),
+      ('bash ~/kurz/cviceni/priprav.sh 1', 'soubory linky z pohádky', 'Hotovo'),
       ('git status', 'zeptej se', 'Untracked files'),
-    ], 'Soubor leží ve working tree. Git ho vidí, ale nesleduje.', '', []),
-  u('p-add', 'Přidej soubor do stage', [
-      ('git add linka.tsm', 'do stage'),
+    ], 'Soubory leží ve working tree. Git je vidí, ale nesleduje.', '<code>No such file</code>: stáhni soubory kurzu podle dílu 0.', []),
+  u('p-add', 'Přidej soubory do stage', [
+      ('git add .', 'všechno do stage'),
       ('git status', 'znovu se zeptej', 'Changes to be committed'),
-    ], 'Obsah je uložený v <code>.git</code> a zapsaný v indexu.', 'Chceš ho vyndat? <code>git rm --cached linka.tsm</code> a pak znovu <code>git add</code>.', ['r1-add']),
+    ], 'Obsah je uložený v <code>.git</code> a zapsaný v indexu. <code>linka.log</code> tam není, je ignorovaný.', 'Chceš soubor vyndat? <code>git rm --cached linka.tsm</code> a pak znovu <code>git add linka.tsm</code>.', ['r1-add']),
   u('p-commit', 'Udělej první commit', [
       ('git commit -m "Prvni verze linky"', 'cvak', 'root-commit'),
       ('git log --oneline', 'historie', 'Prvni verze linky'),
       ('git status', 'čisto', 'working tree clean'),
     ], 'Vznikla branch <code>main</code> s prvním commitem. Tvoje číslo commitu bude jiné než na snímcích.', '<code>Author identity unknown</code>: vrať se ke jménu a e-mailu.', ['r1-commit']),
-  u('p-otisk', 'Uprav soubor a porovnej', [
-      ('echo \'<Axis Name="Dopravnik" Velo="250"/>\' > linka.tsm', 'změna'),
-      ('git diff', 'working tree proti stage', 'Velo="250"'),
-      ('git add linka.tsm', 'do stage'),
-      ('git diff --staged', 'stage proti commitu', 'Velo="250"'),
+  u('p-otisk', 'Zrychli dopravník a porovnej', [
+      ('bash ~/kurz/cviceni/priprav.sh 2', 'druhá verze z pohádky', 'Hotovo'),
+      ('git diff linka.tsm', 'working tree proti stage', 'Velo="250"'),
+      ('git add .', 'do stage'),
+      ('git diff --staged --stat', 'stage proti commitu', 'linka.pro'),
       ('git commit -m "Zrychlen dopravnik na 250"', 'druhý commit'),
     ], 'V historii jsou dva commity.', 'Prázdný <code>git diff</code> po <code>add</code> je správně.', ['r1-diff']),
-  u('r1-amend', 'Oprav poslední commit', [
-      ('echo "zapni vypinac" > poznamky.txt', 'zapomenutý soubor'),
+  u('r1-amend', 'Přidej snímač a oprav commit', [
+      ('bash ~/kurz/cviceni/priprav.sh 3', 'třetí verze z pohádky', 'Hotovo'),
+      ('git add .', 'do stage'),
+      ('git commit -m "Pridan snimac a jeho knihovna"', 'třetí commit'),
+      ('echo "zapni vypinac" > poznamky.txt', 'zapomenutý návod'),
       ('git add poznamky.txt', 'do stage'),
-      ('git commit --amend -m "Zrychlen dopravnik na 250 a navod"', 'nahradí poslední commit'),
-      ('git log --oneline', 'pořád dva commity', 'Zrychlen dopravnik na 250 a navod'),
-    ], 'Poslední commit nahradil nový s jiným číslem.', '', ['r1-amend']),
+      ('git commit --amend --no-edit', 'přibalit do posledního commitu'),
+      ('git log --oneline', 'pořád tři commity', 'Pridan snimac a jeho knihovna'),
+    ], 'Poslední commit nahradil nový s jiným číslem a stejnou zprávou.', '', ['r1-amend']),
  ],
  2: [
   u('k2-mapa', 'Založ si repo na GitHubu', [
@@ -74,7 +77,7 @@ KURZ = {
       ('git config user.email "franta@example.com"', 'jeho e-mail'),
     ], 'Máš dvě samostatné kopie: <code>pc</code> a <code>stroj</code>.', 'Bez GitHubu: místo ADRESA dej <code>server.git</code>.', []),
   u('k2-franta', 'Franta něco opraví', [
-      ('echo \'<Axis Name="Dopravnik" Velo="400"/>\' > linka.tsm', 'změna u Franty'),
+      ('sed -b -i \'s/Velo="[0-9]*"/Velo="400"/\' linka.tsm', 'změna u Franty'),
       ('git commit -am "Franta: dopravnik 400"', 'commit'),
       ('git push', 'na hrad', 'main -> main'),
       ('cd ../pc', 'zpátky jsi to ty'),
@@ -116,7 +119,7 @@ KURZ = {
   u('k3-ff', 'Merge bez svatby', [
       ('cd ~/dilna/pc', 'vejdi do svého repa'),
       ('git switch -c rychlost', 'nová branch'),
-      ('echo \'<Axis Name="Dopravnik" Velo="450"/>\' > linka.tsm', 'změna'),
+      ('sed -b -i \'s/Velo="[0-9]*"/Velo="450"/\' linka.tsm', 'změna'),
       ('git commit -am "Rychlost 450"', 'commit'),
       ('git switch main', 'zpět'),
       ('git merge rychlost', 'sloučit', 'Fast-forward'),
@@ -134,27 +137,28 @@ KURZ = {
     ], 'Vznikl merge commit se dvěma rodiči.', 'Otevřel se editor <code>vim</code>: napiš <code>:wq</code> a Enter.', ['r3-svatba']),
   u('k3-znacky', 'Vyvolej konflikt', [
       ('git switch -c rychle', 'nová branch'),
-      ('echo \'<Axis Name="Dopravnik" Velo="500"/>\' > linka.tsm', 'Franta chce rychle'),
+      ('sed -b -i \'s/Velo="[0-9]*"/Velo="500"/\' linka.tsm', 'Franta chce rychle'),
       ('git commit -am "Rychle 500"', 'commit'),
       ('git switch main', 'zpět'),
-      ('echo \'<Axis Name="Dopravnik" Velo="200"/>\' > linka.tsm', 'ty chceš pomalu'),
+      ('sed -b -i \'s/Velo="[0-9]*"/Velo="200"/\' linka.tsm', 'ty chceš pomalu'),
       ('git commit -am "Opatrne 200"', 'commit'),
       ('git merge rychle', 'střet', 'CONFLICT'),
       ('cat linka.tsm', 'značky v souboru', '<<<<<<< HEAD'),
       ('git status', 'co se po tobě chce', 'both modified'),
     ], 'Merge stojí v půlce. Commit ještě nevznikl.', 'Nic nepanikař, na dalším kroku ho vyřešíš.', ['r3-konflikt']),
   u('k3-soudce', 'Rozhodni konflikt', [
-      ('echo \'<Axis Name="Dopravnik" Velo="480"/>\' > linka.tsm', 'tvoje rozhodnutí (bez značek)'),
+      ('git checkout --ours linka.tsm', 'vezmi svou verzi (bez značek)'),
+      ('sed -b -i \'s/Velo="[0-9]*"/Velo="480"/\' linka.tsm', 'tvoje rozhodnutí'),
       ('git add linka.tsm', 'vyřešeno'),
       ('git commit --no-edit', 'dokončit merge'),
       ('git status', 'čisto', 'working tree clean'),
     ], 'Konflikt je uzavřený merge commitem.', '', []),
   u('k3-abort', 'Uteč z konfliktu', [
       ('git switch -c rychle2', 'nová branch'),
-      ('echo \'<Axis Name="Dopravnik" Velo="600"/>\' > linka.tsm', 'změna'),
+      ('sed -b -i \'s/Velo="[0-9]*"/Velo="600"/\' linka.tsm', 'změna'),
       ('git commit -am "Rychle 600"', 'commit'),
       ('git switch main', 'zpět'),
-      ('echo \'<Axis Name="Dopravnik" Velo="150"/>\' > linka.tsm', 'jiná změna'),
+      ('sed -b -i \'s/Velo="[0-9]*"/Velo="150"/\' linka.tsm', 'jiná změna'),
       ('git commit -am "Opatrne 150"', 'commit'),
       ('git merge rychle2', 'střet', 'CONFLICT'),
       ('git merge --abort', 'útěk'),
@@ -194,10 +198,11 @@ KURZ = {
       ('git switch --detach HEAD~2', 'o dva commity zpět', 'HEAD is now at'),
       ('git status', 'odpojená hlava', 'HEAD detached'),
       ('cat linka.tsm', 'starý obsah'),
+      ('bash ~/kurz/cviceni/vypis.sh', 'co teď leží ve složce', 'sha256'),
       ('git switch main', 'zpátky do přítomnosti'),
     ], 'Nic se neztratilo, jen ses díval jinam.', '', []),
   u('k4-supl', 'Schovej rozdělanou práci', [
-      ('echo \'<Axis Name="Dopravnik" Velo="999"/>\' > linka.tsm', 'rozdělaná změna'),
+      ('sed -b -i \'s/Velo="[0-9]*"/Velo="999"/\' linka.tsm', 'rozdělaná změna'),
       ('echo "nove" > nove.txt', 'nový soubor'),
       ('git stash -u', 'všechno do stash', 'Saved working directory'),
       ('git status', 'čisto', 'working tree clean'),
@@ -225,7 +230,7 @@ KURZ = {
       ('rm heslo.txt', 'ukliď'),
     ], 'Soubor na disku zůstal, zmizel jen ze stage.', '', []),
   u('k5-revert', 'Protikouzlo', [
-      ('echo \'<Axis Name="Dopravnik" Velo="900"/>\' > linka.tsm', 'chyba'),
+      ('sed -b -i \'s/Velo="[0-9]*"/Velo="900"/\' linka.tsm', 'chyba'),
       ('git commit -am "Chyba 900"', 'commit'),
       ('git revert --no-edit HEAD', 'opačný commit', 'Revert'),
       ('git log --oneline -3', 'chyba i oprava', 'Chyba 900'),
@@ -309,7 +314,7 @@ KURZ = {
       ('git commit -am "Denik dalsi"', 'commit'),
       ('git bisect start HEAD HEAD~2', 'špatný je teď, dobrý před dvěma', 'Bisecting'),
       ('grep CHYBA denik.txt', 'je tu vada?', 'CHYBA'),
-      ('git bisect bad', 'ano, je', 'is the first bad commit'),
+      ('git bisect bad', 'ano, je', 'is the first'),
       ('git bisect reset', 'konec pátrání'),
     ], 'Git ukázal na commit <code>Denik vadny</code>.', 'Kdyby <code>grep</code> nic nevypsal, odpovídá se <code>git bisect good</code>.', []),
   u('k6-pomlcky', 'Přepínače v praxi', [
@@ -324,7 +329,8 @@ KURZ = {
  7: [
   u('k7-kabela', 'Podívej se do kabely', [
       ('cd ~/dilna/pc', 'vejdi do svého repa'),
-      ('ls .git', 'co Gitík nosí', 'objects'),
+      ('ls -1F .git', 'co Gitík nosí', 'objects/'),
+      ('find .git/objects -type f', 'uložené objekty'),
       ('git cat-file -p HEAD', 'commit zevnitř', 'tree'),
       ('git ls-tree HEAD', 'seznam souborů', 'blob'),
     ], 'Jen čteš, nic se nemění.', '', ['r7-catfile']),
@@ -343,7 +349,7 @@ KURZ = {
   u('k7-cas', 'Stroj času a důkaz', [
       ('sha256sum linka.tsm', 'otisk teď, opiš si začátek', 'linka.tsm'),
       ('git switch --detach v1.0', 'do minulosti', 'HEAD is now at'),
-      ('ls', 'tehdejší soubory'),
+      ('bash ~/kurz/cviceni/vypis.sh', 'tehdejší soubory, velikosti a otisky', 'sha256'),
       ('git switch main', 'zpátky'),
       ('sha256sum linka.tsm', 'stejný otisk jako na začátku', 'linka.tsm'),
     ], 'Po návratu jsou soubory bajt po bajtu stejné.', '', []),
@@ -351,11 +357,9 @@ KURZ = {
  8: [
   u('k8-ignor', 'Vyhazovač', [
       ('cd ~/dilna/pc', 'vejdi do svého repa'),
-      ('echo "*.log" > .gitignore', 'pravidlo'),
+      ('cat .gitignore', 'pravidla z pohádky', '*.log'),
       ('echo "zaznam" > beh.log', 'nezvaný host'),
-      ('git status', 'beh.log tu není', '.gitignore'),
-      ('git add .gitignore', 'pravidla patří do repa'),
-      ('git commit -m "Ignorovat logy"', 'commit'),
+      ('git status', 'beh.log tu není', 'working tree clean'),
     ], '<code>beh.log</code> je na disku, ale git ho nevidí.', '', []),
   u('k8-proc', 'Proč ho vyhodil', [
       ('git check-ignore -v beh.log', 'které pravidlo', '.gitignore:1'),
@@ -554,3 +558,8 @@ KURZ = {
     ], 'Máš za sebou celý kurz na vlastním repu.', '', []),
  ],
 }
+
+
+from kurz_checkout import pripoj  # noqa: E402
+
+pripoj(KURZ, u)

@@ -158,6 +158,22 @@ window.SCENAR = [
   ]
  },
  {
+  "id": "r12-ty6",
+  "titul": "⌨️ Teď ty: Totéž postaru: checkout",
+  "vety": [
+   "Teď ty. Totéž postaru: checkout. Piš příkazy po jednom a porovnávej, co ti git odpoví.",
+   "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."
+  ]
+ },
+ {
+  "id": "r12-ty6-uk",
+  "titul": "Takhle to vypadá: Totéž postaru: checkout",
+  "vety": [
+   "Takhle to vypadá v Git Bash. Porovnej si to se svým oknem. Čísla commitů a datum budeš mít jiné.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
+  ]
+ },
+ {
   "id": "r12-dalsi",
   "titul": "Další kouzla z tlusté knihy",
   "vety": [

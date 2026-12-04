@@ -1,0 +1,281 @@
+# Nesrovnalosti mezi snímky a cvičením
+
+Vyrábí `python doplnky/test_snimky.py`, neupravovat.
+
+## switch / restore bez checkout
+
+
+## Soubory na snímcích, které se v dané kapitole necvičí
+
+
+## Tvary příkazů, které cvičení nespustí nikdy
+
+- `eval` (1×)
+- `find -printf -type` (1×)
+- `git am` (1×)
+- `git archive --format -o` (1×)
+- `git blame --date -L` (1×)
+- `git branch -m` (1×)
+- `git branch -v` (2×)
+- `git cat-file -> -s` (3×)
+- `git cat-file -s` (1×)
+- `git check-ignore --no-index -v` (1×)
+- `git check-ignore --non-matching -v` (1×)
+- `git checkout --theirs` (1×)
+- `git cherry -v` (1×)
+- `git clean -d -f` (1×)
+- `git clean -d -n` (1×)
+- `git clone --depth` (1×)
+- `git commit --no-verify -am` (1×)
+- `git commit -qm` (3×)
+- `git config --global` (3×)
+- `git config --global --list` (1×)
+- `git describe --tags` (1×)
+- `git fsck --full` (1×)
+- `git fsck --unreachable` (1×)
+- `git gc -q` (1×)
+- `git grep -- -c` (1×)
+- `git grep -- -n` (1×)
+- `git hash-object` (1×)
+- `git log --` (1×)
+- `git log -- --oneline` (1×)
+- `git log --all --decorate --graph --oneline` (23×)
+- `git log --all --graph --oneline` (3×)
+- `git log --decorate --oneline` (1×)
+- `git log --max-count --oneline` (1×)
+- `git log --oneline -n` (1×)
+- `git ls-files -u` (2×)
+- `git ls-remote --tags` (3×)
+- `git ls-tree -l -r` (1×)
+- `git merge --ff-only` (1×)
+- `git merge --no-ff -m` (1×)
+- `git merge --squash -X` (1×)
+- `git merge-base` (1×)
+- `git pull --no-rebase` (4×)
+- `git push --tags -u` (1×)
+- `git push -q` (2×)
+- `git rebase -i` (1×)
+- `git reset --keep` (1×)
+- `git restore -- --source --staged --worktree` (1×)
+- `git show` (1×)
+- `git show --oneline --stat` (1×)
+- `git st` (1×)
+- `git stash -m` (1×)
+- `git stash -m -u` (1×)
+- `git status --ignored` (2×)
+- `git status --ignored --short` (1×)
+- `git status --ignored --short -uall` (1×)
+- `git tag -n` (1×)
+- `git worktree --detach` (1×)
+- `pwd` (2×)
+- `skutecny` (1×)
+- `ssh-add` (1×)
+- `ssh-keygen -C -t` (1×)
+
+## Příkazy ze snímků, které cvičení nespustí v tomto znění
+
+(* = ani tvar příkazu se necvičí)
+
+- kap. 0 `n-okno` *: `pwd`
+- kap. 0 `n-okno`: `mkdir pokus`
+- kap. 0 `n-okno`: `cd pokus`
+- kap. 0 `n-okno` *: `pwd`
+- kap. 0 `n-okno`: `echo 'ahoj' > prvni.txt`
+- kap. 0 `n-okno`: `cat prvni.txt`
+- kap. 0 `n-jmeno` *: `git config --global user.name "Pepa"`
+- kap. 0 `n-jmeno` *: `git config --global user.email "pepa@example.com"`
+- kap. 0 `n-jmeno` *: `git config --global init.defaultBranch main`
+- kap. 0 `n-jmeno` *: `git config --global --list`
+- kap. 0 `n-klic` *: `ssh-keygen -t ed25519 -C "pepa@example.com"`
+- kap. 0 `n-klic`: `ls ~/.ssh`
+- kap. 0 `n-klic-agent` *: `eval "$(ssh-agent -s)"`
+- kap. 0 `n-klic-agent` *: `ssh-add ~/.ssh/id_ed25519`
+- kap. 0 `n-klic-github`: `cat ~/.ssh/id_ed25519.pub`
+- kap. 1 `r1-init`: `git init -b main`
+- kap. 1 `p-status` *: `git status --ignored`
+- kap. 1 `r1-commit-obsah` *: `git log --graph --all --oneline --decorate`
+- kap. 1 `r1-amend-obsah` *: `git log --graph --all --oneline --decorate`
+- kap. 1 `p-shrnuti` *: `git log --oneline --graph --all --decorate`
+- kap. 1 `p-shrnuti` *: `git show --stat --oneline HEAD`
+- kap. 2 `k2-mapa`: `git remote add origin ../server.git`
+- kap. 2 `r2-remote`: `git remote add origin ../server.git`
+- kap. 2 `k2-push` *: `git push -u origin main --tags`
+- kap. 2 `k2-clone`: `git clone server.git stroj`
+- kap. 2 `k2-clone` *: `git log --oneline --decorate`
+- kap. 2 `k2-franta`: `git commit -am "Na stroji: upraven cas filtru snimace"`
+- kap. 2 `r2-fetch`: `git fetch origin`
+- kap. 2 `r2-fetch-obsah` *: `git log --graph --all --oneline --decorate`
+- kap. 2 `r2-pull-obsah` *: `git log --graph --all --oneline --decorate`
+- kap. 2 `k2-shrnuti` *: `git log --oneline --graph --all --decorate`
+- kap. 3 `k3-ff`: `git merge zkouska-rychlost`
+- kap. 3 `r3-ff-obsah` *: `git log --graph --all --oneline --decorate`
+- kap. 3 `k3-rozjeti1`: `git commit -am "Stroj: zdvih 140"`
+- kap. 3 `k3-rozjeti1` *: `git push -q`
+- kap. 3 `k3-rozjeti1`: `git commit -am "Kancelar: denik"`
+- kap. 3 `k3-rozjeti4` *: `git log --oneline --graph --all -3`
+- kap. 3 `k3-rozjeti4`: `git log --oneline origin/main..main`
+- kap. 3 `k3-rozjeti4`: `git log --oneline main..origin/main`
+- kap. 3 `k3-rozjeti5`: `git log --oneline --graph -4`
+- kap. 3 `k3-svatba` *: `git merge --no-ff -m "Receptura hotova" receptura`
+- kap. 3 `k3-svatba`: `git log --oneline --graph -4`
+- kap. 3 `r3-svatba` *: `git merge-base main navod`
+- kap. 3 `r3-svatba-obsah` *: `git log --graph --all --oneline --decorate`
+- kap. 3 `k3-ffonly` *: `git merge --ff-only nouzovy-stop`
+- kap. 3 `k3-text` *: `git pull --no-rebase`
+- kap. 3 `k3-kucharci` *: `git pull --no-rebase`
+- kap. 3 `r3-konflikt-obsah` *: `git log --graph --all --oneline --decorate`
+- kap. 3 `k3-tri` *: `git ls-files -u`
+- kap. 3 `k3-soudce` *: `git ls-files -u`
+- kap. 3 `k3-soudce`: `git log --oneline --graph -4`
+- kap. 3 `k3-binar` *: `git pull --no-rebase`
+- kap. 3 `k3-theirs` *: `git checkout --theirs linka.pro`
+- kap. 3 `k3-theirs` *: `git hash-object linka.pro`
+- kap. 3 `r3-theirs`: `git merge -X theirs --no-edit rychle`
+- kap. 3 `r3-theirs-obsah` *: `git log --graph --all --oneline --decorate`
+- kap. 3 `k3-shrnuti` *: `git log --oneline --graph --all --decorate`
+- kap. 3 `k3-shrnuti`: `git log --oneline main..zkouska`
+- kap. 4 `k4-ponk`: `git commit -am "Zkouska: rychlost 300"`
+- kap. 4 `k4-zpatky` *: `git branch -v`
+- kap. 4 `r4-zpet-obsah` *: `git log --graph --all --oneline --decorate`
+- kap. 4 `k4-head`: `cat .git/HEAD`
+- kap. 4 `k4-head`: `cat .git/refs/heads/main`
+- kap. 4 `k4-seznam` *: `git branch -m nouzovy-stop stop-hotovo`
+- kap. 4 `k4-seznam`: `git branch -d receptura`
+- kap. 4 `k4-seznam`: `git branch -d pokus-filtr`
+- kap. 4 `k4-seznam`: `git branch -D pokus-filtr`
+- kap. 4 `k4-seznam` *: `git branch -v`
+- kap. 4 `k4-minus`: `git switch -c pokus-filtr`
+- kap. 4 `k4-portal`: `git switch --detach a621959`
+- kap. 4 `k4-stul`: `git switch --detach a621959`
+- kap. 4 `k4-detached` *: `git status --ignored`
+- kap. 4 `k4-nepustim`: `git switch --detach a621959`
+- kap. 4 `k4-supl` *: `git stash push -m rozdelane`
+- kap. 4 `r4-stash` *: `git stash push -u -m "rozdelana rychlost"`
+- kap. 4 `r4-stash-obsah` *: `git log --graph --all --oneline --decorate`
+- kap. 4 `k4-pop`: `git stash`
+- kap. 4 `r4-apply`: `git stash apply`
+- kap. 4 `r4-drop`: `git stash drop`
+- kap. 4 `k4-checkout`: `git checkout -b stary-styl`
+- kap. 5 `r5-restore-source`: `git restore --source=HEAD~1 linka.tsm`
+- kap. 5 `k5-staged`: `git restore --staged linka_kopie.pro poznamky.txt`
+- kap. 5 `k5-staged` *: `git status --short --ignored`
+- kap. 5 `r5-revert-obsah` *: `git log --graph --all --oneline --decorate`
+- kap. 5 `k5-soft`: `git log --oneline -1`
+- kap. 5 `k5-mixed`: `git log --oneline -1`
+- kap. 5 `k5-hard`: `git log --oneline -1`
+- kap. 5 `r5-reset`: `git reset --hard HEAD~2`
+- kap. 5 `k5-lano`: `git reset --hard HEAD~2`
+- kap. 5 `k5-lano`: `git reflog -4`
+- kap. 5 `k5-lano`: `git reset --hard HEAD@{1}`
+- kap. 5 `r5-zachrana` *: `git reset --keep ORIG_HEAD`
+- kap. 5 `r5-clean` *: `git clean -n -d`
+- kap. 5 `r5-clean` *: `git clean -f -d`
+- kap. 5 `k5-shrnuti`: `git diff --stat HEAD~2 HEAD`
+- kap. 6 `k6-tresne`: `git log --oneline main..zkouska`
+- kap. 6 `k6-tresne`: `git cherry-pick bb4b4eb`
+- kap. 6 `r6-cherry`: `git cherry-pick pokus~1`
+- kap. 6 `r6-cherry-obsah` *: `git log --graph --all --oneline --decorate`
+- kap. 6 `k6-kopie`: `git log --oneline -3 zkouska`
+- kap. 6 `k6-zip` *: `git log --oneline --graph --all -4`
+- kap. 6 `k6-zip` *: `git log --oneline --graph --all -3`
+- kap. 6 `k6-zip` *: `git push -q`
+- kap. 6 `k6-drtic`: `git log --oneline main..ladeni`
+- kap. 6 `k6-drtic`: `git merge --squash ladeni`
+- kap. 6 `k6-drtic` *: `git commit -qm "Dopravnik doladen na 218"`
+- kap. 6 `k6-soft`: `git log --oneline -4`
+- kap. 6 `k6-soft`: `git reset --soft HEAD~3`
+- kap. 6 `k6-soft` *: `git commit -qm "Zdvih 115"`
+- kap. 6 `r6-squash` *: `git merge --squash -X theirs pokus`
+- kap. 6 `r6-squash`: `git commit -m "Pokus hotovy"`
+- kap. 6 `r6-squash-obsah` *: `git log --graph --all --oneline --decorate`
+- kap. 6 `k6-hvezda`: `git tag -a stroj-2026-12-03 -m "Nahrano do stroje"`
+- kap. 6 `k6-hvezda` *: `git ls-remote --tags origin`
+- kap. 6 `k6-hvezda`: `git push origin stroj-2026-12-03`
+- kap. 6 `k6-hvezda` *: `git ls-remote --tags origin`
+- kap. 6 `r6-tag`: `git tag -a v1.0 -m "Nahrano do stroje"`
+- kap. 6 `r6-push-tag`: `git push origin main v1.0`
+- kap. 6 `k6-detektiv`: `git bisect start`
+- kap. 6 `k6-detektiv`: `git bisect good HEAD~9`
+- kap. 6 `k6-vyslech`: `git bisect good`
+- kap. 6 `k6-prepinace`: `git commit -am "Pas 170"`
+- kap. 6 `k6-pomlcky`: `git checkout -- pas.txt`
+- kap. 6 `k6-pomlcky`: `git log --oneline -1 HEAD~1`
+- kap. 6 `k6-pomlcky`: `git log --oneline HEAD~2..HEAD`
+- kap. 6 `k6-pomlcky` *: `git log --oneline -n 1`
+- kap. 6 `k6-pomlcky` *: `git log --oneline --max-count=1`
+- kap. 6 `k6-shrnuti` *: `git log --oneline --graph --all --decorate -6`
+- kap. 6 `k6-shrnuti` *: `git cherry -v main pokus`
+- kap. 6 `k6-shrnuti` *: `git tag -n`
+- kap. 6 `k6-shrnuti` *: `git ls-remote --tags origin`
+- kap. 7 `k7-kabela`: `cat .git/HEAD`
+- kap. 7 `k7-kabela`: `cat .git/refs/heads/main`
+- kap. 7 `k7-gc` *: `git cat-file -s HEAD~2:linka.pro   ->  60000`
+- kap. 7 `k7-gc` *: `git cat-file -s HEAD~1:linka.pro   ->  60000`
+- kap. 7 `k7-gc` *: `git cat-file -s HEAD:linka.pro   ->  60000`
+- kap. 7 `r7-gc` *: `git gc -q`
+- kap. 7 `k7-noc` *: `git pull --no-rebase`
+- kap. 7 `k7-cas`: `git switch --detach a621959`
+- kap. 7 `k7-dukaz` *: `git ls-tree -r -l a621959`
+- kap. 7 `k7-poskozeni` *: `git fsck --full`
+- kap. 7 `r7-fsck` *: `git fsck --unreachable`
+- kap. 7 `k7-crlf`: `git config core.autocrlf true`
+- kap. 7 `k7-crlf` *: `git commit -qm pokus`
+- kap. 8 `k8-ignor` *: `git status --short --ignored -uall`
+- kap. 8 `k8-proc`: `git check-ignore -v chyby.log data/export/osa.csv temp/x.tmp`
+- kap. 8 `k8-proc` *: `git check-ignore -v --non-matching knihovny/temp/y.tmp dulezity.log`
+- kap. 8 `r8-ignore` *: `git check-ignore -v --no-index cache.tmp`
+- kap. 8 `k8-vykopnout`: `git rm --cached linka.bak`
+- kap. 8 `k8-vykopnout` *: `git log --oneline -- linka.bak`
+- kap. 8 `k8-smazat`: `git rm stary_test.tsm`
+- kap. 8 `k8-smazat` *: `git show HEAD~1:stary_test.tsm`
+- kap. 8 `k8-celnik`: `git config core.hooksPath .githooks`
+- kap. 8 `k8-celnik`: `git commit -am "Opraven dopravnik po konfliktu"`
+- kap. 8 `k8-zprava`: `git commit -am oprava`
+- kap. 8 `k8-zprava`: `git commit -am "Zdvih 120: pri 60 nedojel do koncove polohy"`
+- kap. 8 `k8-klon`: `git config core.hooksPath`
+- kap. 8 `k8-klon`: `git commit -am x`
+- kap. 8 `k8-klon`: `git config core.hooksPath .githooks`
+- kap. 8 `k8-klon`: `git commit -am y`
+- kap. 8 `k8-klon` *: `git commit --no-verify -am y`
+- kap. 8 `k8-satna`: `git lfs track *.pro`
+- kap. 8 `k8-satna`: `cat .gitattributes`
+- kap. 8 `k8-listek` *: `git cat-file -s HEAD:linka.pro`
+- kap. 8 `k8-listek`: `git cat-file -p HEAD:linka.pro`
+- kap. 8 `k8-listek` *: `find .git/lfs/objects -type f -printf '%s B\n'`
+- kap. 8 `k8-listek` *: `skutecny soubor v .git/lfs/objects`
+- kap. 8 `k8-zamek`: `git lfs lock linka.pro`
+- kap. 9 `k9-nahrani`: `git log --oneline stroj-2026-11-20..HEAD`
+- kap. 9 `k9-nahrani`: `git diff --stat stroj-2026-11-20 HEAD`
+- kap. 9 `k9-nahrani` *: `git describe --tags`
+- kap. 9 `k9-zip` *: `git archive --format=zip -o ../linka_stroj-2026-11-20.zip stroj-2026-11-20`
+- kap. 9 `r9-archive`: `git archive -o ../verze.zip HEAD`
+- kap. 9 `k9-holubice`: `git bundle create ../flashka/linka.bundle main`
+- kap. 9 `k9-holubice`: `git bundle verify ../flashka/linka.bundle`
+- kap. 9 `k9-novinky`: `git bundle create ../flashka/novinky.bundle main~1..main`
+- kap. 9 `k9-novinky`: `git pull ../flashka/novinky.bundle main`
+- kap. 9 `k9-stopar` *: `git log "--format=%h %an  %s" -- linka.pro`
+- kap. 9 `k9-stopar` *: `git blame --date=short -L 3,5 linka.tsm`
+- kap. 9 `k9-stopar`: `git log --oneline -S <Velo>260</Velo>`
+- kap. 9 `k9-obnovit`: `git log --oneline --diff-filter=D -- knihovny/Stara.lib`
+- kap. 9 `k9-obnovit` *: `git restore --source=HEAD~1 --staged --worktree -- knihovny/Stara.lib`
+- kap. 9 `k9-hledat` *: `git grep -n Zdvih -- *.tsm`
+- kap. 9 `k9-hledat` *: `git grep -c <Velo> stroj-2026-11-20 -- linka.tsm`
+- kap. 9 `k9-hledat`: `git config alias.st "status -sb"`
+- kap. 9 `k9-hledat`: `git config alias.graf "log --oneline --graph --all -6"`
+- kap. 9 `k9-hledat` *: `git st`
+- kap. 9 `k9-hledat`: `git graf`
+- kap. 9 `k9-stoly` *: `git worktree add --detach ../linka_stara stroj-2026-03-14`
+- kap. 9 `r9-worktree`: `git worktree add ../druhy-stul HEAD~1`
+- kap. 10 `r10-fetch-obsah` *: `git log --graph --all --oneline --decorate`
+- kap. 10 `r10-merge-obsah` *: `git log --graph --all --oneline --decorate`
+- kap. 11 `r11-rebase-obsah` *: `git log --graph --all --oneline --decorate`
+- kap. 11 `r11-interaktivni` *: `git rebase -i main`
+- kap. 11 `r11-interaktivni-obsah` *: `git log --graph --all --oneline --decorate`
+- kap. 11 `r11-onto`: `git rebase --onto main filtr filtr-jemny`
+- kap. 11 `r11-onto-obsah` *: `git log --graph --all --oneline --decorate`
+- kap. 12 `r12-submodule`: `git submodule add ../knihovna lib`
+- kap. 12 `r12-submodule`: `git commit -m "Knihovna jako submodul"`
+- kap. 12 `r12-patch` *: `git am ../posta/0001-Oprava-navodu.patch`
+- kap. 12 `r12-patch-obsah` *: `git log --graph --all --oneline --decorate`
+- kap. 12 `r12-updateref`: `git update-ref refs/heads/zaloha HEAD~1`
+- kap. 12 `r12-shallow` *: `git clone --depth 1 file://~/dilna/server.git ../melky`

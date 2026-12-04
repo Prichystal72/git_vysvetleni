@@ -63,11 +63,11 @@ def _stav(d):
 def uvnitr_git(d):
     d.nadpis("UVNITR .git")
     g = d.koren / "pc" / ".git"
-    d.text("pc> dir .git")
-    for c in sorted(g.iterdir(), key=lambda c: (not c.is_dir(), c.name.lower())):
+    d.text("pc> ls -1F .git")
+    for c in sorted(g.iterdir(), key=lambda c: c.name):  # poradi jako ls v LC_ALL=C
         d.text("  " + c.name + ("/" if c.is_dir() else ""))
     objekty = sorted(c.relative_to(g).as_posix() for c in (g / "objects").rglob("*") if c.is_file())
-    d.text(f"pc> dir /s .git\\objects   ({len(objekty)} souboru, prvnich 8)")
+    d.text(f"pc> find .git/objects -type f   # {len(objekty)} souborů, tady prvních 8")
     d.text("\n".join("  " + o for o in objekty[:8]))
     for jmeno in ("HEAD", "refs/heads/main", "config"):
         d.text(f"pc> cat .git/{jmeno}")
@@ -85,7 +85,7 @@ def uvnitr_git(d):
     d.git("pc", "count-objects", "-v")
     d.git("pc", "gc", "--quiet")
     d.git("pc", "count-objects", "-v")
-    d.text("pc> dir .git\\objects\\pack")
+    d.text("pc> find .git/objects/pack -type f -printf '%s B  %f\\n'")
     d.text("\n".join(f"  {c.name}  {c.stat().st_size} B" for c in sorted((g / "objects" / "pack").iterdir())))
     d.text("pc> cat .git/packed-refs")
     d.text((g / "packed-refs").read_text(encoding="utf-8").rstrip())

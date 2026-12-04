@@ -51,7 +51,7 @@ def kap2(k):
         "Na hradě vznikla větev main. U nás vznikla přihrádka origin lomeno main. Ta říká, kde byl hrad naposledy.",
         "Stůl, krabice ani moje větve se nezměnily. Push jen odesílá."])
     k.g(".", "clone", "-q", "server.git", "stroj")
-    k.commit("stroj", "Franta: dopravnik 350", linka__tsm=linka(dopravnik=350))
+    k.commit("stroj", "Franta: dopravnik 400", linka__tsm=linka(400))
     k.g("stroj", "push", "-q")
     k.rentgen("r2-fetch", "Rentgen: git fetch", [["fetch", "origin"]], [
         "Víla Ptalka technicky. Mezitím Franta poslal na hrad novou fotku. My voláme fetch.",
@@ -115,7 +115,7 @@ def kap2(k):
 def kap3(k):
     k.zaklad(server=False)
     k.g("pc", "switch", "-q", "-c", "rychlost")
-    k.commit("pc", "Rychlost: dopravnik 350", linka__tsm=linka(dopravnik=350))
+    k.commit("pc", "Rychlost 450", linka__tsm=linka(450))
     k.g("pc", "switch", "-q", "main")
     k.rentgen("r3-ff", "Rentgen: merge bez svatby (fast-forward)", [["merge", "rychlost"]], [
         "Technicky: merge větve rychlost, když main mezitím nic nového nemá.",
@@ -124,9 +124,9 @@ def kap3(k):
         "Main teď ukazuje na stejný commit jako rychlost.", "Soubor na stole je rozbalený z toho commitu.",
         "V grafu jsou obě jmenovky u sebe."])
     k.g("pc", "switch", "-q", "-c", "navod")
-    k.commit("pc", "Navod: nouzove tlacitko", poznamky__txt="1. zapni hlavni vypinac\n2. zkontroluj nouzove tlacitko\n")
+    k.commit("pc", "Navod: nouzove tlacitko", poznamky__txt="zapni vypinac\nzkontroluj nouzove tlacitko\n")
     k.g("pc", "switch", "-q", "main")
-    k.commit("pc", "Pas 170", linka__tsm=linka(dopravnik=350, pas=170))
+    k.commit("pc", "Pas", pas__txt="pas = 170\n")
     k.rentgen("r3-svatba", "Rentgen: opravdová svatba", [["merge-base", "main", "navod"], ["merge", "--no-edit", "navod"]], [
         "Teď se obě větve rozjely. Merge base ukáže poslední společnou fotku.",
         "Vznikl nový commit se dvěma rodiči. Posunul se main, na stůl přibyl text z větve navod.",
@@ -135,9 +135,9 @@ def kap3(k):
         "Návod se změnil jen na jedné straně, takže se prostě vzala nová verze.",
         "V grafu je vidět uzel, ve kterém se cesty sbíhají."])
     k.g("pc", "switch", "-q", "-c", "rychle")
-    k.commit("pc", "Rychle: dopravnik 500", linka__tsm=linka(dopravnik=500, pas=170))
+    k.commit("pc", "Rychle: dopravnik 500", linka__tsm=linka(500))
     k.g("pc", "switch", "-q", "main")
-    k.commit("pc", "Opatrne: dopravnik 200", linka__tsm=linka(dopravnik=200, pas=170))
+    k.commit("pc", "Opatrne: dopravnik 200", linka__tsm=linka(200))
     k.rentgen("r3-konflikt", "Rentgen: konflikt", [["merge", "rychle"], ["status", "--short"]], [
         "Obě větve změnily stejný řádek. Merge se zastaví v půlce.",
         "V krabici leží soubor třikrát: stupeň jedna je předek, dvě je naše, tři cizí. Přibyl soubor MERGE HEAD.",
@@ -176,21 +176,21 @@ def kap3(k):
 # ---------------------------------------------------------------- kapitola 4: vetve a stash
 def kap4(k):
     k.zaklad(server=False)
-    k.rentgen("r4-vetev", "Rentgen: založit ponk", [["switch", "-c", "pokus"]], [
+    k.rentgen("r4-vetev", "Rentgen: založit ponk", [["switch", "-c", "zkouska-rychlost"]], [
         "Technicky: switch mínus c založí větev a přepne na ni.",
         "Přibyla jen jedna jmenovka a HEAD ukazuje na ni.",
         "Nezkopíroval se ani jeden soubor. Větev je jen malý soubor s číslem commitu."])
-    k.commit("pc", "Pokus: pas 200", linka__tsm=linka(pas=200), filtr__txt="filtr zapnut\n")
+    k.commit("pc", "Filtr", linka__tsm=linka(300), filtr__txt="filtr\n")
     k.rentgen("r4-zpet", "Rentgen: přepnout na jinou větev", [["switch", "main"]], [
         "Vracíme se na main. Teď se bude hýbat se stolem.",
         "Soubor linka se přepsal starší verzí a soubor filtr ze stolu zmizel.",
-        "Větev pokus se nezměnila. Filtr je pořád uložený v ní."], soubor="linka.tsm", vety2=[
+        "Větev zkouška rychlost se nezměnila. Filtr je pořád uložený v ní."], soubor="linka.tsm", vety2=[
         "HEAD teď ukazuje na main, a ten na jiný commit.",
         "Git rozbalil obsah z toho commitu a přepsal jím soubor na stole.",
         "V grafu stojíme o commit níž."])
-    k.zapis("pc/linka.tsm", linka(otoc=120))
+    k.zapis("pc/linka.tsm", linka(999))
     k.zapis("pc/nove.txt", "rozdelana novinka\n")
-    k.rentgen("r4-stash", "Rentgen: git stash -u", [["stash", "push", "-u", "-m", "rozdelana otoc"]], [
+    k.rentgen("r4-stash", "Rentgen: git stash -u", [["stash", "push", "-u", "-m", "rozdelana rychlost"]], [
         "Máme rozdělanou práci a potřebujeme čistý stůl. Přidáme mínus u, aby šel do šuplíku i nový soubor.",
         "V šuplíku přibyla položka. Stůl se vrátil k poslednímu commitu a nový soubor zmizel.",
         "Moje větve se nezměnily."], soubor="linka.tsm", vety2=[
@@ -219,8 +219,8 @@ def kap4(k):
 # ---------------------------------------------------------------- kapitola 5: navraty
 def kap5(k):
     k.zaklad(server=False)
-    k.commit("pc", "Chyba: dopravnik 900", linka__tsm=linka(dopravnik=900))
-    k.zapis("pc/linka.tsm", linka(dopravnik=1))
+    k.commit("pc", "Chyba: dopravnik 900", linka__tsm=linka(900))
+    k.zapis("pc/linka.tsm", linka(1))
     k.rentgen("r5-restore", "Rentgen: git restore", [["restore", "linka.tsm"]], [
         "Guma technicky. Restore přepíše soubor na stole tím, co je v krabici.",
         "Změnil se jen soubor na stole.", "Co nebylo v krabici ani v commitu, je pryč natrvalo."])
@@ -241,7 +241,7 @@ def kap5(k):
         "Záchrana hned po chybě: reset na ORIG HEAD. Varianta keep navíc nepřepíše rozdělanou práci.",
         "Větev i stůl jsou zpátky.", "Když už ORIG HEAD ukazuje jinam, pomůže reflog."])
     k.zapis("pc/smeti.tmp", "x\n")
-    k.zapis("pc/log/beh.log", "x\n")
+    k.zapis("pc/docasne/pokus.tmp", "x\n")
     k.rentgen("r5-clean", "Rentgen: git clean", [["clean", "-n", "-d"], ["clean", "-f", "-d"]], [
         "Clean maže nesledované soubory. Nejdřív vždy nanečisto s mínus n, teprve pak mínus f.",
         "Ze stolu zmizely oba nesledované soubory.", "Tohle git neumí vrátit, protože ty soubory nikdy neviděl."])
@@ -267,8 +267,8 @@ def kap10(k):
         '<div class="mala">KAPITOLA DESÁTÁ</div><h1>Dvě kroniky <span class="grad">jednoho hradu</span></h1><img class="obr vyskoc" src="obrazky/kroniky.png" alt="" style="height: 300px;">',
         '<div class="prirovnani">Pepa psal doma, pošťák se vrátil s nepořízenou. Franta mezitím psal v práci. <b>Která kronika platí?</b></div>'],
         ["Kapitola desátá. O dvou kronikách.", "Obě. Jen je potřeba je správně spojit."], trida="uvod pohadka")
-    k.commit("pc", "Doma: dopravnik 360", linka__tsm=linka(dopravnik=360))
-    k.commit("stroj", "Prace: navod doplnen", poznamky__txt="1. zapni hlavni vypinac\n2. zkontroluj tlak\n")
+    k.commit("pc", "Doma: dopravnik 360", linka__tsm=linka(360))
+    k.commit("stroj", "Prace: navod doplnen", poznamky__txt="zapni vypinac\nzkontroluj tlak\n")
     k.g("stroj", "push", "-q")
     k.rentgen("r10-odmitnut", "Rentgen: odmítnutý push", [["push"]], [
         "Doma zkusíme push, ale na hradě je mezitím práce z jiného počítače.",

@@ -14,10 +14,16 @@ from dilna import Dilna  # noqa: E402
 E = html.escape
 
 
-def obsah_linky(**zmeny):
-    hodnoty = dict(dopravnik=200, otoc=95, pas=160)
-    hodnoty.update(zmeny)
-    return "".join(f'<Axis Name="{k.capitalize()}" Velo="{v}"/>\n' for k, v in hodnoty.items()).encode()  # tvar jako v pohadce
+SOUBORY = Path(__file__).parent.parent / "cviceni" / "soubory"
+# zpravy commitu z pohadky pro verze 1..3
+VERZE = ("Prvni verze linky", "Zrychlen dopravnik na 250", "Pridan snimac a jeho knihovna")
+NAVOD = "zapni vypinac\n"  # stejne jako ve cviceni
+
+
+def obsah_linky(dopravnik=250):
+    """linka.tsm z pohadky (verze 3) s jinou rychlosti, konce radku CRLF."""
+    data = (SOUBORY / "verze3" / "linka.tsm").read_bytes()
+    return data.replace(b'Velo="250"', b'Velo="%d"' % dopravnik)
 
 
 class Kapitola:
@@ -53,11 +59,24 @@ class Kapitola:
         (self.d.koren / jmeno).mkdir()
         self.g(jmeno, "init", "-q", "-b", "main")
 
+    def verze(self, n, repo="pc"):
+        """Polozi do repa soubory verze n z pohadky (totez co cviceni/priprav.sh)."""
+        zdroj = SOUBORY / f"verze{n}"
+        for c in sorted(zdroj.rglob("*")):
+            if c.is_file():
+                jmeno = c.relative_to(zdroj).as_posix()
+                jmeno = {"_gitignore": ".gitignore", "_gitattributes": ".gitattributes"}.get(jmeno, jmeno)
+                self.zapis(f"{repo}/{jmeno}", c.read_bytes())
+        self.zapis(f"{repo}/linka.log", b"log z prekladu\r\n")
+
     def zaklad(self, server=True, franta=False):
-        """pc se dvema commity, volitelne server server.git a druhy klon stroj."""
+        """pc se tremi commity z pohadky, volitelne server server.git a druhy klon stroj."""
         self.repo("pc")
-        self.commit("pc", "Prvni verze linky", linka__tsm=obsah_linky())
-        self.commit("pc", "Pridan navod", poznamky__txt="1. zapni hlavni vypinac\n")
+        for n, zprava in enumerate(VERZE, 1):
+            self.verze(n)
+            if n == 3:
+                self.zapis("pc/poznamky.txt", NAVOD)
+            self.commit("pc", zprava)
         if server:
             self.g(".", "init", "-q", "--bare", "-b", "main", "server.git")
             self.g("pc", "remote", "add", "origin", "../server.git")
@@ -263,7 +282,7 @@ class Kapitola:
             radky = radky[rez:]
 
         def seznam(nadpis, polozky):
-            obsah = "".join(f"<li>{E(p)}</li>" for p in polozky[:14]) + ("<li>…</li>" if len(polozky) > 14 else "")
+            obsah = "".join(f"<li>{E(p)}</li>" for p in polozky[:11]) + ("<li>…</li>" if len(polozky) > 11 else "")
             return f"<h4>{E(nadpis)}</h4><ul>{obsah or '<li>(prázdné)</li>'}</ul>"
 
         if not zaznam["kde"].startswith("~/dilna"):

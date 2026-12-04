@@ -115,7 +115,7 @@ pc> git hash-object linka.pro
 pc> git show :1:linka.pro > linka_ZAKLAD.pro
 pc> git show :2:linka.pro > linka_MOJE.pro
 pc> git show :3:linka.pro > linka_STROJ.pro
-pc> dir /s   (bez .git)
+pc> bash ~/kurz/cviceni/vypis.sh
   .gitattributes                    37 B  sha256 60f7542f4ce9b7a6
   .gitignore                        14 B  sha256 61ab235ad61ed65c
   knihovny/Pohony.lib            12000 B  sha256 11f5d2ca405473d2
@@ -216,8 +216,7 @@ pc> git log --oneline --graph --all -4
 * 2f04502 Ze zkousky prevzata rychlost 300
 * 2905368 Oprava: knihovna snimace
 pc> git pull --rebase
-Rebasing (1/1)
-Successfully rebased and updated refs/heads/main.
+Rebasing (1/1)Successfully rebased and updated refs/heads/main.
 pc> git log --oneline --graph --all -3
 * a0f8239 Kancelar: pas 160
 * 0ae3d8d Stroj: otoc 95
@@ -338,7 +337,7 @@ hint: or:
 hint:
 hint: 	git rebase
 hint:
-hint: Disable this message with "git config advice.diverging false"
+hint: Disable this message with "git config set advice.diverging false"
 fatal: Not possible to fast-forward, aborting.
 pc> git merge --no-edit nouzovy-stop
 Merge made by the 'ort' strategy.
@@ -372,7 +371,7 @@ Switched to branch 'main'
 pc> git branch -d pokus-filtr
 error: the branch 'pokus-filtr' is not fully merged
 hint: If you are sure you want to delete it, run 'git branch -D pokus-filtr'
-hint: Disable this message with "git config advice.forceDeleteBranch false"
+hint: Disable this message with "git config set advice.forceDeleteBranch false"
 pc> git branch -D pokus-filtr
 Deleted branch pokus-filtr (was 68e74bb).
 pc> git branch -v
@@ -497,7 +496,7 @@ pc> git status -sb
 pc> git status -sb
 ## main...origin/main [behind 1]
 pc> git log --oneline --graph --all --decorate
-* 8fb1b43 (origin/main) Franta: navod
+* 8fb1b43 (origin/main, origin/HEAD) Franta: navod
 * e17f636 (HEAD -> main) Dopravnik 350
 * 4a32fd7 Prvni verze linky
 pc> git branch -vv
@@ -505,7 +504,7 @@ pc> git branch -vv
 pc> git status -sb
 ## main...origin/main
 pc> git log --oneline --graph --all --decorate
-* 8fb1b43 (HEAD -> main, origin/main) Franta: navod
+* 8fb1b43 (HEAD -> main, origin/main, origin/HEAD) Franta: navod
 * e17f636 Dopravnik 350
 * 4a32fd7 Prvni verze linky
 
@@ -514,7 +513,7 @@ pc> git log --oneline --graph --all --decorate
 * d92bdc2 (HEAD -> main) Navod pro obsluhu
 | * 6b80339 (zkouska) Zkouska: filtr 20
 |/  
-* 8fb1b43 (origin/main) Franta: navod
+* 8fb1b43 (origin/main, origin/HEAD) Franta: navod
 * e17f636 Dopravnik 350
 * 4a32fd7 Prvni verze linky
 pc> git log --oneline main..zkouska
@@ -525,7 +524,7 @@ pc> git log --oneline --graph --all --decorate
 | * 6b80339 (zkouska) Zkouska: filtr 20
 * | d92bdc2 Navod pro obsluhu
 |/  
-* 8fb1b43 (origin/main) Franta: navod
+* 8fb1b43 (origin/main, origin/HEAD) Franta: navod
 * e17f636 Dopravnik 350
 * 4a32fd7 Prvni verze linky
 pc> git branch --merged
@@ -552,7 +551,7 @@ pc> git log --oneline --graph --all --decorate
 | * 6b80339 (zkouska) Zkouska: filtr 20
 * | d92bdc2 Navod pro obsluhu
 |/  
-* 8fb1b43 (origin/main) Franta: navod
+* 8fb1b43 (origin/main, origin/HEAD) Franta: navod
 * e17f636 Dopravnik 350
 * 4a32fd7 Prvni verze linky
 pc> git status -sb

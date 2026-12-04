@@ -19,7 +19,7 @@
   <section class="slide pohadka ukazka" id="r9-ty1-uk">
     <h2>Takhle to vypadá: Co se změnilo od vydání <span class="mute">Git Bash</span></h2>
     <div class="blok" data-k="0"><img class="foto" src="screeny/9-1-1.png" alt=""></div>
-    <div class="blok" data-k="1"><div class="slozky"><h4>~/dilna/pc</h4><ul><li>.git/</li><li>.gitignore</li><li>beh.log</li><li>cache.tmp</li><li>celnik.txt</li><li>denik.txt</li><li>drt.txt</li><li>franta.txt</li><li>ja.txt</li><li>linka.tsm</li><li>obsluha.txt</li><li>pas.txt</li><li>reset.txt</li></ul><h4>~/dilna</h4><ul><li>pc/</li><li>satna/</li><li>server.git/</li><li>stroj/</li></ul></div></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/dilna/pc</h4><ul><li>.git/</li><li>knihovny/</li><li>.gitattributes</li><li>.gitignore</li><li>beh.log</li><li>cache.tmp</li><li>celnik.txt</li><li>denik.txt</li><li>drt.txt</li><li>franta.txt</li><li>ja.txt</li><li>…</li></ul><h4>~/dilna</h4><ul><li>pc/</li><li>satna/</li><li>server.git/</li><li>stroj/</li></ul></div></div>
   </section>
 <!--doplnek-end-->
 
@@ -44,7 +44,7 @@
   <section class="slide pohadka ukazka" id="r9-ty2-uk">
     <h2>Takhle to vypadá: Zabal verzi <span class="mute">Git Bash</span></h2>
     <div class="blok" data-k="0"><img class="foto" src="screeny/9-2-1.png" alt=""></div>
-    <div class="blok" data-k="1"><div class="slozky"><h4>~/dilna/pc</h4><ul><li>.git/</li><li>.gitignore</li><li>beh.log</li><li>cache.tmp</li><li>celnik.txt</li><li>denik.txt</li><li>drt.txt</li><li>franta.txt</li><li>ja.txt</li><li>linka.tsm</li><li>obsluha.txt</li><li>pas.txt</li><li>reset.txt</li></ul><h4>~/dilna</h4><ul><li>pc/</li><li>satna/</li><li>server.git/</li><li>stroj/</li><li>verze.zip</li></ul></div></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/dilna/pc</h4><ul><li>.git/</li><li>knihovny/</li><li>.gitattributes</li><li>.gitignore</li><li>beh.log</li><li>cache.tmp</li><li>celnik.txt</li><li>denik.txt</li><li>drt.txt</li><li>franta.txt</li><li>ja.txt</li><li>…</li></ul><h4>~/dilna</h4><ul><li>pc/</li><li>satna/</li><li>server.git/</li><li>stroj/</li><li>verze.zip</li></ul></div></div>
   </section>
 <!--doplnek-end-->
 
@@ -73,7 +73,7 @@
   <section class="slide pohadka ukazka" id="r9-ty3-uk">
     <h2>Takhle to vypadá: Holubice <span class="mute">Git Bash</span></h2>
     <div class="blok" data-k="0"><img class="foto" src="screeny/9-3-1.png" alt=""></div>
-    <div class="blok" data-k="1"><div class="slozky"><h4>~/dilna/pc</h4><ul><li>.git/</li><li>.gitignore</li><li>beh.log</li><li>cache.tmp</li><li>celnik.txt</li><li>denik.txt</li><li>drt.txt</li><li>franta.txt</li><li>ja.txt</li><li>linka.tsm</li><li>obsluha.txt</li><li>pas.txt</li><li>reset.txt</li></ul><h4>~/dilna</h4><ul><li>pc/</li><li>satna/</li><li>server.git/</li><li>stroj/</li><li>zbalicku/</li><li>balik.bundle</li><li>verze.zip</li></ul></div></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/dilna/pc</h4><ul><li>.git/</li><li>knihovny/</li><li>.gitattributes</li><li>.gitignore</li><li>beh.log</li><li>cache.tmp</li><li>celnik.txt</li><li>denik.txt</li><li>drt.txt</li><li>franta.txt</li><li>ja.txt</li><li>…</li></ul><h4>~/dilna</h4><ul><li>pc/</li><li>satna/</li><li>server.git/</li><li>stroj/</li><li>zbalicku/</li><li>balik.bundle</li><li>verze.zip</li></ul></div></div>
   </section>
 <!--doplnek-end-->
 
@@ -93,9 +93,11 @@
   <section class="slide pohadka" id="r9-blame">
     <h2>Rentgen: kdo a kdy <span class="mute">git blame linka.tsm</span></h2>
     <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc $ git blame linka.tsm</span>
-c8d3c94a (Technik 2026-03-14 09:07:00 +0100 1) &lt;Axis Name=&quot;Dopravnik&quot; Velo=&quot;250&quot;/&gt;
-^c970615 (Technik 2026-03-14 09:03:00 +0100 2) &lt;Axis Name=&quot;Otoc&quot; Velo=&quot;95&quot;/&gt;
-^c970615 (Technik 2026-03-14 09:03:00 +0100 3) &lt;Axis Name=&quot;Pas&quot; Velo=&quot;160&quot;/&gt;</pre></div></div>
+^92766eb (Technik 2026-03-14 09:03:00 +0100 1) &lt;?xml version=&quot;1.0&quot;?&gt;
+^92766eb (Technik 2026-03-14 09:03:00 +0100 2) &lt;TcSmProject&gt;
+c3578017 (Technik 2026-03-14 09:05:00 +0100 3)   &lt;Axis Name=&quot;Dopravnik&quot; Velo=&quot;250&quot;/&gt;
+9bb344bd (Technik 2026-03-14 09:07:00 +0100 4)   &lt;Box Name=&quot;Snimac&quot; Type=&quot;EL1008&quot;/&gt;
+^92766eb (Technik 2026-03-14 09:03:00 +0100 5) &lt;/TcSmProject&gt;</pre></div></div>
     <div class="blok" data-k="1"><div class="rentgen"><div class="potreba"><b>V repozitáři se nezměnilo nic.</b></div></div></div>
     <div class="blok" data-k="2"><div class="pozn">Beze změny: <b>🧑‍🔧 stůl (soubory), 📦 krabice (index), 📍 HEAD, 🔖 moje větve (refs/heads), 🧱 objekty v .git</b></div></div>
   </section>
@@ -107,7 +109,7 @@ c8d3c94a (Technik 2026-03-14 09:07:00 +0100 1) &lt;Axis Name=&quot;Dopravnik&quo
   <section class="slide pohadka ukazka" id="r9-ty4-uk">
     <h2>Takhle to vypadá: Stopař <span class="mute">Git Bash</span></h2>
     <div class="blok" data-k="0"><img class="foto" src="screeny/9-4-1.png" alt=""></div>
-    <div class="blok" data-k="1"><div class="slozky"><h4>~/dilna/pc</h4><ul><li>.git/</li><li>.gitignore</li><li>beh.log</li><li>cache.tmp</li><li>celnik.txt</li><li>denik.txt</li><li>drt.txt</li><li>franta.txt</li><li>ja.txt</li><li>linka.tsm</li><li>obsluha.txt</li><li>pas.txt</li><li>reset.txt</li></ul><h4>~/dilna</h4><ul><li>pc/</li><li>satna/</li><li>server.git/</li><li>stroj/</li><li>zbalicku/</li><li>balik.bundle</li><li>verze.zip</li></ul></div></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/dilna/pc</h4><ul><li>.git/</li><li>knihovny/</li><li>.gitattributes</li><li>.gitignore</li><li>beh.log</li><li>cache.tmp</li><li>celnik.txt</li><li>denik.txt</li><li>drt.txt</li><li>franta.txt</li><li>ja.txt</li><li>…</li></ul><h4>~/dilna</h4><ul><li>pc/</li><li>satna/</li><li>server.git/</li><li>stroj/</li><li>zbalicku/</li><li>balik.bundle</li><li>verze.zip</li></ul></div></div>
   </section>
 <!--doplnek-end-->
 
@@ -126,7 +128,7 @@ c8d3c94a (Technik 2026-03-14 09:07:00 +0100 1) &lt;Axis Name=&quot;Dopravnik&quo
   <section class="slide pohadka ukazka" id="r9-ty5-uk">
     <h2>Takhle to vypadá: Vrať smazaný soubor <span class="mute">Git Bash</span></h2>
     <div class="blok" data-k="0"><img class="foto" src="screeny/9-5-1.png" alt=""></div>
-    <div class="blok" data-k="1"><div class="slozky"><h4>~/dilna/pc</h4><ul><li>.git/</li><li>.gitignore</li><li>beh.log</li><li>cache.tmp</li><li>celnik.txt</li><li>denik.txt</li><li>drt.txt</li><li>franta.txt</li><li>ja.txt</li><li>linka.tsm</li><li>obsluha.txt</li><li>pas.txt</li><li>reset.txt</li><li>teplota.txt</li></ul><h4>~/dilna</h4><ul><li>pc/</li><li>satna/</li><li>server.git/</li><li>stroj/</li><li>zbalicku/</li><li>balik.bundle</li><li>verze.zip</li></ul></div></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/dilna/pc</h4><ul><li>.git/</li><li>knihovny/</li><li>.gitattributes</li><li>.gitignore</li><li>beh.log</li><li>cache.tmp</li><li>celnik.txt</li><li>denik.txt</li><li>drt.txt</li><li>franta.txt</li><li>ja.txt</li><li>…</li></ul><h4>~/dilna</h4><ul><li>pc/</li><li>satna/</li><li>server.git/</li><li>stroj/</li><li>zbalicku/</li><li>balik.bundle</li><li>verze.zip</li></ul></div></div>
   </section>
 <!--doplnek-end-->
 
@@ -148,7 +150,7 @@ c8d3c94a (Technik 2026-03-14 09:07:00 +0100 1) &lt;Axis Name=&quot;Dopravnik&quo
   <section class="slide pohadka ukazka" id="r9-ty6-uk">
     <h2>Takhle to vypadá: Hledání a zkratky <span class="mute">Git Bash</span></h2>
     <div class="blok" data-k="0"><img class="foto" src="screeny/9-6-1.png" alt=""></div>
-    <div class="blok" data-k="1"><div class="slozky"><h4>~/dilna/pc</h4><ul><li>.git/</li><li>.gitignore</li><li>beh.log</li><li>cache.tmp</li><li>celnik.txt</li><li>denik.txt</li><li>drt.txt</li><li>franta.txt</li><li>ja.txt</li><li>linka.tsm</li><li>obsluha.txt</li><li>pas.txt</li><li>reset.txt</li><li>teplota.txt</li></ul><h4>~/dilna</h4><ul><li>pc/</li><li>satna/</li><li>server.git/</li><li>stroj/</li><li>zbalicku/</li><li>balik.bundle</li><li>verze.zip</li></ul></div></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/dilna/pc</h4><ul><li>.git/</li><li>knihovny/</li><li>.gitattributes</li><li>.gitignore</li><li>beh.log</li><li>cache.tmp</li><li>celnik.txt</li><li>denik.txt</li><li>drt.txt</li><li>franta.txt</li><li>ja.txt</li><li>…</li></ul><h4>~/dilna</h4><ul><li>pc/</li><li>satna/</li><li>server.git/</li><li>stroj/</li><li>zbalicku/</li><li>balik.bundle</li><li>verze.zip</li></ul></div></div>
   </section>
 <!--doplnek-end-->
 
@@ -165,11 +167,11 @@ c8d3c94a (Technik 2026-03-14 09:07:00 +0100 1) &lt;Axis Name=&quot;Dopravnik&quo
   <section class="slide pohadka" id="r9-worktree">
     <h2>Rentgen: git worktree</h2>
     <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc $ git worktree add ../druhy-stul HEAD~1</span>
-HEAD is now at 514ebf3 Pridan navod
-Preparing worktree (detached HEAD 514ebf3)
+HEAD is now at c357801 Zrychlen dopravnik na 250
+Preparing worktree (detached HEAD c357801)
 <span class="p">pc $ git worktree list</span>
-~/dilna/pc          c8d3c94 [main]
-~/dilna/druhy-stul  514ebf3 (detached HEAD)</pre></div></div>
+~/dilna/pc         9bb344b [main]
+~/dilna/druhy-stul c357801 (detached HEAD)</pre></div></div>
     <div class="blok" data-k="1"><div class="rentgen"><div class="potreba"><b>V repozitáři se nezměnilo nic.</b></div></div></div>
     <div class="blok" data-k="2"><div class="pozn">Beze změny: <b>🧑‍🔧 stůl (soubory), 📦 krabice (index), 📍 HEAD, 🔖 moje větve (refs/heads), 🧱 objekty v .git</b></div></div>
   </section>
@@ -181,7 +183,17 @@ Preparing worktree (detached HEAD 514ebf3)
   <section class="slide pohadka ukazka" id="r9-ty7-uk">
     <h2>Takhle to vypadá: Dva stoly naráz <span class="mute">Git Bash</span></h2>
     <div class="blok" data-k="0"><img class="foto" src="screeny/9-7-1.png" alt=""></div>
-    <div class="blok" data-k="1"><div class="slozky"><h4>~/dilna/pc</h4><ul><li>.git/</li><li>.gitignore</li><li>beh.log</li><li>cache.tmp</li><li>celnik.txt</li><li>denik.txt</li><li>drt.txt</li><li>franta.txt</li><li>ja.txt</li><li>linka.tsm</li><li>obsluha.txt</li><li>pas.txt</li><li>reset.txt</li><li>teplota.txt</li></ul><h4>~/dilna</h4><ul><li>pc/</li><li>satna/</li><li>server.git/</li><li>stroj/</li><li>zbalicku/</li><li>balik.bundle</li><li>verze.zip</li></ul></div></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/dilna/pc</h4><ul><li>.git/</li><li>knihovny/</li><li>.gitattributes</li><li>.gitignore</li><li>beh.log</li><li>cache.tmp</li><li>celnik.txt</li><li>denik.txt</li><li>drt.txt</li><li>franta.txt</li><li>ja.txt</li><li>…</li></ul><h4>~/dilna</h4><ul><li>pc/</li><li>satna/</li><li>server.git/</li><li>stroj/</li><li>zbalicku/</li><li>balik.bundle</li><li>verze.zip</li></ul></div></div>
+  </section>
+  <section class="slide pohadka zastav" id="r9-ty8">
+    <h2>⌨️ Teď ty: Totéž postaru: checkout <span class="mute">na svém PC</span></h2>
+    <div class="blok" data-k="0"><div class="kvar ty"><code>cd ~/dilna/pc</code><span>do svého repa</span><code>echo &quot;omyl&quot; &gt; linka.tsm</code><span>zničený soubor</span><code>git checkout -- linka.tsm</code><span>totéž co git restore linka.tsm</span><code>cat linka.tsm</code><span>je zpátky → <i>Dopravnik</i></span><code>git checkout HEAD~1 -- linka.tsm</code><span>jako git restore --source=HEAD~1 --staged --worktree linka.tsm</span><code>git checkout HEAD -- linka.tsm</code><span>a zpátky z posledního commitu</span><code>git status</code><span>čisto → <i>working tree clean</i></span></div></div>
+    <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> <code>checkout</code> umí obojí: se jménem branch přepíná, za <code>--</code> vrací soubory. <code>switch</code> a <code>restore</code> jsou od gitu 2.23.</div></div>
+  </section>
+  <section class="slide pohadka ukazka" id="r9-ty8-uk">
+    <h2>Takhle to vypadá: Totéž postaru: checkout <span class="mute">Git Bash</span></h2>
+    <div class="blok" data-k="0"><img class="foto" src="screeny/9-8-1.png" alt=""></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/dilna/pc</h4><ul><li>.git/</li><li>knihovny/</li><li>.gitattributes</li><li>.gitignore</li><li>beh.log</li><li>cache.tmp</li><li>celnik.txt</li><li>denik.txt</li><li>drt.txt</li><li>franta.txt</li><li>ja.txt</li><li>…</li></ul><h4>~/dilna</h4><ul><li>pc/</li><li>satna/</li><li>server.git/</li><li>stroj/</li><li>zbalicku/</li><li>balik.bundle</li><li>verze.zip</li></ul></div></div>
   </section>
 <!--doplnek-end-->
 

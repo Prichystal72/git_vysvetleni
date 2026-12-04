@@ -1,5 +1,5 @@
 """Lekce B: zaklady (kap. 1), tresne a stitky (6), prestehovana svatba - rebase (11)."""
-from rentgen import obsah_linky as linka
+from rentgen import NAVOD, obsah_linky as linka
 
 
 # ---------------------------------------------------------------- kapitola 1: zaklady
@@ -18,28 +18,30 @@ def kap1(k):
         "Teď se podíváme Gitíkovi pod ruce. Začínáme prázdnou složkou a příkazem init.",
         "Vznikla složka dot git. HEAD ukazuje na větev main, ta ale ještě nemá žádný commit.",
         "Na stole se nic neobjevilo ani nezmizelo."])
-    k.zapis("pc/linka.tsm", linka())
-    k.rentgen("r1-add", "Rentgen: git add", [["add", "linka.tsm"]], [
-        "Add dá soubor do krabice.",
-        "V krabici je záznam se jménem a číslem obsahu a v dot git přibyl jeden objekt. Obsah je uložený už teď.",
+    k.verze(1)
+    k.rentgen("r1-add", "Rentgen: git add", [["add", "."]], [
+        "Add tečka dá všechny soubory do krabice.",
+        "V krabici jsou záznamy se jménem a číslem obsahu a v dot git přibyly objekty. Obsah je uložený už teď. Soubor linka log tam není, je ignorovaný.",
         "Commit zatím žádný."])
     k.rentgen("r1-commit", "Rentgen: git commit", [["commit", "-m", "Prvni verze linky"]], [
-        "Commit udělá z krabice fotku.", "Vznikla větev main s prvním commitem a přibyly dva objekty: seznam a commit.",
-        "Soubor na stole se nezměnil."], soubor="linka.tsm", vety2=[
+        "Commit udělá z krabice fotku.", "Vznikla větev main s prvním commitem a přibyly další objekty: seznamy a commit.",
+        "Soubory na stole se nezměnily."], soubor="linka.tsm", vety2=[
         "Tohle je řetěz, který platí vždycky: větev, commit, seznam, obsah.",
         "Obsah souboru je uložený celý.", "A v grafu je první fotka."])
-    k.zapis("pc/linka.tsm", linka(dopravnik=250))
-    k.rentgen("r1-diff", "Rentgen: git diff", [["diff"]], [
+    k.verze(2)
+    k.rentgen("r1-diff", "Rentgen: git diff", [["diff", "linka.tsm"]], [
         "Diff ukáže rozdíl mezi stolem a krabicí.", "Nezměnilo se nic. Diff jen čte.",
         "Co už je v krabici, ukáže diff s přepínačem staged."], limit=9)
-    k.g("pc", "commit", "-qam", "Zrychlen dopravnik na 250")
-    k.zapis("pc/poznamky.txt", "1. zapni hlavni vypinac\n")
+    k.commit("pc", "Zrychlen dopravnik na 250")
+    k.verze(3)
+    k.commit("pc", "Pridan snimac a jeho knihovna")
+    k.zapis("pc/poznamky.txt", NAVOD)
     k.g("pc", "add", "poznamky.txt")
-    k.rentgen("r1-amend", "Rentgen: git commit --amend", [["commit", "--amend", "-m", "Zrychlen dopravnik na 250 a navod"]], [
+    k.rentgen("r1-amend", "Rentgen: git commit --amend", [["commit", "--amend", "--no-edit"]], [
         "Zapomněli jsme přibalit návod. Amend poslední fotku vyfotí znovu.",
         "Větev main teď ukazuje na jiný commit. Starý se nesmazal, jen ho nahradil nový.",
         "Amend dělej jen u commitu, který jsi ještě neodeslal."], soubor="poznamky.txt", vety2=[
-        "Nový commit má jiné číslo.", "Návod je v něm.", "V grafu je jen nová verze."])
+        "Nový commit má jiné číslo.", "Návod je v něm.", "V grafu je místo staré verze nová."])
     k.karta("r1-karta", "Karta: init, add, commit", "technicky", [
         "Karta základních příkazů.", "A varianty, které se hodí každý den."],
         co="<code>init</code> založí repo, <code>add</code> uloží obsah a zapíše do krabice, <code>commit</code> z krabice udělá fotku.",
@@ -60,8 +62,8 @@ def kap1(k):
 def kap6(k):
     k.zaklad()
     k.g("pc", "switch", "-q", "-c", "pokus")
-    k.commit("pc", "Oprava: navod", poznamky__txt="1. zapni hlavni vypinac\n2. zkontroluj tlak\n")
-    k.commit("pc", "Pokus: dopravnik 600", linka__tsm=linka(dopravnik=600))
+    k.commit("pc", "Oprava: navod", poznamky__txt="zapni vypinac\nzkontroluj tlak\n")
+    k.commit("pc", "Pokus: dopravnik 600", linka__tsm=linka(600))
     k.g("pc", "switch", "-q", "main")
     k.rentgen("r6-cherry", "Rentgen: git cherry-pick", [["cherry-pick", "pokus~1"]], [
         "Utrhneme jen jednu třešeň: opravu návodu, bez pokusu s dopravníkem.",
@@ -101,16 +103,16 @@ def kap11(k):
         ["Kapitola jedenáctá. O přestěhované svatbě.", "Rebase je kopírování commitů na nový základ."],
         trida="uvod pohadka")
     k.g("pc", "switch", "-q", "-c", "navod")
-    k.commit("pc", "Navod: tlak", poznamky__txt="1. zapni hlavni vypinac\n2. zkontroluj tlak\n")
+    k.commit("pc", "Navod: tlak", poznamky__txt="zapni vypinac\nzkontroluj tlak\n")
     k.commit("pc", "Navod: kryt", kryt__txt="zavri kryt\n")
     k.g("pc", "switch", "-q", "main")
-    k.commit("pc", "Pas 170", linka__tsm=linka(pas=170))
+    k.commit("pc", "Pas", pas__txt="pas = 170\n")
     k.g("pc", "switch", "-q", "navod")
     k.rentgen("r11-rebase", "Rentgen: git rebase", [["rebase", "main"]], [
         "Stojíme na větvi navod a přeneseme ji na konec main.",
         "Větev navod ukazuje na nové commity. Na stůl přibyla změna z main. ORIG HEAD si pamatuje starou špičku.",
-        "Main se nepohnul."], soubor="linka.tsm", vety2=[
-        "Navod ukazuje na kopii, ne na původní commit.", "Linka má teď pás z main.",
+        "Main se nepohnul."], soubor="pas.txt", vety2=[
+        "Navod ukazuje na kopii, ne na původní commit.", "Na stole je teď i pás z main.",
         "Graf je rovný, bez svatebního uzlu."])
     k.d.env["GIT_SEQUENCE_EDITOR"] = "sed -i -e '2,$s/^pick/fixup/'"
     k.rentgen("r11-interaktivni", "Rentgen: git rebase -i", [["rebase", "-i", "main"]], [

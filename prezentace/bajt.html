@@ -233,17 +233,17 @@ Pridan snimac a jeho knihovna
   <section class="slide" id="dotgit">
     <h2>Co je opravdu ve složce .git</h2>
     <div style="display: flex; gap: 34px; align-items: flex-start;">
-      <div class="term velke" data-k="0"><pre><span class="p">pc $ dir .git</span>
+      <div class="term velke" data-k="0"><pre><span class="p">pc $ ls -1F .git</span>
+  COMMIT_EDITMSG
+  HEAD
+  config
+  description
   hooks/
+  index
   info/
   logs/
   objects/
-  refs/
-  COMMIT_EDITMSG
-  config
-  description
-  HEAD
-  index</pre></div>
+  refs/</pre></div>
       <div class="karta"><div class="strom"><span data-k="1" style="display:block"><span class="dir">objects/</span><small>všechny uložené soubory, složky a commity</small></span><span data-k="2" style="display:block"><span class="dir">refs/</span><small>jmenovky: větve a štítky → číslo commitu</small></span><span data-k="2" style="display:block"><span class="dul">HEAD</span><small>„teď stojíš tady“</small></span><span data-k="3" style="display:block"><span class="dul">index</span><small>krabice pro příští commit</small></span><span data-k="3" style="display:block"><span class="dir">logs/</span><small>deník, kde všude HEAD byl (reflog)</small></span><span data-k="4" style="display:block"><span class="dul">config</span><small>nastavení tohoto repa, adresa serveru</small></span><span data-k="4" style="display:block"><span class="dir">hooks/ info/</span><small>vlastní skripty a místní výjimky</small></span><span data-k="4" style="display:block"><span class="dul">COMMIT_EDITMSG</span><small>poslední zpráva commitu</small></span><span data-k="4" style="display:block"><span class="dul">description</span><small>popisek, skoro se nepoužívá</small></span></div></div>
     </div>
     <div class="potreba cervena" data-k="5">Složku .git nikdy ručně neupravuj a nemaž. Smazáním zmizí <b>celá historie</b> na tomto počítači.</div>
@@ -251,7 +251,7 @@ Pridan snimac a jeho knihovna
 
   <section class="slide" id="blob">
     <h2>blob <span class="mute">obsah jednoho souboru</span></h2>
-    <div class="term male" data-k="0"><pre><span class="p">pc $ dir /s .git\objects   (22 souboru, prvnich 8)</span>
+    <div class="term male" data-k="0"><pre><span class="p">pc $ find .git/objects -type f   # 22 souborů, tady prvních 8</span>
   objects/35/0777345f6ab9f09bae4dc23462f2edd650d058
   objects/4e/b81c5059dc56a7fc883572b839832518d78258
   objects/59/d2375e6f03fb3b267a545aa7ca3d8a205ad42f
@@ -540,7 +540,7 @@ done.
 <span class="p">stroj $ git log --oneline --decorate</span>
 8aaee5f (HEAD -&gt; main, tag: stroj-2026-03-14, origin/main, origin/HEAD) Pridan snimac a jeho knihovna
 a385d74 Zrychlen dopravnik na 250</pre></div>
-      <div class="term male" data-k="1"><pre><span class="p">stroj $ dir /s   (bez .git)</span>
+      <div class="term male" data-k="1"><pre><span class="p">stroj $ bash ~/kurz/cviceni/vypis.sh</span>
   .gitattributes                   132 B  sha256 f4c793e34d814ee1
   .gitignore                        14 B  sha256 61ab235ad61ed65c
   knihovny/Pohony.lib            12000 B  sha256 4028689a09530216
@@ -711,7 +711,7 @@ Fast-forward
     <h2>Přepnutí na starý commit <span class="mute">co se stane se složkou</span></h2>
     <div style="display: flex; gap: 30px; align-items: flex-start;">
       <div class="term male" data-k="0"><pre><span class="t">PŘED (větev main)</span>
-<span class="p">pc $ dir /s   (bez .git)</span>
+<span class="p">pc $ bash ~/kurz/cviceni/vypis.sh</span>
   .gitattributes                   132 B  sha256 f4c793e34d814ee1
   .gitignore                        14 B  sha256 61ab235ad61ed65c
   knihovny/Pohony.lib            12000 B  sha256 4028689a09530216
@@ -725,7 +725,7 @@ Fast-forward
       <div class="term male" data-k="1"><pre><span class="t">PŘEPNUTÍ a PO něm</span>
 <span class="p">pc $ git switch --detach a621959</span>
 HEAD is now at a621959 Prvni verze linky
-<span class="p">pc $ dir /s   (bez .git)</span>
+<span class="p">pc $ bash ~/kurz/cviceni/vypis.sh</span>
   .gitattributes                   132 B  sha256 f4c793e34d814ee1
   .gitignore                        14 B  sha256 61ab235ad61ed65c
   knihovny/Pohony.lib            12000 B  sha256 4028689a09530216
@@ -823,9 +823,9 @@ Changes not staged for commit:
 HEAD is now at 8aaee5f Pridan snimac a jeho knihovna
 Preparing worktree (detached HEAD 8aaee5f)
 <span class="p">pc $ git worktree list</span>
-C:/dilna/pc           9bc092d [main]
-C:/dilna/linka_stara  8aaee5f (detached HEAD)</pre></div>
-    <div class="term male" data-k="1"><pre><span class="p">linka_stara $ dir /s   (bez .git)</span>
+C:/dilna/pc          9bc092d [main]
+C:/dilna/linka_stara 8aaee5f (detached HEAD)</pre></div>
+    <div class="term male" data-k="1"><pre><span class="p">linka_stara $ bash ~/kurz/cviceni/vypis.sh</span>
   .gitattributes                   132 B  sha256 f4c793e34d814ee1
   .gitignore                        14 B  sha256 61ab235ad61ed65c
   knihovny/Pohony.lib            12000 B  sha256 4028689a09530216
@@ -872,26 +872,26 @@ Not currently on any branch.
     <div style="display: flex; gap: 30px;">
       <div class="term male cervena" data-k="0"><pre><span class="c">BEZ .gitattributes</span>
 <span class="p">pokus $ git config core.autocrlf true</span>
-<span class="p">pokus $ dir /s   (bez .git)</span>
+<span class="p">pokus $ bash ~/kurz/cviceni/vypis.sh</span>
   data_bez_nul.bin                   9 B  sha256 a4f48a43f5963957
   export.exp                        32 B  sha256 7847a10e0593795e
 <span class="p">pokus $ git add .</span>
 warning: in the working copy of &#x27;export.exp&#x27;, LF will be replaced by CRLF the next time Git touches it
 <span class="p">pokus $ git commit -qm pokus</span>
 <span class="p">pokus $ git restore .</span>
-<span class="p">pokus $ dir /s   (bez .git)</span>
+<span class="p">pokus $ bash ~/kurz/cviceni/vypis.sh</span>
   data_bez_nul.bin                   9 B  sha256 a4f48a43f5963957
   export.exp                        33 B  sha256 eda9092fcff7a358</pre></div>
       <div class="term male" data-k="2"><pre><span class="z">S .gitattributes  (* -text)</span>
 <span class="p">pokus2 $ git config core.autocrlf true</span>
-<span class="p">pokus2 $ dir /s   (bez .git)</span>
+<span class="p">pokus2 $ bash ~/kurz/cviceni/vypis.sh</span>
   .gitattributes                     8 B  sha256 705fd4d6451a31d3
   data_bez_nul.bin                   9 B  sha256 a4f48a43f5963957
   export.exp                        32 B  sha256 7847a10e0593795e
 <span class="p">pokus2 $ git add .</span>
 <span class="p">pokus2 $ git commit -qm pokus</span>
 <span class="p">pokus2 $ git restore .</span>
-<span class="p">pokus2 $ dir /s   (bez .git)</span>
+<span class="p">pokus2 $ bash ~/kurz/cviceni/vypis.sh</span>
   .gitattributes                     8 B  sha256 705fd4d6451a31d3
   data_bez_nul.bin                   9 B  sha256 a4f48a43f5963957
   export.exp                        32 B  sha256 7847a10e0593795e

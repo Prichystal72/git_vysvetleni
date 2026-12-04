@@ -157,7 +157,7 @@ From ../server
     <div class="term" data-k="0"><pre><span class="p">pc $ git show :1:linka.pro &gt; linka_ZAKLAD.pro</span>
 <span class="p">pc $ git show :2:linka.pro &gt; linka_MOJE.pro</span>
 <span class="p">pc $ git show :3:linka.pro &gt; linka_STROJ.pro</span></pre></div>
-    <div class="term male" data-k="1"><pre><span class="p">pc $ dir /s   (bez .git)</span>
+    <div class="term male" data-k="1"><pre><span class="p">pc $ bash ~/kurz/cviceni/vypis.sh</span>
   .gitattributes                    37 B  sha256 60f7542f4ce9b7a6
   .gitignore                        14 B  sha256 61ab235ad61ed65c
   knihovny/Pohony.lib            12000 B  sha256 11f5d2ca405473d2
@@ -166,7 +166,7 @@ From ../server
   linka_MOJE.pro                 60000 B  sha256 0e424d72e2b207a3
   linka_STROJ.pro                60000 B  sha256 527ecbaadf88bdcb
   linka_ZAKLAD.pro               60000 B  sha256 434b4a5ded0db06f</pre></div>
-    <div class="potreba cervena" data-k="2">Jen v <b>cmd</b>. PowerShell 5.1 by binárku při <code>&gt;</code> poškodil.</div>
+    <div class="potreba cervena" data-k="2">V <b>Git Bash</b> je to v pořádku. PowerShell 5.1 by binárku při <code>&gt;</code> poškodil.</div>
   </section>
 
   <section class="slide" id="binar-abort">
@@ -283,12 +283,12 @@ index 47d7300..d484da5 100644
 * 2f04502 Ze zkousky prevzata rychlost 300
 * 2905368 Oprava: knihovna snimace</pre></div>
         <div class="term male" data-k="2"><pre><span class="p">pc $ git pull --rebase</span>
-Rebasing (1/1)
-Successfully rebased and updated refs/heads/main.
+Rebasing (1/1)Successfully rebased and updated refs/heads/main.
 <span class="p">pc $ git log --oneline --graph --all -3</span>
 * a0f8239 Kancelar: pas 160
 * 0ae3d8d Stroj: otoc 95
-* 2f04502 Ze zkousky prevzata rychlost 300</pre></div>
+* 2f04502 Ze zkousky prevzata rychlost 300
+<span class="p">pc $ git push -q</span></pre></div>
       </div>
     </div>
     <div class="potreba cervena" data-k="3">Můj commit dostal <b>nový otisk</b> (54fdb3c → a0f8239). Jen pro <b>neodeslané</b> commity.</div>

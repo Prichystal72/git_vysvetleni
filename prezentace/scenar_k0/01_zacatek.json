@@ -4,7 +4,8 @@
   "titul": "Díl 0",
   "vety": [
    "Díl nula. Než se otevře pohádka, musíme mít na stole nářadí.",
-   "Nainstalujeme git, otevřeme Git Bash, zařídíme si GitHub a stáhneme soubory kurzu."
+   "Nainstalujeme git, otevřeme Git Bash, zařídíme si GitHub a stáhneme soubory kurzu.",
+   "Než začne kurz, tedy pohádka, je potřeba tohle nainstalovat a zprovoznit si GitHub i s klíčem."
   ]
  },
  {
@@ -59,10 +60,36 @@
  },
  {
   "id": "n-klic",
-  "titul": "SSH klíč",
+  "titul": "SSH klíč: vyrobit",
   "vety": [
-   "Aby tě hrad pustil, potřebuješ klíč. Ssh kejgen vyrobí dva soubory. Veřejný vložíš na GitHub a potom zkusíš bránu.",
-   "Soubor s koncovkou pub je veřejný. Ten druhý je tajný, nikomu ho neposílej."
+   "Aby tě hrad pustil, potřebuješ klíč. Vyrobí ho příkaz ssh kejgen.",
+   "Zeptá se na místo, tam jen potvrď Enterem, a na heslo. To při psaní není vidět.",
+   "Vzniknou dva soubory. Ten s koncovkou pub je veřejný, ten bez ní tajný."
+  ]
+ },
+ {
+  "id": "n-klic-agent",
+  "titul": "SSH klíč: zapnout",
+  "vety": [
+   "Spusť agenta a přidej mu klíč. Zeptá se na heslo a pak si ho pamatuje.",
+   "Platí to pro tohle okno. V novém okně to zopakuj."
+  ]
+ },
+ {
+  "id": "n-klic-github",
+  "titul": "SSH klíč: na GitHub",
+  "vety": [
+   "Vypiš veřejnou část klíče.",
+   "Zkopíruj ji a na GitHubu v nastavení ji vlož jako nový klíč.",
+   "Tajný soubor nikomu neposílej."
+  ]
+ },
+ {
+  "id": "n-klic-zkouska",
+  "titul": "SSH klíč: vyzkoušet",
+  "vety": [
+   "Zkus bránu. Poprvé potvrď yes. Když tě GitHub pozdraví jménem, je hotovo.",
+   "Když napíše permission denied, zkontroluj, že je klíč na GitHubu a že ho agent drží."
   ]
  },
  {

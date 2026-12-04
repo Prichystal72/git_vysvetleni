@@ -43,7 +43,7 @@
   "id": "r8-ignore",
   "titul": "Rentgen: .gitignore nestačí",
   "vety": [
-   "Do gitignore jsme napsali hvězdička tečka log. Soubor beh log už ale v gitu je.",
+   "Do gitignore jsme přidali hvězdička tečka tmp. Soubor cache tmp už ale v gitu je.",
    "Nezměnilo se nic. Check ignore potvrdí, které pravidlo sedí.",
    "Na už sledované soubory gitignore neplatí."
   ]
@@ -227,6 +227,22 @@
   "titul": "Takhle to vypadá: Šatna na velké kufry",
   "vety": [
    "Pokračování výpisu.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
+  ]
+ },
+ {
+  "id": "r8-ty7",
+  "titul": "⌨️ Teď ty: Totéž postaru: checkout",
+  "vety": [
+   "Teď ty. Totéž postaru: checkout. Piš příkazy po jednom a porovnávej, co ti git odpoví.",
+   "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."
+  ]
+ },
+ {
+  "id": "r8-ty7-uk",
+  "titul": "Takhle to vypadá: Totéž postaru: checkout",
+  "vety": [
+   "Takhle to vypadá v Git Bash. Porovnej si to se svým oknem. Čísla commitů a datum budeš mít jiné.",
    "Vpravo je, co po tomhle kroku leží ve složce."
   ]
  },

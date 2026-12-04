@@ -13,12 +13,7 @@
    [
     "r1-init",
     "r1-ty2",
-    "r1-ty2-uk"
-   ]
-  ],
-  [
-   "p-init",
-   [
+    "r1-ty2-uk",
     "r1-ty3",
     "r1-ty3-uk"
    ]
@@ -61,7 +56,9 @@
     "r1-amend",
     "r1-amend-obsah",
     "r1-ty8",
-    "r1-ty8-uk"
+    "r1-ty8-uk",
+    "r1-ty9",
+    "r1-ty9-uk"
    ]
   ]
  ],
@@ -132,7 +129,9 @@
     "r2-prune",
     "r2-ty8",
     "r2-ty8-uk",
-    "r2-ty8-uk2"
+    "r2-ty8-uk2",
+    "r2-ty9",
+    "r2-ty9-uk"
    ]
   ]
  ],
@@ -210,7 +209,8 @@
     "r4-zpet",
     "r4-zpet-obsah",
     "r4-ty2",
-    "r4-ty2-uk"
+    "r4-ty2-uk",
+    "r4-ty2-uk2"
    ]
   ],
   [
@@ -231,7 +231,8 @@
    "k4-detached",
    [
     "r4-ty5",
-    "r4-ty5-uk"
+    "r4-ty5-uk",
+    "r4-ty5-uk2"
    ]
   ],
   [
@@ -302,7 +303,9 @@
    [
     "r5-clean",
     "r5-ty6",
-    "r5-ty6-uk"
+    "r5-ty6-uk",
+    "r5-ty7",
+    "r5-ty7-uk"
    ]
   ]
  ],
@@ -371,7 +374,8 @@
     "r7-catfile",
     "r7-ty1",
     "r7-ty1-uk",
-    "r7-ty1-uk2"
+    "r7-ty1-uk2",
+    "r7-ty1-uk3"
    ]
   ],
   [
@@ -401,7 +405,11 @@
    "k7-cas",
    [
     "r7-ty5",
-    "r7-ty5-uk"
+    "r7-ty5-uk",
+    "r7-ty5-uk2",
+    "r7-ty6",
+    "r7-ty6-uk",
+    "r7-ty6-uk2"
    ]
   ]
  ],
@@ -451,7 +459,9 @@
     "r8-ty6",
     "r8-ty6-2",
     "r8-ty6-uk",
-    "r8-ty6-uk2"
+    "r8-ty6-uk2",
+    "r8-ty7",
+    "r8-ty7-uk"
    ]
   ]
  ],
@@ -505,7 +515,9 @@
    [
     "r9-worktree",
     "r9-ty7",
-    "r9-ty7-uk"
+    "r9-ty7-uk",
+    "r9-ty8",
+    "r9-ty8-uk"
    ]
   ]
  ],
@@ -566,7 +578,9 @@
     "r11-ty3-2",
     "r11-ty3-uk",
     "r11-ty3-uk2",
-    "r11-ty3-uk3"
+    "r11-ty3-uk3",
+    "r11-ty4",
+    "r11-ty4-uk"
    ]
   ]
  ],
@@ -605,7 +619,9 @@
    "r12-shallow",
    [
     "r12-ty5",
-    "r12-ty5-uk"
+    "r12-ty5-uk",
+    "r12-ty6",
+    "r12-ty6-uk"
    ]
   ]
  ]

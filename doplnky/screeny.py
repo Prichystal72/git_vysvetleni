@@ -121,6 +121,7 @@ def main():
     vsechny = list(strany())
     domov = DOMOV / "home"
     domov.mkdir(parents=True)
+    shutil.copytree(TADY.parent / "cviceni", domov / "kurz" / "cviceni")  # ucastnik ma kurz v ~/kurz
     CIL.mkdir(exist_ok=True)
     for stary in CIL.glob("*.png"):
         stary.unlink()
@@ -142,7 +143,7 @@ def main():
             nazev = ctypes.create_unicode_buffer(200)
             while hwnd:
                 u32.GetWindowTextW(hwnd, nazev, 200)
-                if nazev.value == TITUL:
+                if nazev.value.strip() == TITUL:  # novy mintty titulek doplnuje mezerami
                     break
                 hwnd = u32.FindWindowExW(None, hwnd, "mintty", None)
             if not hwnd:

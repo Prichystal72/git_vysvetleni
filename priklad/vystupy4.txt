@@ -14,9 +14,9 @@ d4e99cd Verze 2: Dopravnik 210
 
 ===== BISECT RUCNE =====
 pc> git bisect start
-status: waiting for both good and bad commits
+status: waiting for both 'good' and 'bad' commits
 pc> git bisect bad
-status: waiting for good commit(s), bad commit known
+status: waiting for 'good' commit(s), 'bad' commit known
 pc> git bisect good HEAD~9
 Bisecting: 4 revisions left to test after this (roughly 2 steps)
 [7267c6f1d3a41f4694f668e327f446b8dd8926e4] Verze 5: Pas 155
@@ -30,7 +30,7 @@ Bisecting: 0 revisions left to test after this (roughly 0 steps)
 [0b2843662a4c0f877f2069988a3cc6f9b08cfe72] Verze 4: Zdvih 60
 (na stroji: zdvih nedojede -> spatne)
 pc> git bisect bad
-0b2843662a4c0f877f2069988a3cc6f9b08cfe72 is the first bad commit
+0b2843662a4c0f877f2069988a3cc6f9b08cfe72 is the first 'bad' commit
 commit 0b2843662a4c0f877f2069988a3cc6f9b08cfe72
 Author: Kancelar <technik@dilna.local>
 Date:   Sat Mar 14 09:06:00 2026 +0100
@@ -58,7 +58,7 @@ Bisecting: 0 revisions left to test after this (roughly 0 steps)
 [0b2843662a4c0f877f2069988a3cc6f9b08cfe72] Verze 4: Zdvih 60
 running 'python' '../test_zdvih.py'
 zdvih 60
-0b2843662a4c0f877f2069988a3cc6f9b08cfe72 is the first bad commit
+0b2843662a4c0f877f2069988a3cc6f9b08cfe72 is the first 'bad' commit
 commit 0b2843662a4c0f877f2069988a3cc6f9b08cfe72
 Author: Kancelar <technik@dilna.local>
 Date:   Sat Mar 14 09:06:00 2026 +0100
@@ -67,13 +67,13 @@ Date:   Sat Mar 14 09:06:00 2026 +0100
 
  linka.tsm | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
-bisect found first bad commit
+bisect found first 'bad' commit
 pc> git bisect reset
 Previous HEAD position was 0b28436 Verze 4: Zdvih 60
 Switched to branch 'main'
 
 ===== HOOK PRE-COMMIT =====
-pc> dir .git\hooks   (git je pri init naplni ukazkami)
+pc> ls .git/hooks   # git je při init naplní ukázkami
   applypatch-msg.sample
   commit-msg.sample
   fsmonitor-watchman.sample
@@ -124,7 +124,7 @@ lfs_pc> git cat-file -p HEAD:linka.pro
 version https://git-lfs.github.com/spec/v1
 oid sha256:7d7ca5155e4ef11b3eeb5721f829250b0a287938e17e769c1546c67e87649f93
 size 60000
-lfs_pc> dir .git/lfs/objects/7d/7c/7d7ca51...
+lfs_pc> find .git/lfs/objects -type f -printf '%s B\n'
   60000 B
 hex> skutecny soubor v .git/lfs/objects
   00000000  43 6F 44 65 53 79 73 2B 00 00 00 E4 8F 44 BF 2B  |CoDeSys+.....D.+|
@@ -136,11 +136,11 @@ Uploading LFS objects: 100% (1/1), 0 B | 0 B/s, done.
 branch 'main' set up to track 'origin/main'.
 To ../lfs_server.git
  * [new branch]      main -> main
-lfs_stroj> dir /s   (bez .git)
+lfs_stroj> bash ~/kurz/cviceni/vypis.sh
   .gitattributes                    43 B  sha256 d2b53dac5e184f87
   linka.pro                      60000 B  sha256 7d7ca5155e4ef11b
 (klon s vypnutym stahovanim LFS = jako PC bez git-lfs)
-lfs_bez> dir /s   (bez .git)
+lfs_bez> bash ~/kurz/cviceni/vypis.sh
   .gitattributes                    43 B  sha256 d2b53dac5e184f87
   linka.pro                        130 B  sha256 db2debb30ec1765d
 

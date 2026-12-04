@@ -71,7 +71,7 @@ window.SCENAR = [
   "vety": [
    "Finta: každou verzi si vytáhni do vlastního souboru. Dvojtečka a číslo vybere verzi z indexu.",
    "Ve složce teď leží všechny tři vedle sebe. Otevřeš je v PLC Control a porovnáš.",
-   "Pozor, jen v příkazovém řádku cmd. PowerShell pět by binárku při přesměrování rozbil."
+   "V Git Bash je to v pořádku. Pozor na PowerShell pět, ten by binárku při přesměrování rozbil."
   ]
  },
  {

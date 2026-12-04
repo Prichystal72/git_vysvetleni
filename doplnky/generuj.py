@@ -25,6 +25,7 @@ def dohnat_sh():
     r = ["#!/bin/sh", "# Dohnani kurzu: sh dohnat.sh <cislo kapitoly>. Existujici ~/dilna neprepisuje ani nemaze.",
          '[ -n "$1" ] || { echo "Pouziti: sh dohnat.sh cislo_kapitoly"; exit 1; }',
          '[ -e ~/dilna ] && { echo "Slozka ~/dilna uz existuje. Prejmenuj ji a spust znovu."; exit 1; }',
+         'KURZ="$(cd "$(dirname "$0")" && pwd)"',
          "export GIT_EDITOR=true GIT_PAGER=cat",
          """export GIT_SEQUENCE_EDITOR="sed -i -e '2,\\$s/^pick/fixup/'" """.strip(),
          'hotovo() { echo; echo "Hotovo. Remote je lokalni slozka ~/dilna/server.git. Pokracuj: cd ~/dilna/pc"; exit 0; }']
@@ -36,6 +37,7 @@ def dohnat_sh():
                 if p == "git remote add origin ADRESA":
                     r.append("git init -q --bare -b main ~/dilna/server.git")
                     p = "git remote add origin ../server.git"
+                p = p.replace("bash ~/kurz/cviceni/", 'bash "$KURZ"/')
                 r.append(p.replace("ADRESA", "server.git").replace("git -c sequence.editor=notepad ", "git "))
     return "\n".join(r + ["hotovo"]) + "\n"
 
@@ -86,7 +88,11 @@ def praxe(kap, cislo):
         fotky = sorted((TADY / "screeny").glob(f"{cislo}-{n}-*.png"), key=lambda f: int(f.stem.split("-")[2]))
         kap.ukazka(f"r{cislo}-ty{n}", blok["titul"], zaznam, [f.name for f in fotky])
         ids += [s["id"] for s in kap.scenar[od:]]
-        mista.append([blok["po"], ids])
+        stejne = next((m for m in mista if m[0] == blok["po"]), None)
+        if stejne:  # dva bloky za tymz snimkem: drzet poradi z kurz.py
+            stejne[1] += ids
+        else:
+            mista.append([blok["po"], ids])
     return mista
 
 

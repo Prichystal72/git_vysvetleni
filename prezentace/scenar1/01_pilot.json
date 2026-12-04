@@ -178,22 +178,22 @@
   "id": "r1-add",
   "titul": "Rentgen: git add",
   "vety": [
-   "Add dá soubor do krabice.",
-   "V krabici je záznam se jménem a číslem obsahu a v dot git přibyl jeden objekt. Obsah je uložený už teď.",
+   "Add tečka dá všechny soubory do krabice.",
+   "V krabici jsou záznamy se jménem a číslem obsahu a v dot git přibyly objekty. Obsah je uložený už teď. Soubor linka log tam není, je ignorovaný.",
    "Commit zatím žádný."
   ]
  },
  {
   "id": "r1-ty5",
-  "titul": "⌨️ Teď ty: Přidej soubor do stage",
+  "titul": "⌨️ Teď ty: Přidej soubory do stage",
   "vety": [
-   "Teď ty. Přidej soubor do stage. Piš příkazy po jednom a porovnávej, co ti git odpoví.",
+   "Teď ty. Přidej soubory do stage. Piš příkazy po jednom a porovnávej, co ti git odpoví.",
    "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."
   ]
  },
  {
   "id": "r1-ty5-uk",
-  "titul": "Takhle to vypadá: Přidej soubor do stage",
+  "titul": "Takhle to vypadá: Přidej soubory do stage",
   "vety": [
    "Takhle to vypadá v Git Bash. Porovnej si to se svým oknem. Čísla commitů a datum budeš mít jiné.",
    "Vpravo je, co po tomhle kroku leží ve složce."
@@ -224,8 +224,8 @@
   "titul": "Rentgen: git commit",
   "vety": [
    "Commit udělá z krabice fotku.",
-   "Vznikla větev main s prvním commitem a přibyly dva objekty: seznam a commit.",
-   "Soubor na stole se nezměnil."
+   "Vznikla větev main s prvním commitem a přibyly další objekty: seznamy a commit.",
+   "Soubory na stole se nezměnily."
   ]
  },
  {
@@ -273,15 +273,15 @@
  },
  {
   "id": "r1-ty7",
-  "titul": "⌨️ Teď ty: Uprav soubor a porovnej",
+  "titul": "⌨️ Teď ty: Zrychli dopravník a porovnej",
   "vety": [
-   "Teď ty. Uprav soubor a porovnej. Piš příkazy po jednom a porovnávej, co ti git odpoví.",
+   "Teď ty. Zrychli dopravník a porovnej. Piš příkazy po jednom a porovnávej, co ti git odpoví.",
    "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."
   ]
  },
  {
   "id": "r1-ty7-uk",
-  "titul": "Takhle to vypadá: Uprav soubor a porovnej",
+  "titul": "Takhle to vypadá",
   "vety": [
    "Takhle to vypadá v Git Bash. Porovnej si to se svým oknem. Čísla commitů a datum budeš mít jiné.",
    "Vpravo je, co po tomhle kroku leží ve složce."
@@ -302,20 +302,36 @@
   "vety": [
    "Nový commit má jiné číslo.",
    "Návod je v něm.",
-   "V grafu je jen nová verze."
+   "V grafu je místo staré verze nová."
   ]
  },
  {
   "id": "r1-ty8",
-  "titul": "⌨️ Teď ty: Oprav poslední commit",
+  "titul": "⌨️ Teď ty: Přidej snímač a oprav commit",
   "vety": [
-   "Teď ty. Oprav poslední commit. Piš příkazy po jednom a porovnávej, co ti git odpoví.",
+   "Teď ty. Přidej snímač a oprav commit. Piš příkazy po jednom a porovnávej, co ti git odpoví.",
    "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."
   ]
  },
  {
   "id": "r1-ty8-uk",
-  "titul": "Takhle to vypadá: Oprav poslední commit",
+  "titul": "Takhle to vypadá",
+  "vety": [
+   "Takhle to vypadá v Git Bash. Porovnej si to se svým oknem. Čísla commitů a datum budeš mít jiné.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
+  ]
+ },
+ {
+  "id": "r1-ty9",
+  "titul": "⌨️ Teď ty: Totéž postaru: checkout",
+  "vety": [
+   "Teď ty. Totéž postaru: checkout. Piš příkazy po jednom a porovnávej, co ti git odpoví.",
+   "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."
+  ]
+ },
+ {
+  "id": "r1-ty9-uk",
+  "titul": "Takhle to vypadá: Totéž postaru: checkout",
   "vety": [
    "Takhle to vypadá v Git Bash. Porovnej si to se svým oknem. Čísla commitů a datum budeš mít jiné.",
    "Vpravo je, co po tomhle kroku leží ve složce."

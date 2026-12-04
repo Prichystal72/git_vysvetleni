@@ -12,7 +12,7 @@ rm 'linka.bak'
 pc> git status --short
 D  linka.bak
 ?? linka.bak
-pc> dir /s   (bez .git)
+pc> bash ~/kurz/cviceni/vypis.sh
   .gitattributes                     9 B  sha256 8b9c3028d6467ff3
   linka.bak                       3000 B  sha256 aa49a8b43568ff0b
   linka.pro                      60000 B  sha256 e7455c3a62e8f9a2
@@ -141,4 +141,5 @@ To ../server.git
 pc> git branch -a -vv
 * main                ea298f9 [origin/main] Stroj: pas 170
   pokus               ea298f9 [origin/pokus: gone] Stroj: pas 170
+  remotes/origin/HEAD -> origin/main
   remotes/origin/main ea298f9 Stroj: pas 170

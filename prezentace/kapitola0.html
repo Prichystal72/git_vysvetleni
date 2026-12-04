@@ -16,7 +16,8 @@
   <div class="logo"><b>EPT</b><span>tým programátorů</span></div>
   <section class="slide uvod pohadka" id="n-uvod">
     <div class="blok" data-k="0"><div class="mala">DÍL NULA</div><h1>Než se otevře <span class="grad">pohádka</span></h1></div>
-    <div class="blok" data-k="1"><img class="obr vyskoc" src="obrazky/ted_ty.png" alt="" style="height: 320px;"></div>
+    <div class="blok" data-k="1"><img class="obr vyskoc" src="obrazky/ted_ty.png" alt="" style="height: 270px;"></div>
+    <div class="blok" data-k="2"><div class="hlaska">Nejdřív nainstalovat Git a zprovoznit GitHub i s SSH klíčem. Teprve potom začne kurz, tedy pohádka.</div></div>
   </section>
 
   <section class="slide pohadka" id="n-stahni">
@@ -35,7 +36,7 @@
     <h2>Otevři Git Bash <span class="mute">tady budeme celý kurz</span></h2>
     <div class="blok" data-k="0"><div class="preklad"><code>Start → Git Bash</code><span>černé okno s barevnou výzvou</span><code>pravé tlačítko ve složce → Open Git Bash here</code><span>okno rovnou v té složce</span><code>Shift+Insert</code><span>vložit text</span><code>Enter</code><span>spustit řádek</span><code>šipka nahoru</code><span>předchozí příkaz</span></div></div>
     <div class="blok" data-k="1"><div class="term male"><pre><span class="p">~ $ git --version</span>
-git version 2.45.2.windows.1</pre></div></div>
+git version 2.56.1.windows.2</pre></div></div>
     <div class="blok" data-k="2"><div class="hlaska">Kurz potřebuje aspoň verzi 2.28. Příkazy switch a restore umí git od verze 2.23, starší zná jen checkout.</div></div>
   </section>
 
@@ -77,9 +78,40 @@ init.defaultbranch=main</pre></div></div>
   </section>
 
   <section class="slide pohadka" id="n-klic">
-    <h2>SSH klíč <span class="mute">klíč od hradní brány</span></h2>
-    <div class="blok" data-k="0"><div class="preklad"><code>ssh-keygen -t ed25519 -C "pepa@example.com"</code><span>vyrobí dvojici klíčů; na dotaz na soubor jen Enter, heslo zvol</span><code>cat ~/.ssh/id_ed25519.pub</code><span>vypíše veřejnou část, tu zkopíruj</span><code>GitHub → Settings → SSH and GPG keys → New SSH key</code><span>vlož a ulož</span><code>ssh -T git@github.com</code><span>zkouška brány; poprvé potvrď yes</span><code>Hi pepa! You've successfully authenticated…</code><span>brána tě poznala</span></div></div>
-    <div class="blok" data-k="1"><div class="hlaska">Soubor s .pub smíš ukázat komukoli. Ten bez .pub nikomu a nikdy.</div></div>
+    <h2>SSH klíč 1/4: vyrobit <span class="mute">klíč od hradní brány</span></h2>
+    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">~ $ ssh-keygen -t ed25519 -C &quot;pepa@example.com&quot;</span>
+Generating public/private ed25519 key pair.
+Your identification has been saved in /c/Users/pepa/.ssh/id_ed25519
+Your public key has been saved in /c/Users/pepa/.ssh/id_ed25519.pub
+The key fingerprint is:
+SHA256:dBVkJSPWJA975ahnE9YzxXIMlOko9UBBTBntdoCJXfk pepa@example.com</pre></div></div>
+    <div class="blok" data-k="1"><div class="preklad"><code>Enter file in which to save the key</code><span>jen Enter (nech nabízené místo)</span><code>Enter passphrase</code><span>heslo ke klíči, při psaní není vidět</span><code>Overwrite (y/n)?</code><span>klíč už máš: odpověz n a použij ho</span></div></div>
+    <div class="blok" data-k="2"><div class="term male"><pre><span class="p">~ $ ls ~/.ssh</span>
+id_ed25519
+id_ed25519.pub</pre></div></div>
+  </section>
+
+  <section class="slide pohadka" id="n-klic-agent">
+    <h2>SSH klíč 2/4: zapnout <span class="mute">ssh-agent si pamatuje heslo</span></h2>
+    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">~ $ eval &quot;$(ssh-agent -s)&quot;</span>
+<span class="p">~ $ ssh-add ~/.ssh/id_ed25519</span>
+Agent pid 1436
+Identity added: /c/Users/pepa/.ssh/id_ed25519 (pepa@example.com)</pre></div></div>
+    <div class="blok" data-k="1"><div class="hlaska">Agent běží jen v tomhle okně. V novém okně ty dva řádky zopakuj, nebo zadávej heslo pokaždé.</div></div>
+  </section>
+
+  <section class="slide pohadka" id="n-klic-github">
+    <h2>SSH klíč 3/4: dát na GitHub <span class="mute">jen veřejnou část</span></h2>
+    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">~ $ cat ~/.ssh/id_ed25519.pub</span>
+ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGVmffcIXFQvAI+M31S4Conc0x3996wLXF8JynCpERD6 pepa@example.com</pre></div></div>
+    <div class="blok" data-k="1"><div class="preklad"><code>clip &lt; ~/.ssh/id_ed25519.pub</code><span>zkopíruje veřejný klíč do schránky</span><code>github.com → fotka vpravo nahoře → Settings</code><span>nastavení účtu</span><code>SSH and GPG keys → New SSH key</code><span>Title: jméno počítače</span><code>Key: vložit → Add SSH key</code><span>hotovo</span></div></div>
+    <div class="blok" data-k="2"><div class="hlaska">Soubor s .pub smíš ukázat komukoli. Ten bez .pub nikomu a nikdy.</div></div>
+  </section>
+
+  <section class="slide pohadka" id="n-klic-zkouska">
+    <h2>SSH klíč 4/4: vyzkoušet <span class="mute">ssh -T git@github.com</span></h2>
+    <div class="blok" data-k="0"><div class="preklad"><code>ssh -T git@github.com</code><span>zkouška brány</span><code>Are you sure you want to continue connecting</code><span>poprvé napiš celé yes; otisk si porovnej s dokumentací GitHubu</span><code>Hi pepa! You've successfully authenticated…</code><span>brána tě poznala, funguje to</span></div></div>
+    <div class="blok" data-k="1"><div class="preklad"><code>Permission denied (publickey)</code><span>klíč není na GitHubu, nebo ho agent nenabízí</span><code>ssh-add -l</code><span>které klíče agent drží</span><code>ssh -vT git@github.com</code><span>podrobný výpis, který klíč zkouší</span></div></div>
   </section>
 
   <section class="slide pohadka" id="n-kurz">

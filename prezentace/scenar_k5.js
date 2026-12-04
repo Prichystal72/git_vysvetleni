@@ -275,6 +275,22 @@ window.SCENAR = [
   ]
  },
  {
+  "id": "r5-ty7",
+  "titul": "⌨️ Teď ty: Totéž postaru: checkout",
+  "vety": [
+   "Teď ty. Totéž postaru: checkout. Piš příkazy po jednom a porovnávej, co ti git odpoví.",
+   "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."
+  ]
+ },
+ {
+  "id": "r5-ty7-uk",
+  "titul": "Takhle to vypadá: Totéž postaru: checkout",
+  "vety": [
+   "Takhle to vypadá v Git Bash. Porovnej si to se svým oknem. Čísla commitů a datum budeš mít jiné.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
+  ]
+ },
+ {
   "id": "k5-shrnuti",
   "vety": [
    "Shrnutí. Log ukáže omyl i protikouzlo, kronika zůstala celá.",
