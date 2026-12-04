@@ -26,3 +26,5 @@
 .ukoly { font-size: 30px; max-width: 1500px; }
 .dalsi { font-size: 30px; color: var(--tlumena); padding: 0 12px; }
 .blok .sloupy { align-items: flex-start; }
+.kvar.github { max-width: 1600px; gap: 14px 30px; }
+.kvar.github code { font-size: 21px; }

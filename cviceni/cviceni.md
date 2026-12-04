@@ -516,3 +516,166 @@ dopravnik = 320
 **Kontrola:** <code>git log --oneline</code> na main ukazuje commit Oprava.
 
 </details>
+
+## 13. Od prázdné složky po vlastní remote
+
+1. Založ repo <code>projekt</code>, nastav jméno a udělej první commit.
+2. Založ vlastní remote <code>muj-hrad.git</code>, připoj ho a pošli tam commit.
+3. Naklonuj ho jako <code>druhy-pc</code>, udělej tam změnu a v <code>projekt</code> ji stáhni.
+
+<details><summary>Řešení</summary>
+
+```
+git init -b main projekt
+```
+nové repo
+
+```
+cd projekt
+```
+vejdi do něj
+
+```
+git config user.name "Jan Novak"
+```
+svoje jméno
+
+```
+git config user.email "jan@example.com"
+```
+svůj e-mail
+
+```
+echo ahoj> readme.txt
+```
+první soubor
+
+```
+git add readme.txt
+```
+do stage
+
+```
+git commit -m "Prvni verze"
+```
+první commit
+
+```
+cd ..
+```
+o složku výš
+
+```
+git init --bare -b main muj-hrad.git
+```
+vlastní remote
+
+```
+cd projekt
+```
+zpět do repa
+
+```
+git remote add origin ../muj-hrad.git
+```
+adresa
+
+```
+git push -u origin main
+```
+odeslat
+
+```
+cd ..
+```
+o složku výš
+
+```
+git clone muj-hrad.git druhy-pc
+```
+druhý počítač
+
+```
+cd druhy-pc
+```
+vejdi
+
+```
+git config user.name "Jan Novak"
+```
+svoje jméno
+
+```
+git config user.email "jan@example.com"
+```
+svůj e-mail
+
+```
+echo navic>> readme.txt
+```
+změna
+
+```
+git commit -am "Z druheho PC"
+```
+commit
+
+```
+git push
+```
+odeslat
+
+```
+cd ..\projekt
+```
+zpět na první
+
+```
+git pull
+```
+stáhnout
+
+**Kontrola:** <code>type readme.txt</code> v <code>projekt</code> ukáže oba řádky.
+
+</details>
+
+### Pokračování: vlastní repo na GitHubu
+
+Dělej ve složce `projekt`. Na veřejný ani soukromý GitHub nenahrávej firemní data bez svolení.
+
+**1. Účet.** Založ si účet na github.com a přihlas se.
+
+**2. Prázdné repo.** Na webu vpravo nahoře + a New repository. Zadej jméno, zvol Private. Nezaškrtávej README, .gitignore ani licenci – repo musí být prázdné.
+
+**3. Klíč.** Jen když ještě žádný nemáš (na dotaz o přepsání odpověz n). Dotazy potvrď Enterem, heslo ke klíči je doporučené.
+
+```
+ssh-keygen -t ed25519 -C "tvuj@email"
+```
+
+**4. Veřejná část.** Vypiš a zkopíruj celý řádek. Soubor bez .pub nikomu neposílej.
+
+```
+type %USERPROFILE%\.ssh\id_ed25519.pub
+```
+
+**5. Vložit na GitHub.** Settings → SSH and GPG keys → New SSH key, vlož řádek a ulož.
+
+**6. Ověřit.** Poprvé potvrď yes. Správná odpověď začíná Hi a tvým jménem.
+
+```
+ssh -T git@github.com
+```
+
+**7. Adresa.** Ve složce svého repa. Místo UZIVATEL a REPO dej svoje.
+
+```
+git remote add github git@github.com:UZIVATEL/REPO.git
+```
+
+**8. Odeslat.** Potom obnov stránku repa na webu a uvidíš své soubory.
+
+```
+git push -u github main
+```
+

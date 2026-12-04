@@ -161,3 +161,10 @@ git -C pc switch -q -c oprava
 git -C pc commit -qam "Oprava"
 git -C pc switch -q main
 exit /b 0
+
+:kap13
+set GIT_AUTHOR_NAME=
+set GIT_AUTHOR_EMAIL=
+set GIT_COMMITTER_NAME=
+set GIT_COMMITTER_EMAIL=
+exit /b 0

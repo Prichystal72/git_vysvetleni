@@ -10,6 +10,9 @@
   S jinou verzí gitu spusť `python doplnky/soupis.py` a zkontroluj počet chybějících.
 - `vloz.py`, `kontrola.py`, `opravy.md`, `obrazky.md`, `START.md`.
 
+- Kapitola 13 (`lekce_d.py`): od prázdné složky po vlastní remote + postup pro GitHub, cvičení 13.
+  Kroky na GitHubu (účet, web, SSH klíč) nejsou vyzkoušené.
+
 ## Vyzkoušeno (na kopii repa)
 
 - `generuj.py` → `vloz.py` (i dvakrát) → `sestav.py --bez-zvuku` → `kontrola.py` bez problému.
@@ -20,7 +23,7 @@
 ## Zbývá
 
 - Zvuk nových vět (na pracovním PC není `edge-tts`) a poslech výslovnosti.
-- Opravy z `opravy.md`, obrázky z `obrazky.md`.
+- Obrázky z `obrazky.md`.
 - Bez rentgenu, jen v kartě nebo přehledu: `add -p`, `rerere`, strategie mimo `-X theirs`, `sparse-checkout`,
   `subtree`, `filter-repo`, podpisy, `maintenance`, hooky a LFS (ty mají kapitoly 8 už z dřívějška).
 - Před zveřejněním videa ověřit licenci `znelka.mp3` (nebo `--bez-znelky`), podmínky hlasu `edge-tts`, logo EPT.

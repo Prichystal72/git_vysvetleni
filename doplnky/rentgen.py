@@ -236,8 +236,15 @@ class Kapitola:
             [f"Teď ty. Na svém počítači spusť přípravu cvičení číslo {k}.",
              "Splň tyhle úkoly. Nic nepokazíš, cvičné repo je jen na hraní.",
              "Zastav si video. Až to zkusíš, pokračuj na řešení."], trida="pohadka zastav")
-        radky = "".join(f"<code>{E(p)}</code><span>{t}</span>" for p, t in kroky)
-        self.snimek(f"r{k}-reseni", "Řešení a kontrola", nazev, [
-            f'<div class="kvar siroka">{radky}</div>', f'<div class="potreba"><b>Kontrola:</b> {kontrola}</div>'],
-            ["Tady je řešení krok za krokem. Porovnej si, co ti git napsal.",
-             "A nakonec kontrola. Pokud ti to sedí, máš splněno."])
+        strany = [kroky[i:i + 9] for i in range(0, len(kroky), 9)]
+        for n, cast in enumerate(strany, 1):
+            radky = "".join(f"<code>{E(p)}</code><span>{t}</span>" for p, t in cast)
+            posledni = n == len(strany)
+            bloky = [f'<div class="kvar siroka">{radky}</div>']
+            vety = ["Tady je řešení krok za krokem. Porovnej si, co ti git napsal." if n == 1 else "Řešení pokračuje."]
+            if posledni:
+                bloky.append(f'<div class="potreba"><b>Kontrola:</b> {kontrola}</div>')
+                vety.append("A nakonec kontrola. Pokud ti to sedí, máš splněno.")
+            self.snimek(f"r{k}-reseni" + (str(n) if n > 1 else ""),
+                        "Řešení a kontrola" + (f" ({n}/{len(strany)})" if len(strany) > 1 else ""),
+                        nazev if len(nazev) < 25 else "", bloky, vety)

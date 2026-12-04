@@ -1,12 +1,12 @@
-# Opravy stávajících snímků (provést po `vloz.py`)
+# Opravy původních snímků
 
-| Kde | Co opravit |
-|---|---|
-| `snimky_k6`, snímek `k6-konec` | nadpis „Zazvonil zvonec a pohádky je konec“ je i v `k9-konec`; po kapitole 6 pohádka pokračuje – dát jiný |
-| `snimky_k9`, snímek `k9-konec` | pokud přibudou kapitoly 10–12, konec pohádky přesunout až na poslední |
-| `snimky_k6`, `k6-mapa` + scénář | „všech šest kapitol“ – kapitol je víc |
-| `k6-prepinace`, `k6-pomlcky` | jsou až za shrnutím; přesunout před `k6-shrnuti` (HTML i JSON) |
-| `k7` | chybí snímek shrnutí |
-| `k9-shrnuti` | nemá ukázku skutečného výstupu jako ostatní shrnutí |
+Provádí je automaticky `vloz.py` (seznam je v `opravy.py`):
 
-Po úpravě: `python prezentace/sestav.py`.
+- Gitea → GitHub ve snímcích a komentáři,
+- „všech šest kapitol“ → „prvních šest kapitol“,
+- „pohádky je konec“ v kapitole 6 a 9 → pohádka pokračuje (konec je až v poslední kapitole),
+- přepínače v kapitole 6 přesunuté před shrnutí.
+
+Chybějící shrnutí kapitoly 7 a ukázku v 9 nahrazují nové karty a cvičení.
+Když `vloz.py` vypíše `POZOR oprava neprovedena`, text se doma mezitím změnil: oprav ručně.
+Zbývá ručně: `README.md` a `CLAUDE.md` (zmínky o Gitea).

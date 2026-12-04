@@ -33,7 +33,7 @@ python doplnky/kontrola.py
 ## 2. Potom
 
 1. Poslechni nové věty. Špatnou výslovnost doplň do `VYSLOVNOST` v `sestav.py`.
-2. Proveď [opravy.md](opravy.md).
+2. Opravy starých snímků dělá `vloz.py` sám, viz [opravy.md](opravy.md); zkontroluj, že nevypsal `POZOR`.
 3. Vygeneruj obrázky podle [obrazky.md](obrazky.md) (nepovinné).
 4. Video: `python video/export.py 2 --sekund 60` na zkoušku, pak `python video/export.py` (hodiny; `--pokracovat` naváže po přerušení).
 5. Tahák: `python doplnky/soupis.py` -> `doplnky/tahak.html`, popisy doplňuj do `popisy_cs.txt`.

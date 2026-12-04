@@ -11,10 +11,12 @@ import re
 import shutil
 from pathlib import Path
 
+from opravy import oprav
+
 TADY = Path(__file__).parent
 PREZ = TADY.parent / "prezentace"
 START, KONEC = "<!--doplnek-start-->\n", "<!--doplnek-end-->\n"
-NOVE = {10: "O dvou kronikách", 11: "O přestěhované svatbě", 12: "O pokročilých kouzlech"}
+NOVE = {10: "O dvou kronikách", 11: "O přestěhované svatbě", 12: "O pokročilých kouzlech", 13: "O vlastním hradu"}
 
 
 def cti(c):
@@ -79,14 +81,18 @@ def nova(n, cisla, snimky, scenar):
     adr_s.mkdir(exist_ok=True)
     adr_t.mkdir(exist_ok=True)
     dalsi = f'<a class="odznak" href="{odkaz(n + 1)}">Kapitola {n + 1} ▶</a>' if n + 1 in cisla else ""
+    posledni = n == max(cisla)
+    nadpis = ('Zazvonil zvonec <span class="grad">a pohádky je konec</span>' if posledni
+              else 'Kapitola končí, <span class="grad">pohádka pokračuje</span>')
+    veta = "Zazvonil zvonec a pohádky je konec." if posledni else "Kapitola končí, ale pohádka pokračuje."
     zaver = (f'  <section class="slide uvod pohadka" id="r{n}-konec">\n'
-             f'    <h1 data-k="0">A zazvonil <span class="grad">zvonec</span></h1>\n'
+             f'    <h1 data-k="0">{nadpis}</h1>\n'
              f'    <div class="rada" data-k="0"><a class="odznak" href="{odkaz(n - 1)}">◀ Kapitola {n - 1}</a>'
              f'<button id="znovu" class="odznak" style="cursor: pointer;">↺ Přehrát znovu</button>{dalsi}</div>\n'
              f"  </section>\n")
     pis(adr_s / "01_doplnek.html", snimky + "\n" + zaver)
     pis(adr_t / "01_doplnek.json", json.dumps(
-        scenar + [{"id": f"r{n}-konec", "titul": "Konec", "vety": [f"A to je konec kapitoly číslo {n}."]}],
+        scenar + [{"id": f"r{n}-konec", "titul": "Konec", "vety": [veta]}],
         ensure_ascii=False, indent=1) + "\n")
     sestav = PREZ / "sestav.py"
     if f'"snimky_k{n}"' not in cti(sestav):
@@ -111,6 +117,7 @@ def main():
         raise SystemExit("Nejdřív spusť: python doplnky/generuj.py")
     cisla = [int(s.stem[1:]) for s in soubory]
     prehravac()
+    oprav()
     for soubor, n in zip(soubory, cisla):
         snimky = cti(soubor)
         scenar = json.loads(cti(TADY / "scenar" / f"{soubor.stem}.json"))

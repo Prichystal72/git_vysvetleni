@@ -47,6 +47,8 @@ def cviceni_md(cviceni):
         for p, t in c["kroky"]:
             r += [f"```\n{p}\n```", f"{t}", ""]
         r += [f"**Kontrola:** {c['kontrola']}", "", "</details>", ""]
+        if c.get("dodatek"):
+            r += [c["dodatek"], ""]
     return "\n".join(r)
 
 
