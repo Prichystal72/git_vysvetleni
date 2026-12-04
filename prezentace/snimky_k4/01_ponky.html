@@ -99,7 +99,7 @@ pas = 160</pre></div></div></div>
   <section class="slide pohadka" id="k4-head">
     <h2>📍 HEAD <span class="mute">cedulka „tady stojíš“</span></h2>
     <div class="sloupy">
-      <div class="term velke" data-k="0"><pre><!--vystup 1:UVNITR .git | pc> type .git/HEAD | 4--></pre></div>
+      <div class="term velke" data-k="0"><pre><!--vystup 1:UVNITR .git | pc> cat .git/HEAD | 4--></pre></div>
       <div class="preklad" data-k="1"><code>ref: refs/heads/main</code><span>stojím u ponku main</span><code>8aaee5f8db…</code><span>a ponk main ukazuje na tuhle fotku</span></div>
     </div>
     <div class="hlaska" data-k="2">Větev je lísteček s jedním otiskem. HEAD je lísteček se jménem větve. Nic víc, žádná magie.</div>
@@ -313,7 +313,7 @@ Dropped refs/stash@{0} (dfe99c278ed6870b3adfc8305e6203ac45efa6e4)</pre></div></d
   <section class="slide pohadka" id="k4-shrnuti">
     <h2>Shrnutí: kde jsem a co mám schované <span class="mute">branch -vv, stash list</span></h2>
     <img class="obr roh vyskoc" data-k="0" src="obrazky/mapa_vetvi.png" alt="">
-    <div class="sloupy"><div class="term male" data-k="0"><pre><!--vystup 2:SHRNUTI K4 | album> git branch -vv | 6--></pre></div><div class="term male" data-k="1"><pre><!--vystup 2:SHRNUTI K4 | album> git status -sb | 2--></pre></div></div>
+    <div class="sloupy"><div class="term male" data-k="0"><pre><!--vystup 2:SHRNUTI K4 | pc> git branch -vv | 6--></pre></div><div class="term male" data-k="1"><pre><!--vystup 2:SHRNUTI K4 | pc> git status -sb | 2--></pre></div></div>
     <div class="preklad" data-k="2"><code>* main</code><span>hvězdička = ponk, u kterého stojíš</span><code>[origin/main: ahead 3]</code><span>3 fotky ještě nejsou na hradě</span><code>stash@{0}: WIP on pokus</code><span>v šuplíku leží rozdělaná práce z ponku pokus</span><code>## HEAD (no branch)</code><span>jsi v portálu: žádný ponk, jen stará fotka</span></div>
   </section>
 

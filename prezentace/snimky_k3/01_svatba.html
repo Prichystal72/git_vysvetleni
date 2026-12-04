@@ -187,7 +187,7 @@ Merge made by the &#x27;ort&#x27; strategy.
     <h2>Dva kuchaři, dva talíře <span class="mute">různé řádky se spojí samy</span></h2>
     <div class="sloupy">
       <div class="term male" data-k="0"><pre><!--vystup 2:TEXT: RUZNE RADKY SE SPOJI SAMY | pc> git pull | 7--></pre></div>
-      <div class="term male" data-k="1"><pre><!--vystup 2:TEXT: RUZNE RADKY SE SPOJI SAMY | pc> type | 16--></pre></div>
+      <div class="term male" data-k="1"><pre><!--vystup 2:TEXT: RUZNE RADKY SE SPOJI SAMY | pc> cat | 16--></pre></div>
     </div>
     <div class="hlaska" data-k="2">Jeden solí polévku, druhý sladí kafe. Žádná hádka.</div>
     <div class="preklad" data-k="2"><code>Auto-merging linka.tsm</code><span>spojuji soubor sám, řádek po řádku</span><code>Merge made by the 'ort' strategy</code><span>povedlo se bez konfliktu</span><code>&lt;Velo&gt;250 … &lt;Velo&gt;120</code><span>v souboru je změna od obou</span></div>
@@ -208,7 +208,7 @@ Merge made by the &#x27;ort&#x27; strategy.
   <section class="slide pohadka" id="k3-znacky">
     <h2>Dort se dvěma cedulkami <span class="mute">značky konfliktu</span></h2>
     <div class="sloupy">
-      <div class="term velke" data-k="0"><pre><!--vystup 2:TEXT: STEJNY RADEK = KONFLIKT | pc> type | 9--></pre></div>
+      <div class="term velke" data-k="0"><pre><!--vystup 2:TEXT: STEJNY RADEK = KONFLIKT | pc> cat | 9--></pre></div>
       <div class="svisle" style="width: 620px;">
         <div class="potreba" data-k="1"><code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</code> = Pepův kousek</div>
         <div class="potreba" data-k="1"><code>=======</code> = nůž mezi kousky</div>
@@ -406,8 +406,8 @@ pas = 170</pre></div></div></div>
   <section class="slide pohadka" id="k3-shrnuti">
     <h2>Shrnutí: graf před a po svatbě <span class="mute">log --graph --all --decorate</span></h2>
     <img class="obr roh vyskoc" data-k="0" src="obrazky/mapa_vetvi.png" alt="">
-    <div class="sloupy"><div class="term male" data-k="0"><pre><!--vystup 2:SHRNUTI K3 | album> git log --oneline --graph --all --decorate | 9--></pre></div><div class="term male" data-k="1"><pre><!--vystup 2:SHRNUTI K3 | *   ad7bdc3 | 13--></pre></div></div>
-    <div class="preklad" data-k="2"><code>|/</code><span>tady se linie rozdělila</span><code>main..kuchar</code><span>co má kuchař navíc proti main</span><code>|\</code><span>svatba: commit se dvěma rodiči</span><code>branch --merged</code><span>větve už spojené s main, smí se smazat</span></div>
+    <div class="sloupy"><div class="term male" data-k="0"><pre><!--vystup 2:SHRNUTI K3 | pc> git log --oneline --graph --all --decorate | 9--></pre></div><div class="term male" data-k="1"><pre><!--vystup 2:SHRNUTI K3 | *   fa6f7d5 | 13--></pre></div></div>
+    <div class="preklad" data-k="2"><code>|/</code><span>tady se linie rozdělila</span><code>main..zkouska</code><span>co má větev zkouska navíc proti main</span><code>|\</code><span>svatba: commit se dvěma rodiči</span><code>branch --merged</code><span>větve už spojené s main, smí se smazat</span></div>
   </section>
 
 <!--doplnek-start-->

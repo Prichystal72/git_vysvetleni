@@ -78,7 +78,7 @@ def sekce_vystupu(vystupy):
 
 def obarvi(radek):
     text = html.escape(radek.expandtabs(4))
-    if re.match(r"[\w.]+> ", radek):
+    if re.match(r"[\w./-]+ \$ ", radek):
         return f'<span class="p">{text}</span>'
     if re.search(r"CONFLICT|rejected|error|Aborting|forced|ROZDIL|missing|corrupt", radek):
         return f'<span class="c">{text}</span>'
@@ -99,7 +99,8 @@ def vloz_vystupy(text, sekce):
         od = next((i for i, r in enumerate(radky) if r.startswith(zacatek)), None)
         if od is None:
             raise SystemExit(f"V sekci '{jmeno}' chybí řádek začínající '{zacatek}'.")
-        return "\n".join(obarvi(r) for r in radky[od:od + int(pocet)])
+        # jedna vyzva v celem kurzu (Git Bash): "pc> prikaz" -> "pc $ prikaz"
+        return "\n".join(obarvi(re.sub(r"^([\w./-]+)> ", r"\1 $ ", r)) for r in radky[od:od + int(pocet)])
 
     return re.sub(r"<!--vystup (.+?)-->", nahrad, text)
 

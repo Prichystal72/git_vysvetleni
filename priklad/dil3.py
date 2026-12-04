@@ -44,7 +44,7 @@ def ignorovani(d):
     for jmeno in ("chyby.log", "dulezity.log", "linka.pro.~1", "export/osa.csv", "data/export/osa.csv",
                   "temp/x.tmp", "knihovny/temp/y.tmp"):
         d.zapis(f"pc/{jmeno}", b"x\r\n")
-    d.text("pc> type .gitignore")
+    d.text("pc> cat .gitignore")
     d.text(IGNORE.decode("ascii").replace("\r", "").rstrip())
     d.git("pc", "status", "--short", "--ignored", "-uall")
     d.git("pc", "check-ignore", "-v", "chyby.log", "data/export/osa.csv", "temp/x.tmp",

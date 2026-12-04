@@ -394,7 +394,7 @@
  {
   "id": "k3-shrnuti",
   "vety": [
-   "Shrnutí. Před svatbou graf ukazuje dvě čáry: main a kuchař.",
+   "Shrnutí. Před svatbou graf ukazuje dvě čáry: main a zkouška.",
    "Po svatbě se čáry spojí v jednom komitu se dvěma rodiči. Branch merged řekne, které větve už jsou spojené.",
    "Přepínač decorate je důležitý: bez něj log jména větví nevypíše."
   ]

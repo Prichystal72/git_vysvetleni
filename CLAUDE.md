@@ -50,3 +50,12 @@ Vysvetlit git totalne do podrobnosti, pochopitelne i pro male dite. Vystup: prez
 ## Zvukove efekty (2026-12-03)
 - `prezentace/efekty.py` syntetizuje efekty (numpy + ffmpeg) do `audio/efekty/` (sestav.py je nemaze, maze jen audio/*.mp3).
 - prezentace.js hraje efekt podle tridy animace noveho prvku (vyskoc=boing, bouchni=bum, ...), `data-zvuk="jmeno"` prepise; uvodni snimek = tada.
+
+## Cil: kurz (zadani 2026-12-04, zavazne)
+- Pohadka zanechava emoci; kurz ma obsahnout vse bezne i malokde vykladane prikazy a prepinace.
+- Jmena, slozky, soubory, obsah a zpravy commitu v prikladech sedi s pohadkou. Zadna nesrovnalost neni pripustna.
+- Vse, co je ve snimcich, si ucastnik vyzkousi a jede to. Vse se ukazuje v Git Bash (ne cmd, ne PowerShell).
+- switch/restore vzdy vysvetlit i s checkout (starsi systemy).
+- Na zacatku "dil 0": instalace Gitu, spusteni Git Bash, GitHub (ucet, SSH). Pruvodce instalaci zatim chybi.
+- Vse ma navazovat (nit) a jit exportovat po dilech na YouTube (bez monetizace, autorstvi AI nevadi).
+- `python priklad/otisky.py` = otisky ve snimcich/komentari, ktere v dilne nejsou; po zmene dilny `prepis SLOZKA_se_starymi_vystupy`. Hlaskovane otisky v komentari prepsat rucne.

@@ -25,11 +25,11 @@
     <div class="sloupy">
       <img class="obr velky vyskoc" data-k="0" src="obrazky/tresne.png" alt="">
       <div class="svisle">
-        <div class="term male" data-k="1"><pre><span class="p">pc&gt; git log --oneline main..zkouska</span>
+        <div class="term male" data-k="1"><pre><span class="p">pc $ git log --oneline main..zkouska</span>
 fc0fdcc Zkouska: novy filtr
 bb4b4eb Oprava: knihovna snimace
 9df8e82 Zkouska: dopravnik 300</pre></div>
-        <div class="term male" data-k="2"><pre><span class="p">pc&gt; git cherry-pick bb4b4eb</span>
+        <div class="term male" data-k="2"><pre><span class="p">pc $ git cherry-pick bb4b4eb</span>
 [main 2905368] Oprava: knihovna snimace
  Date: Sat Mar 14 09:52:00 2026 +0100
  1 file changed, 0 insertions(+), 0 deletions(-)
@@ -82,10 +82,10 @@ bb4b4eb Oprava: knihovna snimace
   <section class="slide pohadka" id="k6-kopie">
     <h2>Kopie, ne přesun <span class="mute">do šroubku</span></h2>
     <div class="sloupy">
-      <div class="term" data-k="0"><pre><span class="p">pc&gt; git log --oneline -2</span>
+      <div class="term" data-k="0"><pre><span class="p">pc $ git log --oneline -2</span>
 2905368 Oprava: knihovna snimace
 838b7b0 Stroj: cas filtru</pre></div>
-      <div class="term" data-k="1"><pre><span class="p">pc&gt; git log --oneline -3 zkouska</span>
+      <div class="term" data-k="1"><pre><span class="p">pc $ git log --oneline -3 zkouska</span>
 fc0fdcc Zkouska: novy filtr
 bb4b4eb Oprava: knihovna snimace
 9df8e82 Zkouska: dopravnik 300</pre></div>
@@ -99,16 +99,16 @@ bb4b4eb Oprava: knihovna snimace
     <div class="sloupy">
       <img class="obr velky vyskoc" data-k="0" src="obrazky/zip.png" alt="">
       <div class="svisle">
-        <div class="term male" data-k="1"><pre><span class="p">pc&gt; git log --oneline --graph --all -4</span>
+        <div class="term male" data-k="1"><pre><span class="p">pc $ git log --oneline --graph --all -4</span>
 * 54fdb3c Kancelar: pas 160
 | * 0ae3d8d Stroj: otoc 95
 |/  
 * 2f04502 Ze zkousky prevzata rychlost 300
 * 2905368 Oprava: knihovna snimace</pre></div>
-        <div class="term male" data-k="2"><pre><span class="p">pc&gt; git pull --rebase</span>
+        <div class="term male" data-k="2"><pre><span class="p">pc $ git pull --rebase</span>
 Rebasing (1/1)
 Successfully rebased and updated refs/heads/main.
-<span class="p">pc&gt; git log --oneline --graph --all -3</span>
+<span class="p">pc $ git log --oneline --graph --all -3</span>
 * a0f8239 Kancelar: pas 160
 * 0ae3d8d Stroj: otoc 95
 * 2f04502 Ze zkousky prevzata rychlost 300</pre></div>
@@ -164,19 +164,19 @@ Successfully rebased and updated refs/heads/main.
     <div class="sloupy">
       <img class="obr velky lisuj" data-k="0" src="obrazky/drtic.png" alt="">
       <div class="svisle">
-        <div class="term male" data-k="1"><pre><span class="p">pc&gt; git log --oneline main..ladeni</span>
+        <div class="term male" data-k="1"><pre><span class="p">pc $ git log --oneline main..ladeni</span>
 2938748 ladeni 4
 a4f9197 ladeni 3
 8316701 ladeni 2
 0f46bd7 ladeni 1</pre></div>
-        <div class="term male" data-k="2"><pre><span class="p">pc&gt; git merge --squash ladeni</span>
+        <div class="term male" data-k="2"><pre><span class="p">pc $ git merge --squash ladeni</span>
 Updating d9e1ba7..2938748
 Fast-forward
 Squash commit -- not updating HEAD
  linka.tsm | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
-<span class="p">pc&gt; git commit -qm &quot;Dopravnik doladen na 218&quot;</span>
-<span class="p">pc&gt; git log --oneline -3</span>
+<span class="p">pc $ git commit -qm &quot;Dopravnik doladen na 218&quot;</span>
+<span class="p">pc $ git log --oneline -3</span>
 a36e76a Dopravnik doladen na 218
 d9e1ba7 Dulezity log</pre></div>
       </div>
@@ -188,16 +188,16 @@ d9e1ba7 Dulezity log</pre></div>
   <section class="slide pohadka" id="k6-soft">
     <h2>Drtič bez větve <span class="mute">reset --soft + commit</span></h2>
     <div class="sloupy">
-      <div class="term male" data-k="0"><pre><span class="p">pc&gt; git log --oneline -4</span>
+      <div class="term male" data-k="0"><pre><span class="p">pc $ git log --oneline -4</span>
 38badd2 zdvih pokus 3
 07311c9 zdvih pokus 2
 cfe8c99 zdvih pokus 1
 a36e76a Dopravnik doladen na 218</pre></div>
-      <div class="term male" data-k="1"><pre><span class="p">pc&gt; git reset --soft HEAD~3</span>
-<span class="p">pc&gt; git status --short</span>
+      <div class="term male" data-k="1"><pre><span class="p">pc $ git reset --soft HEAD~3</span>
+<span class="p">pc $ git status --short</span>
 M  linka.tsm
-<span class="p">pc&gt; git commit -qm &quot;Zdvih 115&quot;</span>
-<span class="p">pc&gt; git log --oneline -2</span>
+<span class="p">pc $ git commit -qm &quot;Zdvih 115&quot;</span>
+<span class="p">pc $ git log --oneline -2</span>
 27d2d86 Zdvih 115
 a36e76a Dopravnik doladen na 218</pre></div>
     </div>
@@ -260,14 +260,14 @@ pas = 160</pre></div></div></div>
     <div class="sloupy">
       <img class="obr velky vyskoc" data-k="0" src="obrazky/hvezda.png" alt="">
       <div class="svisle">
-        <div class="term male" data-k="1"><pre><span class="p">pc&gt; git tag -a stroj-2026-12-03 -m &quot;Nahrano do stroje&quot;</span>
-<span class="p">pc&gt; git push</span>
+        <div class="term male" data-k="1"><pre><span class="p">pc $ git tag -a stroj-2026-12-03 -m &quot;Nahrano do stroje&quot;</span>
+<span class="p">pc $ git push</span>
 Everything up-to-date
-<span class="p">pc&gt; git ls-remote --tags origin</span></pre></div>
-        <div class="term male" data-k="2"><pre><span class="p">pc&gt; git push origin stroj-2026-12-03</span>
+<span class="p">pc $ git ls-remote --tags origin</span></pre></div>
+        <div class="term male" data-k="2"><pre><span class="p">pc $ git push origin stroj-2026-12-03</span>
 To ../server.git
  * [new tag]         stroj-2026-12-03 -&gt; stroj-2026-12-03
-<span class="p">pc&gt; git ls-remote --tags origin</span>
+<span class="p">pc $ git ls-remote --tags origin</span>
 838de6ad5701cbed19a67cfa368c4a7adc96f6c2    refs/tags/stroj-2026-12-03
 a0f823952fddc6cf5431b3f89a0554dc2be7c14b    refs/tags/stroj-2026-12-03^{}</pre></div>
       </div>
@@ -307,11 +307,11 @@ To ../server.git
     <h2>Detektiv půlí <span class="mute">git bisect</span></h2>
     <div class="sloupy">
       <img class="obr velky vyskoc" data-k="0" src="obrazky/detektiv.png" alt="">
-      <div class="term male" data-k="1"><pre><span class="p">pc&gt; git bisect start</span>
+      <div class="term male" data-k="1"><pre><span class="p">pc $ git bisect start</span>
 status: waiting for both good and bad commits
-<span class="p">pc&gt; git bisect bad</span>
+<span class="p">pc $ git bisect bad</span>
 status: waiting for good commit(s), bad commit known
-<span class="p">pc&gt; git bisect good HEAD~9</span>
+<span class="p">pc $ git bisect good HEAD~9</span>
 Bisecting: 4 revisions left to test after this (roughly 2 steps)
 [7267c6f1d3a41f4694f668e327f446b8dd8926e4] Verze 5: Pas 155</pre></div>
     </div>
@@ -322,11 +322,11 @@ Bisecting: 4 revisions left to test after this (roughly 2 steps)
   <section class="slide pohadka" id="k6-vyslech">
     <h2>Výslech <span class="mute">good, bad, good, bad…</span></h2>
     <div class="term male" data-k="0"><pre>(na stroji: zdvih nedojede -&gt; spatne)
-<span class="p">pc&gt; git bisect bad</span>
+<span class="p">pc $ git bisect bad</span>
 Bisecting: 1 revision left to test after this (roughly 1 step)
 [0bd2d2f9fe83ed3a8281ef60d85e5079f5367495] Verze 3: Otoc 92
 (na stroji: jede -&gt; dobre)
-<span class="p">pc&gt; git bisect good</span>
+<span class="p">pc $ git bisect good</span>
 Bisecting: 0 revisions left to test after this (roughly 0 steps)
 [0b2843662a4c0f877f2069988a3cc6f9b08cfe72] Verze 4: Zdvih 60</pre></div>
     <div class="term male trese" data-k="1"><pre>0b2843662a4c0f877f2069988a3cc6f9b08cfe72 is the first bad commit
@@ -364,44 +364,44 @@ Date:   Sat Mar 14 09:06:00 2026 +0100
   <section class="slide pohadka" id="k6-prepinace">
     <h2>Přepínače: tečka, pomlčka, dvě pomlčky <span class="mute">prakticky</span></h2>
     <img class="obr roh vyskoc" data-k="0" src="obrazky/ukazatele.png" alt="">
-    <div class="sloupy"><div class="term male" data-k="0"><pre><span class="p">album&gt; git status --short</span>
-?? pec.txt
-?? sklep/
-<span class="p">album&gt; git add .</span>
-<span class="p">album&gt; git status --short</span>
-A  pec.txt
-A  sklep/sud.txt
-<span class="p">album&gt; git commit -am &quot;Pec vychladla&quot;</span>
-[main 3f30255] Pec vychladla
- 1 file changed, 1 insertion(+), 1 deletion(-)</pre></div><div class="term male" data-k="1"><pre><span class="p">album&gt; git switch pokus</span>
+    <div class="sloupy"><div class="term male" data-k="0"><pre><span class="p">pc $ git status --short</span>
+?? knihovny/
+?? pas.txt
+<span class="p">pc $ git add .</span>
+<span class="p">pc $ git status --short</span>
+A  knihovny/Pohony.txt
+A  pas.txt
+<span class="p">pc $ git commit -am &quot;Pas 170&quot;</span>
+[main a92bf26] Pas 170
+ 1 file changed, 1 insertion(+), 1 deletion(-)</pre></div><div class="term male" data-k="1"><pre><span class="p">pc $ git switch pokus</span>
 Switched to branch &#x27;pokus&#x27;
-<span class="p">album&gt; git switch -</span>
+<span class="p">pc $ git switch -</span>
 Your branch is ahead of &#x27;origin/main&#x27; by 8 commits.
   (use &quot;git push&quot; to publish your local commits)
 Switched to branch &#x27;main&#x27;</pre></div></div>
-    <div class="preklad" data-k="2"><code>.</code><span>tečka = tahle složka i se vším uvnitř (i sklep/)</span><code>-a -m → -am</code><span>krátké přepínače jdou slepit: všechno změněné + zpráva</span><code>switch -</code><span>samotná pomlčka = předchozí větev (jako cd -)</span></div>
+    <div class="preklad" data-k="2"><code>.</code><span>tečka = tahle složka i se vším uvnitř (i knihovny/)</span><code>-a -m → -am</code><span>krátké přepínače jdou slepit: všechno změněné + zpráva</span><code>switch -</code><span>samotná pomlčka = předchozí větev (jako cd -)</span></div>
   </section>
 
   <section class="slide pohadka" id="k6-pomlcky">
     <h2>Dvě pomlčky, vlnka a dvě tečky <span class="mute">prakticky</span></h2>
     <img class="obr roh vyskoc" data-k="0" src="obrazky/ukazatele.png" alt="">
-    <div class="sloupy"><div class="term male" data-k="0"><pre><span class="p">album&gt; git checkout main</span>
-M   pec.txt
+    <div class="sloupy"><div class="term male" data-k="0"><pre><span class="p">pc $ git checkout main</span>
+M   pas.txt
 Your branch is ahead of &#x27;origin/main&#x27; by 8 commits.
   (use &quot;git push&quot; to publish your local commits)
 Already on &#x27;main&#x27;
-<span class="p">album&gt; git checkout -- pec.txt</span>
-<span class="p">album&gt; git status --short</span>
-?? main</pre></div><div class="term male" data-k="1"><pre><span class="p">album&gt; git log --oneline -1 HEAD~1</span>
-b953ca9 Pec a sud
-<span class="p">album&gt; git log --oneline HEAD~2..HEAD</span>
-3f30255 Pec vychladla
-b953ca9 Pec a sud
-<span class="p">album&gt; git log --oneline -n 1</span>
-3f30255 Pec vychladla
-<span class="p">album&gt; git log --oneline --max-count=1</span>
-3f30255 Pec vychladla</pre></div></div>
-    <div class="tabulka" data-k="2" style="grid-template-columns: 300px 1100px;"><div class="td" data-k="2"><code>--</code></div><div class="td" data-k="2">konec přepínačů, dál jsou jen soubory (checkout main = větev, checkout -- pec.txt = soubor)</div><div class="td" data-k="2"><code>--max-count=1</code></div><div class="td" data-k="2">dlouhý přepínač celým slovem, hodnota za rovnítkem; stejné jako -n 1</div><div class="td" data-k="2"><code>HEAD~1</code></div><div class="td" data-k="2">vlnka: o 1 fotku zpět od místa, kde stojíš</div><div class="td" data-k="2"><code>A..B</code></div><div class="td" data-k="2">dvě tečky: co má B navíc proti A</div></div>
+<span class="p">pc $ git checkout -- pas.txt</span>
+<span class="p">pc $ git status --short</span>
+?? main</pre></div><div class="term male" data-k="1"><pre><span class="p">pc $ git log --oneline -1 HEAD~1</span>
+58469d7 Pas a knihovna
+<span class="p">pc $ git log --oneline HEAD~2..HEAD</span>
+a92bf26 Pas 170
+58469d7 Pas a knihovna
+<span class="p">pc $ git log --oneline -n 1</span>
+a92bf26 Pas 170
+<span class="p">pc $ git log --oneline --max-count=1</span>
+a92bf26 Pas 170</pre></div></div>
+    <div class="tabulka" data-k="2" style="grid-template-columns: 300px 1100px;"><div class="td" data-k="2"><code>--</code></div><div class="td" data-k="2">konec přepínačů, dál jsou jen soubory (checkout main = větev, checkout -- pas.txt = soubor)</div><div class="td" data-k="2"><code>--max-count=1</code></div><div class="td" data-k="2">dlouhý přepínač celým slovem, hodnota za rovnítkem; stejné jako -n 1</div><div class="td" data-k="2"><code>HEAD~1</code></div><div class="td" data-k="2">vlnka: o 1 fotku zpět od místa, kde stojíš</div><div class="td" data-k="2"><code>A..B</code></div><div class="td" data-k="2">dvě tečky: co má B navíc proti A</div></div>
   </section>
 <!--doplnek-start-->
   <section class="slide pohadka zastav" id="r6-ty6">
@@ -419,24 +419,24 @@ b953ca9 Pec a sud
   <section class="slide pohadka" id="k6-shrnuti">
     <h2>Shrnutí: třešeň a hvězda v grafu <span class="mute">log --graph, cherry, tag</span></h2>
     <img class="obr roh vyskoc" data-k="0" src="obrazky/mapa_vetvi.png" alt="">
-    <div class="term male" data-k="0"><pre><span class="p">album&gt; git log --oneline --graph --all --decorate -6</span>
-* ee0fd2d (HEAD -&gt; main, tag: hotovo) Pokus: modry drak
-* 83a6300 Revert &quot;Omyl: fialovy drak&quot;
-* 5baa288 Omyl: fialovy drak
-| *   7a34f7d (refs/stash) WIP on pokus: 0d59c2d Pokus: modry drak
+    <div class="term male" data-k="0"><pre><span class="p">pc $ git log --oneline --graph --all --decorate -6</span>
+* a59e960 (HEAD -&gt; main, tag: nahrano) Pokus: dopravnik 400
+* 714a057 Revert &quot;Omyl: dopravnik 999&quot;
+* 0579819 Omyl: dopravnik 999
+| *   8e5bd74 (refs/stash) WIP on pokus: ff6da04 Pokus: dopravnik 400
 | |\  
-| | * b9c605c index on pokus: 0d59c2d Pokus: modry drak
+| | * be0bece index on pokus: ff6da04 Pokus: dopravnik 400
 | |/  
-| * 0d59c2d (pokus) Pokus: modry drak
+| * ff6da04 (pokus) Pokus: dopravnik 400
 |/
-<span class="p">album&gt; git cherry -v main pokus</span>
-- 0d59c2dd8bcaaf56faaf67871b62b3d679283200 Pokus: modry drak
-<span class="p">album&gt; git tag -n</span>
-hotovo          Pokus: modry drak
-<span class="p">album&gt; git ls-remote --tags origin</span>
-<span class="p">album&gt; git status -sb</span>
+<span class="p">pc $ git cherry -v main pokus</span>
+- ff6da046517940fec252414d565c8459d9528beb Pokus: dopravnik 400
+<span class="p">pc $ git tag -n</span>
+nahrano         Pokus: dopravnik 400
+<span class="p">pc $ git ls-remote --tags origin</span>
+<span class="p">pc $ git status -sb</span>
 ## main...origin/main [ahead 6]</pre></div>
-    <div class="preklad" data-k="1"><code>tag: hotovo</code><span>zlatá hvězda nalepená na fotce</span><code>refs/stash</code><span>i šuplík je v grafu vidět</span><code>- 0d59c2d</code><span>mínus = stejná změna už na main je (cherry-pick)</span><code>ls-remote (prázdné)</code><span>hrad hvězdu nemá, nebyla poslána</span></div>
+    <div class="preklad" data-k="1"><code>tag: nahrano</code><span>zlatá hvězda nalepená na fotce</span><code>refs/stash</code><span>i šuplík je v grafu vidět</span><code>- ff6da04</code><span>mínus = stejná změna už na main je (cherry-pick)</span><code>ls-remote (prázdné)</code><span>hrad hvězdu nemá, nebyla poslána</span></div>
   </section>
 
   <section class="slide pohadka" id="k6-mapa">

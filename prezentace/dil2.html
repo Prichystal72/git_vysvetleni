@@ -31,7 +31,7 @@
         <div class="uzel zel"><b>7cf2de6</b><small>kancelář: Dopravník 250</small></div>
       </div>
     </div>
-      <div class="term male" data-k="1"><pre><span class="p">pc&gt; git pull --no-rebase</span>
+      <div class="term male" data-k="1"><pre><span class="p">pc $ git pull --no-rebase</span>
 Auto-merging linka.tsm
 Merge made by the &#x27;ort&#x27; strategy.
  linka.tsm | 2 +-
@@ -39,7 +39,7 @@ Merge made by the &#x27;ort&#x27; strategy.
 From ../server
    8f0dcac..1c0e897  main       -&gt; origin/main</pre></div>
       </div>
-      <div class="term male" data-k="2"><pre><span class="p">pc&gt; type linka.tsm</span>
+      <div class="term male" data-k="2"><pre><span class="p">pc $ cat linka.tsm</span>
 &lt;?xml version=&quot;1.0&quot;?&gt;
 &lt;TcSmProject&gt;
   &lt;Axis Name=&quot;Dopravnik&quot;&gt;
@@ -64,13 +64,13 @@ From ../server
     <div class="sloupy">
       <img class="obr" data-k="0" src="obrazky/text.png" alt="">
       <div class="svisle">
-        <div class="term male trese" data-k="1"><pre><span class="p">pc&gt; git pull --no-rebase</span>
+        <div class="term male trese" data-k="1"><pre><span class="p">pc $ git pull --no-rebase</span>
 Auto-merging linka.tsm
 <span class="c">CONFLICT (content): Merge conflict in linka.tsm</span>
 Automatic merge failed; fix conflicts and then commit the result.
 From ../server
    c2444ab..d014aec  main       -&gt; origin/main</pre></div>
-        <div class="term male" data-k="2"><pre><span class="p">pc&gt; type linka.tsm</span>
+        <div class="term male" data-k="2"><pre><span class="p">pc $ cat linka.tsm</span>
 &lt;?xml version=&quot;1.0&quot;?&gt;
 &lt;TcSmProject&gt;
   &lt;Axis Name=&quot;Dopravnik&quot;&gt;
@@ -93,7 +93,7 @@ From ../server
       <div class="misto repo" data-k="2" data-soubory="53538c1|novy|můj commit 240; d014aec|zmena|cizí commit 260; spojovací commit|chybi|zatím není"><h4>🗃️ lokální repo</h4></div>
       <div class="misto server" data-k="2" data-soubory="d014aec|zmena|stroj 260; můj commit 240|chybi|neodeslán"><h4>🗄️ server</h4></div>
     </div>
-    <div class="term male" data-k="3"><pre><span class="p">pc&gt; git ls-files -u</span>
+    <div class="term male" data-k="3"><pre><span class="p">pc $ git ls-files -u</span>
 100644 396ca56d561d1d064e923eeec77fcc8670fe713a 1   linka.tsm
 100644 9296b5a7cd60be26686bea8643f6d62c490be0c9 2   linka.tsm
 100644 47d7300b951d274291a096aa881d428dfb8431cb 3   linka.tsm</pre></div>
@@ -103,11 +103,11 @@ From ../server
     <h2>Vyřešit <span class="mute">upravit, add, commit</span></h2>
     <div class="potreba" data-k="0">V editoru smažeš značky a necháš správnou hodnotu (tady <b>260</b>).</div>
     <div class="sloupy">
-      <div class="term male" data-k="1"><pre><span class="p">pc&gt; git add linka.tsm</span>
-<span class="p">pc&gt; git ls-files -u</span>
-<span class="p">pc&gt; git commit --no-edit</span>
+      <div class="term male" data-k="1"><pre><span class="p">pc $ git add linka.tsm</span>
+<span class="p">pc $ git ls-files -u</span>
+<span class="p">pc $ git commit --no-edit</span>
 [main 870bf70] Merge branch &#x27;main&#x27; of ../server</pre></div>
-      <div class="term male" data-k="2"><pre><span class="p">pc&gt; git log --oneline --graph -4</span>
+      <div class="term male" data-k="2"><pre><span class="p">pc $ git log --oneline --graph -4</span>
 *   870bf70 Merge branch &#x27;main&#x27; of ../server
 |\  
 | * d014aec Stroj: dopravnik 260
@@ -124,7 +124,7 @@ From ../server
     <h2>Binárka <span class="mute">git ji nespojí, ani kdyby chtěl</span></h2>
     <div class="sloupy">
       <img class="obr" data-k="0" src="obrazky/binar.png" alt="">
-      <div class="term male trese" data-k="1"><pre><span class="p">pc&gt; git pull --no-rebase</span>
+      <div class="term male trese" data-k="1"><pre><span class="p">pc $ git pull --no-rebase</span>
 warning: Cannot merge binary files: linka.pro (HEAD vs. d3bb6fa6822abc447c4078aafda35612f10f96cb)
 Auto-merging linka.pro
 <span class="c">CONFLICT (content): Merge conflict in linka.pro</span>
@@ -141,11 +141,11 @@ From ../server
     <div class="sloupy">
       <img class="obr" data-k="0" src="obrazky/tri.png" alt="">
       <div class="svisle">
-        <div class="term male" data-k="1"><pre><span class="p">pc&gt; git ls-files -u</span>
+        <div class="term male" data-k="1"><pre><span class="p">pc $ git ls-files -u</span>
 100644 d14cfadce9a70ce2d9ea96a98d615dda6515701b 1   linka.pro
 100644 9b0522953a5266a4bfce662473fb8e9c06c906c3 2   linka.pro
 100644 c2d3ff2fbcdf4c22f5416e608fe63ead7bb8c897 3   linka.pro</pre></div>
-        <div class="term male" data-k="2"><pre><span class="p">pc&gt; git hash-object linka.pro</span>
+        <div class="term male" data-k="2"><pre><span class="p">pc $ git hash-object linka.pro</span>
 9b0522953a5266a4bfce662473fb8e9c06c906c3</pre></div>
       </div>
     </div>
@@ -154,10 +154,10 @@ From ../server
 
   <section class="slide" id="binar-vytahni">
     <h2>Finta: vytáhni všechny tři <span class="mute">a porovnej v PLC Control</span></h2>
-    <div class="term" data-k="0"><pre><span class="p">pc&gt; git show :1:linka.pro &gt; linka_ZAKLAD.pro</span>
-<span class="p">pc&gt; git show :2:linka.pro &gt; linka_MOJE.pro</span>
-<span class="p">pc&gt; git show :3:linka.pro &gt; linka_STROJ.pro</span></pre></div>
-    <div class="term male" data-k="1"><pre><span class="p">pc&gt; dir /s   (bez .git)</span>
+    <div class="term" data-k="0"><pre><span class="p">pc $ git show :1:linka.pro &gt; linka_ZAKLAD.pro</span>
+<span class="p">pc $ git show :2:linka.pro &gt; linka_MOJE.pro</span>
+<span class="p">pc $ git show :3:linka.pro &gt; linka_STROJ.pro</span></pre></div>
+    <div class="term male" data-k="1"><pre><span class="p">pc $ dir /s   (bez .git)</span>
   .gitattributes                    37 B  sha256 60f7542f4ce9b7a6
   .gitignore                        14 B  sha256 61ab235ad61ed65c
   knihovny/Pohony.lib            12000 B  sha256 11f5d2ca405473d2
@@ -171,8 +171,8 @@ From ../server
 
   <section class="slide" id="binar-abort">
     <h2>Nouzová brzda <span class="mute">git merge --abort</span></h2>
-    <div class="term" data-k="0"><pre><span class="p">pc&gt; git merge --abort</span>
-<span class="p">pc&gt; git status --short</span>
+    <div class="term" data-k="0"><pre><span class="p">pc $ git merge --abort</span>
+<span class="p">pc $ git status --short</span>
 ?? linka_MOJE.pro
 ?? linka_STROJ.pro
 ?? linka_ZAKLAD.pro</pre></div>
@@ -182,28 +182,28 @@ From ../server
 
   <section class="slide" id="binar-vybrat">
     <h2>Vybrat a dodělat <span class="mute">--theirs nebo --ours</span></h2>
-    <div class="term" data-k="0"><pre><span class="p">pc&gt; git checkout --theirs linka.pro</span>
+    <div class="term" data-k="0"><pre><span class="p">pc $ git checkout --theirs linka.pro</span>
 Updated 1 path from the index
-<span class="p">pc&gt; git hash-object linka.pro</span>
+<span class="p">pc $ git hash-object linka.pro</span>
 c2d3ff2fbcdf4c22f5416e608fe63ead7bb8c897</pre></div>
     <div class="potreba" data-k="1">Otisk = <b>:3</b>. Ve složce je teď verze ze stroje.</div>
     <div class="term male" data-k="2"><pre>(v PLC Control do verze ze stroje znovu doplnena receptura)
-<span class="p">pc&gt; git add linka.pro</span>
-<span class="p">pc&gt; git commit -m &quot;Spojeno: nouzovy stop + receptura&quot;</span>
+<span class="p">pc $ git add linka.pro</span>
+<span class="p">pc $ git commit -m &quot;Spojeno: nouzovy stop + receptura&quot;</span>
 [main 9ed1e70] Spojeno: nouzovy stop + receptura
-<span class="p">pc&gt; git push -q</span></pre></div>
+<span class="p">pc $ git push -q</span></pre></div>
     <div class="potreba cervena" data-k="3">Recepturu jsi dělal dvakrát. Konflikt binárky = <b>práce navíc</b>.</div>
     <div class="hlaska" data-k="3">Binární konflikt se platí časem. Vždycky.</div>
   </section>
 
   <section class="slide" id="prevence">
     <h2>Prevence <span class="mute">než sáhneš na .pro</span></h2>
-    <div class="term" data-k="0"><pre><span class="p">pc&gt; git fetch -q</span>
-<span class="p">pc&gt; git status -sb</span>
+    <div class="term" data-k="0"><pre><span class="p">pc $ git fetch -q</span>
+<span class="p">pc $ git status -sb</span>
 ## main...origin/main [behind 1]</pre></div>
-    <div class="term" data-k="1"><pre><span class="p">pc&gt; git log --oneline HEAD..origin/main -- linka.pro</span>
+    <div class="term" data-k="1"><pre><span class="p">pc $ git log --oneline HEAD..origin/main -- linka.pro</span>
 838b7b0 Stroj: cas filtru</pre></div>
-    <div class="term male" data-k="2"><pre><span class="p">pc&gt; git pull --ff-only</span>
+    <div class="term male" data-k="2"><pre><span class="p">pc $ git pull --ff-only</span>
 Updating 9ed1e70..838b7b0
 Fast-forward
  linka.pro | Bin 60000 -&gt; 60000 bytes
@@ -216,11 +216,11 @@ Fast-forward
     <div class="sloupy">
       <img class="obr" data-k="0" src="obrazky/cherry.png" alt="">
       <div class="svisle">
-        <div class="term male" data-k="1"><pre><span class="p">pc&gt; git log --oneline main..zkouska</span>
+        <div class="term male" data-k="1"><pre><span class="p">pc $ git log --oneline main..zkouska</span>
 fc0fdcc Zkouska: novy filtr
 bb4b4eb Oprava: knihovna snimace
 9df8e82 Zkouska: dopravnik 300</pre></div>
-        <div class="term male" data-k="2"><pre><span class="p">pc&gt; git cherry-pick bb4b4eb</span>
+        <div class="term male" data-k="2"><pre><span class="p">pc $ git cherry-pick bb4b4eb</span>
 [main 2905368] Oprava: knihovna snimace
  Date: Sat Mar 14 09:52:00 2026 +0100
  1 file changed, 0 insertions(+), 0 deletions(-)
@@ -232,10 +232,10 @@ bb4b4eb Oprava: knihovna snimace
   <section class="slide" id="cherry-co">
     <h2>Kopie, ne přesun <span class="mute">co kde je po cherry-pick</span></h2>
     <div class="sloupy">
-      <div class="term" data-k="0"><pre><span class="p">pc&gt; git log --oneline -2</span>
+      <div class="term" data-k="0"><pre><span class="p">pc $ git log --oneline -2</span>
 2905368 Oprava: knihovna snimace
 838b7b0 Stroj: cas filtru</pre></div>
-      <div class="term" data-k="1"><pre><span class="p">pc&gt; git log --oneline -3 zkouska</span>
+      <div class="term" data-k="1"><pre><span class="p">pc $ git log --oneline -3 zkouska</span>
 fc0fdcc Zkouska: novy filtr
 bb4b4eb Oprava: knihovna snimace
 9df8e82 Zkouska: dopravnik 300</pre></div>
@@ -248,15 +248,15 @@ bb4b4eb Oprava: knihovna snimace
   <section class="slide" id="soubor-z-vetve">
     <h2>Jen jeden soubor z jiné větve <span class="mute">restore --source</span></h2>
 <div class="sloupy">
-    <div class="term male" data-k="0"><pre><span class="p">pc&gt; git diff --stat main zkouska</span>
+    <div class="term male" data-k="0"><pre><span class="p">pc $ git diff --stat main zkouska</span>
  linka.pro | Bin 60000 -&gt; 60000 bytes
  linka.tsm |   2 +-
  2 files changed, 1 insertion(+), 1 deletion(-)</pre></div>
-    <div class="term male" data-k="1"><pre><span class="p">pc&gt; git restore --source=zkouska -- linka.tsm</span>
-<span class="p">pc&gt; git status --short</span>
+    <div class="term male" data-k="1"><pre><span class="p">pc $ git restore --source=zkouska -- linka.tsm</span>
+<span class="p">pc $ git status --short</span>
  M linka.tsm</pre></div>
     </div>
-    <div class="term male" data-k="2"><pre><span class="p">pc&gt; git diff linka.tsm</span>
+    <div class="term male" data-k="2"><pre><span class="p">pc $ git diff linka.tsm</span>
 diff --git a/linka.tsm b/linka.tsm
 index 47d7300..d484da5 100644
 --- a/linka.tsm
@@ -276,16 +276,16 @@ index 47d7300..d484da5 100644
     <div class="sloupy">
       <img class="obr" data-k="0" src="obrazky/zip.png" alt="">
       <div class="svisle">
-        <div class="term male" data-k="1"><pre><span class="p">pc&gt; git log --oneline --graph --all -4</span>
+        <div class="term male" data-k="1"><pre><span class="p">pc $ git log --oneline --graph --all -4</span>
 * 54fdb3c Kancelar: pas 160
 | * 0ae3d8d Stroj: otoc 95
 |/  
 * 2f04502 Ze zkousky prevzata rychlost 300
 * 2905368 Oprava: knihovna snimace</pre></div>
-        <div class="term male" data-k="2"><pre><span class="p">pc&gt; git pull --rebase</span>
+        <div class="term male" data-k="2"><pre><span class="p">pc $ git pull --rebase</span>
 Rebasing (1/1)
 Successfully rebased and updated refs/heads/main.
-<span class="p">pc&gt; git log --oneline --graph --all -3</span>
+<span class="p">pc $ git log --oneline --graph --all -3</span>
 * a0f8239 Kancelar: pas 160
 * 0ae3d8d Stroj: otoc 95
 * 2f04502 Ze zkousky prevzata rychlost 300</pre></div>
@@ -300,14 +300,14 @@ Successfully rebased and updated refs/heads/main.
     <div class="sloupy">
       <img class="obr" data-k="0" src="obrazky/stitek.png" alt="">
       <div class="svisle">
-        <div class="term male" data-k="1"><pre><span class="p">pc&gt; git tag -a stroj-2026-12-03 -m &quot;Nahrano do stroje&quot;</span>
-<span class="p">pc&gt; git push</span>
+        <div class="term male" data-k="1"><pre><span class="p">pc $ git tag -a stroj-2026-12-03 -m &quot;Nahrano do stroje&quot;</span>
+<span class="p">pc $ git push</span>
 Everything up-to-date
-<span class="p">pc&gt; git ls-remote --tags origin</span></pre></div>
-        <div class="term male" data-k="2"><pre><span class="p">pc&gt; git push origin stroj-2026-12-03</span>
+<span class="p">pc $ git ls-remote --tags origin</span></pre></div>
+        <div class="term male" data-k="2"><pre><span class="p">pc $ git push origin stroj-2026-12-03</span>
 To ../server.git
  * [new tag]         stroj-2026-12-03 -&gt; stroj-2026-12-03
-<span class="p">pc&gt; git ls-remote --tags origin</span>
+<span class="p">pc $ git ls-remote --tags origin</span>
 838de6ad5701cbed19a67cfa368c4a7adc96f6c2    refs/tags/stroj-2026-12-03
 a0f823952fddc6cf5431b3f89a0554dc2be7c14b    refs/tags/stroj-2026-12-03^{}</pre></div>
       </div>
@@ -318,13 +318,13 @@ a0f823952fddc6cf5431b3f89a0554dc2be7c14b    refs/tags/stroj-2026-12-03^{}</pre><
 
   <section class="slide" id="amend">
     <h2>Zapomněl jsem soubor <span class="mute">commit --amend</span></h2>
-    <div class="term male" data-k="0"><pre><span class="p">pc&gt; git commit -am &quot;Zdvih 130 a nova knihovna&quot;</span>
+    <div class="term male" data-k="0"><pre><span class="p">pc $ git commit -am &quot;Zdvih 130 a nova knihovna&quot;</span>
 [main 32f1c08] Zdvih 130 a nova knihovna
  1 file changed, 1 insertion(+), 1 deletion(-)
-<span class="p">pc&gt; git status -sb</span>
+<span class="p">pc $ git status -sb</span>
 ## main...origin/main [ahead 1]</pre></div>
-    <div class="term male" data-k="1"><pre><span class="p">pc&gt; git add knihovny/Zdvih.lib</span>
-<span class="p">pc&gt; git commit --amend --no-edit</span>
+    <div class="term male" data-k="1"><pre><span class="p">pc $ git add knihovny/Zdvih.lib</span>
+<span class="p">pc $ git commit --amend --no-edit</span>
 [main ea5ced4] Zdvih 130 a nova knihovna
  Date: Sat Mar 14 10:21:00 2026 +0100
  2 files changed, 1 insertion(+), 1 deletion(-)
@@ -337,24 +337,24 @@ a0f823952fddc6cf5431b3f89a0554dc2be7c14b    refs/tags/stroj-2026-12-03^{}</pre><
     <h2>Omylem v krabici <span class="mute">a úklid nepořádku</span></h2>
     <div class="sloupy">
       <div class="svisle">
-        <div class="term male" data-k="0"><pre><span class="p">pc&gt; git add .</span>
-<span class="p">pc&gt; git status --short</span>
+        <div class="term male" data-k="0"><pre><span class="p">pc $ git add .</span>
+<span class="p">pc $ git status --short</span>
 A  linka_kopie.pro
 A  poznamky.txt</pre></div>
-        <div class="term male" data-k="1"><pre><span class="p">pc&gt; git restore --staged linka_kopie.pro poznamky.txt</span>
-<span class="p">pc&gt; git status --short --ignored</span>
+        <div class="term male" data-k="1"><pre><span class="p">pc $ git restore --staged linka_kopie.pro poznamky.txt</span>
+<span class="p">pc $ git status --short --ignored</span>
 ?? linka_kopie.pro
 ?? poznamky.txt
 !! linka.log</pre></div>
       </div>
       <div class="svisle">
-        <div class="term male" data-k="2"><pre><span class="p">pc&gt; git clean -n</span>
+        <div class="term male" data-k="2"><pre><span class="p">pc $ git clean -n</span>
 Would remove linka_kopie.pro
 Would remove poznamky.txt</pre></div>
-        <div class="term male" data-k="3"><pre><span class="p">pc&gt; git clean -f</span>
+        <div class="term male" data-k="3"><pre><span class="p">pc $ git clean -f</span>
 Removing linka_kopie.pro
 Removing poznamky.txt
-<span class="p">pc&gt; git status --short --ignored</span>
+<span class="p">pc $ git status --short --ignored</span>
 !! linka.log</pre></div>
       </div>
     </div>
@@ -367,15 +367,15 @@ Removing poznamky.txt
     <div class="sloupy">
       <img class="obr" data-k="0" src="obrazky/supl.png" alt="">
       <div class="svisle">
-        <div class="term male" data-k="1"><pre><span class="p">pc&gt; git stash</span>
+        <div class="term male" data-k="1"><pre><span class="p">pc $ git stash</span>
 Saved working directory and index state WIP on main: ea5ced4 Zdvih 130 a nova knihovna
-<span class="p">pc&gt; git status --short</span>
+<span class="p">pc $ git status --short</span>
 ?? poznamky.txt</pre></div>
-        <div class="term male" data-k="2"><pre><span class="p">pc&gt; git stash -u</span>
+        <div class="term male" data-k="2"><pre><span class="p">pc $ git stash -u</span>
 Saved working directory and index state WIP on main: ea5ced4 Zdvih 130 a nova knihovna
-<span class="p">pc&gt; git status --short</span>
-<span class="p">pc&gt; git stash pop -q</span>
-<span class="p">pc&gt; git status --short</span>
+<span class="p">pc $ git status --short</span>
+<span class="p">pc $ git stash pop -q</span>
+<span class="p">pc $ git status --short</span>
  M linka.tsm
 ?? poznamky.txt</pre></div>
       </div>
@@ -385,17 +385,17 @@ Saved working directory and index state WIP on main: ea5ced4 Zdvih 130 a nova kn
 
   <section class="slide" id="historie">
     <h2>Kdo, kdy a proč <span class="mute">detektiv v historii</span></h2>
-    <div class="term male" data-k="0"><pre><span class="p">pc&gt; git log &quot;--format=%h %an  %s&quot; -- linka.pro</span>
+    <div class="term male" data-k="0"><pre><span class="p">pc $ git log &quot;--format=%h %an  %s&quot; -- linka.pro</span>
 838b7b0 Stroj  Stroj: cas filtru
 9ed1e70 Kancelar  Spojeno: nouzovy stop + receptura
 9bec62e Kancelar  Kancelar: receptura
 d3bb6fa Stroj  Stroj: nouzovy stop
 8f0dcac Kancelar  Zaklad linky</pre></div>
-    <div class="term male" data-k="1"><pre><span class="p">pc&gt; git blame --date=short -L 3,5 linka.tsm</span>
+    <div class="term male" data-k="1"><pre><span class="p">pc $ git blame --date=short -L 3,5 linka.tsm</span>
 ^8f0dcac (Kancelar 2026-03-14 3)   &lt;Axis Name=&quot;Dopravnik&quot;&gt;
 2f04502c (Kancelar 2026-03-14 4)     &lt;Velo&gt;300&lt;/Velo&gt;
 ^8f0dcac (Kancelar 2026-03-14 5)   &lt;/Axis&gt;</pre></div>
-    <div class="term male" data-k="2"><pre><span class="p">pc&gt; git log --oneline -S &lt;Velo&gt;260&lt;/Velo&gt;</span>
+    <div class="term male" data-k="2"><pre><span class="p">pc $ git log --oneline -S &lt;Velo&gt;260&lt;/Velo&gt;</span>
 2f04502 Ze zkousky prevzata rychlost 300
 d014aec Stroj: dopravnik 260</pre></div>
     <div class="pozn" data-k="3"><code>blame</code> jen u textu. U .pro zbývá <code>log -- soubor</code> a dobrá zpráva commitu.</div>

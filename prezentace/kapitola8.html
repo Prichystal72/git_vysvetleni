@@ -23,7 +23,7 @@
   <section class="slide pohadka" id="k8-ignor">
     <h2>Seznam nezvaných hostů <span class="mute">.gitignore</span></h2>
     <div class="sloupy">
-      <div class="term male" data-k="0"><pre><span class="p">pc&gt; type .gitignore</span>
+      <div class="term male" data-k="0"><pre><span class="p">pc $ cat .gitignore</span>
 # typy souboru
 *.log
 *.bak
@@ -34,7 +34,7 @@ export/
 /temp/
 # vyjimka: tenhle log chceme
 !dulezity.log</pre></div>
-      <div class="term male" data-k="1"><pre><span class="p">pc&gt; git status --short --ignored -uall</span>
+      <div class="term male" data-k="1"><pre><span class="p">pc $ git status --short --ignored -uall</span>
 ?? dulezity.log
 ?? knihovny/temp/y.tmp
 !! chyby.log
@@ -62,11 +62,11 @@ export/
 
   <section class="slide pohadka" id="k8-proc">
     <h2>Proč tě vyhodil? <span class="mute">git check-ignore -v</span></h2>
-    <div class="term male" data-k="0"><pre><span class="p">pc&gt; git check-ignore -v chyby.log data/export/osa.csv temp/x.tmp</span>
+    <div class="term male" data-k="0"><pre><span class="p">pc $ git check-ignore -v chyby.log data/export/osa.csv temp/x.tmp</span>
 .gitignore:2:*.log  chyby.log
 .gitignore:6:export/    data/export/osa.csv
 .gitignore:8:/temp/ temp/x.tmp
-<span class="p">pc&gt; git check-ignore -v --non-matching knihovny/temp/y.tmp dulezity.log</span>
+<span class="p">pc $ git check-ignore -v --non-matching knihovny/temp/y.tmp dulezity.log</span>
 ::  knihovny/temp/y.tmp
 .gitignore:10:!dulezity.log dulezity.log</pre></div>
     <div class="preklad" data-k="1"><code>.gitignore:2:*.log  chyby.log</code><span>vyhodilo ho pravidlo na řádku 2: *.log</span><code>::  knihovny/temp/y.tmp</code><span>žádné pravidlo, sledovat se smí</span><code>.gitignore:10:!dulezity.log</code><span>pustila ho výjimka z řádku 10</span></div>
@@ -99,12 +99,12 @@ export/
     <div class="sloupy">
       <img class="obr vyskoc" data-k="0" src="obrazky/vyhazovac.png" alt="" style="height: 300px;">
       <div class="svisle">
-        <div class="term male" data-k="1"><pre><span class="p">pc&gt; git rm --cached linka.bak</span>
+        <div class="term male" data-k="1"><pre><span class="p">pc $ git rm --cached linka.bak</span>
 rm &#x27;linka.bak&#x27;
-<span class="p">pc&gt; git status --short</span>
+<span class="p">pc $ git status --short</span>
 D  linka.bak
 ?? linka.bak</pre></div>
-        <div class="term male" data-k="2"><pre><span class="p">pc&gt; git log --oneline -- linka.bak</span>
+        <div class="term male" data-k="2"><pre><span class="p">pc $ git log --oneline -- linka.bak</span>
 a98d923 linka.bak uz nesledovat
 f59882d Zaklad (omylem i zaloha .bak)</pre></div>
       </div>
@@ -144,9 +144,9 @@ rm &#x27;beh.log&#x27;
 
   <section class="slide pohadka" id="k8-smazat">
     <h2>Smazat úplně <span class="mute">git rm</span></h2>
-    <div class="term male" data-k="0"><pre><span class="p">pc&gt; git rm stary_test.tsm</span>
+    <div class="term male" data-k="0"><pre><span class="p">pc $ git rm stary_test.tsm</span>
 rm &#x27;stary_test.tsm&#x27;
-<span class="p">pc&gt; git show HEAD~1:stary_test.tsm</span>
+<span class="p">pc $ git show HEAD~1:stary_test.tsm</span>
 &lt;test/&gt;</pre></div>
     <div class="preklad" data-k="1"><code>rm 'stary_test.tsm'</code><span>smazán ze stolu i z krabice</span><code>show HEAD~1:stary_test.tsm</code><span>stará fotka ho pořád ukáže</span></div>
     <div class="hlaska" data-k="2">Heslo, které jednou vyfotíš, je v albu navždy. Vyměň heslo, ne fotku.</div>
@@ -176,8 +176,8 @@ R  poznamky.txt -&gt; obsluha.txt</pre></div></div>
     <h2>Celník u alba <span class="mute">hook pre-commit</span></h2>
     <div class="sloupy">
       <img class="obr vyskoc" data-k="0" src="obrazky/celnik.png" alt="">
-      <div class="term male" data-k="1"><pre><span class="p">pc&gt; git config core.hooksPath .githooks</span>
-<span class="p">pc&gt; git commit -am &quot;Opraven dopravnik po konfliktu&quot;</span>
+      <div class="term male" data-k="1"><pre><span class="p">pc $ git config core.hooksPath .githooks</span>
+<span class="p">pc $ git commit -am &quot;Opraven dopravnik po konfliktu&quot;</span>
 linka.tsm:6: leftover conflict marker
 linka.tsm:8: leftover conflict marker
 HOOK: v souborech jsou znacky konfliktu</pre></div>
@@ -200,9 +200,9 @@ HOOK: v souborech jsou znacky konfliktu</pre></div>
 
   <section class="slide pohadka" id="k8-zprava">
     <h2>Celník čte i zprávu <span class="mute">hook commit-msg</span></h2>
-    <div class="term male" data-k="0"><pre><span class="p">pc&gt; git commit -am oprava</span>
+    <div class="term male" data-k="0"><pre><span class="p">pc $ git commit -am oprava</span>
 HOOK: zprava je moc kratka, napis co a proc
-<span class="p">pc&gt; git commit -am &quot;Zdvih 120: pri 60 nedojel do koncove polohy&quot;</span>
+<span class="p">pc $ git commit -am &quot;Zdvih 120: pri 60 nedojel do koncove polohy&quot;</span>
 [main f2db83c] Zdvih 120: pri 60 nedojel do koncove polohy
  1 file changed, 4 insertions(+), 4 deletions(-)</pre></div>
     <div class="preklad" data-k="1"><code>zprava je moc kratka</code><span>„oprava“ nic neříká, napiš co a proč</span><code>Zdvih 120: pri 60 nedojel…</code><span>takovou zprávu za rok pochopíš</span></div>
@@ -211,14 +211,14 @@ HOOK: zprava je moc kratka, napis co a proc
 
   <section class="slide pohadka" id="k8-klon">
     <h2>Celník necestuje sám <span class="mute">hooky a clone</span></h2>
-    <div class="term male" data-k="0"><pre><span class="p">kolega&gt; git config core.hooksPath</span>
-<span class="p">kolega&gt; git commit -am x</span>
+    <div class="term male" data-k="0"><pre><span class="p">kolega $ git config core.hooksPath</span>
+<span class="p">kolega $ git commit -am x</span>
 [main 876bbc1] x
  1 file changed, 1 insertion(+), 1 deletion(-)
-<span class="p">kolega&gt; git config core.hooksPath .githooks</span>
-<span class="p">kolega&gt; git commit -am y</span>
+<span class="p">kolega $ git config core.hooksPath .githooks</span>
+<span class="p">kolega $ git commit -am y</span>
 HOOK: zprava je moc kratka, napis co a proc
-<span class="p">kolega&gt; git commit --no-verify -am y</span>
+<span class="p">kolega $ git commit --no-verify -am y</span>
 [main 5e277b7] y
  1 file changed, 1 insertion(+), 1 deletion(-)</pre></div>
     <div class="preklad" data-k="1"><code>(prázdné hooksPath)</code><span>po clone celník nehlídá</span><code>config core.hooksPath .githooks</code><span>každý si ho musí jednou zapnout</span><code>--no-verify</code><span>projít bez kontroly (jen v nouzi)</span></div>
@@ -229,9 +229,9 @@ HOOK: zprava je moc kratka, napis co a proc
     <h2>Šatna na velké kufry <span class="mute">git lfs track</span></h2>
     <div class="sloupy">
       <img class="obr vyskoc" data-k="0" src="obrazky/satna.png" alt="">
-      <div class="term male" data-k="1"><pre><span class="p">lfs_pc&gt; git lfs track *.pro</span>
+      <div class="term male" data-k="1"><pre><span class="p">lfs_pc $ git lfs track *.pro</span>
 Tracking &quot;*.pro&quot;
-<span class="p">lfs_pc&gt; type .gitattributes</span>
+<span class="p">lfs_pc $ cat .gitattributes</span>
 *.pro filter=lfs diff=lfs merge=lfs -text</pre></div>
     </div>
     <div class="preklad" data-k="2"><code>Tracking "*.pro"</code><span>všechny .pro do šatny</span><code>filter=lfs … -text</code><span>pravidlo v .gitattributes, jede s repem ke kolegům</span></div>
@@ -240,15 +240,15 @@ Tracking &quot;*.pro&quot;
 
   <section class="slide pohadka" id="k8-listek">
     <h2>V albu je jen lísteček <span class="mute">130 bajtů</span></h2>
-    <div class="term male" data-k="0"><pre><span class="p">lfs_pc&gt; git cat-file -s HEAD:linka.pro</span>
+    <div class="term male" data-k="0"><pre><span class="p">lfs_pc $ git cat-file -s HEAD:linka.pro</span>
 130
-<span class="p">lfs_pc&gt; git cat-file -p HEAD:linka.pro</span>
+<span class="p">lfs_pc $ git cat-file -p HEAD:linka.pro</span>
 version https://git-lfs.github.com/spec/v1
 oid sha256:7d7ca5155e4ef11b3eeb5721f829250b0a287938e17e769c1546c67e87649f93
 size 60000
-<span class="p">lfs_pc&gt; dir .git/lfs/objects/7d/7c/7d7ca51...</span>
+<span class="p">lfs_pc $ dir .git/lfs/objects/7d/7c/7d7ca51...</span>
   60000 B
-<span class="p">hex&gt; skutecny soubor v .git/lfs/objects</span>
+<span class="p">hex $ skutecny soubor v .git/lfs/objects</span>
   00000000  43 6F 44 65 53 79 73 2B 00 00 00 E4 8F 44 BF 2B  |CoDeSys+.....D.+|
   00000010  A3 92 47 B6 F3 D5 7F 2A D4 6D 1A 5E 7D 6B 1C A4  |..G....*.m.^}k..|
 </pre></div>
@@ -280,11 +280,11 @@ size 60000
 
   <section class="slide pohadka" id="k8-bez-lfs">
     <h2>Pozor: stroj bez LFS <span class="mute">dostane lísteček místo kufru</span></h2>
-    <div class="term male trese" data-k="0"><pre><span class="p">lfs_stroj&gt; dir /s   (bez .git)</span>
+    <div class="term male trese" data-k="0"><pre><span class="p">lfs_stroj $ dir /s   (bez .git)</span>
   .gitattributes                    43 B  sha256 d2b53dac5e184f87
   linka.pro                      60000 B  sha256 7d7ca5155e4ef11b
 (klon s vypnutym stahovanim LFS = jako PC bez git-lfs)
-<span class="p">lfs_bez&gt; dir /s   (bez .git)</span>
+<span class="p">lfs_bez $ dir /s   (bez .git)</span>
   .gitattributes                    43 B  sha256 d2b53dac5e184f87
   linka.pro                        130 B  sha256 db2debb30ec1765d</pre></div>
     <div class="preklad" data-k="1"><code>linka.pro 60000 B</code><span>stroj s git-lfs: pravý projekt</span><code>linka.pro 130 B</code><span>stroj bez git-lfs: jen lísteček!</span></div>
@@ -293,7 +293,7 @@ size 60000
 
   <section class="slide pohadka" id="k8-zamek">
     <h2>Zámek na šatnu <span class="mute">git lfs lock</span></h2>
-    <div class="term male" data-k="0"><pre><span class="p">lfs_pc&gt; git lfs lock linka.pro</span>
+    <div class="term male" data-k="0"><pre><span class="p">lfs_pc $ git lfs lock linka.pro</span>
 
 hint: The remote resolves to a file:// URL, which can only work with a
 hint: standalone transfer agent.  See section &quot;Using a Custom Transfer Type

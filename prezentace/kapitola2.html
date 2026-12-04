@@ -29,7 +29,7 @@
       <div class="herec maly skok" data-k="2" style="left: 260px; top: 60px; --dx: 260px; --dy: 0px;">🗺️</div>
       <div class="bublina zel" data-k="2" style="left: 120px; top: 300px;">Gitíku, tady je mapa. Hrad se jmenuje origin.</div>
     </div>
-    <div class="term" data-k="3"><pre><span class="p">pc&gt; git remote add origin ../server.git</span></pre></div>
+    <div class="term" data-k="3"><pre><span class="p">pc $ git remote add origin ../server.git</span></pre></div>
     <div class="hlaska" data-k="3">origin je jen přezdívka adresy. Jako „babička“ místo „Lipová 12, Zlín“.</div>
   </section>
 <!--doplnek-start-->
@@ -79,7 +79,7 @@ origin  ../server.git (push)</pre></div></div>
 
   <section class="slide" id="k2-push">
     <h2>Doopravdy: <span class="ora-t">git push -u origin main</span></h2>
-    <div class="term" data-k="0"><pre><span class="p">pc&gt; git push -u origin main --tags</span>
+    <div class="term" data-k="0"><pre><span class="p">pc $ git push -u origin main --tags</span>
 branch &#x27;main&#x27; set up to track &#x27;origin/main&#x27;.
 To ../server.git
  * [new branch]      main -&gt; main
@@ -130,14 +130,14 @@ To ../server.git
 
   <section class="slide" id="k2-clone">
     <h2>Doopravdy: <span class="ora-t">git clone</span> <span class="mute">u Franty na stroji</span></h2>
-    <div class="term male" data-k="0"><pre><span class="p">.&gt; git clone server.git stroj</span>
+    <div class="term male" data-k="0"><pre><span class="p">. $ git clone server.git stroj</span>
 Cloning into &#x27;stroj&#x27;...
 done.</pre></div>
-    <div class="term male" data-k="1"><pre><span class="p">stroj&gt; git log --oneline --decorate</span>
+    <div class="term male" data-k="1"><pre><span class="p">stroj $ git log --oneline --decorate</span>
 8aaee5f (HEAD -&gt; main, tag: stroj-2026-03-14, origin/main, origin/HEAD) Pridan snimac a jeho knihovna
 a385d74 Zrychlen dopravnik na 250
 a621959 Prvni verze linky</pre></div>
-    <div class="term male" data-k="2"><pre><span class="p">stroj&gt; git status</span>
+    <div class="term male" data-k="2"><pre><span class="p">stroj $ git status</span>
 On branch main
 <span class="z">Your branch is up to date with &#x27;origin/main&#x27;.</span>
 
@@ -160,14 +160,14 @@ On branch main
 
   <section class="slide pohadka" id="k2-franta">
     <h2>Franta něco opravil <span class="mute">a Bouchal letí</span></h2>
-    <div class="term male" data-k="0"><pre><span class="p">stroj&gt; git status --short</span>
+    <div class="term male" data-k="0"><pre><span class="p">stroj $ git status --short</span>
  M linka.pro
-<span class="p">stroj&gt; git commit -am &quot;Na stroji: upraven cas filtru snimace&quot;</span>
+<span class="p">stroj $ git commit -am &quot;Na stroji: upraven cas filtru snimace&quot;</span>
 [main 9bc092d] Na stroji: upraven cas filtru snimace
  1 file changed, 0 insertions(+), 0 deletions(-)
-<span class="p">stroj&gt; git status -sb</span>
+<span class="p">stroj $ git status -sb</span>
 ## main...origin/main [ahead 1]</pre></div>
-    <div class="term male" data-k="1"><pre><span class="p">stroj&gt; git push</span>
+    <div class="term male" data-k="1"><pre><span class="p">stroj $ git push</span>
 To C:/dilna/server.git
    8aaee5f..9bc092d  main -&gt; main</pre></div>
     <div class="potreba" data-k="2"><b>ahead 1</b> = „mám jednu fotku, kterou hrad ještě nemá“.</div>
@@ -205,10 +205,10 @@ To C:/dilna/server.git
 
   <section class="slide" id="k2-fetch">
     <h2>Doopravdy: <span class="ora-t">git fetch</span></h2>
-    <div class="term" data-k="0"><pre><span class="p">pc&gt; git fetch</span>
+    <div class="term" data-k="0"><pre><span class="p">pc $ git fetch</span>
 From ../server
    8aaee5f..9bc092d  main       -&gt; origin/main</pre></div>
-    <div class="term" data-k="1"><pre><span class="p">pc&gt; git status</span>
+    <div class="term" data-k="1"><pre><span class="p">pc $ git status</span>
 On branch main
 Your branch is behind &#x27;origin/main&#x27; by 1 commit, and can be fast-forwarded.
   (use &quot;git pull&quot; to update your local branch)
@@ -273,7 +273,7 @@ pas = 160</pre></div></div></div>
 
   <section class="slide" id="k2-pull">
     <h2>Doopravdy: <span class="ora-t">git pull</span></h2>
-    <div class="term velke" data-k="0"><pre><span class="p">pc&gt; git pull --ff-only</span>
+    <div class="term velke" data-k="0"><pre><span class="p">pc $ git pull --ff-only</span>
 Updating 8aaee5f..9bc092d
 Fast-forward
  linka.pro | Bin 60000 -&gt; 60000 bytes
@@ -379,7 +379,7 @@ From ../server
     <h2>Zavřená brána <span class="mute">když hrad má něco, co ty ne</span></h2>
     <div class="sloupy">
       <img class="obr velky tres" data-k="0" src="obrazky/brana.png" alt="">
-      <div class="term male" data-k="1"><pre><span class="p">pc&gt; git push</span>
+      <div class="term male" data-k="1"><pre><span class="p">pc $ git push</span>
 To ../server.git
 <span class="c"> ! [rejected]        main -&gt; main (fetch first)</span>
 <span class="c">error: failed to push some refs to &#x27;../server.git&#x27;</span>
@@ -395,16 +395,16 @@ hint: &#x27;git pull&#x27; before pushing again.</pre></div>
   <section class="slide pohadka" id="k2-shrnuti">
     <h2>Shrnutí: kde je hrad a kdo je napřed <span class="mute">remote, status, branch -vv</span></h2>
     <img class="obr roh vyskoc" data-k="0" src="obrazky/mapa_vetvi.png" alt="">
-    <div class="sloupy"><div class="term male" data-k="0"><pre><span class="p">album&gt; git remote -v</span>
-origin  ../hrad.git (fetch)
-origin  ../hrad.git (push)</pre></div><div class="term male" data-k="1"><pre>## main...origin/main [behind 1]
-<span class="p">album&gt; git log --oneline --graph --all --decorate</span>
-* c23ca6f (origin/main) Franta: hrad
-* 1fb37a8 (HEAD -&gt; main) Drak dostal kridla
-* f0e3779 Prvni drak
-<span class="p">album&gt; git branch -vv</span>
-* main 1fb37a8 [origin/main: behind 1] Drak dostal kridla</pre></div></div>
-    <div class="preklad" data-k="2"><code>origin ../hrad.git</code><span>hrad se jmenuje origin a bydlí tady</span><code>[behind 1]</code><span>hrad má 1 fotku, kterou ty nemáš</span><code>(origin/main) Franta: hrad</code><span>Ptalka přinesla zprávu: hrad je o fotku dál</span><code>(HEAD -> main)</code><span>ty stojíš o fotku níž; pull tě dotáhne</span></div>
+    <div class="sloupy"><div class="term male" data-k="0"><pre><span class="p">pc $ git remote -v</span>
+origin  ../server.git (fetch)
+origin  ../server.git (push)</pre></div><div class="term male" data-k="1"><pre>## main...origin/main [behind 1]
+<span class="p">pc $ git log --oneline --graph --all --decorate</span>
+* 8fb1b43 (origin/main) Franta: navod
+* e17f636 (HEAD -&gt; main) Dopravnik 350
+* 4a32fd7 Prvni verze linky
+<span class="p">pc $ git branch -vv</span>
+* main e17f636 [origin/main: behind 1] Dopravnik 350</pre></div></div>
+    <div class="preklad" data-k="2"><code>origin ../server.git</code><span>hrad se jmenuje origin a bydlí tady</span><code>[behind 1]</code><span>hrad má 1 fotku, kterou ty nemáš</span><code>(origin/main) Franta: navod</code><span>Ptalka přinesla zprávu: hrad je o fotku dál</span><code>(HEAD -> main)</code><span>ty stojíš o fotku níž; pull tě dotáhne</span></div>
   </section>
 
 <!--doplnek-start-->

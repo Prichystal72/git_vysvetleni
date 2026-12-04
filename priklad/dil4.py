@@ -90,7 +90,7 @@ def lfs(d):
     kdo(d, "Kancelar")
     d.git("lfs_pc", "lfs", "install", "--local")
     d.git("lfs_pc", "lfs", "track", "*.pro")
-    d.text("lfs_pc> type .gitattributes")
+    d.text("lfs_pc> cat .gitattributes")
     d.text((d.koren / "lfs_pc" / ".gitattributes").read_text().strip())
     d.zapis("lfs_pc/linka.pro", binarni(701, 60000))
     d.git("lfs_pc", "add", ".")

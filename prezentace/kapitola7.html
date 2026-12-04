@@ -37,7 +37,7 @@
   <section class="slide pohadka" id="k7-kabela">
     <h2>Co nosí Gitík v kabele <span class="mute">složka .git</span></h2>
     <div class="sloupy">
-      <div class="term male" data-k="0"><pre><span class="p">pc&gt; dir .git</span>
+      <div class="term male" data-k="0"><pre><span class="p">pc $ dir .git</span>
   hooks/
   info/
   logs/
@@ -48,9 +48,9 @@
   description
   HEAD
   index</pre></div>
-      <div class="term male" data-k="1"><pre><span class="p">pc&gt; type .git/HEAD</span>
+      <div class="term male" data-k="1"><pre><span class="p">pc $ cat .git/HEAD</span>
 ref: refs/heads/main
-<span class="p">pc&gt; type .git/refs/heads/main</span>
+<span class="p">pc $ cat .git/refs/heads/main</span>
 8aaee5f8db6f6a2150cb8b2fec4b0323165a36c9</pre></div>
     </div>
     <div class="preklad" data-k="2"><code>objects/</code><span>album: všechny fotky všech verzí</span><code>refs/heads/main</code><span>záložka: číslo poslední fotky na main</span><code>HEAD</code><span>„tady stojím“ = ukazuje na main</span><code>index</code><span>krabice</span></div>
@@ -142,9 +142,9 @@ knihovny/Pohony.lib  HEAD    blob 4eb81c5  obsah  12000 B  na disku  12022 B</pr
 linka.pro HEAD~2    803d043     332 B  rozdil proti 8f2b0bc
 linka.pro HEAD~1    8f2b0bc     333 B  rozdil proti 6cd9f28
 linka.pro HEAD      6cd9f28   60029 B  cely soubor
-<span class="p">pc&gt; git cat-file -s HEAD~2:linka.pro   -&gt;  60000</span>
-<span class="p">pc&gt; git cat-file -s HEAD~1:linka.pro   -&gt;  60000</span>
-<span class="p">pc&gt; git cat-file -s HEAD:linka.pro   -&gt;  60000</span></pre></div>
+<span class="p">pc $ git cat-file -s HEAD~2:linka.pro   -&gt;  60000</span>
+<span class="p">pc $ git cat-file -s HEAD~1:linka.pro   -&gt;  60000</span>
+<span class="p">pc $ git cat-file -s HEAD:linka.pro   -&gt;  60000</span></pre></div>
     <div class="preklad" data-k="1"><code>332 B rozdil proti …</code><span>starou verzi uloží jako „změnu“ proti nové</span><code>-> 60000</code><span>ale vydá ji zase celou, 60000 B</span></div>
     <div class="hlaska" data-k="2">Uvnitř balí, ven vydává celé. Pro tebe je to vždy celý soubor.</div>
   </section>
@@ -170,11 +170,11 @@ linka.pro HEAD      6cd9f28   60029 B  cely soubor
   <section class="slide pohadka" id="k7-noc">
     <h2>Noční směna sáhla na stroj <span class="mute">a kancelář taky</span></h2>
     <div class="sloupy">
-      <div class="term male" data-k="0"><pre><span class="p">pc&gt; git push</span>
+      <div class="term male" data-k="0"><pre><span class="p">pc $ git push</span>
 To ../server.git
 <span class="c"> ! [rejected]        main -&gt; main (fetch first)</span>
 <span class="c">error: failed to push some refs to &#x27;../server.git&#x27;</span></pre></div>
-      <div class="term male" data-k="1"><pre><span class="p">pc&gt; git pull --no-rebase</span>
+      <div class="term male" data-k="1"><pre><span class="p">pc $ git pull --no-rebase</span>
 warning: Cannot merge binary files: linka.pro (HEAD vs. 447f6a157267c860949b74b2739fc2686e621550)
 Auto-merging linka.pro
 <span class="c">CONFLICT (content): Merge conflict in linka.pro</span>
@@ -189,7 +189,7 @@ From ../server</pre></div>
     <h2>Stroj času v reálu <span class="mute">switch na starý commit</span></h2>
     <img class="obr roh vyskoc" data-k="0" src="obrazky/stroj_casu.png" alt="" style="top: 115px; width: 150px; height: 117px;">
     <div class="sloupy">
-      <div class="term male" data-k="0"><pre><span class="p">pc&gt; dir /s   (bez .git)</span>
+      <div class="term male" data-k="0"><pre><span class="p">pc $ dir /s   (bez .git)</span>
   .gitattributes                   132 B  sha256 f4c793e34d814ee1
   .gitignore                        14 B  sha256 61ab235ad61ed65c
   knihovny/Pohony.lib            12000 B  sha256 4028689a09530216
@@ -200,9 +200,9 @@ From ../server</pre></div>
   linkaPlc800.ci                  5000 B  sha256 8193fe45ff4ed6d8
   linkaPlc800.ri                  9000 B  sha256 d45a3ed1193787bc
   moje_poznamka.txt                 20 B  sha256 b59b4359a1fd390d</pre></div>
-      <div class="term male" data-k="1"><pre><span class="p">pc&gt; git switch --detach a621959</span>
+      <div class="term male" data-k="1"><pre><span class="p">pc $ git switch --detach a621959</span>
 HEAD is now at a621959 Prvni verze linky
-<span class="p">pc&gt; dir /s   (bez .git)</span>
+<span class="p">pc $ dir /s   (bez .git)</span>
   .gitattributes                   132 B  sha256 f4c793e34d814ee1
   .gitignore                        14 B  sha256 61ab235ad61ed65c
   knihovny/Pohony.lib            12000 B  sha256 4028689a09530216
@@ -236,7 +236,7 @@ HEAD is now at a621959 Prvni verze linky
         <div class="term male" data-k="1"><pre><span class="z">commit a621959: ulozeno 7 souboru, obnoveno 7, shodnych SHA-256 7 -&gt; SHODA</span>
 <span class="z">commit a385d74: ulozeno 7 souboru, obnoveno 7, shodnych SHA-256 7 -&gt; SHODA</span>
 <span class="z">commit 8aaee5f: ulozeno 8 souboru, obnoveno 8, shodnych SHA-256 8 -&gt; SHODA</span></pre></div>
-        <div class="term male" data-k="2"><pre><span class="p">pc&gt; git ls-tree -r -l a621959</span>
+        <div class="term male" data-k="2"><pre><span class="p">pc $ git ls-tree -r -l a621959</span>
 100644 blob e01dfd1b480a0b2198fb59e6fde2481656267a44     132    .gitattributes
 100644 blob a864a35646e74a437b27beee7ade708e198f691f      14    .gitignore
 100644 blob 4eb81c5059dc56a7fc883572b839832518d78258   12000    knihovny/Pohony.lib
@@ -253,7 +253,7 @@ HEAD is now at a621959 Prvni verze linky
     <h2>Pokažená fotka se prozradí <span class="mute">git fsck</span></h2>
     <img class="obr vyskoc" data-k="0" src="obrazky/pokazene.png" alt="" style="height: 220px;">
     <div class="term male trese" data-k="1" style="font-size: 15px;"><pre>(v jednom souboru v .git/objects otocen jeden bajt)
-<span class="p">poskozene&gt; git fsck --full</span>
+<span class="p">poskozene $ git fsck --full</span>
 <span class="c">missing blob b9971b35138e920c9335cf2a3f75b4e65fe22ef0</span>
 <span class="c">error: inflate: data stream error (incorrect data check)</span>
 <span class="c">error: corrupt loose object &#x27;b9971b35138e920c9335cf2a3f75b4e65fe22ef0&#x27;</span>
@@ -285,15 +285,15 @@ unreachable tree 9ed5cd00299dea06818dca366bd6516e1bedff7c</pre></div></div>
 
   <section class="slide pohadka" id="k7-crlf">
     <h2>Naměřená past <span class="mute">konce řádků</span></h2>
-    <div class="term male" data-k="0"><pre><span class="p">pokus&gt; git config core.autocrlf true</span>
-<span class="p">pokus&gt; dir /s   (bez .git)</span>
+    <div class="term male" data-k="0"><pre><span class="p">pokus $ git config core.autocrlf true</span>
+<span class="p">pokus $ dir /s   (bez .git)</span>
   data_bez_nul.bin                   9 B  sha256 a4f48a43f5963957
   export.exp                        32 B  sha256 7847a10e0593795e
-<span class="p">pokus&gt; git add .</span>
+<span class="p">pokus $ git add .</span>
 warning: in the working copy of &#x27;export.exp&#x27;, LF will be replaced by CRLF the next time Git touches it
-<span class="p">pokus&gt; git commit -qm pokus</span>
-<span class="p">pokus&gt; git restore .</span>
-<span class="p">pokus&gt; dir /s   (bez .git)</span>
+<span class="p">pokus $ git commit -qm pokus</span>
+<span class="p">pokus $ git restore .</span>
+<span class="p">pokus $ dir /s   (bez .git)</span>
   data_bez_nul.bin                   9 B  sha256 a4f48a43f5963957
   export.exp                        33 B  sha256 eda9092fcff7a358</pre></div>
     <div class="preklad" data-k="1"><code>LF will be replaced by CRLF</code><span>Gitík varuje: při vydání ti změním konce řádků</span><code>32 B → 33 B</code><span>a opravdu: soubor se změnil!</span></div>
@@ -304,7 +304,7 @@ warning: in the working copy of &#x27;export.exp&#x27;, LF will be replaced by C
     <h2>Povodeň v dílně <span class="mute">zbyla jen kabela</span></h2>
     <div class="sloupy">
       <img class="obr vyskoc" data-k="0" src="obrazky/zachrana.png" alt="">
-      <div class="term male" data-k="1"><pre>zachrana/jen_git&gt; git status --short
+      <div class="term male" data-k="1"><pre><span class="p">zachrana/jen_git $ git status --short</span>
  D .gitattributes
  D .gitignore
  D knihovny/Pohony.lib
@@ -313,8 +313,8 @@ warning: in the working copy of &#x27;export.exp&#x27;, LF will be replaced by C
  D linka.tsm
  D linkaPlc800.ci
  D linkaPlc800.ri
-zachrana/jen_git&gt; git restore .
-zachrana/jen_git&gt; git status -sb
+<span class="p">zachrana/jen_git $ git restore .</span>
+<span class="p">zachrana/jen_git $ git status -sb</span>
 ## main...origin/main [ahead 2]
 obnoveno 8 souboru</pre></div>
     </div>

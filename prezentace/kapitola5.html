@@ -38,10 +38,10 @@
     <div class="sloupy">
       <img class="obr velky vyskoc" data-k="0" src="obrazky/guma.png" alt="">
       <div class="svisle">
-        <div class="term" data-k="1"><pre><span class="p">pc&gt; git status --short</span>
+        <div class="term" data-k="1"><pre><span class="p">pc $ git status --short</span>
  M linka.tsm
-<span class="p">pc&gt; git restore linka.tsm</span>
-<span class="p">pc&gt; git status --short</span></pre></div>
+<span class="p">pc $ git restore linka.tsm</span>
+<span class="p">pc $ git status --short</span></pre></div>
         <div class="preklad" data-k="1"><code> M linka.tsm</code><span>na stole je úprava, kterou nikdo nevyfotil</span><code>(prázdný status)</code><span>úprava vygumována, stůl jako v albu</span></div>
       </div>
     </div>
@@ -75,12 +75,12 @@
   <section class="slide pohadka" id="k5-staged">
     <h2>Vyndat z krabice <span class="mute">git restore --staged</span></h2>
     <div class="sloupy">
-      <div class="term male" data-k="0"><pre><span class="p">pc&gt; git add .</span>
-<span class="p">pc&gt; git status --short</span>
+      <div class="term male" data-k="0"><pre><span class="p">pc $ git add .</span>
+<span class="p">pc $ git status --short</span>
 A  linka_kopie.pro
 A  poznamky.txt</pre></div>
-      <div class="term male" data-k="1"><pre><span class="p">pc&gt; git restore --staged linka_kopie.pro poznamky.txt</span>
-<span class="p">pc&gt; git status --short --ignored</span>
+      <div class="term male" data-k="1"><pre><span class="p">pc $ git restore --staged linka_kopie.pro poznamky.txt</span>
+<span class="p">pc $ git status --short --ignored</span>
 ?? linka_kopie.pro
 ?? poznamky.txt
 !! linka.log</pre></div>
@@ -106,11 +106,11 @@ A  poznamky.txt</pre></div>
     <div class="sloupy">
       <img class="obr velky vyskoc" data-k="0" src="obrazky/protikouzlo.png" alt="">
       <div class="svisle">
-        <div class="term male" data-k="1"><pre><span class="p">pc&gt; git revert --no-edit HEAD</span>
+        <div class="term male" data-k="1"><pre><span class="p">pc $ git revert --no-edit HEAD</span>
 [main 4c6d9dc] Revert &quot;Zkouska: rychlost 300&quot;
  Date: Sat Mar 14 10:30:00 2026 +0100
  1 file changed, 1 insertion(+), 1 deletion(-)
-<span class="p">pc&gt; git log --oneline -3</span>
+<span class="p">pc $ git log --oneline -3</span>
 4c6d9dc Revert &quot;Zkouska: rychlost 300&quot;
 d9a5201 Zkouska: rychlost 300
 e74558c Spojeno: nouzovy stop + receptura</pre></div>
@@ -172,14 +172,14 @@ pas = 160</pre></div></div></div>
   <section class="slide pohadka" id="k5-soft">
     <h2>reset --soft <span class="mute">do šroubku</span></h2>
     <div class="sloupy">
-      <div class="term male" data-k="0"><pre><span class="p">pc&gt; git log --oneline -3</span>
+      <div class="term male" data-k="0"><pre><span class="p">pc $ git log --oneline -3</span>
 b23063b Pokus 2
 dc8469f Pokus 1
 909b50a Merge branch &#x27;nouzovy-stop&#x27;</pre></div>
-      <div class="term male" data-k="1"><pre><span class="p">pc&gt; git reset --soft HEAD~1</span>
-<span class="p">pc&gt; git status --short</span>
+      <div class="term male" data-k="1"><pre><span class="p">pc $ git reset --soft HEAD~1</span>
+<span class="p">pc $ git status --short</span>
 M  linka.tsm
-<span class="p">pc&gt; git log --oneline -1</span>
+<span class="p">pc $ git log --oneline -1</span>
 dc8469f Pokus 1</pre></div>
     </div>
     <div class="preklad" data-k="2"><code>M  linka.tsm</code><span>M vlevo = změna je v krabici, připravená znovu vyfotit</span><code>dc8469f Pokus 1</code><span>poslední fotka je teď Pokus 1; Pokus 2 vytržen</span></div>
@@ -193,12 +193,12 @@ dc8469f Pokus 1</pre></div>
 
   <section class="slide pohadka" id="k5-mixed">
     <h2>reset --mixed <span class="mute">výchozí síla</span></h2>
-    <div class="term male" data-k="0"><pre><span class="p">pc&gt; git reset --mixed HEAD~1</span>
+    <div class="term male" data-k="0"><pre><span class="p">pc $ git reset --mixed HEAD~1</span>
 Unstaged changes after reset:
 M   linka.tsm
-<span class="p">pc&gt; git status --short</span>
+<span class="p">pc $ git status --short</span>
  M linka.tsm
-<span class="p">pc&gt; git log --oneline -1</span>
+<span class="p">pc $ git log --oneline -1</span>
 dc8469f Pokus 1</pre></div>
     <div class="preklad" data-k="1"><code>Unstaged changes after reset:</code><span>po resetu jsou změny mimo krabici:</span><code> M linka.tsm</code><span>M vpravo = změna jen na stole, krabice prázdná</span></div>
     <div class="mista" style="width: 1500px;" data-k="2">
@@ -211,10 +211,10 @@ dc8469f Pokus 1</pre></div>
 
   <section class="slide pohadka" id="k5-hard">
     <h2>reset --hard <span class="mute">s kladivem</span></h2>
-    <div class="term male tres" data-k="0"><pre><span class="p">pc&gt; git reset --hard HEAD~1</span>
+    <div class="term male tres" data-k="0"><pre><span class="p">pc $ git reset --hard HEAD~1</span>
 HEAD is now at dc8469f Pokus 1
-<span class="p">pc&gt; git status --short</span>
-<span class="p">pc&gt; git log --oneline -1</span>
+<span class="p">pc $ git status --short</span>
+<span class="p">pc $ git log --oneline -1</span>
 dc8469f Pokus 1</pre></div>
     <div class="preklad" data-k="1"><code>HEAD is now at dc8469f Pokus 1</code><span>stojíš u Pokusu 1; stůl i krabice přepsány podle něj</span><code>(prázdný status)</code><span>po změně z Pokusu 2 ani památka</span></div>
     <div class="mista" style="width: 1500px;" data-k="2">
@@ -252,21 +252,21 @@ HEAD is now at d39577c Pridan navod</pre></div></div>
   <section class="slide pohadka" id="k5-lano">
     <h2>Záchranné lano <span class="mute">git reflog</span></h2>
     <div class="sloupy">
-    <div class="term male" data-k="0"><pre><span class="p">pc&gt; git reset --hard HEAD~2</span>
+    <div class="term male" data-k="0"><pre><span class="p">pc $ git reset --hard HEAD~2</span>
 HEAD is now at e74558c Spojeno: nouzovy stop + receptura
-<span class="p">pc&gt; git log --oneline -2</span>
+<span class="p">pc $ git log --oneline -2</span>
 e74558c Spojeno: nouzovy stop + receptura
 bef2b33 V kancelari: nova receptura</pre></div>
-    <div class="term male" data-k="1"><pre><span class="p">pc&gt; git reflog -4</span>
+    <div class="term male" data-k="1"><pre><span class="p">pc $ git reflog -4</span>
 e74558c HEAD@{0}: reset: moving to HEAD~2
 4c6d9dc HEAD@{1}: revert: Revert &quot;Zkouska: rychlost 300&quot;
 d9a5201 HEAD@{2}: merge zkouska-rychlost: Fast-forward
 e74558c HEAD@{3}: checkout: moving from zkouska-rychlost to main</pre></div>
     </div>
     <div class="preklad" data-k="2"><code>HEAD@{0}: reset: moving to HEAD~2</code><span>před chvílí: skok o 2 fotky zpět</span><code>HEAD@{1}: revert: …</code><span>předtím: stál jsem u protikouzla</span></div>
-    <div class="term male" data-k="3"><pre><span class="p">pc&gt; git reset --hard HEAD@{1}</span>
+    <div class="term male" data-k="3"><pre><span class="p">pc $ git reset --hard HEAD@{1}</span>
 HEAD is now at 4c6d9dc Revert &quot;Zkouska: rychlost 300&quot;
-<span class="p">pc&gt; git status -sb</span>
+<span class="p">pc $ git status -sb</span>
 ## main...origin/main [ahead 2]</pre></div>
     <div class="hlaska" data-k="4">Reflog je Gitíkův deník kroků. Vrátí vyfocené, jen u tebe a jen nějakou dobu. Gumu nevrátí.</div>
   </section>
@@ -318,17 +318,17 @@ Removing smeti.tmp</pre></div></div>
   <section class="slide pohadka" id="k5-shrnuti">
     <h2>Shrnutí: co se vrátilo <span class="mute">log, reflog, diff</span></h2>
     <img class="obr roh vyskoc" data-k="0" src="obrazky/mapa_vetvi.png" alt="">
-    <div class="term male" data-k="0"><pre><span class="p">album&gt; git log --oneline -3</span>
-83a6300 Revert &quot;Omyl: fialovy drak&quot;
-5baa288 Omyl: fialovy drak
-ad7bdc3 Merge branch &#x27;kuchar&#x27;
-<span class="p">album&gt; git reflog -3</span>
-ad7bdc3 HEAD@{0}: reset: moving to HEAD~2
-83a6300 HEAD@{1}: revert: Revert &quot;Omyl: fialovy drak&quot;
-5baa288 HEAD@{2}: commit: Omyl: fialovy drak
-<span class="p">album&gt; git status -sb</span>
+    <div class="term male" data-k="0"><pre><span class="p">pc $ git log --oneline -3</span>
+714a057 Revert &quot;Omyl: dopravnik 999&quot;
+0579819 Omyl: dopravnik 999
+fa6f7d5 Merge branch &#x27;zkouska&#x27;
+<span class="p">pc $ git reflog -3</span>
+fa6f7d5 HEAD@{0}: reset: moving to HEAD~2
+714a057 HEAD@{1}: revert: Revert &quot;Omyl: dopravnik 999&quot;
+0579819 HEAD@{2}: commit: Omyl: dopravnik 999
+<span class="p">pc $ git status -sb</span>
 ## main...origin/main [ahead 5]
-<span class="p">album&gt; git diff --stat HEAD~2 HEAD</span></pre></div>
+<span class="p">pc $ git diff --stat HEAD~2 HEAD</span></pre></div>
     <div class="preklad" data-k="1"><code>Revert "Omyl…"</code><span>protikouzlo je nová fotka nahoře</span><code>HEAD@{0}: reset</code><span>deník: posledním krokem byl reset</span><code>[ahead 5]</code><span>po návratu lanem jsou fotky zpět</span><code>(prázdný diff)</code><span>omyl + protikouzlo = žádná změna</span></div>
   </section>
 

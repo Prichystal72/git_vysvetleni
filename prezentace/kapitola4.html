@@ -44,9 +44,9 @@
       <div class="bublina zel vyskoc" data-k="2" style="left: 900px; top: 260px;">main stojí, nový ponk jede dál</div>
     </div>
     <div class="sloupy">
-      <div class="term male" data-k="0"><pre><span class="p">pc&gt; git switch -c zkouska-rychlost</span>
+      <div class="term male" data-k="0"><pre><span class="p">pc $ git switch -c zkouska-rychlost</span>
 Switched to a new branch &#x27;zkouska-rychlost&#x27;</pre></div>
-      <div class="term male" data-k="1"><pre><span class="p">pc&gt; git commit -am &quot;Zkouska: rychlost 300&quot;</span>
+      <div class="term male" data-k="1"><pre><span class="p">pc $ git commit -am &quot;Zkouska: rychlost 300&quot;</span>
 [zkouska-rychlost d9a5201] Zkouska: rychlost 300
  1 file changed, 1 insertion(+), 1 deletion(-)</pre></div>
     </div>
@@ -74,10 +74,10 @@ Switched to a new branch &#x27;pokus&#x27;</pre></div></div>
 
   <section class="slide pohadka" id="k4-zpatky">
     <h2>Zpátky k hlavnímu ponku <span class="mute">co se stalo na stole</span></h2>
-    <div class="term male" data-k="0"><pre><span class="p">pc&gt; git switch main</span>
+    <div class="term male" data-k="0"><pre><span class="p">pc $ git switch main</span>
 <span class="z">Your branch is up to date with &#x27;origin/main&#x27;.</span>
 Switched to branch &#x27;main&#x27;
-<span class="p">pc&gt; git branch -v</span>
+<span class="p">pc $ git branch -v</span>
 * main             e74558c Spojeno: nouzovy stop + receptura
   zkouska-rychlost d9a5201 Zkouska: rychlost 300</pre></div>
     <div class="preklad" data-k="1"><code>Your branch is up to date with 'origin/main'.</code><span>main je srovnaný s hradem (podle poslední fotky)</span><code>* main  e74558c ...</code><span>hvězdička = u tohohle ponku teď stojíš</span><code>zkouska-rychlost d9a5201 ...</code><span>druhý ponk má svou fotku d9a5201</span></div>
@@ -123,9 +123,9 @@ pas = 160</pre></div></div></div>
   <section class="slide pohadka" id="k4-head">
     <h2>📍 HEAD <span class="mute">cedulka „tady stojíš“</span></h2>
     <div class="sloupy">
-      <div class="term velke" data-k="0"><pre><span class="p">pc&gt; type .git/HEAD</span>
+      <div class="term velke" data-k="0"><pre><span class="p">pc $ cat .git/HEAD</span>
 ref: refs/heads/main
-<span class="p">pc&gt; type .git/refs/heads/main</span>
+<span class="p">pc $ cat .git/refs/heads/main</span>
 8aaee5f8db6f6a2150cb8b2fec4b0323165a36c9</pre></div>
       <div class="preklad" data-k="1"><code>ref: refs/heads/main</code><span>stojím u ponku main</span><code>8aaee5f8db…</code><span>a ponk main ukazuje na tuhle fotku</span></div>
     </div>
@@ -135,21 +135,21 @@ ref: refs/heads/main
   <section class="slide pohadka" id="k4-seznam">
     <h2>Úklid ponků <span class="mute">branch, -m, -d, -D</span></h2>
     <div class="sloupy">
-      <div class="term male" data-k="0"><pre><span class="p">pc&gt; git branch</span>
+      <div class="term male" data-k="0"><pre><span class="p">pc $ git branch</span>
 * main
   nouzovy-stop
   receptura
   zkouska
-<span class="p">pc&gt; git branch -m nouzovy-stop stop-hotovo</span>
-<span class="p">pc&gt; git branch -d receptura</span>
+<span class="p">pc $ git branch -m nouzovy-stop stop-hotovo</span>
+<span class="p">pc $ git branch -d receptura</span>
 Deleted branch receptura (was f50b6c4).</pre></div>
-      <div class="term male" data-k="1"><pre><span class="p">pc&gt; git branch -d pokus-filtr</span>
+      <div class="term male" data-k="1"><pre><span class="p">pc $ git branch -d pokus-filtr</span>
 <span class="c">error: the branch &#x27;pokus-filtr&#x27; is not fully merged</span>
 hint: If you are sure you want to delete it, run &#x27;git branch -D pokus-filtr&#x27;
 hint: Disable this message with &quot;git config advice.forceDeleteBranch false&quot;
-<span class="p">pc&gt; git branch -D pokus-filtr</span>
+<span class="p">pc $ git branch -D pokus-filtr</span>
 Deleted branch pokus-filtr (was 68e74bb).
-<span class="p">pc&gt; git branch -v</span>
+<span class="p">pc $ git branch -v</span>
 * main        909b50a [ahead 6] Merge branch &#x27;nouzovy-stop&#x27;
   stop-hotovo 2fd28e5 Stop: zdvih 110
   zkouska     fc0fdcc Zkouska: novy filtr</pre></div>
@@ -179,9 +179,9 @@ Deleted branch pokus-filtr (was 68e74bb).
       <div class="herec maly kyvej" data-k="0" style="left: 690px; top: 140px;">📺</div>
     </div>
     <div class="sloupy">
-      <div class="term male" data-k="1"><pre><span class="p">pc&gt; git switch -c pokus-filtr</span>
+      <div class="term male" data-k="1"><pre><span class="p">pc $ git switch -c pokus-filtr</span>
 Switched to a new branch &#x27;pokus-filtr&#x27;
-<span class="p">pc&gt; git switch -</span>
+<span class="p">pc $ git switch -</span>
 Your branch is ahead of &#x27;origin/main&#x27; by 6 commits.</pre></div>
       <div class="preklad" data-k="1"><code>switch -</code><span>pomlčka = zpátky k předchozímu ponku</span><code>ahead … by 6 commits</code><span>na main máš 6 fotek, které hrad nemá</span></div>
     </div>
@@ -205,7 +205,7 @@ Your branch is ahead of &#x27;origin/main&#x27; by 6 commits.</pre></div>
     <div class="sloupy">
       <img class="obr velky vyskoc" data-k="0" src="obrazky/portal.png" alt="">
       <div class="svisle">
-        <div class="term male" data-k="1"><pre><span class="p">pc&gt; git switch --detach a621959</span>
+        <div class="term male" data-k="1"><pre><span class="p">pc $ git switch --detach a621959</span>
 HEAD is now at a621959 Prvni verze linky</pre></div>
         <div class="preklad" data-k="1"><code>HEAD is now at a621959 Prvni verze linky</code><span>stojíš u první fotky; stůl se přestavěl na tehdy</span></div>
       </div>
@@ -216,7 +216,7 @@ HEAD is now at a621959 Prvni verze linky</pre></div>
   <section class="slide pohadka" id="k4-stul">
     <h2>Co se stalo se stolem <span class="mute">do šroubku</span></h2>
     <div class="sloupy">
-      <div class="term male" data-k="0"><pre><span class="p">pc&gt; dir /s   (bez .git)</span>
+      <div class="term male" data-k="0"><pre><span class="p">pc $ dir /s   (bez .git)</span>
   .gitattributes                   132 B  sha256 f4c793e34d814ee1
   .gitignore                        14 B  sha256 61ab235ad61ed65c
   knihovny/Pohony.lib            12000 B  sha256 4028689a09530216
@@ -227,9 +227,9 @@ HEAD is now at a621959 Prvni verze linky</pre></div>
   linkaPlc800.ci                  5000 B  sha256 8193fe45ff4ed6d8
   linkaPlc800.ri                  9000 B  sha256 d45a3ed1193787bc
   moje_poznamka.txt                 20 B  sha256 b59b4359a1fd390d</pre></div>
-      <div class="term male" data-k="1"><pre><span class="p">pc&gt; git switch --detach a621959</span>
+      <div class="term male" data-k="1"><pre><span class="p">pc $ git switch --detach a621959</span>
 HEAD is now at a621959 Prvni verze linky
-<span class="p">pc&gt; dir /s   (bez .git)</span>
+<span class="p">pc $ dir /s   (bez .git)</span>
   .gitattributes                   132 B  sha256 f4c793e34d814ee1
   .gitignore                        14 B  sha256 61ab235ad61ed65c
   knihovny/Pohony.lib            12000 B  sha256 4028689a09530216
@@ -250,12 +250,12 @@ HEAD is now at a621959 Prvni verze linky
 
   <section class="slide pohadka" id="k4-detached">
     <h2>Odpojená hlava <span class="mute">HEAD detached</span></h2>
-    <div class="term male" data-k="0"><pre><span class="p">pc&gt; git status --ignored</span>
+    <div class="term male" data-k="0"><pre><span class="p">pc $ git status --ignored</span>
 HEAD detached at a621959
 Untracked files:</pre></div>
     <div class="preklad" data-k="1"><code>HEAD detached at a621959</code><span>stojíš u fotky, ne u ponku. Žádná jmenovka tě nesleduje.</span></div>
     <div class="potreba cervena" data-k="2">Commit tady je jako stopa ve sněhu: jmenovka žádná, po odchodu ho zasype sníh. Chceš ho? <code>git switch -c nova-vetev</code></div>
-    <div class="term male" data-k="3"><pre><span class="p">pc&gt; git switch main</span>
+    <div class="term male" data-k="3"><pre><span class="p">pc $ git switch main</span>
 <span class="z">Your branch is up to date with &#x27;origin/main&#x27;.</span>
 Previous HEAD position was a621959 Prvni verze linky
 Switched to branch &#x27;main&#x27;</pre></div>
@@ -276,7 +276,7 @@ Switched to branch &#x27;main&#x27;</pre></div>
 
   <section class="slide pohadka" id="k4-nepustim">
     <h2>„Nepustím tě“ <span class="mute">rozdělaná práce na stole</span></h2>
-    <div class="term" data-k="0"><pre><span class="p">pc&gt; git switch --detach a621959</span>
+    <div class="term" data-k="0"><pre><span class="p">pc $ git switch --detach a621959</span>
 <span class="c">error: Your local changes to the following files would be overwritten by checkout:</span>
     linka.pro
 Please commit your changes or stash them before you switch branches.
@@ -290,11 +290,11 @@ Please commit your changes or stash them before you switch branches.
     <div class="sloupy">
       <img class="obr velky vyskoc" data-k="0" src="obrazky/supl.png" alt="">
       <div class="svisle">
-        <div class="term male" data-k="1"><pre><span class="p">pc&gt; git stash push -m rozdelane</span>
+        <div class="term male" data-k="1"><pre><span class="p">pc $ git stash push -m rozdelane</span>
 Saved working directory and index state On main: rozdelane
-<span class="p">pc&gt; git stash list</span>
+<span class="p">pc $ git stash list</span>
 stash@{0}: On main: rozdelane
-<span class="p">pc&gt; git status --short</span></pre></div>
+<span class="p">pc $ git status --short</span></pre></div>
         <div class="preklad" data-k="2"><code>Saved working directory and index state On main: rozdelane</code><span>stůl i krabici jsem uklidil do šuplíku s cedulkou „rozdelane“</span><code>stash@{0}</code><span>šuplík číslo 0 = poslední schovaný</span><code>(status prázdný)</code><span>stůl je čistý, můžeš cestovat</span></div>
       </div>
     </div>
@@ -339,7 +339,7 @@ pas = 160</pre></div></div></div>
 
   <section class="slide pohadka" id="k4-pop">
     <h2>Vytáhnout ze šuplíku <span class="mute">git stash pop</span></h2>
-    <div class="term male" data-k="0"><pre><span class="p">pc&gt; git stash pop</span>
+    <div class="term male" data-k="0"><pre><span class="p">pc $ git stash pop</span>
 On branch main
 <span class="z">Your branch is up to date with &#x27;origin/main&#x27;.</span>
 
@@ -351,9 +351,9 @@ Changes not staged for commit:
 no changes added to commit (use &quot;git add&quot; and/or &quot;git commit -a&quot;)
 Dropped refs/stash@{0} (cb7605f53f3946989771bf19c37d01a3bc030d55)</pre></div>
     <div class="preklad" data-k="1"><code>modified: linka.pro</code><span>rozdělaná úprava je zpátky na stole</span><code>Dropped refs/stash@{0} (cb7605f…)</code><span>šuplík 0 vyprázdněn (pop = vyndat a vyhodit obal)</span></div>
-    <div class="term male" data-k="2"><pre><span class="p">pc&gt; git stash</span>
+    <div class="term male" data-k="2"><pre><span class="p">pc $ git stash</span>
 Saved working directory and index state WIP on main: ea5ced4 Zdvih 130 a nova knihovna
-<span class="p">pc&gt; git status --short</span>
+<span class="p">pc $ git status --short</span>
 ?? poznamky.txt</pre></div>
     <div class="hlaska" data-k="3">Šuplík bez <code>-u</code> nebere nové soubory. Poznámky zůstanou ležet na stole.</div>
   </section>
@@ -392,12 +392,12 @@ Dropped refs/stash@{0} (dfe99c278ed6870b3adfc8305e6203ac45efa6e4)</pre></div></d
   <section class="slide pohadka" id="k4-checkout">
     <h2>Dědeček checkout <span class="mute">umí všechno, proto je nebezpečný</span></h2>
     <div class="sloupy">
-      <div class="term male" data-k="0"><pre><span class="p">pc&gt; git checkout -b stary-styl</span>
+      <div class="term male" data-k="0"><pre><span class="p">pc $ git checkout -b stary-styl</span>
 Switched to a new branch &#x27;stary-styl&#x27;</pre></div>
-      <div class="term male" data-k="0"><pre><span class="p">pc&gt; git status --short</span>
+      <div class="term male" data-k="0"><pre><span class="p">pc $ git status --short</span>
  M linka.tsm
-<span class="p">pc&gt; git checkout -- linka.tsm</span>
-<span class="p">pc&gt; git status --short</span></pre></div>
+<span class="p">pc $ git checkout -- linka.tsm</span>
+<span class="p">pc $ git status --short</span></pre></div>
     </div>
     <div class="tabulka" data-k="1" style="grid-template-columns: 460px 520px 500px;">
       <div class="th">dědeček checkout</div><div class="th">dnes radši</div><div class="th">co dělá</div>
@@ -411,12 +411,12 @@ Switched to a new branch &#x27;stary-styl&#x27;</pre></div>
   <section class="slide pohadka" id="k4-shrnuti">
     <h2>Shrnutí: kde jsem a co mám schované <span class="mute">branch -vv, stash list</span></h2>
     <img class="obr roh vyskoc" data-k="0" src="obrazky/mapa_vetvi.png" alt="">
-    <div class="sloupy"><div class="term male" data-k="0"><pre><span class="p">album&gt; git branch -vv</span>
-  kuchar 5ad4bad Kuchar: polevka
-* main   ad7bdc3 [origin/main: ahead 3] Merge branch &#x27;kuchar&#x27;
-  pokus  0d59c2d Pokus: modry drak
-<span class="p">album&gt; git stash list</span>
-stash@{0}: WIP on pokus: 0d59c2d Pokus: modry drak</pre></div><div class="term male" data-k="1"><pre><span class="p">album&gt; git status -sb</span>
+    <div class="sloupy"><div class="term male" data-k="0"><pre><span class="p">pc $ git branch -vv</span>
+* main    fa6f7d5 [origin/main: ahead 3] Merge branch &#x27;zkouska&#x27;
+  pokus   ff6da04 Pokus: dopravnik 400
+  zkouska 6b80339 Zkouska: filtr 20
+<span class="p">pc $ git stash list</span>
+stash@{0}: WIP on pokus: ff6da04 Pokus: dopravnik 400</pre></div><div class="term male" data-k="1"><pre><span class="p">pc $ git status -sb</span>
 ## HEAD (no branch)</pre></div></div>
     <div class="preklad" data-k="2"><code>* main</code><span>hvězdička = ponk, u kterého stojíš</span><code>[origin/main: ahead 3]</code><span>3 fotky ještě nejsou na hradě</span><code>stash@{0}: WIP on pokus</code><span>v šuplíku leží rozdělaná práce z ponku pokus</span><code>## HEAD (no branch)</code><span>jsi v portálu: žádný ponk, jen stará fotka</span></div>
   </section>

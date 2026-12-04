@@ -18,7 +18,7 @@ Merge made by the 'ort' strategy.
  1 file changed, 1 insertion(+), 1 deletion(-)
 From ../server
    8f0dcac..1c0e897  main       -> origin/main
-pc> type linka.tsm
+pc> cat linka.tsm
 <?xml version="1.0"?>
 <TcSmProject>
   <Axis Name="Dopravnik">
@@ -52,7 +52,7 @@ From ../server
    c2444ab..d014aec  main       -> origin/main
 pc> git status --short
 UU linka.tsm
-pc> type linka.tsm
+pc> cat linka.tsm
 <?xml version="1.0"?>
 <TcSmProject>
   <Axis Name="Dopravnik">
@@ -472,155 +472,155 @@ pc> git status -sb
 ## main...origin/main
 
 ===== SHRNUTI K1 =====
-album> git status -sb
+pc> git status -sb
 ## No commits yet on main
-?? drak.txt
-album> git status -sb
+?? linka.tsm
+pc> git status -sb
 ## No commits yet on main
-A  drak.txt
-album> git status -sb
+A  linka.tsm
+pc> git status -sb
 ## main
-album> git log --oneline --graph --all --decorate
-* 1fb37a8 (HEAD -> main) Drak dostal kridla
-* f0e3779 Prvni drak
-album> git show --stat --oneline HEAD
-1fb37a8 Drak dostal kridla
- drak.txt | 2 +-
+pc> git log --oneline --graph --all --decorate
+* e17f636 (HEAD -> main) Dopravnik 350
+* 4a32fd7 Prvni verze linky
+pc> git show --stat --oneline HEAD
+e17f636 Dopravnik 350
+ linka.tsm | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 ===== SHRNUTI K2 =====
-album> git remote -v
-origin	../hrad.git (fetch)
-origin	../hrad.git (push)
-album> git status -sb
+pc> git remote -v
+origin	../server.git (fetch)
+origin	../server.git (push)
+pc> git status -sb
 ## main...origin/main
-album> git status -sb
+pc> git status -sb
 ## main...origin/main [behind 1]
-album> git log --oneline --graph --all --decorate
-* c23ca6f (origin/main) Franta: hrad
-* 1fb37a8 (HEAD -> main) Drak dostal kridla
-* f0e3779 Prvni drak
-album> git branch -vv
-* main 1fb37a8 [origin/main: behind 1] Drak dostal kridla
-album> git status -sb
+pc> git log --oneline --graph --all --decorate
+* 8fb1b43 (origin/main) Franta: navod
+* e17f636 (HEAD -> main) Dopravnik 350
+* 4a32fd7 Prvni verze linky
+pc> git branch -vv
+* main e17f636 [origin/main: behind 1] Dopravnik 350
+pc> git status -sb
 ## main...origin/main
-album> git log --oneline --graph --all --decorate
-* c23ca6f (HEAD -> main, origin/main) Franta: hrad
-* 1fb37a8 Drak dostal kridla
-* f0e3779 Prvni drak
+pc> git log --oneline --graph --all --decorate
+* 8fb1b43 (HEAD -> main, origin/main) Franta: navod
+* e17f636 Dopravnik 350
+* 4a32fd7 Prvni verze linky
 
 ===== SHRNUTI K3 =====
-album> git log --oneline --graph --all --decorate
-* 947a839 (HEAD -> main) Svatba: datum
-| * 5ad4bad (kuchar) Kuchar: polevka
+pc> git log --oneline --graph --all --decorate
+* d92bdc2 (HEAD -> main) Navod pro obsluhu
+| * 6b80339 (zkouska) Zkouska: filtr 20
 |/  
-* c23ca6f (origin/main) Franta: hrad
-* 1fb37a8 Drak dostal kridla
-* f0e3779 Prvni drak
-album> git log --oneline main..kuchar
-5ad4bad Kuchar: polevka
-album> git log --oneline --graph --all --decorate
-*   ad7bdc3 (HEAD -> main) Merge branch 'kuchar'
+* 8fb1b43 (origin/main) Franta: navod
+* e17f636 Dopravnik 350
+* 4a32fd7 Prvni verze linky
+pc> git log --oneline main..zkouska
+6b80339 Zkouska: filtr 20
+pc> git log --oneline --graph --all --decorate
+*   fa6f7d5 (HEAD -> main) Merge branch 'zkouska'
 |\  
-| * 5ad4bad (kuchar) Kuchar: polevka
-* | 947a839 Svatba: datum
+| * 6b80339 (zkouska) Zkouska: filtr 20
+* | d92bdc2 Navod pro obsluhu
 |/  
-* c23ca6f (origin/main) Franta: hrad
-* 1fb37a8 Drak dostal kridla
-* f0e3779 Prvni drak
-album> git branch --merged
-  kuchar
+* 8fb1b43 (origin/main) Franta: navod
+* e17f636 Dopravnik 350
+* 4a32fd7 Prvni verze linky
+pc> git branch --merged
 * main
-album> git status -sb
+  zkouska
+pc> git status -sb
 ## main...origin/main [ahead 3]
 
 ===== SHRNUTI K4 =====
-album> git branch -vv
-  kuchar 5ad4bad Kuchar: polevka
-* main   ad7bdc3 [origin/main: ahead 3] Merge branch 'kuchar'
-  pokus  0d59c2d Pokus: modry drak
-album> git stash list
-stash@{0}: WIP on pokus: 0d59c2d Pokus: modry drak
-album> git log --oneline --graph --all --decorate
-*   7a34f7d (refs/stash) WIP on pokus: 0d59c2d Pokus: modry drak
+pc> git branch -vv
+* main    fa6f7d5 [origin/main: ahead 3] Merge branch 'zkouska'
+  pokus   ff6da04 Pokus: dopravnik 400
+  zkouska 6b80339 Zkouska: filtr 20
+pc> git stash list
+stash@{0}: WIP on pokus: ff6da04 Pokus: dopravnik 400
+pc> git log --oneline --graph --all --decorate
+*   8e5bd74 (refs/stash) WIP on pokus: ff6da04 Pokus: dopravnik 400
 |\  
-| * b9c605c index on pokus: 0d59c2d Pokus: modry drak
+| * be0bece index on pokus: ff6da04 Pokus: dopravnik 400
 |/  
-* 0d59c2d (pokus) Pokus: modry drak
-*   ad7bdc3 (HEAD -> main) Merge branch 'kuchar'
+* ff6da04 (pokus) Pokus: dopravnik 400
+*   fa6f7d5 (HEAD -> main) Merge branch 'zkouska'
 |\  
-| * 5ad4bad (kuchar) Kuchar: polevka
-* | 947a839 Svatba: datum
+| * 6b80339 (zkouska) Zkouska: filtr 20
+* | d92bdc2 Navod pro obsluhu
 |/  
-* c23ca6f (origin/main) Franta: hrad
-* 1fb37a8 Drak dostal kridla
-* f0e3779 Prvni drak
-album> git status -sb
+* 8fb1b43 (origin/main) Franta: navod
+* e17f636 Dopravnik 350
+* 4a32fd7 Prvni verze linky
+pc> git status -sb
 ## HEAD (no branch)
 
 ===== SHRNUTI K5 =====
-album> git log --oneline -3
-83a6300 Revert "Omyl: fialovy drak"
-5baa288 Omyl: fialovy drak
-ad7bdc3 Merge branch 'kuchar'
-album> git reflog -3
-ad7bdc3 HEAD@{0}: reset: moving to HEAD~2
-83a6300 HEAD@{1}: revert: Revert "Omyl: fialovy drak"
-5baa288 HEAD@{2}: commit: Omyl: fialovy drak
-album> git status -sb
+pc> git log --oneline -3
+714a057 Revert "Omyl: dopravnik 999"
+0579819 Omyl: dopravnik 999
+fa6f7d5 Merge branch 'zkouska'
+pc> git reflog -3
+fa6f7d5 HEAD@{0}: reset: moving to HEAD~2
+714a057 HEAD@{1}: revert: Revert "Omyl: dopravnik 999"
+0579819 HEAD@{2}: commit: Omyl: dopravnik 999
+pc> git status -sb
 ## main...origin/main [ahead 5]
-album> git diff --stat HEAD~2 HEAD
+pc> git diff --stat HEAD~2 HEAD
 
 ===== SHRNUTI K6 =====
-album> git log --oneline --graph --all --decorate -6
-* ee0fd2d (HEAD -> main, tag: hotovo) Pokus: modry drak
-* 83a6300 Revert "Omyl: fialovy drak"
-* 5baa288 Omyl: fialovy drak
-| *   7a34f7d (refs/stash) WIP on pokus: 0d59c2d Pokus: modry drak
+pc> git log --oneline --graph --all --decorate -6
+* a59e960 (HEAD -> main, tag: nahrano) Pokus: dopravnik 400
+* 714a057 Revert "Omyl: dopravnik 999"
+* 0579819 Omyl: dopravnik 999
+| *   8e5bd74 (refs/stash) WIP on pokus: ff6da04 Pokus: dopravnik 400
 | |\  
-| | * b9c605c index on pokus: 0d59c2d Pokus: modry drak
+| | * be0bece index on pokus: ff6da04 Pokus: dopravnik 400
 | |/  
-| * 0d59c2d (pokus) Pokus: modry drak
+| * ff6da04 (pokus) Pokus: dopravnik 400
 |/
-album> git cherry -v main pokus
-- 0d59c2dd8bcaaf56faaf67871b62b3d679283200 Pokus: modry drak
-album> git tag -n
-hotovo          Pokus: modry drak
-album> git ls-remote --tags origin
-album> git status -sb
+pc> git cherry -v main pokus
+- ff6da046517940fec252414d565c8459d9528beb Pokus: dopravnik 400
+pc> git tag -n
+nahrano         Pokus: dopravnik 400
+pc> git ls-remote --tags origin
+pc> git status -sb
 ## main...origin/main [ahead 6]
 
 ===== PREPINACE =====
-album> git status --short
-?? pec.txt
-?? sklep/
-album> git add .
-album> git status --short
-A  pec.txt
-A  sklep/sud.txt
-album> git commit -am "Pec vychladla"
-[main 3f30255] Pec vychladla
+pc> git status --short
+?? knihovny/
+?? pas.txt
+pc> git add .
+pc> git status --short
+A  knihovny/Pohony.txt
+A  pas.txt
+pc> git commit -am "Pas 170"
+[main a92bf26] Pas 170
  1 file changed, 1 insertion(+), 1 deletion(-)
-album> git switch pokus
+pc> git switch pokus
 Switched to branch 'pokus'
-album> git switch -
+pc> git switch -
 Your branch is ahead of 'origin/main' by 8 commits.
   (use "git push" to publish your local commits)
 Switched to branch 'main'
-album> git checkout main
-M	pec.txt
+pc> git checkout main
+M	pas.txt
 Your branch is ahead of 'origin/main' by 8 commits.
   (use "git push" to publish your local commits)
 Already on 'main'
-album> git checkout -- pec.txt
-album> git status --short
+pc> git checkout -- pas.txt
+pc> git status --short
 ?? main
-album> git log --oneline -1 HEAD~1
-b953ca9 Pec a sud
-album> git log --oneline HEAD~2..HEAD
-3f30255 Pec vychladla
-b953ca9 Pec a sud
-album> git log --oneline -n 1
-3f30255 Pec vychladla
-album> git log --oneline --max-count=1
-3f30255 Pec vychladla
+pc> git log --oneline -1 HEAD~1
+58469d7 Pas a knihovna
+pc> git log --oneline HEAD~2..HEAD
+a92bf26 Pas 170
+58469d7 Pas a knihovna
+pc> git log --oneline -n 1
+a92bf26 Pas 170
+pc> git log --oneline --max-count=1
+a92bf26 Pas 170

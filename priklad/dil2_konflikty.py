@@ -22,7 +22,7 @@ def kdo(d, jmeno):
 
 
 def typ(d, slozka, soubor):
-    d.text(f"{slozka}> type {soubor}")
+    d.text(f"{slozka}> cat {soubor}")
     d.text((d.koren / slozka / soubor).read_bytes().decode("ascii").replace("\r", "").rstrip())
 
 

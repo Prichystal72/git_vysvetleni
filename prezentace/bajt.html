@@ -91,14 +91,14 @@
       <div class="misto repo" data-soubory="prázdné, žádný commit|prazdne"><h4>🗃️ lokální repo</h4></div>
       <div class="misto server" data-soubory="neexistuje|prazdne"><h4>🗄️ server</h4></div>
     </div></div>
-    <div class="term male" data-k="2"><pre><span class="p">.&gt; git init -b main pc</span>
+    <div class="term male" data-k="2"><pre><span class="p">. $ git init -b main pc</span>
 Initialized empty Git repository in C:/dilna/pc/.git/</pre></div>
   </section>
 
   <section class="slide" id="status">
     <h2>git status <span class="mute">kde co je a kde co není</span></h2>
     <div class="krok" style="display: flex; gap: 34px; align-items: center;">
-      <div class="term male" data-k="0"><pre><span class="p">pc&gt; git status --ignored</span>
+      <div class="term male" data-k="0"><pre><span class="p">pc $ git status --ignored</span>
 On branch main
 
 No commits yet
@@ -153,7 +153,7 @@ Ignored files:
       <div class="misto index" data-soubory=".pro .tsm .ri .ci|novy; knihovny/ .git*|novy; linka.log|chybi|není"><h4>📦 index</h4></div>
       <div class="misto repo" data-soubory="stále žádný commit|prazdne"><h4>🗃️ lokální repo</h4></div>
     </div></div>
-    <div class="term male" data-k="2"><pre><span class="p">pc&gt; git add .</span>
+    <div class="term male" data-k="2"><pre><span class="p">pc $ git add .</span>
 Changes to be committed:
   (use &quot;git rm --cached &lt;file&gt;...&quot; to unstage)
     new file:   .gitattributes
@@ -169,7 +169,7 @@ Changes to be committed:
       <div class="misto repo" data-soubory="commit a621959|novy|7 souborů; linka.log|chybi|není"><h4>🗃️ lokální repo</h4></div>
       <div class="misto server" data-soubory="nic|chybi|ještě neodesláno"><h4>🗄️ server</h4></div>
     </div></div>
-    <div class="term" data-k="1"><pre><span class="p">pc&gt; git commit -m &quot;Prvni verze linky&quot;</span>
+    <div class="term" data-k="1"><pre><span class="p">pc $ git commit -m &quot;Prvni verze linky&quot;</span>
 [main (root-commit) a621959] Prvni verze linky
  7 files changed, 12 insertions(+)</pre></div>
     <div class="potreba cervena" data-k="2">Po commitu je práce uložená <b>jen na tvém disku</b>. Shoří počítač = shoří i ona.</div>
@@ -178,18 +178,18 @@ Changes to be committed:
   <section class="slide" id="zmeny">
     <h2>Další verze <span class="mute">status a diff</span></h2>
     <div style="display: flex; gap: 34px; align-items: flex-start;">
-      <div class="term" data-k="0"><pre><span class="p">pc&gt; git status --short</span>
+      <div class="term" data-k="0"><pre><span class="p">pc $ git status --short</span>
  M linka.pro
  M linka.tsm
  M linkaPlc800.ci
  M linkaPlc800.ri
-<span class="p">pc&gt; git diff --stat</span>
+<span class="p">pc $ git diff --stat</span>
  linka.pro      | Bin 60000 -&gt; 60000 bytes
  linka.tsm      |   2 +-
  linkaPlc800.ci | Bin 5000 -&gt; 5000 bytes
  linkaPlc800.ri | Bin 9000 -&gt; 9000 bytes
  4 files changed, 1 insertion(+), 1 deletion(-)</pre></div>
-      <div class="term male" data-k="1"><pre><span class="p">pc&gt; git diff linka.tsm linka.pro</span>
+      <div class="term male" data-k="1"><pre><span class="p">pc $ git diff linka.tsm linka.pro</span>
 diff --git a/linka.pro b/linka.pro
 index 803d043..8f2b0bc 100644
 Binary files a/linka.pro and b/linka.pro differ
@@ -203,8 +203,8 @@ index a4053b2..6eddaf3 100644
 -  &lt;Axis Name=&quot;Dopravnik&quot; Velo=&quot;200&quot;/&gt;
 +  &lt;Axis Name=&quot;Dopravnik&quot; Velo=&quot;250&quot;/&gt;
  &lt;/TcSmProject&gt;
-<span class="p">pc&gt; git add .</span>
-<span class="p">pc&gt; git commit -m &quot;Zrychlen dopravnik na 250&quot;</span></pre></div>
+<span class="p">pc $ git add .</span>
+<span class="p">pc $ git commit -m &quot;Zrychlen dopravnik na 250&quot;</span></pre></div>
     </div>
     <div class="potreba" data-k="2">Text (.tsm): git ukáže <b>řádek před a po</b>. Binární (.pro): řekne jen <b>„liší se“</b>.</div>
     <div class="potreba cervena" data-k="3">Proto <b>zpráva commitu</b> je u binárních souborů jediné vysvětlení, co se změnilo.</div>
@@ -212,11 +212,11 @@ index a4053b2..6eddaf3 100644
 
   <section class="slide" id="log">
     <h2>git log <span class="mute">čtení alba</span></h2>
-    <div class="term velke" data-k="0"><pre><span class="p">pc&gt; git log --oneline --decorate</span>
+    <div class="term velke" data-k="0"><pre><span class="p">pc $ git log --oneline --decorate</span>
 8aaee5f (HEAD -&gt; main) Pridan snimac a jeho knihovna
 a385d74 Zrychlen dopravnik na 250
 a621959 Prvni verze linky</pre></div>
-    <div class="term" data-k="1"><pre><span class="p">pc&gt; git show --stat &quot;--format=%h %an %ad%n%s&quot; --date=iso HEAD</span>
+    <div class="term" data-k="1"><pre><span class="p">pc $ git show --stat &quot;--format=%h %an %ad%n%s&quot; --date=iso HEAD</span>
 8aaee5f Technik 2026-03-14 09:16:00 +0100
 Pridan snimac a jeho knihovna
 
@@ -233,7 +233,7 @@ Pridan snimac a jeho knihovna
   <section class="slide" id="dotgit">
     <h2>Co je opravdu ve složce .git</h2>
     <div style="display: flex; gap: 34px; align-items: flex-start;">
-      <div class="term velke" data-k="0"><pre><span class="p">pc&gt; dir .git</span>
+      <div class="term velke" data-k="0"><pre><span class="p">pc $ dir .git</span>
   hooks/
   info/
   logs/
@@ -251,7 +251,7 @@ Pridan snimac a jeho knihovna
 
   <section class="slide" id="blob">
     <h2>blob <span class="mute">obsah jednoho souboru</span></h2>
-    <div class="term male" data-k="0"><pre><span class="p">pc&gt; dir /s .git\objects   (22 souboru, prvnich 8)</span>
+    <div class="term male" data-k="0"><pre><span class="p">pc $ dir /s .git\objects   (22 souboru, prvnich 8)</span>
   objects/35/0777345f6ab9f09bae4dc23462f2edd650d058
   objects/4e/b81c5059dc56a7fc883572b839832518d78258
   objects/59/d2375e6f03fb3b267a545aa7ca3d8a205ad42f
@@ -265,7 +265,7 @@ Pridan snimac a jeho knihovna
     <div class="term" data-k="2"><pre>RUCNE: objects/b9/971b35138e920c9335cf2a3f75b4e65fe22ef0  na disku 122 B
 po rozbaleni zlib (140 B): b&#x27;blob 131\x00&lt;?xml version=&quot;1.0&quot;?&gt;\r\n&lt;TcSmProject&gt;\r\n  &lt;Axis Name=&#x27; ...
 SHA-1 rozbalenych dat: b9971b35138e920c9335cf2a3f75b4e65fe22ef0
-<span class="p">pc&gt; git hash-object linka.tsm</span>
+<span class="p">pc $ git hash-object linka.tsm</span>
 b9971b35138e920c9335cf2a3f75b4e65fe22ef0</pre></div>
     <div class="pozn" data-k="3"><b>Otisk (SHA-1)</b> = 40 znaků spočítaných z obsahu. Změníš jediný bajt → úplně jiný otisk.</div>
   </section>
@@ -343,16 +343,16 @@ knihovny/Pohony.lib  HEAD    blob 4eb81c5  obsah  12000 B  na disku  12022 B</pr
 linka.pro HEAD~2    803d043     332 B  rozdil proti 8f2b0bc
 linka.pro HEAD~1    8f2b0bc     333 B  rozdil proti 6cd9f28
 linka.pro HEAD      6cd9f28   60029 B  cely soubor</pre></div>
-    <div class="term velke" data-k="2"><pre><span class="p">pc&gt; git cat-file -s HEAD~2:linka.pro   -&gt;  60000</span>
-<span class="p">pc&gt; git cat-file -s HEAD~1:linka.pro   -&gt;  60000</span>
-<span class="p">pc&gt; git cat-file -s HEAD:linka.pro   -&gt;  60000</span></pre></div>
+    <div class="term velke" data-k="2"><pre><span class="p">pc $ git cat-file -s HEAD~2:linka.pro   -&gt;  60000</span>
+<span class="p">pc $ git cat-file -s HEAD~1:linka.pro   -&gt;  60000</span>
+<span class="p">pc $ git cat-file -s HEAD:linka.pro   -&gt;  60000</span></pre></div>
     <div class="prirovnani" data-k="1">🧩 Starší verze = „vezmi tamten soubor a <b>těchto pár set bajtů vyměň</b>“.</div>
     <div class="potreba" data-k="3">Rozdíly jsou jen <b>způsob uskladnění</b>. Otisk i obnovený soubor jsou vždy celé. Proto <b>.git chránit celou</b>.</div>
   </section>
 
   <section class="slide" id="tree">
     <h2>tree <span class="mute">seznam souborů jedné složky</span></h2>
-    <div class="term velke" data-k="0"><pre><span class="p">pc&gt; git cat-file -p HEAD^{tree}</span>
+    <div class="term velke" data-k="0"><pre><span class="p">pc $ git cat-file -p HEAD^{tree}</span>
 100644 blob e01dfd1b480a0b2198fb59e6fde2481656267a44    .gitattributes
 100644 blob a864a35646e74a437b27beee7ade708e198f691f    .gitignore
 040000 tree d6279e89d93982c26976554c1446908c04ae802e    knihovny
@@ -360,7 +360,7 @@ linka.pro HEAD      6cd9f28   60029 B  cely soubor</pre></div>
 100644 blob b9971b35138e920c9335cf2a3f75b4e65fe22ef0    linka.tsm
 100644 blob ca0dfe3204fb6cfe93aabdc1cdfe294ba7cf8bf9    linkaPlc800.ci
 100644 blob 72caa3d5c12e90be6e788b9c389b7796407d70e0    linkaPlc800.ri</pre></div>
-    <div class="term velke" data-k="1"><pre><span class="p">pc&gt; git cat-file -p HEAD:knihovny</span>
+    <div class="term velke" data-k="1"><pre><span class="p">pc $ git cat-file -p HEAD:knihovny</span>
 100644 blob 4eb81c5059dc56a7fc883572b839832518d78258    Pohony.lib
 100644 blob b3804a49fe88da585528dab4ac311de53159b860    Snimac.lib</pre></div>
     <div class="prirovnani" data-k="2">📋 <b>tree</b> = soupiska krabice: jméno souboru → otisk jeho obsahu. Jména jsou v tree, ne v blobu.</div>
@@ -368,9 +368,9 @@ linka.pro HEAD      6cd9f28   60029 B  cely soubor</pre></div>
 
   <section class="slide" id="obj-commit">
     <h2>commit <span class="mute">fotka = jeden strom + podpis + rodič</span></h2>
-    <div class="term velke" data-k="0"><pre><span class="p">pc&gt; git cat-file -t HEAD</span>
+    <div class="term velke" data-k="0"><pre><span class="p">pc $ git cat-file -t HEAD</span>
 commit
-<span class="p">pc&gt; git cat-file -p HEAD</span>
+<span class="p">pc $ git cat-file -p HEAD</span>
 tree 9cf39c332e548affa41f2ee3dc73c06fecbadaf5
 parent a385d74a3cd89c8037a4872d8f1538fbaf3990e1
 author Technik &lt;technik@dilna.local&gt; 1773476160 +0100
@@ -393,15 +393,15 @@ committer Technik &lt;technik@dilna.local&gt; 1773476160 +0100
 
   <section class="slide" id="head">
     <h2>Větev a HEAD <span class="mute">jen jmenovky v textovém souboru</span></h2>
-    <div class="term velke" data-k="0"><pre><span class="p">pc&gt; type .git/HEAD</span>
+    <div class="term velke" data-k="0"><pre><span class="p">pc $ cat .git/HEAD</span>
 ref: refs/heads/main
-<span class="p">pc&gt; type .git/refs/heads/main</span>
+<span class="p">pc $ cat .git/refs/heads/main</span>
 8aaee5f8db6f6a2150cb8b2fec4b0323165a36c9</pre></div>
     <div class="rada" data-k="1">
       <span class="ukazatel">HEAD</span><div class="sip"><i></i></div><span class="ukazatel">main</span><div class="sip"><i></i></div>
       <div class="uzel zel"><b>8aaee5f</b><small>poslední commit</small></div>
     </div>
-    <div class="term male" data-k="2"><pre><span class="p">pc&gt; type .git/logs/HEAD</span>
+    <div class="term male" data-k="2"><pre><span class="p">pc $ cat .git/logs/HEAD</span>
 0000000000000000000000000000000000000000 a6219596786dfc8f1cc0b4246c2abca740091bb1 Technik &lt;technik@dilna.local&gt; 1773475620 +0100    commit (initial): Prvni verze linky
 a6219596786dfc8f1cc0b4246c2abca740091bb1 a385d74a3cd89c8037a4872d8f1538fbaf3990e1 Technik &lt;technik@dilna.local&gt; 1773475980 +0100    commit: Zrychlen dopravnik na 250
 a385d74a3cd89c8037a4872d8f1538fbaf3990e1 8aaee5f8db6f6a2150cb8b2fec4b0323165a36c9 Technik &lt;technik@dilna.local&gt; 1773476160 +0100    commit: Pridan snimac a jeho knihovna</pre></div>
@@ -410,7 +410,7 @@ a385d74a3cd89c8037a4872d8f1538fbaf3990e1 8aaee5f8db6f6a2150cb8b2fec4b0323165a36c
 
   <section class="slide" id="index-pack">
     <h2>index a balíky</h2>
-    <div class="term male" data-k="0"><pre><span class="p">pc&gt; git ls-files --stage</span>
+    <div class="term male" data-k="0"><pre><span class="p">pc $ git ls-files --stage</span>
 100644 e01dfd1b480a0b2198fb59e6fde2481656267a44 0   .gitattributes
 100644 a864a35646e74a437b27beee7ade708e198f691f 0   .gitignore
 100644 4eb81c5059dc56a7fc883572b839832518d78258 0   knihovny/Pohony.lib
@@ -420,7 +420,7 @@ a385d74a3cd89c8037a4872d8f1538fbaf3990e1 8aaee5f8db6f6a2150cb8b2fec4b0323165a36c
 100644 ca0dfe3204fb6cfe93aabdc1cdfe294ba7cf8bf9 0   linkaPlc800.ci
 100644 72caa3d5c12e90be6e788b9c389b7796407d70e0 0   linkaPlc800.ri</pre></div>
     <div style="display: flex; gap: 30px;">
-      <div class="term male" data-k="1"><pre><span class="p">pc&gt; git count-objects -v</span>
+      <div class="term male" data-k="1"><pre><span class="p">pc $ git count-objects -v</span>
 count: 22
 size: 223
 in-pack: 0
@@ -429,8 +429,8 @@ size-pack: 0
 prune-packable: 0
 garbage: 0
 size-garbage: 0</pre></div>
-      <div class="term male" data-k="2"><pre><span class="p">pc&gt; git gc --quiet</span>
-<span class="p">pc&gt; git count-objects -v</span>
+      <div class="term male" data-k="2"><pre><span class="p">pc $ git gc --quiet</span>
+<span class="p">pc $ git count-objects -v</span>
 count: 0
 size: 0
 in-pack: 22
@@ -457,11 +457,11 @@ size-garbage: 0</pre></div>
 
   <section class="slide" id="rozbal-git">
     <h2>Jak objekt rozbalit <span class="mute">přes git</span></h2>
-    <div class="term velke" data-k="0"><pre>zachrana/prazdne&gt; git cat-file -t a4053b2
+    <div class="term velke" data-k="0"><pre><span class="p">zachrana/prazdne $ git cat-file -t a4053b2</span>
 blob
-zachrana/prazdne&gt; git cat-file -s a4053b2
+<span class="p">zachrana/prazdne $ git cat-file -s a4053b2</span>
 93
-zachrana/prazdne&gt; git cat-file -p a4053b2
+<span class="p">zachrana/prazdne $ git cat-file -p a4053b2</span>
 &lt;?xml version=&quot;1.0&quot;?&gt;
 &lt;TcSmProject&gt;
   &lt;Axis Name=&quot;Dopravnik&quot; Velo=&quot;200&quot;/&gt;
@@ -476,7 +476,7 @@ zachrana/prazdne&gt; git cat-file -p a4053b2
   <section class="slide" id="rozbal-rucne">
     <h2>Rozbalení ručně <span class="mute">bez gitu, jen zlib</span></h2>
     <div class="prirovnani" data-k="0">Cesta: <b>objects\a4\053b21…</b> = otisk a4053b21… rozdělený po dvou znacích</div>
-    <div class="term male" data-k="1"><pre><span class="p">prazdne&gt; python -c &quot;import zlib,sys; sys.stdout.buffer.write(zlib.decompress(open(sys.argv[1],&#x27;rb&#x27;).read()))&quot;</span>
+    <div class="term male" data-k="1"><pre><span class="p">prazdne $ python -c &quot;import zlib,sys; sys.stdout.buffer.write(zlib.decompress(open(sys.argv[1],&#x27;rb&#x27;).read()))&quot;</span>
          .git\objects\a4\053b215d3122939e8b2654cfb05216583386c8
 blob 93 &lt;?xml version=&quot;1.0&quot;?&gt;
 &lt;TcSmProject&gt;
@@ -489,8 +489,8 @@ blob 93 &lt;?xml version=&quot;1.0&quot;?&gt;
 
   <section class="slide" id="rozbal-binar">
     <h2>Binárku do souboru <span class="mute">v cmd, ne v PowerShellu</span></h2>
-    <div class="term velke" data-k="0"><pre><span class="p">prazdne&gt; git cat-file blob 803d043 &gt; ..\cmd.pro      (cmd)</span>
-<span class="p">prazdne&gt; git cat-file blob 803d043 &gt; ..\ps.pro       (PowerShell 5.1)</span></pre></div>
+    <div class="term velke" data-k="0"><pre><span class="p">prazdne $ git cat-file blob 803d043 &gt; ..\cmd.pro      (cmd)</span>
+<span class="p">prazdne $ git cat-file blob 803d043 &gt; ..\ps.pro       (PowerShell 5.1)</span></pre></div>
     <div class="term velke" data-k="1"><pre>porovnani s puvodnim linka.pro:
 <span class="z">cmd.pro (z cmd)              60000 B  SHODA</span>
 <span class="c">ps.pro (z PowerShellu)      120980 B  ROZDIL - poskozeno</span></pre></div>
@@ -500,9 +500,9 @@ blob 93 &lt;?xml version=&quot;1.0&quot;?&gt;
   <section class="slide" id="rozbal-balik">
     <h2>Rozbalit celý balík <span class="mute">na jednotlivé objekty</span></h2>
     <div class="potreba" data-k="0">Balík <b>.pack</b> nejdřív zkopíruj <b>mimo .git</b> a rozbaluj v prázdném repu (v cmd).</div>
-    <div class="term velke" data-k="1"><pre><span class="p">zachrana&gt; git init -q -b main prazdne</span>
-<span class="p">prazdne&gt; git unpack-objects -q &lt; ..\kopie.pack</span>
-zachrana/prazdne&gt; git count-objects -v
+    <div class="term velke" data-k="1"><pre><span class="p">zachrana $ git init -q -b main prazdne</span>
+<span class="p">prazdne $ git unpack-objects -q &lt; ..\kopie.pack</span>
+<span class="p">zachrana/prazdne $ git count-objects -v</span>
 count: 35
 size: 459
 in-pack: 0</pre></div>
@@ -521,9 +521,9 @@ in-pack: 0</pre></div>
       <div class="misto server" data-soubory="a621959 a385d74 8aaee5f|novy; štítek stroj-2026-03-14|novy"><h4>🗄️ server</h4></div>
       <div class="misto stroj" data-soubory="pořád nic|chybi|push na stroj nejde"><h4>🏭 stroj</h4></div>
     </div></div>
-    <div class="term male" data-k="2"><pre><span class="p">pc&gt; git remote add origin ../server.git</span>
-<span class="p">pc&gt; git tag -a stroj-2026-03-14 -m &quot;Nahrano do stroje&quot;</span>
-<span class="p">pc&gt; git push -u origin main --tags</span>
+    <div class="term male" data-k="2"><pre><span class="p">pc $ git remote add origin ../server.git</span>
+<span class="p">pc $ git tag -a stroj-2026-03-14 -m &quot;Nahrano do stroje&quot;</span>
+<span class="p">pc $ git push -u origin main --tags</span>
 branch &#x27;main&#x27; set up to track &#x27;origin/main&#x27;.
 To ../server.git
  * [new branch]      main -&gt; main
@@ -534,13 +534,13 @@ To ../server.git
   <section class="slide" id="clone">
     <h2>git clone <span class="mute">první stažení na stroj</span></h2>
     <div style="display: flex; flex-direction: column; gap: 14px; align-items: center;">
-      <div class="term male" data-k="0"><pre><span class="p">.&gt; git clone server.git stroj</span>
+      <div class="term male" data-k="0"><pre><span class="p">. $ git clone server.git stroj</span>
 Cloning into &#x27;stroj&#x27;...
 done.
-<span class="p">stroj&gt; git log --oneline --decorate</span>
+<span class="p">stroj $ git log --oneline --decorate</span>
 8aaee5f (HEAD -&gt; main, tag: stroj-2026-03-14, origin/main, origin/HEAD) Pridan snimac a jeho knihovna
 a385d74 Zrychlen dopravnik na 250</pre></div>
-      <div class="term male" data-k="1"><pre><span class="p">stroj&gt; dir /s   (bez .git)</span>
+      <div class="term male" data-k="1"><pre><span class="p">stroj $ dir /s   (bez .git)</span>
   .gitattributes                   132 B  sha256 f4c793e34d814ee1
   .gitignore                        14 B  sha256 61ab235ad61ed65c
   knihovny/Pohony.lib            12000 B  sha256 4028689a09530216
@@ -550,7 +550,7 @@ a385d74 Zrychlen dopravnik na 250</pre></div>
   linkaPlc800.ci                  5000 B  sha256 8193fe45ff4ed6d8
   linkaPlc800.ri                  9000 B  sha256 d45a3ed1193787bc</pre></div>
     </div>
-    <div class="term male" data-k="2"><pre><span class="p">stroj&gt; git status</span>
+    <div class="term male" data-k="2"><pre><span class="p">stroj $ git status</span>
 On branch main
 <span class="z">Your branch is up to date with &#x27;origin/main&#x27;.</span>
 </pre></div>
@@ -559,14 +559,14 @@ On branch main
 
   <section class="slide" id="nastroji">
     <h2>Úprava přímo na stroji <span class="mute">musí zpátky stejnou cestou</span></h2>
-    <div class="term male" data-k="0"><pre><span class="p">stroj&gt; git status --short</span>
+    <div class="term male" data-k="0"><pre><span class="p">stroj $ git status --short</span>
  M linka.pro</pre></div>
-    <div class="term" data-k="1"><pre><span class="p">stroj&gt; git commit -am &quot;Na stroji: upraven cas filtru snimace&quot;</span>
+    <div class="term" data-k="1"><pre><span class="p">stroj $ git commit -am &quot;Na stroji: upraven cas filtru snimace&quot;</span>
 [main 9bc092d] Na stroji: upraven cas filtru snimace
  1 file changed, 0 insertions(+), 0 deletions(-)</pre></div>
-    <div class="term" data-k="2"><pre><span class="p">stroj&gt; git status -sb</span>
+    <div class="term" data-k="2"><pre><span class="p">stroj $ git status -sb</span>
 ## main...origin/main [ahead 1]
-<span class="p">stroj&gt; git push</span>
+<span class="p">stroj $ git push</span>
 To C:/dilna/server.git
    8aaee5f..9bc092d  main -&gt; main</pre></div>
     <div class="potreba cervena" data-k="3">Dokud není <b>push</b>, ví o opravě jen stroj. Hotovo = commit <b>a</b> push.</div>
@@ -574,14 +574,14 @@ To C:/dilna/server.git
 
   <section class="slide" id="pull">
     <h2>fetch a pull <span class="mute">vzít si, co je nového</span></h2>
-    <div class="term" data-k="0"><pre><span class="p">pc&gt; git fetch</span>
+    <div class="term" data-k="0"><pre><span class="p">pc $ git fetch</span>
 From ../server
    8aaee5f..9bc092d  main       -&gt; origin/main
-<span class="p">pc&gt; git status</span>
+<span class="p">pc $ git status</span>
 On branch main
 Your branch is behind &#x27;origin/main&#x27; by 1 commit, and can be fast-forwarded.
   (use &quot;git pull&quot; to update your local branch)</pre></div>
-    <div class="term" data-k="2"><pre><span class="p">pc&gt; git pull --ff-only</span>
+    <div class="term" data-k="2"><pre><span class="p">pc $ git pull --ff-only</span>
 Updating 8aaee5f..9bc092d
 Fast-forward
  linka.pro | Bin 60000 -&gt; 60000 bytes
@@ -616,7 +616,7 @@ Fast-forward
         <div class="uzel zel" data-k="2"><b>bef2b33</b><small>kancelář: receptura (jen u mě)</small></div>
       </div>
     </div>
-    <div class="term" data-k="3"><pre><span class="p">pc&gt; git push</span>
+    <div class="term" data-k="3"><pre><span class="p">pc $ git push</span>
 To ../server.git
 <span class="c"> ! [rejected]        main -&gt; main (fetch first)</span>
 <span class="c">error: failed to push some refs to &#x27;../server.git&#x27;</span>
@@ -630,7 +630,7 @@ hint: See the &#x27;Note about fast-forwards&#x27; in &#x27;git push --help&#x27
 
   <section class="slide" id="konflikt">
     <h2>Konflikt binárního souboru <span class="mute">git ho spojit neumí</span></h2>
-    <div class="term" data-k="0"><pre><span class="p">pc&gt; git pull --no-rebase</span>
+    <div class="term" data-k="0"><pre><span class="p">pc $ git pull --no-rebase</span>
 warning: Cannot merge binary files: linka.pro (HEAD vs. 447f6a157267c860949b74b2739fc2686e621550)
 Auto-merging linka.pro
 <span class="c">CONFLICT (content): Merge conflict in linka.pro</span>
@@ -647,19 +647,19 @@ From ../server
 
   <section class="slide" id="spravne">
     <h2>Správné vyřešení <span class="mute">vybrat, doplnit, spojit</span></h2>
-    <div class="term male" data-k="0"><pre><span class="p">pc&gt; git pull --no-rebase</span>
+    <div class="term male" data-k="0"><pre><span class="p">pc $ git pull --no-rebase</span>
 warning: Cannot merge binary files: linka.pro (HEAD vs. 447f6a157267c860949b74b2739fc2686e621550)
 Auto-merging linka.pro
 <span class="c">CONFLICT (content): Merge conflict in linka.pro</span>
 Automatic merge failed; fix conflicts and then commit the result.
-<span class="p">pc&gt; git checkout --theirs linka.pro</span>
+<span class="p">pc $ git checkout --theirs linka.pro</span>
 Updated 1 path from the index
 (v PLC Control rucne doplnena receptura do verze ze stroje)
-<span class="p">pc&gt; git add linka.pro</span></pre></div>
-    <div class="term male" data-k="1"><pre><span class="p">pc&gt; git push</span>
+<span class="p">pc $ git add linka.pro</span></pre></div>
+    <div class="term male" data-k="1"><pre><span class="p">pc $ git push</span>
 To ../server.git
    447f6a1..e74558c  main -&gt; main</pre></div>
-    <div class="term" data-k="2"><pre><span class="p">pc&gt; git log --oneline --graph -4</span>
+    <div class="term" data-k="2"><pre><span class="p">pc $ git log --oneline --graph -4</span>
 *   e74558c Spojeno: nouzovy stop + receptura
 |\  
 | * 447f6a1 Na stroji: opraven nouzovy stop
@@ -671,14 +671,14 @@ To ../server.git
 
   <section class="slide" id="force">
     <h2>Nikdy silou <span class="mute">push --force maže cizí práci ze serveru</span></h2>
-    <div class="term" data-k="0"><pre><span class="p">server_pokus.git&gt; git log --oneline -3 main</span>
+    <div class="term" data-k="0"><pre><span class="p">server_pokus.git $ git log --oneline -3 main</span>
 447f6a1 Na stroji: opraven nouzovy stop
 9bc092d Na stroji: upraven cas filtru snimace
 8aaee5f Pridan snimac a jeho knihovna</pre></div>
-    <div class="term" data-k="1"><pre><span class="p">pc&gt; git push --force ../server_pokus.git main</span>
+    <div class="term" data-k="1"><pre><span class="p">pc $ git push --force ../server_pokus.git main</span>
 To ../server_pokus.git
 <span class="c"> + 447f6a1...bef2b33 main -&gt; main (forced update)</span></pre></div>
-    <div class="term" data-k="2"><pre><span class="p">server_pokus.git&gt; git log --oneline -3 main</span><span class="c">
+    <div class="term" data-k="2"><pre><span class="p">server_pokus.git $ git log --oneline -3 main</span><span class="c">
 bef2b33 …  ← commit 447f6a1 „nouzový stop“ ze serveru ZMIZEL</span></pre></div>
     <div class="potreba cervena" data-k="3">Totéž dělá odeslání po <b>rebase</b> nebo <b>reset</b> už sdílené historie: přepíše linii ostatním.</div>
     <div class="potreba" data-k="4">Na serveru (GitHub → chráněné větve) force push na <b>main</b> zakázat.</div>
@@ -686,20 +686,20 @@ bef2b33 …  ← commit 447f6a1 „nouzový stop“ ze serveru ZMIZEL</span></pr
 
   <section class="slide" id="vetev">
     <h2>Větev <span class="mute">zkouška stranou, main zůstává čistý</span></h2>
-    <div class="term male" data-k="0"><pre><span class="p">pc&gt; git switch -c zkouska-rychlost</span>
+    <div class="term male" data-k="0"><pre><span class="p">pc $ git switch -c zkouska-rychlost</span>
 Switched to a new branch &#x27;zkouska-rychlost&#x27;
-<span class="p">pc&gt; git commit -am &quot;Zkouska: rychlost 300&quot;</span>
+<span class="p">pc $ git commit -am &quot;Zkouska: rychlost 300&quot;</span>
 [zkouska-rychlost d9a5201] Zkouska: rychlost 300
  1 file changed, 1 insertion(+), 1 deletion(-)
-<span class="p">pc&gt; git switch main</span>
+<span class="p">pc $ git switch main</span>
 <span class="z">Your branch is up to date with &#x27;origin/main&#x27;.</span>
 Switched to branch &#x27;main&#x27;
-<span class="p">pc&gt; git branch -v</span></pre></div>
+<span class="p">pc $ git branch -v</span></pre></div>
     <div class="linie" data-k="1">
       <div class="uzel"><b>e74558c</b><small>main: ověřené</small></div><div class="hr"></div>
       <div class="uzel mod"><b>d9a5201</b><small>zkouska-rychlost</small></div>
     </div>
-    <div class="term" data-k="2"><pre><span class="p">pc&gt; git merge zkouska-rychlost</span>
+    <div class="term" data-k="2"><pre><span class="p">pc $ git merge zkouska-rychlost</span>
 Updating e74558c..d9a5201
 Fast-forward
  linka.tsm | 2 +-
@@ -711,7 +711,7 @@ Fast-forward
     <h2>Přepnutí na starý commit <span class="mute">co se stane se složkou</span></h2>
     <div style="display: flex; gap: 30px; align-items: flex-start;">
       <div class="term male" data-k="0"><pre><span class="t">PŘED (větev main)</span>
-<span class="p">pc&gt; dir /s   (bez .git)</span>
+<span class="p">pc $ dir /s   (bez .git)</span>
   .gitattributes                   132 B  sha256 f4c793e34d814ee1
   .gitignore                        14 B  sha256 61ab235ad61ed65c
   knihovny/Pohony.lib            12000 B  sha256 4028689a09530216
@@ -723,9 +723,9 @@ Fast-forward
   linkaPlc800.ri                  9000 B  sha256 d45a3ed1193787bc
   moje_poznamka.txt                 20 B  sha256 b59b4359a1fd390d</pre></div>
       <div class="term male" data-k="1"><pre><span class="t">PŘEPNUTÍ a PO něm</span>
-<span class="p">pc&gt; git switch --detach a621959</span>
+<span class="p">pc $ git switch --detach a621959</span>
 HEAD is now at a621959 Prvni verze linky
-<span class="p">pc&gt; dir /s   (bez .git)</span>
+<span class="p">pc $ dir /s   (bez .git)</span>
   .gitattributes                   132 B  sha256 f4c793e34d814ee1
   .gitignore                        14 B  sha256 61ab235ad61ed65c
   knihovny/Pohony.lib            12000 B  sha256 4028689a09530216
@@ -747,7 +747,7 @@ HEAD is now at a621959 Prvni verze linky
       <div class="misto repo" data-k="2" data-soubory="Pohony.lib; .gitignore; .gitattributes"><h4>✔ stejné, nesáhlo se</h4></div>
       <div class="misto index" data-k="3" data-soubory="linka.log|ign|ignorovaný; moje_poznamka.txt|zmena|nesledovaný"><h4>⚠ zůstalo navíc</h4></div>
     </div>
-    <div class="term male" data-k="4"><pre><span class="p">pc&gt; git status --ignored</span>
+    <div class="term male" data-k="4"><pre><span class="p">pc $ git status --ignored</span>
 HEAD detached at a621959
 Untracked files:
   (use &quot;git add &lt;file&gt;...&quot; to include in what will be committed)
@@ -761,17 +761,17 @@ Ignored files:
 
   <section class="slide" id="stash">
     <h2>Rozdělaná práce <span class="mute">git ji nepřepíše; stash ji odloží</span></h2>
-    <div class="term male" data-k="0"><pre><span class="p">pc&gt; git switch --detach a621959</span>
+    <div class="term male" data-k="0"><pre><span class="p">pc $ git switch --detach a621959</span>
 <span class="c">error: Your local changes to the following files would be overwritten by checkout:</span>
     linka.pro
 Please commit your changes or stash them before you switch branches.
 <span class="c">Aborting</span></pre></div>
-    <div class="term male" data-k="1"><pre><span class="p">pc&gt; git stash push -m rozdelane</span>
+    <div class="term male" data-k="1"><pre><span class="p">pc $ git stash push -m rozdelane</span>
 Saved working directory and index state On main: rozdelane
-<span class="p">pc&gt; git stash list</span>
+<span class="p">pc $ git stash list</span>
 stash@{0}: On main: rozdelane
-<span class="p">pc&gt; git status --short</span></pre></div>
-    <div class="term male" data-k="2"><pre><span class="p">pc&gt; git stash pop</span>
+<span class="p">pc $ git status --short</span></pre></div>
+    <div class="term male" data-k="2"><pre><span class="p">pc $ git stash pop</span>
 On branch main
 <span class="z">Your branch is up to date with &#x27;origin/main&#x27;.</span>
 
@@ -789,7 +789,7 @@ Changes not staged for commit:
     <div class="term velke" data-k="1"><pre><span class="z">commit a621959: ulozeno 7 souboru, obnoveno 7, shodnych SHA-256 7 -&gt; SHODA</span>
 <span class="z">commit a385d74: ulozeno 7 souboru, obnoveno 7, shodnych SHA-256 7 -&gt; SHODA</span>
 <span class="z">commit 8aaee5f: ulozeno 8 souboru, obnoveno 8, shodnych SHA-256 8 -&gt; SHODA</span></pre></div>
-    <div class="term" data-k="2"><pre><span class="p">pc&gt; git ls-tree -r -l a621959</span>
+    <div class="term" data-k="2"><pre><span class="p">pc $ git ls-tree -r -l a621959</span>
 100644 blob e01dfd1b480a0b2198fb59e6fde2481656267a44     132    .gitattributes
 100644 blob a864a35646e74a437b27beee7ade708e198f691f      14    .gitignore
 100644 blob 4eb81c5059dc56a7fc883572b839832518d78258   12000    knihovny/Pohony.lib
@@ -803,7 +803,7 @@ Changes not staged for commit:
   <section class="slide" id="poskozeni">
     <h2>A kdyby se na disku něco poškodilo?</h2>
     <div class="term" data-k="0"><pre>(v jednom souboru v .git/objects otocen jeden bajt)
-<span class="p">poskozene&gt; git fsck --full</span>
+<span class="p">poskozene $ git fsck --full</span>
 <span class="c">missing blob b9971b35138e920c9335cf2a3f75b4e65fe22ef0</span>
 <span class="c">error: inflate: data stream error (incorrect data check)</span>
 <span class="c">error: corrupt loose object &#x27;b9971b35138e920c9335cf2a3f75b4e65fe22ef0&#x27;</span>
@@ -819,13 +819,13 @@ Changes not staged for commit:
 
   <section class="slide" id="worktree">
     <h2>Stará verze vedle současné <span class="mute">nejbezpečnější způsob</span></h2>
-    <div class="term male" data-k="0"><pre><span class="p">pc&gt; git worktree add --detach ../linka_stara stroj-2026-03-14</span>
+    <div class="term male" data-k="0"><pre><span class="p">pc $ git worktree add --detach ../linka_stara stroj-2026-03-14</span>
 HEAD is now at 8aaee5f Pridan snimac a jeho knihovna
 Preparing worktree (detached HEAD 8aaee5f)
-<span class="p">pc&gt; git worktree list</span>
+<span class="p">pc $ git worktree list</span>
 C:/dilna/pc           9bc092d [main]
 C:/dilna/linka_stara  8aaee5f (detached HEAD)</pre></div>
-    <div class="term male" data-k="1"><pre><span class="p">linka_stara&gt; dir /s   (bez .git)</span>
+    <div class="term male" data-k="1"><pre><span class="p">linka_stara $ dir /s   (bez .git)</span>
   .gitattributes                   132 B  sha256 f4c793e34d814ee1
   .gitignore                        14 B  sha256 61ab235ad61ed65c
   knihovny/Pohony.lib            12000 B  sha256 4028689a09530216
@@ -834,7 +834,7 @@ C:/dilna/linka_stara  8aaee5f (detached HEAD)</pre></div>
   linka.tsm                        131 B  sha256 702b37715fc5e913
   linkaPlc800.ci                  5000 B  sha256 8193fe45ff4ed6d8
   linkaPlc800.ri                  9000 B  sha256 d45a3ed1193787bc
-<span class="p">linka_stara&gt; git status</span>
+<span class="p">linka_stara $ git status</span>
 Not currently on any branch.
 <span class="z">nothing to commit, working tree clean</span></pre></div>
     <div class="potreba" data-k="2">Nová prázdná složka = <b>jen to, co bylo v commitu</b>. Nic navíc z dneška. Současná práce zůstane nedotčená.</div>
@@ -871,27 +871,27 @@ Not currently on any branch.
     <h2>Naměřená past <span class="mute">na Windows bývá core.autocrlf=true</span></h2>
     <div style="display: flex; gap: 30px;">
       <div class="term male cervena" data-k="0"><pre><span class="c">BEZ .gitattributes</span>
-<span class="p">pokus&gt; git config core.autocrlf true</span>
-<span class="p">pokus&gt; dir /s   (bez .git)</span>
+<span class="p">pokus $ git config core.autocrlf true</span>
+<span class="p">pokus $ dir /s   (bez .git)</span>
   data_bez_nul.bin                   9 B  sha256 a4f48a43f5963957
   export.exp                        32 B  sha256 7847a10e0593795e
-<span class="p">pokus&gt; git add .</span>
+<span class="p">pokus $ git add .</span>
 warning: in the working copy of &#x27;export.exp&#x27;, LF will be replaced by CRLF the next time Git touches it
-<span class="p">pokus&gt; git commit -qm pokus</span>
-<span class="p">pokus&gt; git restore .</span>
-<span class="p">pokus&gt; dir /s   (bez .git)</span>
+<span class="p">pokus $ git commit -qm pokus</span>
+<span class="p">pokus $ git restore .</span>
+<span class="p">pokus $ dir /s   (bez .git)</span>
   data_bez_nul.bin                   9 B  sha256 a4f48a43f5963957
   export.exp                        33 B  sha256 eda9092fcff7a358</pre></div>
       <div class="term male" data-k="2"><pre><span class="z">S .gitattributes  (* -text)</span>
-<span class="p">pokus2&gt; git config core.autocrlf true</span>
-<span class="p">pokus2&gt; dir /s   (bez .git)</span>
+<span class="p">pokus2 $ git config core.autocrlf true</span>
+<span class="p">pokus2 $ dir /s   (bez .git)</span>
   .gitattributes                     8 B  sha256 705fd4d6451a31d3
   data_bez_nul.bin                   9 B  sha256 a4f48a43f5963957
   export.exp                        32 B  sha256 7847a10e0593795e
-<span class="p">pokus2&gt; git add .</span>
-<span class="p">pokus2&gt; git commit -qm pokus</span>
-<span class="p">pokus2&gt; git restore .</span>
-<span class="p">pokus2&gt; dir /s   (bez .git)</span>
+<span class="p">pokus2 $ git add .</span>
+<span class="p">pokus2 $ git commit -qm pokus</span>
+<span class="p">pokus2 $ git restore .</span>
+<span class="p">pokus2 $ dir /s   (bez .git)</span>
   .gitattributes                     8 B  sha256 705fd4d6451a31d3
   data_bez_nul.bin                   9 B  sha256 a4f48a43f5963957
   export.exp                        32 B  sha256 7847a10e0593795e
@@ -934,7 +934,7 @@ git status</span></pre></div>
 
   <section class="slide" id="zachrana-git">
     <h2>Zbyla složka .git <span class="mute">soubory zmizely</span></h2>
-    <div class="term velke" data-k="0"><pre>zachrana/jen_git&gt; git status --short
+    <div class="term velke" data-k="0"><pre><span class="p">zachrana/jen_git $ git status --short</span>
  D .gitattributes
  D .gitignore
  D knihovny/Pohony.lib
@@ -943,8 +943,8 @@ git status</span></pre></div>
  D linka.tsm
  D linkaPlc800.ci
  D linkaPlc800.ri</pre></div>
-    <div class="term velke" data-k="1"><pre>zachrana/jen_git&gt; git restore .
-zachrana/jen_git&gt; git status -sb
+    <div class="term velke" data-k="1"><pre><span class="p">zachrana/jen_git $ git restore .</span>
+<span class="p">zachrana/jen_git $ git status -sb</span>
 ## main...origin/main [ahead 2]
 obnoveno 8 souboru</pre></div>
     <div class="potreba" data-k="2">Zpět je stav posledního commitu. <b>Neuložené úpravy</b> v .git nejsou.</div>
@@ -952,20 +952,20 @@ obnoveno 8 souboru</pre></div>
 
   <section class="slide" id="zachrana-objects">
     <h2>Zbyly jen objects <span class="mute">chybí HEAD, větve, index i config</span></h2>
-    <div class="term male" data-k="0"><pre><span class="p">zachrana&gt; git init -q -b main novy</span>
+    <div class="term male" data-k="0"><pre><span class="p">zachrana $ git init -q -b main novy</span>
 (zachranena slozka objects zkopirovana do novy\.git\objects)
-<span class="p">novy&gt; git fsck --lost-found</span>
+<span class="p">novy $ git fsck --lost-found</span>
 dangling tag 30812cae071e4c6fd2a694890fef54c35b05cebd
 dangling commit cb7605f53f3946989771bf19c37d01a3bc030d55
 dangling commit 4c6d9dc49845c7b099f536b556e3a1ede8a41444</pre></div>
-    <div class="term male" data-k="1"><pre>zachrana/novy&gt; git log --no-walk=sorted --date=iso &quot;--format=%h %ad %s&quot; cb7605f53f3946989771bf19c37d01a3bc030d55 4c6d9dc49845c7b099f536b556e3a1ede8a41444
+    <div class="term male" data-k="1"><pre><span class="p">zachrana/novy $ git log --no-walk=sorted --date=iso &quot;--format=%h %ad %s&quot; cb7605f53f3946989771bf19c37d01a3bc030d55 4c6d9dc49845c7b099f536b556e3a1ede8a41444</span>
 4c6d9dc 2026-03-14 10:30:00 +0100 Revert &quot;Zkouska: rychlost 300&quot;
 cb7605f 2026-03-14 09:48:00 +0100 On main: rozdelane</pre></div>
     <div class="potreba" data-k="2"><b>dangling</b> = na objekt nic neukazuje. Vyber podle data a zprávy: <b>cb7605f</b> je starý stash, správný je <b>4c6d9dc</b>.</div>
-    <div class="term male" data-k="3"><pre>zachrana/novy&gt; git branch zachrana 4c6d9dc
-zachrana/novy&gt; git switch zachrana
+    <div class="term male" data-k="3"><pre><span class="p">zachrana/novy $ git branch zachrana 4c6d9dc</span>
+<span class="p">zachrana/novy $ git switch zachrana</span>
 Switched to branch &#x27;zachrana&#x27;
-zachrana/novy&gt; git log --oneline -3
+<span class="p">zachrana/novy $ git log --oneline -3</span>
 4c6d9dc Revert &quot;Zkouska: rychlost 300&quot;
 d9a5201 Zkouska: rychlost 300
 e74558c Spojeno: nouzovy stop + receptura</pre></div>
@@ -973,7 +973,7 @@ e74558c Spojeno: nouzovy stop + receptura</pre></div>
 
   <section class="slide" id="zachrana-bez">
     <h2>Není ani git <span class="mute">stačí Python a složka objects</span></h2>
-    <div class="term male" data-k="0"><pre><span class="p">prazdne&gt; python vytahni.py .git\objects a6219596786dfc8f1cc0b4246c2abca740091bb1</span>
+    <div class="term male" data-k="0"><pre><span class="p">prazdne $ python vytahni.py .git\objects a6219596786dfc8f1cc0b4246c2abca740091bb1</span>
          ..\vytazeno
   ../vytazeno/.gitattributes                   132 B
   ../vytazeno/.gitignore                        14 B
@@ -996,30 +996,30 @@ e74558c Spojeno: nouzovy stop + receptura</pre></div>
       <div class="td" data-k="2"><code>git revert X</code></div><div class="td" data-k="2">nový commit, který změnu odčiní</div><div class="td ano" data-k="2">ne, bezpečné i po push</div>
       <div class="td" data-k="3"><code>git reset --hard X</code></div><div class="td" data-k="3">posune větev zpět a přepíše složku</div><div class="td ne" data-k="3">ANO: neuložené nevratně</div>
     </div>
-    <div class="term male" data-k="2"><pre><span class="p">pc&gt; git revert --no-edit HEAD</span>
+    <div class="term male" data-k="2"><pre><span class="p">pc $ git revert --no-edit HEAD</span>
 [main 4c6d9dc] Revert &quot;Zkouska: rychlost 300&quot;
  Date: Sat Mar 14 10:30:00 2026 +0100
  1 file changed, 1 insertion(+), 1 deletion(-)
-<span class="p">pc&gt; git log --oneline -3</span>
+<span class="p">pc $ git log --oneline -3</span>
 4c6d9dc Revert &quot;Zkouska: rychlost 300&quot;
 d9a5201 Zkouska: rychlost 300</pre></div>
   </section>
 
   <section class="slide" id="reflog">
     <h2>reflog <span class="mute">záchranné lano pro uložené commity</span></h2>
-    <div class="term" data-k="0"><pre><span class="p">pc&gt; git reset --hard HEAD~2</span>
+    <div class="term" data-k="0"><pre><span class="p">pc $ git reset --hard HEAD~2</span>
 HEAD is now at e74558c Spojeno: nouzovy stop + receptura
-<span class="p">pc&gt; git log --oneline -2</span>
+<span class="p">pc $ git log --oneline -2</span>
 e74558c Spojeno: nouzovy stop + receptura
 bef2b33 V kancelari: nova receptura</pre></div>
-    <div class="term" data-k="1"><pre><span class="p">pc&gt; git reflog -4</span>
+    <div class="term" data-k="1"><pre><span class="p">pc $ git reflog -4</span>
 e74558c HEAD@{0}: reset: moving to HEAD~2
 4c6d9dc HEAD@{1}: revert: Revert &quot;Zkouska: rychlost 300&quot;
 d9a5201 HEAD@{2}: merge zkouska-rychlost: Fast-forward
 e74558c HEAD@{3}: checkout: moving from zkouska-rychlost to main</pre></div>
-    <div class="term" data-k="2"><pre><span class="p">pc&gt; git reset --hard HEAD@{1}</span>
+    <div class="term" data-k="2"><pre><span class="p">pc $ git reset --hard HEAD@{1}</span>
 HEAD is now at 4c6d9dc Revert &quot;Zkouska: rychlost 300&quot;
-<span class="p">pc&gt; git status -sb</span>
+<span class="p">pc $ git status -sb</span>
 ## main...origin/main [ahead 2]</pre></div>
     <div class="potreba cervena" data-k="3">Zachrání jen to, co <b>bylo v commitu</b>, jen <b>na tomto počítači</b> a jen <b>po omezenou dobu</b>.</div>
   </section>

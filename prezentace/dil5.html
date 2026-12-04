@@ -31,25 +31,25 @@
 
   <section class="slide" id="lfs-track">
     <h2>git lfs track <span class="mute">co půjde do šatny</span></h2>
-    <div class="term" data-k="0"><pre><span class="p">lfs_pc&gt; git lfs install --local</span>
+    <div class="term" data-k="0"><pre><span class="p">lfs_pc $ git lfs install --local</span>
 Updated Git hooks.
 Git LFS initialized.
-<span class="p">lfs_pc&gt; git lfs track *.pro</span>
+<span class="p">lfs_pc $ git lfs track *.pro</span>
 Tracking &quot;*.pro&quot;</pre></div>
-    <div class="term" data-k="1"><pre><span class="p">lfs_pc&gt; type .gitattributes</span>
+    <div class="term" data-k="1"><pre><span class="p">lfs_pc $ cat .gitattributes</span>
 *.pro filter=lfs diff=lfs merge=lfs -text</pre></div>
-    <div class="term" data-k="2"><pre><span class="p">lfs_pc&gt; git add .</span>
-<span class="p">lfs_pc&gt; git commit -qm &quot;Projekt pres LFS&quot;</span>
-<span class="p">lfs_pc&gt; git lfs ls-files --long</span>
+    <div class="term" data-k="2"><pre><span class="p">lfs_pc $ git add .</span>
+<span class="p">lfs_pc $ git commit -qm &quot;Projekt pres LFS&quot;</span>
+<span class="p">lfs_pc $ git lfs ls-files --long</span>
 7d7ca5155e4ef11b3eeb5721f829250b0a287938e17e769c1546c67e87649f93 * linka.pro</pre></div>
     <div class="pozn" data-k="1">Pravidlo je v <b>.gitattributes</b> → cestuje s repem ke všem.</div>
   </section>
 
   <section class="slide" id="lfs-listek">
     <h2>V commitu je jen lístek <span class="mute">130 bajtů místo 60 000</span></h2>
-    <div class="term velke" data-k="0"><pre><span class="p">lfs_pc&gt; git cat-file -s HEAD:linka.pro</span>
+    <div class="term velke" data-k="0"><pre><span class="p">lfs_pc $ git cat-file -s HEAD:linka.pro</span>
 130</pre></div>
-    <div class="term velke" data-k="1"><pre><span class="p">lfs_pc&gt; git cat-file -p HEAD:linka.pro</span>
+    <div class="term velke" data-k="1"><pre><span class="p">lfs_pc $ git cat-file -p HEAD:linka.pro</span>
 version https://git-lfs.github.com/spec/v1
 oid sha256:7d7ca5155e4ef11b3eeb5721f829250b0a287938e17e769c1546c67e87649f93
 size 60000</pre></div>
@@ -64,19 +64,19 @@ size 60000</pre></div>
       <div class="misto repo" data-k="0" data-soubory="linka.pro|zmena|lístek 130 B; .git/lfs/objects|novy|šatna: 60000 B"><h4>🗃️ lokální repo</h4></div>
       <div class="misto server" data-k="1" data-soubory="lístek|zmena|v historii; soubor|novy|v LFS úložišti"><h4>🗄️ server</h4></div>
     </div>
-    <div class="term" data-k="2"><pre><span class="p">hex&gt; skutecny soubor v .git/lfs/objects</span>
+    <div class="term" data-k="2"><pre><span class="p">hex $ skutecny soubor v .git/lfs/objects</span>
   00000000  43 6F 44 65 53 79 73 2B 00 00 00 E4 8F 44 BF 2B  |CoDeSys+.....D.+|
   00000010  A3 92 47 B6 F3 D5 7F 2A D4 6D 1A 5E 7D 6B 1C A4  |..G....*.m.^}k..|</pre></div>
   </section>
 
   <section class="slide" id="lfs-push">
     <h2>Push a clone <span class="mute">lístek jede gitem, kabát zvlášť</span></h2>
-    <div class="term" data-k="0"><pre><span class="p">lfs_pc&gt; git push -u origin main</span>
+    <div class="term" data-k="0"><pre><span class="p">lfs_pc $ git push -u origin main</span>
 Uploading LFS objects: 100% (1/1), 0 B | 0 B/s, done.
 branch &#x27;main&#x27; set up to track &#x27;origin/main&#x27;.
 To ../lfs_server.git
  * [new branch]      main -&gt; main</pre></div>
-    <div class="term" data-k="1"><pre><span class="p">lfs_stroj&gt; dir /s   (bez .git)</span>
+    <div class="term" data-k="1"><pre><span class="p">lfs_stroj $ dir /s   (bez .git)</span>
   .gitattributes                    43 B  sha256 d2b53dac5e184f87
   linka.pro                      60000 B  sha256 7d7ca5155e4ef11b</pre></div>
     <div class="potreba" data-k="2">Na stroji je skutečný <b>60000 B</b> soubor se stejným otiskem.</div>
@@ -85,7 +85,7 @@ To ../lfs_server.git
   <section class="slide" id="lfs-bez">
     <h2>Past: PC bez git-lfs <span class="mute">dostane jen lístek</span></h2>
     <div class="term velke trese" data-k="0"><pre>(klon s vypnutym stahovanim LFS = jako PC bez git-lfs)
-<span class="p">lfs_bez&gt; dir /s   (bez .git)</span>
+<span class="p">lfs_bez $ dir /s   (bez .git)</span>
   .gitattributes                    43 B  sha256 d2b53dac5e184f87
   linka.pro                        130 B  sha256 db2debb30ec1765d</pre></div>
     <div class="potreba cervena" data-k="1">Soubor .pro má <b>130 B</b> textu. PLC Control ho neotevře, a do stroje by šel nesmysl.</div>
@@ -96,7 +96,7 @@ To ../lfs_server.git
     <h2>Zámek souboru <span class="mute">git lfs lock</span></h2>
     <div class="sloupy">
       <img class="obr" data-k="0" src="obrazky/zamek.png" alt="">
-      <div class="term male" data-k="1"><pre><span class="p">lfs_pc&gt; git lfs lock linka.pro</span>
+      <div class="term male" data-k="1"><pre><span class="p">lfs_pc $ git lfs lock linka.pro</span>
 
 hint: The remote resolves to a file:// URL, which can only work with a
 hint: standalone transfer agent.  See section &quot;Using a Custom Transfer Type

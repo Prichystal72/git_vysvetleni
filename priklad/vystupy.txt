@@ -119,11 +119,11 @@ pc> dir /s .git\objects   (22 souboru, prvnich 8)
   objects/6e/ddaf31f310e6ce04b2f4774d11b249873f7ee7
   objects/70/85281d68436b28b47887a216ea27ad20655c2a
   objects/72/caa3d5c12e90be6e788b9c389b7796407d70e0
-pc> type .git/HEAD
+pc> cat .git/HEAD
 ref: refs/heads/main
-pc> type .git/refs/heads/main
+pc> cat .git/refs/heads/main
 8aaee5f8db6f6a2150cb8b2fec4b0323165a36c9
-pc> type .git/config
+pc> cat .git/config
 [core]
 	repositoryformatversion = 0
 	filemode = false
@@ -132,7 +132,7 @@ pc> type .git/config
 	symlinks = false
 	ignorecase = true
 	autocrlf = false
-pc> type .git/logs/HEAD
+pc> cat .git/logs/HEAD
 0000000000000000000000000000000000000000 a6219596786dfc8f1cc0b4246c2abca740091bb1 Technik <technik@dilna.local> 1773475620 +0100	commit (initial): Prvni verze linky
 a6219596786dfc8f1cc0b4246c2abca740091bb1 a385d74a3cd89c8037a4872d8f1538fbaf3990e1 Technik <technik@dilna.local> 1773475980 +0100	commit: Zrychlen dopravnik na 250
 a385d74a3cd89c8037a4872d8f1538fbaf3990e1 8aaee5f8db6f6a2150cb8b2fec4b0323165a36c9 Technik <technik@dilna.local> 1773476160 +0100	commit: Pridan snimac a jeho knihovna
@@ -244,7 +244,7 @@ pc> dir .git\objects\pack
   pack-217a454ec30c985d6818189ccdbc043c66e7c6bb.idx  1688 B
   pack-217a454ec30c985d6818189ccdbc043c66e7c6bb.pack  96093 B
   pack-217a454ec30c985d6818189ccdbc043c66e7c6bb.rev  140 B
-pc> type .git/packed-refs
+pc> cat .git/packed-refs
 # pack-refs with: peeled fully-peeled sorted 
 8aaee5f8db6f6a2150cb8b2fec4b0323165a36c9 refs/heads/main
 pc> git fsck --full

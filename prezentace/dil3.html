@@ -25,14 +25,14 @@
     <div class="sloupy">
       <img class="obr" data-k="0" src="obrazky/kopnout.png" alt="">
       <div class="svisle">
-        <div class="term male" data-k="1"><pre><span class="p">pc&gt; git ls-files</span>
+        <div class="term male" data-k="1"><pre><span class="p">pc $ git ls-files</span>
 .gitattributes
 linka.bak
 linka.pro
 linka.tsm</pre></div>
-        <div class="term male" data-k="2"><pre><span class="p">pc&gt; git rm --cached linka.bak</span>
+        <div class="term male" data-k="2"><pre><span class="p">pc $ git rm --cached linka.bak</span>
 rm &#x27;linka.bak&#x27;
-<span class="p">pc&gt; git status --short</span>
+<span class="p">pc $ git status --short</span>
 D  linka.bak
 ?? linka.bak</pre></div>
       </div>
@@ -48,7 +48,7 @@ D  linka.bak
       <div class="misto index" data-k="0" data-soubory="linka.bak|chybi|vykopnut; linka.pro; linka.tsm; .gitignore|novy"><h4>📦 index</h4></div>
       <div class="misto repo" data-k="1" data-soubory="nový commit: bez .bak|novy; starý commit: s .bak|zmena|historie zůstává"><h4>🗃️ lokální repo</h4></div>
     </div>
-    <div class="term male" data-k="1"><pre><span class="p">pc&gt; git log --oneline -- linka.bak</span>
+    <div class="term male" data-k="1"><pre><span class="p">pc $ git log --oneline -- linka.bak</span>
 a98d923 linka.bak uz nesledovat
 f59882d Zaklad (omylem i zaloha .bak)</pre></div>
     <div class="potreba cervena" data-k="2">Ve starých commitech soubor <b>zůstává navždy</b>. Heslo omylem v commitu = změnit heslo.</div>
@@ -56,9 +56,9 @@ f59882d Zaklad (omylem i zaloha .bak)</pre></div>
 
   <section class="slide" id="rm">
     <h2>Smazat úplně <span class="mute">git rm</span></h2>
-    <div class="term" data-k="0"><pre><span class="p">pc&gt; git rm stary_test.tsm</span>
+    <div class="term" data-k="0"><pre><span class="p">pc $ git rm stary_test.tsm</span>
 rm &#x27;stary_test.tsm&#x27;
-<span class="p">pc&gt; git show HEAD~1:stary_test.tsm</span>
+<span class="p">pc $ git show HEAD~1:stary_test.tsm</span>
 &lt;test/&gt;</pre></div>
     <div class="tabulka" data-k="1" style="grid-template-columns: 420px 420px 420px;">
       <div class="th">Příkaz</div><div class="th">složka</div><div class="th">příští commit</div>
@@ -72,7 +72,7 @@ rm &#x27;stary_test.tsm&#x27;
     <h2>Vyhazovač .gitignore <span class="mute">typy, složky, výjimky</span></h2>
     <div class="sloupy">
       <img class="obr" data-k="0" src="obrazky/vyhazovac.png" alt="">
-      <div class="term male" data-k="1"><pre><span class="p">pc&gt; type .gitignore</span>
+      <div class="term male" data-k="1"><pre><span class="p">pc $ cat .gitignore</span>
 # typy souboru
 *.log
 *.bak
@@ -83,7 +83,7 @@ export/
 /temp/
 # vyjimka: tenhle log chceme
 !dulezity.log</pre></div>
-      <div class="term male" data-k="2"><pre><span class="p">pc&gt; git status --short --ignored -uall</span>
+      <div class="term male" data-k="2"><pre><span class="p">pc $ git status --short --ignored -uall</span>
 ?? dulezity.log
 ?? knihovny/temp/y.tmp
 !! chyby.log
@@ -98,11 +98,11 @@ export/
 
   <section class="slide" id="ignor-proc">
     <h2>Proč je ignorovaný? <span class="mute">git check-ignore -v</span></h2>
-    <div class="term" data-k="0"><pre><span class="p">pc&gt; git check-ignore -v chyby.log data/export/osa.csv temp/x.tmp</span>
+    <div class="term" data-k="0"><pre><span class="p">pc $ git check-ignore -v chyby.log data/export/osa.csv temp/x.tmp</span>
 .gitignore:2:*.log  chyby.log
 .gitignore:6:export/    data/export/osa.csv
 .gitignore:8:/temp/ temp/x.tmp</pre></div>
-    <div class="term" data-k="1"><pre><span class="p">pc&gt; git check-ignore -v --non-matching knihovny/temp/y.tmp dulezity.log</span>
+    <div class="term" data-k="1"><pre><span class="p">pc $ git check-ignore -v --non-matching knihovny/temp/y.tmp dulezity.log</span>
 ::  knihovny/temp/y.tmp
 .gitignore:10:!dulezity.log dulezity.log</pre></div>
     <div class="tabulka" data-k="2" style="grid-template-columns: 260px 700px 560px;">
@@ -118,19 +118,19 @@ export/
     <div class="sloupy">
       <img class="obr lisuj" data-k="0" src="obrazky/drtic.png" alt="">
       <div class="svisle">
-        <div class="term male" data-k="1"><pre><span class="p">pc&gt; git log --oneline main..ladeni</span>
+        <div class="term male" data-k="1"><pre><span class="p">pc $ git log --oneline main..ladeni</span>
 2938748 ladeni 4
 a4f9197 ladeni 3
 8316701 ladeni 2
 0f46bd7 ladeni 1</pre></div>
-        <div class="term male" data-k="2"><pre><span class="p">pc&gt; git merge --squash ladeni</span>
+        <div class="term male" data-k="2"><pre><span class="p">pc $ git merge --squash ladeni</span>
 Updating d9e1ba7..2938748
 Fast-forward
 Squash commit -- not updating HEAD
  linka.tsm | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
-<span class="p">pc&gt; git commit -qm &quot;Dopravnik doladen na 218&quot;</span>
-<span class="p">pc&gt; git log --oneline -3</span>
+<span class="p">pc $ git commit -qm &quot;Dopravnik doladen na 218&quot;</span>
+<span class="p">pc $ git log --oneline -3</span>
 a36e76a Dopravnik doladen na 218
 d9e1ba7 Dulezity log</pre></div>
       </div>
@@ -141,16 +141,16 @@ d9e1ba7 Dulezity log</pre></div>
   <section class="slide" id="reset-soft">
     <h2>Rozdrtit vlastní commity <span class="mute">reset --soft</span></h2>
     <div class="sloupy">
-      <div class="term male" data-k="0"><pre><span class="p">pc&gt; git log --oneline -4</span>
+      <div class="term male" data-k="0"><pre><span class="p">pc $ git log --oneline -4</span>
 38badd2 zdvih pokus 3
 07311c9 zdvih pokus 2
 cfe8c99 zdvih pokus 1
 a36e76a Dopravnik doladen na 218</pre></div>
-      <div class="term male" data-k="1"><pre><span class="p">pc&gt; git reset --soft HEAD~3</span>
-<span class="p">pc&gt; git status --short</span>
+      <div class="term male" data-k="1"><pre><span class="p">pc $ git reset --soft HEAD~3</span>
+<span class="p">pc $ git status --short</span>
 M  linka.tsm
-<span class="p">pc&gt; git commit -qm &quot;Zdvih 115&quot;</span>
-<span class="p">pc&gt; git log --oneline -2</span>
+<span class="p">pc $ git commit -qm &quot;Zdvih 115&quot;</span>
+<span class="p">pc $ git log --oneline -2</span>
 27d2d86 Zdvih 115
 a36e76a Dopravnik doladen na 218</pre></div>
     </div>
@@ -174,18 +174,18 @@ a36e76a Dopravnik doladen na 218</pre></div>
     <div class="sloupy">
       <img class="obr" data-k="0" src="obrazky/sklady.png" alt="">
       <div class="svisle">
-        <div class="term male" data-k="1"><pre><span class="p">pc&gt; git remote -v</span>
-<span class="p">pc&gt; git remote add origin ../server.git</span>
-<span class="p">pc&gt; git remote -v</span>
+        <div class="term male" data-k="1"><pre><span class="p">pc $ git remote -v</span>
+<span class="p">pc $ git remote add origin ../server.git</span>
+<span class="p">pc $ git remote -v</span>
 origin  ../server.git (fetch)
 origin  ../server.git (push)
-<span class="p">pc&gt; git branch -a</span>
+<span class="p">pc $ git branch -a</span>
 * main</pre></div>
-        <div class="term male" data-k="2"><pre><span class="p">pc&gt; git push -u origin main</span>
+        <div class="term male" data-k="2"><pre><span class="p">pc $ git push -u origin main</span>
 branch &#x27;main&#x27; set up to track &#x27;origin/main&#x27;.
 To ../server.git
  * [new branch]      main -&gt; main
-<span class="p">pc&gt; git branch -a -vv</span>
+<span class="p">pc $ git branch -a -vv</span>
 * main                27d2d86 [origin/main] Zdvih 115
   remotes/origin/main 27d2d86 Zdvih 115</pre></div>
       </div>
@@ -195,16 +195,16 @@ To ../server.git
 
   <section class="slide" id="origin-fotka">
     <h2>origin/main je jen fotka <span class="mute">fetch ji obnoví</span></h2>
-    <div class="term male" data-k="0"><pre><span class="p">pc&gt; git status -sb</span>
+    <div class="term male" data-k="0"><pre><span class="p">pc $ git status -sb</span>
 ## main...origin/main</pre></div>
-    <div class="term male" data-k="1"><pre><span class="p">pc&gt; git fetch</span>
+    <div class="term male" data-k="1"><pre><span class="p">pc $ git fetch</span>
 From ../server
    27d2d86..ea298f9  main       -&gt; origin/main
-<span class="p">pc&gt; git status -sb</span>
+<span class="p">pc $ git status -sb</span>
 ## main...origin/main [behind 1]
-<span class="p">pc&gt; git log --oneline main..origin/main</span>
+<span class="p">pc $ git log --oneline main..origin/main</span>
 ea298f9 Stroj: pas 170</pre></div>
-    <div class="term male" data-k="2"><pre><span class="p">pc&gt; git merge --ff-only origin/main</span>
+    <div class="term male" data-k="2"><pre><span class="p">pc $ git merge --ff-only origin/main</span>
 Updating 27d2d86..ea298f9
 Fast-forward
  linka.tsm | 2 +-
@@ -215,17 +215,17 @@ Fast-forward
 
   <section class="slide" id="vzdalena-vetev">
     <h2>Větev na serveru <span class="mute">poslat a smazat</span></h2>
-    <div class="term male" data-k="0"><pre><span class="p">pc&gt; git push -u origin pokus</span>
+    <div class="term male" data-k="0"><pre><span class="p">pc $ git push -u origin pokus</span>
 branch &#x27;pokus&#x27; set up to track &#x27;origin/pokus&#x27;.
 To ../server.git
  * [new branch]      pokus -&gt; pokus
-<span class="p">pc&gt; git ls-remote --heads origin</span>
+<span class="p">pc $ git ls-remote --heads origin</span>
 ea298f994c99d9105249ed015c09978d58eb483a    refs/heads/main
 ea298f994c99d9105249ed015c09978d58eb483a    refs/heads/pokus</pre></div>
-    <div class="term male" data-k="1"><pre><span class="p">pc&gt; git push origin --delete pokus</span>
+    <div class="term male" data-k="1"><pre><span class="p">pc $ git push origin --delete pokus</span>
 To ../server.git
  - [deleted]         pokus
-<span class="p">pc&gt; git branch -a -vv</span>
+<span class="p">pc $ git branch -a -vv</span>
 * main                ea298f9 [origin/main] Stroj: pas 170
   pokus               ea298f9 [origin/pokus: gone] Stroj: pas 170
   remotes/origin/main ea298f9 Stroj: pas 170</pre></div>

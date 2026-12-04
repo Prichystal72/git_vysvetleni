@@ -25,18 +25,18 @@
     <div class="sloupy">
       <img class="obr" data-k="0" src="obrazky/archeolog.png" alt="">
       <div class="svisle">
-        <div class="term male" data-k="1"><pre><span class="p">pc&gt; git tag stroj-2026-11-20 HEAD~4</span>
-<span class="p">pc&gt; git log --oneline stroj-2026-11-20..HEAD</span>
+        <div class="term male" data-k="1"><pre><span class="p">pc $ git tag stroj-2026-11-20 HEAD~4</span>
+<span class="p">pc $ git log --oneline stroj-2026-11-20..HEAD</span>
 d6ec6bd Hooky dilny do repa
 f2db83c Zdvih 120: pri 60 nedojel do koncove polohy
 6263ea4 Verze 10: Otoc 96
 99e86bc Verze 9: Dopravnik 230</pre></div>
-        <div class="term male" data-k="2"><pre><span class="p">pc&gt; git diff --stat stroj-2026-11-20 HEAD</span>
+        <div class="term male" data-k="2"><pre><span class="p">pc $ git diff --stat stroj-2026-11-20 HEAD</span>
  .githooks/commit-msg | 3 +++
  .githooks/pre-commit | 3 +++
  linka.tsm            | 8 ++++----
  3 files changed, 10 insertions(+), 4 deletions(-)</pre></div>
-        <div class="term male" data-k="3"><pre><span class="p">pc&gt; git describe --tags</span>
+        <div class="term male" data-k="3"><pre><span class="p">pc $ git describe --tags</span>
 stroj-2026-11-20-4-gd6ec6bd</pre></div>
       </div>
     </div>
@@ -47,7 +47,7 @@ stroj-2026-11-20-4-gd6ec6bd</pre></div>
     <h2>ZIP jedné verze <span class="mute">git archive</span></h2>
     <div class="sloupy">
       <img class="obr" data-k="0" src="obrazky/pizza.png" alt="">
-      <div class="term" data-k="1"><pre><span class="p">pc&gt; git archive --format=zip -o ../linka_stroj-2026-11-20.zip stroj-2026-11-20</span>
+      <div class="term" data-k="1"><pre><span class="p">pc $ git archive --format=zip -o ../linka_stroj-2026-11-20.zip stroj-2026-11-20</span>
 &gt; obsah linka_stroj-2026-11-20.zip
   .gitattributes                  9 B
   linka.tsm                     277 B</pre></div>
@@ -61,14 +61,14 @@ stroj-2026-11-20-4-gd6ec6bd</pre></div>
     <div class="sloupy">
       <img class="obr" data-k="0" src="obrazky/holub.png" alt="">
       <div class="svisle">
-        <div class="term male" data-k="1"><pre><span class="p">pc&gt; git bundle create ../flashka/linka.bundle main</span>
-<span class="p">pc&gt; git bundle verify ../flashka/linka.bundle</span>
+        <div class="term male" data-k="1"><pre><span class="p">pc $ git bundle create ../flashka/linka.bundle main</span>
+<span class="p">pc $ git bundle verify ../flashka/linka.bundle</span>
 The bundle contains this ref:
 d6ec6bd2c8de5915d88ec7baab10c0c98808b195 refs/heads/main
 The bundle records a complete history.
 The bundle uses this hash algorithm: sha1
 ../flashka/linka.bundle is okay</pre></div>
-        <div class="term male" data-k="2"><pre><span class="p">stroj_offline&gt; git log --oneline -2</span>
+        <div class="term male" data-k="2"><pre><span class="p">stroj_offline $ git log --oneline -2</span>
 d6ec6bd Hooky dilny do repa
 f2db83c Zdvih 120: pri 60 nedojel do koncove polohy</pre></div>
       </div>
@@ -77,8 +77,8 @@ f2db83c Zdvih 120: pri 60 nedojel do koncove polohy</pre></div>
 
   <section class="slide" id="bundle-novinky">
     <h2>Příště jen novinky <span class="mute">linie zůstane celá</span></h2>
-    <div class="term" data-k="0"><pre><span class="p">pc&gt; git bundle create ../flashka/novinky.bundle main~1..main</span></pre></div>
-    <div class="term" data-k="1"><pre><span class="p">stroj_offline&gt; git pull ../flashka/novinky.bundle main</span>
+    <div class="term" data-k="0"><pre><span class="p">pc $ git bundle create ../flashka/novinky.bundle main~1..main</span></pre></div>
+    <div class="term" data-k="1"><pre><span class="p">stroj_offline $ git pull ../flashka/novinky.bundle main</span>
 Updating d6ec6bd..f0f54f7
 Fast-forward
  linka.tsm | 2 +-
@@ -94,10 +94,10 @@ From ../flashka/novinky.bundle
 
   <section class="slide" id="smazany">
     <h2>Vrátit smazaný soubor <span class="mute">i po měsících</span></h2>
-    <div class="term" data-k="0"><pre><span class="p">pc&gt; git log --oneline --diff-filter=D -- knihovny/Stara.lib</span>
+    <div class="term" data-k="0"><pre><span class="p">pc $ git log --oneline --diff-filter=D -- knihovny/Stara.lib</span>
 546c7c3 Knihovna Stara uz neni potreba</pre></div>
-    <div class="term" data-k="1"><pre><span class="p">pc&gt; git restore --source=HEAD~1 --staged --worktree -- knihovny/Stara.lib</span>
-<span class="p">pc&gt; git status --short</span>
+    <div class="term" data-k="1"><pre><span class="p">pc $ git restore --source=HEAD~1 --staged --worktree -- knihovny/Stara.lib</span>
+<span class="p">pc $ git status --short</span>
 A  knihovny/Stara.lib</pre></div>
     <div class="pozn" data-k="2"><code>--diff-filter=D</code> najde commit, který soubor <b>smazal</b>. <code>HEAD~1</code> = verze těsně před ním.</div>
     <div class="hlaska" data-k="3">V gitu nic neumře. Jen se to přestěhuje do historie.</div>
@@ -105,11 +105,11 @@ A  knihovny/Stara.lib</pre></div>
 
   <section class="slide" id="grep">
     <h2>Hledání <span class="mute">i ve staré verzi bez přepínání</span></h2>
-    <div class="term" data-k="0"><pre><span class="p">pc&gt; git grep -n Zdvih -- *.tsm</span>
+    <div class="term" data-k="0"><pre><span class="p">pc $ git grep -n Zdvih -- *.tsm</span>
 linka.tsm:12:  &lt;Axis Name=&quot;Zdvih&quot;&gt;
-<span class="p">pc&gt; git grep -c &lt;Velo&gt; stroj-2026-11-20 -- linka.tsm</span>
+<span class="p">pc $ git grep -c &lt;Velo&gt; stroj-2026-11-20 -- linka.tsm</span>
 stroj-2026-11-20:linka.tsm:4</pre></div>
-    <div class="term" data-k="1"><pre><span class="p">pc&gt; git shortlog -sn HEAD</span>
+    <div class="term" data-k="1"><pre><span class="p">pc $ git shortlog -sn HEAD</span>
     16  Kancelar</pre></div>
     <div class="pozn" data-k="2"><code>git grep</code> hledá jen ve sledovaných souborech, takže ho logy ani zálohy nezahltí.</div>
   </section>
@@ -119,11 +119,11 @@ stroj-2026-11-20:linka.tsm:4</pre></div>
     <div class="sloupy">
       <img class="obr" data-k="0" src="obrazky/zkratka.png" alt="">
       <div class="svisle">
-        <div class="term male" data-k="1"><pre><span class="p">pc&gt; git config alias.st &quot;status -sb&quot;</span>
-<span class="p">pc&gt; git config alias.graf &quot;log --oneline --graph --all -6&quot;</span></pre></div>
-        <div class="term male" data-k="2"><pre><span class="p">pc&gt; git st</span>
+        <div class="term male" data-k="1"><pre><span class="p">pc $ git config alias.st &quot;status -sb&quot;</span>
+<span class="p">pc $ git config alias.graf &quot;log --oneline --graph --all -6&quot;</span></pre></div>
+        <div class="term male" data-k="2"><pre><span class="p">pc $ git st</span>
 ## main...origin/main [ahead 4]
-<span class="p">pc&gt; git graf</span>
+<span class="p">pc $ git graf</span>
 * cb41463 Knihovna Stara vracena
 * 546c7c3 Knihovna Stara uz neni potreba
 * 170c2e9 Pridana knihovna Stara

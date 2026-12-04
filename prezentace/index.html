@@ -82,7 +82,7 @@
 
   <section class="slide" id="p-init">
     <h2>A teď doopravdy: <span class="ora-t">git init</span> <span class="mute">probuzení Gitíka</span></h2>
-    <div class="term velke" data-k="0"><pre><span class="p">.&gt; git init -b main pc</span>
+    <div class="term velke" data-k="0"><pre><span class="p">. $ git init -b main pc</span>
 Initialized empty Git repository in C:/dilna/pc/.git/</pre></div>
     <div class="mista" style="width: 1500px;">
       <div class="misto slozka" data-k="1" data-soubory="linka.pro; linka.tsm; knihovny/Pohony.lib; .git/|novy|Gitíkova komůrka"><h4>🧑‍🔧 stůl</h4></div>
@@ -137,7 +137,7 @@ Initialized empty Git repository in ~/dilna/pc/.git/</pre></div></div>
   <section class="slide" id="p-status">
     <h2>Doopravdy: <span class="ora-t">git status</span> <span class="mute">„Gitíku, kde co je?“</span></h2>
     <div class="sloupy">
-      <div class="term male" data-k="0"><pre><span class="p">pc&gt; git status --ignored</span>
+      <div class="term male" data-k="0"><pre><span class="p">pc $ git status --ignored</span>
 On branch main
 
 No commits yet
@@ -196,8 +196,8 @@ nothing added to commit but untracked files present (use &quot;git add&quot; to 
   <section class="slide" id="p-add">
     <h2>Doopravdy: <span class="ora-t">git add .</span> <span class="mute">všechno do krabice</span></h2>
     <div class="sloupy">
-      <div class="term male" data-k="0"><pre><span class="p">pc&gt; git add .</span>
-<span class="p">pc&gt; git status</span>
+      <div class="term male" data-k="0"><pre><span class="p">pc $ git add .</span>
+<span class="p">pc $ git status</span>
 On branch main
 
 No commits yet
@@ -255,7 +255,7 @@ Changes to be committed:
 
   <section class="slide" id="p-commit">
     <h2>Doopravdy: <span class="ora-t">git commit -m</span> <span class="mute">cvak!</span></h2>
-    <div class="term" data-k="0"><pre><span class="p">pc&gt; git commit -m &quot;Prvni verze linky&quot;</span>
+    <div class="term" data-k="0"><pre><span class="p">pc $ git commit -m &quot;Prvni verze linky&quot;</span>
 [main (root-commit) a621959] Prvni verze linky
  7 files changed, 12 insertions(+)</pre></div>
     <div class="tabulka" data-k="1" style="grid-template-columns: 420px 900px;">
@@ -373,21 +373,21 @@ index 3847e22..7a57879 100644
   <section class="slide pohadka" id="p-shrnuti">
     <h2>Shrnutí: jak si to ověřit <span class="mute">status a log</span></h2>
     <img class="obr roh vyskoc" data-k="0" src="obrazky/mapa_vetvi.png" alt="">
-    <div class="term male" data-k="0"><pre><span class="p">album&gt; git status -sb</span>
+    <div class="term male" data-k="0"><pre><span class="p">pc $ git status -sb</span>
 ## No commits yet on main
-?? drak.txt
-<span class="p">album&gt; git status -sb</span>
+?? linka.tsm
+<span class="p">pc $ git status -sb</span>
 ## No commits yet on main
-A  drak.txt
-<span class="p">album&gt; git status -sb</span>
+A  linka.tsm
+<span class="p">pc $ git status -sb</span>
 ## main
-<span class="p">album&gt; git log --oneline --graph --all --decorate</span>
-* 1fb37a8 (HEAD -&gt; main) Drak dostal kridla
-* f0e3779 Prvni drak
-<span class="p">album&gt; git show --stat --oneline HEAD</span>
-1fb37a8 Drak dostal kridla
- drak.txt | 2 +-</pre></div>
-    <div class="preklad" data-k="1"><code>?? drak.txt</code><span>soubor na stole, Gitík ho nezná</span><code>A  drak.txt</code><span>A = přidaný do krabice</span><code>## main</code><span>jsi na větvi main, nic nečeká</span><code>(HEAD -> main)</code><span>tady stojíš: HEAD ukazuje na main</span><code>drak.txt | 2 +-</code><span>1 řádek přibyl, 1 ubyl</span></div>
+<span class="p">pc $ git log --oneline --graph --all --decorate</span>
+* e17f636 (HEAD -&gt; main) Dopravnik 350
+* 4a32fd7 Prvni verze linky
+<span class="p">pc $ git show --stat --oneline HEAD</span>
+e17f636 Dopravnik 350
+ linka.tsm | 2 +-</pre></div>
+    <div class="preklad" data-k="1"><code>?? linka.tsm</code><span>soubor na stole, Gitík ho nezná</span><code>A  linka.tsm</code><span>A = přidaný do krabice</span><code>## main</code><span>jsi na větvi main, nic nečeká</span><code>(HEAD -> main)</code><span>tady stojíš: HEAD ukazuje na main</span><code>linka.tsm | 2 +-</code><span>1 řádek přibyl, 1 ubyl</span></div>
   </section>
 
 <!--doplnek-start-->

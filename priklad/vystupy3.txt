@@ -35,7 +35,7 @@ pc> git show HEAD~1:stary_test.tsm
 <test/>
 
 ===== PRAVIDLA IGNOROVANI =====
-pc> type .gitignore
+pc> cat .gitignore
 # typy souboru
 *.log
 *.bak

@@ -24,7 +24,7 @@
     <h2>Někdy se to rozbilo <span class="mute">ale kdy?</span></h2>
     <div class="sloupy">
       <img class="obr" data-k="0" src="obrazky/pulka.png" alt="">
-      <div class="term male" data-k="1"><pre><span class="p">pc&gt; git log --oneline</span>
+      <div class="term male" data-k="1"><pre><span class="p">pc $ git log --oneline</span>
 6263ea4 Verze 10: Otoc 96
 99e86bc Verze 9: Dopravnik 230
 25ea1f7 Verze 8: Pas 160
@@ -42,19 +42,19 @@ d4e99cd Verze 2: Dopravnik 210
   <section class="slide" id="bisect-rucne">
     <h2>git bisect <span class="mute">ty zkoušíš, git půlí</span></h2>
     <div class="sloupy">
-      <div class="term male" data-k="0"><pre><span class="p">pc&gt; git bisect start</span>
+      <div class="term male" data-k="0"><pre><span class="p">pc $ git bisect start</span>
 status: waiting for both good and bad commits
-<span class="p">pc&gt; git bisect bad</span>
+<span class="p">pc $ git bisect bad</span>
 status: waiting for good commit(s), bad commit known
-<span class="p">pc&gt; git bisect good HEAD~9</span>
+<span class="p">pc $ git bisect good HEAD~9</span>
 Bisecting: 4 revisions left to test after this (roughly 2 steps)
 [7267c6f1d3a41f4694f668e327f446b8dd8926e4] Verze 5: Pas 155</pre></div>
       <div class="term male" data-k="1"><pre>(na stroji: zdvih nedojede -&gt; spatne)
-<span class="p">pc&gt; git bisect bad</span>
+<span class="p">pc $ git bisect bad</span>
 Bisecting: 1 revision left to test after this (roughly 1 step)
 [0bd2d2f9fe83ed3a8281ef60d85e5079f5367495] Verze 3: Otoc 92
 (na stroji: jede -&gt; dobre)
-<span class="p">pc&gt; git bisect good</span>
+<span class="p">pc $ git bisect good</span>
 Bisecting: 0 revisions left to test after this (roughly 0 steps)
 [0b2843662a4c0f877f2069988a3cc6f9b08cfe72] Verze 4: Zdvih 60</pre></div>
     </div>
@@ -69,7 +69,7 @@ Author: Kancelar &lt;technik@dilna.local&gt;
 Date:   Sat Mar 14 09:06:00 2026 +0100
 
     Verze 4: Zdvih 60</pre></div>
-    <div class="term male" data-k="1"><pre><span class="p">pc&gt; git bisect reset</span>
+    <div class="term male" data-k="1"><pre><span class="p">pc $ git bisect reset</span>
 Previous HEAD position was 0b28436 Verze 4: Zdvih 60
 Switched to branch &#x27;main&#x27;</pre></div>
     <div class="hlaska" data-k="2">Nezapomeň na <code>bisect reset</code>, jinak zůstaneš bydlet v minulosti.</div>
@@ -82,7 +82,7 @@ Switched to branch &#x27;main&#x27;</pre></div>
 <pre>v = rychlost zdvihu z linka.tsm
 print('zdvih', v)
 sys.exit(<span class="str">0</span> if v &gt;= 100 else <span class="kl">1</span>)</pre></div>
-      <div class="term male" data-k="1"><pre><span class="p">pc&gt; git bisect run python ../test_zdvih.py</span>
+      <div class="term male" data-k="1"><pre><span class="p">pc $ git bisect run python ../test_zdvih.py</span>
 running &#x27;python&#x27; &#x27;../test_zdvih.py&#x27;
 zdvih 60
 Bisecting: 1 revision left to test after this (roughly 1 step)
@@ -103,7 +103,7 @@ zdvih 60
     <div class="sloupy">
       <img class="obr" data-k="0" src="obrazky/celnik.png" alt="">
       <div class="svisle">
-        <div class="term male" data-k="1"><pre><span class="p">pc&gt; dir .git\hooks   (git je pri init naplni ukazkami)</span>
+        <div class="term male" data-k="1"><pre><span class="p">pc $ dir .git\hooks   (git je pri init naplni ukazkami)</span>
   applypatch-msg.sample
   commit-msg.sample
   fsmonitor-watchman.sample
@@ -118,8 +118,8 @@ zdvih 60
     <h2>pre-commit <span class="mute">zapomenuté značky konfliktu neprojdou</span></h2>
     <div class="karta fial" data-k="0"><div class="hlav"><b>.githooks/pre-commit</b><span>verzované v repu</span></div>
 <pre>git diff --cached --check || { echo 'HOOK: ...'; <span class="kl">exit 1</span>; }</pre></div>
-    <div class="term trese" data-k="1"><pre><span class="p">pc&gt; git config core.hooksPath .githooks</span>
-<span class="p">pc&gt; git commit -am &quot;Opraven dopravnik po konfliktu&quot;</span>
+    <div class="term trese" data-k="1"><pre><span class="p">pc $ git config core.hooksPath .githooks</span>
+<span class="p">pc $ git commit -am &quot;Opraven dopravnik po konfliktu&quot;</span>
 linka.tsm:6: leftover conflict marker
 linka.tsm:8: leftover conflict marker
 HOOK: v souborech jsou znacky konfliktu</pre></div>
@@ -128,9 +128,9 @@ HOOK: v souborech jsou znacky konfliktu</pre></div>
 
   <section class="slide" id="hook-zprava">
     <h2>commit-msg <span class="mute">„oprava“ nestačí</span></h2>
-    <div class="term" data-k="0"><pre><span class="p">pc&gt; git commit -am oprava</span>
+    <div class="term" data-k="0"><pre><span class="p">pc $ git commit -am oprava</span>
 HOOK: zprava je moc kratka, napis co a proc
-<span class="p">pc&gt; git commit -am &quot;Zdvih 120: pri 60 nedojel do koncove polohy&quot;</span>
+<span class="p">pc $ git commit -am &quot;Zdvih 120: pri 60 nedojel do koncove polohy&quot;</span>
 [main f2db83c] Zdvih 120: pri 60 nedojel do koncove polohy
  1 file changed, 4 insertions(+), 4 deletions(-)</pre></div>
     <div class="hlaska" data-k="1">Zpráva „oprava“ je jako lékařská zpráva „bolí to“.</div>
@@ -138,14 +138,14 @@ HOOK: zprava je moc kratka, napis co a proc
 
   <section class="slide" id="hook-clone">
     <h2>Hooky necestují <span class="mute">co clone nepřinese</span></h2>
-    <div class="term male" data-k="0"><pre><span class="p">kolega&gt; git config core.hooksPath</span>
-<span class="p">kolega&gt; git commit -am x</span>
+    <div class="term male" data-k="0"><pre><span class="p">kolega $ git config core.hooksPath</span>
+<span class="p">kolega $ git commit -am x</span>
 [main 876bbc1] x
  1 file changed, 1 insertion(+), 1 deletion(-)
-<span class="p">kolega&gt; git config core.hooksPath .githooks</span>
-<span class="p">kolega&gt; git commit -am y</span>
+<span class="p">kolega $ git config core.hooksPath .githooks</span>
+<span class="p">kolega $ git commit -am y</span>
 HOOK: zprava je moc kratka, napis co a proc
-<span class="p">kolega&gt; git commit --no-verify -am y</span>
+<span class="p">kolega $ git commit --no-verify -am y</span>
 [main 5e277b7] y
  1 file changed, 1 insertion(+), 1 deletion(-)</pre></div>
     <div class="potreba cervena" data-k="1">Klon má složku <code>.githooks</code>, ale zapnout ji musí <b>každý sám</b>. A <code>--no-verify</code> ji obejde.</div>
@@ -157,7 +157,7 @@ HOOK: zprava je moc kratka, napis co a proc
     <div class="sloupy">
       <img class="obr" data-k="0" src="obrazky/lupa.png" alt="">
       <div class="svisle">
-        <div class="term" data-k="1"><pre><span class="p">hex&gt; linka.pro (zacatek souboru)</span>
+        <div class="term" data-k="1"><pre><span class="p">hex $ linka.pro (zacatek souboru)</span>
   00000000  43 6F 44 65 53 79 73 2B 00 00 00 9E 67 64 6E 11  |CoDeSys+....gdn.|
   00000010  B6 E9 A8 AA 31 6A 4B D2 BB 5D 1D 4E 40 5F 95 32  |....1jK..].N@_.2|</pre></div>
         <div class="tabulka" data-k="2" style="grid-template-columns: 220px 560px;">
@@ -171,11 +171,11 @@ HOOK: zprava je moc kratka, napis co a proc
 
   <section class="slide" id="hex-tri">
     <h2>Tři verze, jeden řádek <span class="mute">adresa 3A10</span></h2>
-    <div class="term velke hex" data-k="0"><pre><span class="p">hex&gt; linka.pro (zaklad)</span>
+    <div class="term velke hex" data-k="0"><pre><span class="p">hex $ linka.pro (zaklad)</span>
   00003A10  26 D2 E6 13 03 95 81 E6 7A B1 27 3B D9 B7 C4 75  |&amp;.......z.&#x27;;...u|</pre></div>
-    <div class="term velke hex" data-k="1"><pre><span class="p">hex&gt; linka.pro (stroj)</span>
+    <div class="term velke hex" data-k="1"><pre><span class="p">hex $ linka.pro (stroj)</span>
   00003A10  00 00 FA 43 03 95 81 E6 7A B1 27 3B D9 B7 C4 75  |...C....z.&#x27;;...u|</pre></div>
-    <div class="term velke hex trese" data-k="2"><pre><span class="p">hex&gt; linka.pro (kancelar)</span>
+    <div class="term velke hex trese" data-k="2"><pre><span class="p">hex $ linka.pro (kancelar)</span>
   00003A10  26 D2 48 42 01 00 81 E6 7A B1 27 3B D9 B7 C4 75  |&amp;.HB....z.&#x27;;...u|</pre></div>
     <div class="potreba cervena" data-k="3">Stroj změnil 4 bajty, kancelář 4. Dva z nich (<b>3A12, 3A13</b>) chce každý jinak.</div>
   </section>

@@ -110,7 +110,7 @@ Updated Git hooks.
 Git LFS initialized.
 lfs_pc> git lfs track *.pro
 Tracking "*.pro"
-lfs_pc> type .gitattributes
+lfs_pc> cat .gitattributes
 *.pro filter=lfs diff=lfs merge=lfs -text
 lfs_pc> git add .
 lfs_pc> git commit -qm "Projekt pres LFS"
