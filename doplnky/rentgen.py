@@ -4,6 +4,7 @@ Lekce popisuji soubory lekce_*.py, spousti je generuj.py. Vsechny vystupy jsou z
 """
 import hashlib
 import html
+import re
 import sys
 from pathlib import Path
 
@@ -48,21 +49,21 @@ class Kapitola:
         self.g(repo, "add", "-A")
         self.g(repo, "commit", "-qm", zprava)
 
-    def repo(self, jmeno="pc"):
+    def repo(self, jmeno="projekt"):
         (self.d.koren / jmeno).mkdir()
         self.g(jmeno, "init", "-q", "-b", "main")
 
     def zaklad(self, server=True, franta=False):
-        """pc se dvema commity, volitelne server hrad.git a druhy klon franta."""
-        self.repo("pc")
-        self.commit("pc", "Prvni verze linky", linka__txt=obsah_linky())
-        self.commit("pc", "Pridan navod", navod__txt="1. zapni hlavni vypinac\n")
+        """projekt se dvema commity, volitelne server hrad.git a druhy klon kolega."""
+        self.repo("projekt")
+        self.commit("projekt", "Prvni verze linky", linka__txt=obsah_linky())
+        self.commit("projekt", "Pridan navod", navod__txt="1. zapni hlavni vypinac\n")
         if server:
             self.g(".", "init", "-q", "--bare", "-b", "main", "hrad.git")
-            self.g("pc", "remote", "add", "origin", "../hrad.git")
-            self.g("pc", "push", "-q", "-u", "origin", "main")
+            self.g("projekt", "remote", "add", "origin", "../hrad.git")
+            self.g("projekt", "push", "-q", "-u", "origin", "main")
         if franta:
-            self.g(".", "clone", "-q", "hrad.git", "franta")
+            self.g(".", "clone", "-q", "hrad.git", "kolega")
 
     # ---------- snimek stavu ----------
     def _git(self, repo, *args):
@@ -130,12 +131,15 @@ class Kapitola:
         out = []
         for r in radky:
             r = r.expandtabs(4)
-            barva = "p" if r.split(" ")[0].endswith(">") else "c" if any(
+            vyzva = re.match(r"([\w.-]+)> (.*)", r)  # stejna jmena slozek jako v prakticke casti, vyzva jako v bash
+            if vyzva:
+                r = f"{vyzva[1]} $ {vyzva[2]}"
+            barva = "p" if vyzva else "c" if any(
                 s in r for s in ("CONFLICT", "rejected", "error", "fatal", "Aborting")) else ""
             out.append(f'<span class="{barva}">{E(r[:118])}</span>' if barva else E(r[:118]))
         return f'<div class="term {trida}"><pre>' + "\n".join(out) + "</pre></div>"
 
-    def rentgen(self, ident, nadpis, prikazy, vety, repo="pc", server=None, soubor=None, mute=None, vety2=None,
+    def rentgen(self, ident, nadpis, prikazy, vety, repo="projekt", server=None, soubor=None, mute=None, vety2=None,
                 limit=7):
         """Spusti prikazy (seznam seznamu argumentu) a vyrobi snimek pred/po; s vety2 i snimek obsahu."""
         if server is None and (self.d.koren / "hrad.git").exists():
@@ -144,8 +148,8 @@ class Kapitola:
         od = len(self.d.radky)
         for p in prikazy:
             self.d.git(repo, *p, smi_selhat=True)
-        vystup = "\n".join(self.d.radky[od:]).replace(str(self.d.koren), "C:/dilna").replace(
-            self.d.koren.as_posix(), "C:/dilna").replace("\r\n", "\n").replace("\r", "\n").splitlines()
+        vystup = "\n".join(self.d.radky[od:]).replace(str(self.d.koren), "~/git_kurz").replace(
+            self.d.koren.as_posix(), "~/git_kurz").replace("\r\n", "\n").replace("\r", "\n").splitlines()
         po = self.stav(repo, server)
 
         zmenena, stejna = [], []

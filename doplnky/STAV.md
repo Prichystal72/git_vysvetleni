@@ -30,5 +30,6 @@ Co dál: [START.md](START.md).
 
 ## Známé nedostatky (zadání v START.md, bod 2)
 
-- Rentgeny a pohádka používají jiná jména a složky než praktická část.
+- Pohádka (záměrně ponechaná) používá `pc`, `linka.pro`; rentgeny a praktická část `projekt`, `kolega`, `linka.txt`.
+- Rentgeny mají jiný obsah souborů, zprávy commitů a čísla než praktická část.
 - Okno terminálu na snímcích kreslí prezentace (text je skutečný); nejsou to fotky okna Git Bash ani instalátoru.

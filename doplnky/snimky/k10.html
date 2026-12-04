@@ -6,7 +6,7 @@
 
   <section class="slide pohadka" id="r10-odmitnut">
     <h2>Rentgen: odmítnutý push <span class="mute">git push</span></h2>
-    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc&gt; git push</span>
+    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">projekt $ git push</span>
 To ../hrad.git
 <span class="c"> ! [rejected]        main -&gt; main (fetch first)</span>
 <span class="c">error: failed to push some refs to &#x27;../hrad.git&#x27;</span>
@@ -19,8 +19,8 @@ hint: have locally. This is usually caused by another repository pushing to
 
   <section class="slide pohadka" id="r10-zaloha">
     <h2>Rentgen: nejdřív záloha</h2>
-    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc&gt; git bundle create ../zaloha.bundle --all</span>
-<span class="p">pc&gt; git bundle verify ../zaloha.bundle</span>
+    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">projekt $ git bundle create ../zaloha.bundle --all</span>
+<span class="p">projekt $ git bundle verify ../zaloha.bundle</span>
 The bundle contains these 3 refs:
 0946232dd54f942524cdd369a9bf7813ded216f1 refs/heads/main
 824f000f696a9df95c9edc2d7f431f731583c440 refs/remotes/origin/main
@@ -32,10 +32,10 @@ The bundle contains these 3 refs:
 
   <section class="slide pohadka" id="r10-fetch">
     <h2>Rentgen: podívat se, co je nového <span class="mute">git fetch</span></h2>
-    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc&gt; git fetch</span>
+    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">projekt $ git fetch</span>
 From ../hrad
    824f000..9d50c32  main       -&gt; origin/main
-<span class="p">pc&gt; git status -sb</span>
+<span class="p">projekt $ git status -sb</span>
 ## main...origin/main [ahead 1, behind 1]</pre></div></div>
     <div class="blok" data-k="1"><div class="rentgen"><div class="rtab"><div class="rh">místo</div><div class="rh">PŘED</div><div class="rh">PO</div><div class="rm">📥 přihrádky (refs/remotes)</div><div class="rb"><span class="pryc">origin/main → 824f000</span></div><div class="rb"><span class="nove">origin/main → 9d50c32</span></div><div class="rm">📝 poznámky v .git</div><div class="rb prazdne">nic</div><div class="rb"><span class="nove">FETCH_HEAD  9d50c32</span></div><div class="rm">🧱 objekty v .git</div><div class="rb"><span class="pryc">volných 9, v balících 0</span></div><div class="rb"><span class="nove">volných 12, v balících 0</span></div></div></div></div>
     <div class="blok" data-k="2"><div class="pozn">Beze změny: <b>🧑‍🔧 stůl (soubory), 📦 krabice (index), 📍 HEAD, 🔖 moje větve (refs/heads), 🏰 hrad (server)</b></div></div>
@@ -49,7 +49,7 @@ otoc = 95
 pas = 160</pre></div><div class="obsah"><h4>linka.txt PO</h4><pre>dopravnik = 360
 otoc = 95
 pas = 160</pre></div></div></div>
-    <div class="blok" data-k="2"><div class="term male"><pre><span class="p">pc&gt; git log --graph --all --oneline --decorate</span>
+    <div class="blok" data-k="2"><div class="term male"><pre><span class="p">projekt $ git log --graph --all --oneline --decorate</span>
 * 9d50c32 (origin/main, origin/HEAD) Prace: navod doplnen
 | * 0946232 (HEAD -&gt; main) Doma: dopravnik 360
 |/  
@@ -59,7 +59,7 @@ pas = 160</pre></div></div></div>
 
   <section class="slide pohadka" id="r10-merge">
     <h2>Rentgen: spojit obě kroniky</h2>
-    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc&gt; git merge --no-edit origin/main</span>
+    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">projekt $ git merge --no-edit origin/main</span>
 Merge made by the &#x27;ort&#x27; strategy.
  navod.txt | 1 +
  1 file changed, 1 insertion(+)</pre></div></div>
@@ -72,7 +72,7 @@ Merge made by the &#x27;ort&#x27; strategy.
     <div class="blok" data-k="0"><div class="linie"><div class="uzel"><small>📍 HEAD</small><b>main</b></div><div class="dalsi">➜</div><div class="uzel"><small>📔 commit</small><b>fb217f8</b></div><div class="dalsi">➜</div><div class="uzel"><small>🌳 tree (seznam)</small><b>860dc2f</b></div><div class="dalsi">➜</div><div class="uzel"><small>🧱 blob (obsah)</small><b>fa4a737</b></div><div class="dalsi">➜</div><div class="uzel"><small>🧑‍🔧 soubor na stole</small><b>navod.txt</b></div></div></div>
     <div class="blok" data-k="1"><div class="sloupy"><div class="obsah"><h4>navod.txt PŘED</h4><pre>1. zapni hlavni vypinac</pre></div><div class="obsah"><h4>navod.txt PO</h4><pre>1. zapni hlavni vypinac
 2. zkontroluj tlak</pre></div></div></div>
-    <div class="blok" data-k="2"><div class="term male"><pre><span class="p">pc&gt; git log --graph --all --oneline --decorate</span>
+    <div class="blok" data-k="2"><div class="term male"><pre><span class="p">projekt $ git log --graph --all --oneline --decorate</span>
 *   fb217f8 (HEAD -&gt; main) Merge remote-tracking branch &#x27;origin/main&#x27;
 |\  
 | * 9d50c32 (origin/main, origin/HEAD) Prace: navod doplnen
@@ -84,7 +84,7 @@ Merge made by the &#x27;ort&#x27; strategy.
 
   <section class="slide pohadka" id="r10-push">
     <h2>Rentgen: a teď už pošťák projde <span class="mute">git push</span></h2>
-    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc&gt; git push</span>
+    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">projekt $ git push</span>
 To ../hrad.git
    9d50c32..fb217f8  main -&gt; main</pre></div></div>
     <div class="blok" data-k="1"><div class="rentgen"><div class="rtab"><div class="rh">místo</div><div class="rh">PŘED</div><div class="rh">PO</div><div class="rm">📥 přihrádky (refs/remotes)</div><div class="rb"><span class="pryc">origin/main → 9d50c32</span></div><div class="rb"><span class="nove">origin/main → fb217f8</span></div><div class="rm">🏰 hrad (server)</div><div class="rb"><span class="pryc">main → 9d50c32</span></div><div class="rb"><span class="nove">main → fb217f8</span></div></div></div></div>

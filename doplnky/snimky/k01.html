@@ -6,22 +6,22 @@
 
   <section class="slide pohadka" id="r1-init">
     <h2>Rentgen: git init <span class="mute">git init -b main</span></h2>
-    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc&gt; git init -b main</span>
-Initialized empty Git repository in C:/dilna/pc/.git/</pre></div></div>
+    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">projekt $ git init -b main</span>
+Initialized empty Git repository in ~/git_kurz/projekt/.git/</pre></div></div>
     <div class="blok" data-k="1"><div class="rentgen"><div class="rtab"><div class="rh">místo</div><div class="rh">PŘED</div><div class="rh">PO</div><div class="rm">📍 HEAD</div><div class="rb prazdne">nic</div><div class="rb"><span class="nove">ref: refs/heads/main</span></div><div class="rm">🧱 objekty v .git</div><div class="rb prazdne">nic</div><div class="rb"><span class="nove">volných 0, v balících 0</span></div></div></div></div>
     <div class="blok" data-k="2"><div class="pozn">Beze změny: <b>—</b></div></div>
   </section>
 
   <section class="slide pohadka" id="r1-add">
     <h2>Rentgen: git add <span class="mute">git add linka.txt</span></h2>
-    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc&gt; git add linka.txt</span></pre></div></div>
+    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">projekt $ git add linka.txt</span></pre></div></div>
     <div class="blok" data-k="1"><div class="rentgen"><div class="rtab"><div class="rh">místo</div><div class="rh">PŘED</div><div class="rh">PO</div><div class="rm">📦 krabice (index)</div><div class="rb prazdne">nic</div><div class="rb"><span class="nove">linka.txt  blob 3847e22</span></div><div class="rm">🧱 objekty v .git</div><div class="rb"><span class="pryc">volných 0, v balících 0</span></div><div class="rb"><span class="nove">volných 1, v balících 0</span></div></div></div></div>
     <div class="blok" data-k="2"><div class="pozn">Beze změny: <b>🧑‍🔧 stůl (soubory), 📍 HEAD</b></div></div>
   </section>
 
   <section class="slide pohadka" id="r1-commit">
     <h2>Rentgen: git commit <span class="mute">git commit -m Prvni verze linky</span></h2>
-    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc&gt; git commit -m &quot;Prvni verze linky&quot;</span>
+    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">projekt $ git commit -m &quot;Prvni verze linky&quot;</span>
 [main (root-commit) 5e177a3] Prvni verze linky
  1 file changed, 3 insertions(+)
  create mode 100644 linka.txt</pre></div></div>
@@ -37,13 +37,13 @@ otoc = 95
 pas = 160</pre></div><div class="obsah"><h4>linka.txt PO</h4><pre>dopravnik = 300
 otoc = 95
 pas = 160</pre></div></div></div>
-    <div class="blok" data-k="2"><div class="term male"><pre><span class="p">pc&gt; git log --graph --all --oneline --decorate</span>
+    <div class="blok" data-k="2"><div class="term male"><pre><span class="p">projekt $ git log --graph --all --oneline --decorate</span>
 * 5e177a3 (HEAD -&gt; main) Prvni verze linky</pre></div></div>
   </section>
 
   <section class="slide pohadka" id="r1-diff">
     <h2>Rentgen: git diff <span class="mute">git diff</span></h2>
-    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc&gt; git diff</span>
+    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">projekt $ git diff</span>
 diff --git a/linka.txt b/linka.txt
 index 3847e22..7a57879 100644
 --- a/linka.txt
@@ -58,7 +58,7 @@ index 3847e22..7a57879 100644
 
   <section class="slide pohadka" id="r1-amend">
     <h2>Rentgen: git commit --amend</h2>
-    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc&gt; git commit --amend -m &quot;Dopravnik 350 a navod&quot;</span>
+    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">projekt $ git commit --amend -m &quot;Dopravnik 350 a navod&quot;</span>
 [main d1729e3] Dopravnik 350 a navod
  Date: Sat Mar 14 09:52:00 2026 +0100
  2 files changed, 2 insertions(+), 1 deletion(-)
@@ -71,7 +71,7 @@ index 3847e22..7a57879 100644
     <h2>Rentgen: git commit --amend: odkud se to vzalo</h2>
     <div class="blok" data-k="0"><div class="linie"><div class="uzel"><small>📍 HEAD</small><b>main</b></div><div class="dalsi">➜</div><div class="uzel"><small>📔 commit</small><b>d1729e3</b></div><div class="dalsi">➜</div><div class="uzel"><small>🌳 tree (seznam)</small><b>0daf688</b></div><div class="dalsi">➜</div><div class="uzel"><small>🧱 blob (obsah)</small><b>683c52b</b></div><div class="dalsi">➜</div><div class="uzel"><small>🧑‍🔧 soubor na stole</small><b>navod.txt</b></div></div></div>
     <div class="blok" data-k="1"><div class="sloupy"><div class="obsah"><h4>navod.txt PŘED</h4><pre>1. zapni hlavni vypinac</pre></div><div class="obsah"><h4>navod.txt PO</h4><pre>1. zapni hlavni vypinac</pre></div></div></div>
-    <div class="blok" data-k="2"><div class="term male"><pre><span class="p">pc&gt; git log --graph --all --oneline --decorate</span>
+    <div class="blok" data-k="2"><div class="term male"><pre><span class="p">projekt $ git log --graph --all --oneline --decorate</span>
 * d1729e3 (HEAD -&gt; main) Dopravnik 350 a navod
 * 5e177a3 Prvni verze linky</pre></div></div>
   </section>

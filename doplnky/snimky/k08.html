@@ -1,8 +1,8 @@
   <section class="slide pohadka" id="r8-ignore">
     <h2>Rentgen: .gitignore nestačí <span class="mute">git status --short</span></h2>
-    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc&gt; git status --short</span>
+    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">projekt $ git status --short</span>
 ?? .gitignore
-<span class="p">pc&gt; git check-ignore -v --no-index beh.log</span>
+<span class="p">projekt $ git check-ignore -v --no-index beh.log</span>
 .gitignore:1:*.log  beh.log</pre></div></div>
     <div class="blok" data-k="1"><div class="rentgen"><div class="potreba"><b>V repozitáři se nezměnilo nic.</b></div></div></div>
     <div class="blok" data-k="2"><div class="pozn">Beze změny: <b>🧑‍🔧 stůl (soubory), 📦 krabice (index), 📍 HEAD, 🔖 moje větve (refs/heads), 🧱 objekty v .git</b></div></div>
@@ -10,10 +10,10 @@
 
   <section class="slide pohadka" id="r8-rm">
     <h2>Rentgen: git rm --cached <span class="mute">git rm --cached beh.log</span></h2>
-    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc&gt; git rm --cached beh.log</span>
+    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">projekt $ git rm --cached beh.log</span>
 rm &#x27;beh.log&#x27;
-<span class="p">pc&gt; git add .gitignore</span>
-<span class="p">pc&gt; git commit -m &quot;Log uz nesledovat&quot;</span>
+<span class="p">projekt $ git add .gitignore</span>
+<span class="p">projekt $ git commit -m &quot;Log uz nesledovat&quot;</span>
 [main b5289dc] Log uz nesledovat
  2 files changed, 1 insertion(+), 1 deletion(-)
 …</pre></div></div>
@@ -23,8 +23,8 @@ rm &#x27;beh.log&#x27;
 
   <section class="slide pohadka" id="r8-mv">
     <h2>Rentgen: git mv <span class="mute">git mv navod.txt obsluha.txt</span></h2>
-    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc&gt; git mv navod.txt obsluha.txt</span>
-<span class="p">pc&gt; git status --short</span>
+    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">projekt $ git mv navod.txt obsluha.txt</span>
+<span class="p">projekt $ git status --short</span>
 R  navod.txt -&gt; obsluha.txt</pre></div></div>
     <div class="blok" data-k="1"><div class="rentgen"><div class="rtab"><div class="rh">místo</div><div class="rh">PŘED</div><div class="rh">PO</div><div class="rm">🧑‍🔧 stůl (soubory)</div><div class="rb"><span class="">.gitignore  6 B  #464b56</span><span class="">beh.log  10 B  #85eb47</span><span class="">linka.txt  36 B  #501cb1</span><span class="pryc">navod.txt  24 B  #f551d9</span></div><div class="rb"><span class="">.gitignore  6 B  #464b56</span><span class="">beh.log  10 B  #85eb47</span><span class="">linka.txt  36 B  #501cb1</span><span class="nove">obsluha.txt  24 B  #f551d9</span></div><div class="rm">📦 krabice (index)</div><div class="rb"><span class="">.gitignore  blob 397b4a7</span><span class="">linka.txt  blob 3847e22</span><span class="pryc">navod.txt  blob 683c52b</span></div><div class="rb"><span class="">.gitignore  blob 397b4a7</span><span class="">linka.txt  blob 3847e22</span><span class="nove">obsluha.txt  blob 683c52b</span></div></div></div></div>
     <div class="blok" data-k="2"><div class="pozn">Beze změny: <b>📍 HEAD, 🔖 moje větve (refs/heads), 🧱 objekty v .git</b></div></div>

@@ -6,10 +6,10 @@
 
   <section class="slide pohadka" id="r12-submodule">
     <h2>Rentgen: git submodule</h2>
-    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc&gt; git submodule add ../knihovna lib</span>
-Cloning into &#x27;C:/dilna/pc/lib&#x27;...
+    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">projekt $ git submodule add ../knihovna lib</span>
+Cloning into &#x27;~/git_kurz/projekt/lib&#x27;...
 done.
-<span class="p">pc&gt; git commit -m &quot;Knihovna jako submodul&quot;</span>
+<span class="p">projekt $ git commit -m &quot;Knihovna jako submodul&quot;</span>
 [main e85f420] Knihovna jako submodul
  2 files changed, 4 insertions(+)
 …</pre></div></div>
@@ -19,8 +19,8 @@ done.
 
   <section class="slide pohadka" id="r12-notes">
     <h2>Rentgen: git notes</h2>
-    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc&gt; git notes add -m &quot;Overeno na stroji&quot;</span>
-<span class="p">pc&gt; git log -1</span>
+    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">projekt $ git notes add -m &quot;Overeno na stroji&quot;</span>
+<span class="p">projekt $ git log -1</span>
 commit e85f420f3a6b6970b95651fde047d4ce1ac11f9b
 Author: Technik &lt;technik@dilna.local&gt;
 Date:   Sat Mar 14 09:21:00 2026 +0100
@@ -35,12 +35,12 @@ Notes:
 
   <section class="slide pohadka" id="r12-patch">
     <h2>Rentgen: poslat změnu jako soubor</h2>
-    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc&gt; git format-patch -1 -o ../posta</span>
+    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">projekt $ git format-patch -1 -o ../posta</span>
 ../posta/0001-Oprava-navodu.patch
-<span class="p">pc&gt; git switch main</span>
+<span class="p">projekt $ git switch main</span>
 Your branch is up to date with &#x27;origin/main&#x27;.
 Switched to branch &#x27;main&#x27;
-<span class="p">pc&gt; git am ../posta/0001-Oprava-navodu.patch</span>
+<span class="p">projekt $ git am ../posta/0001-Oprava-navodu.patch</span>
 Applying: Oprava navodu</pre></div></div>
     <div class="blok" data-k="1"><div class="rentgen"><div class="rtab"><div class="rh">místo</div><div class="rh">PŘED</div><div class="rh">PO</div><div class="rm">📍 HEAD</div><div class="rb"><span class="pryc">ref: refs/heads/oprava</span></div><div class="rb"><span class="nove">ref: refs/heads/main</span></div><div class="rm">🔖 moje větve (refs/heads)</div><div class="rb"><span class="pryc">main → e85f420</span><span class="">oprava → 34a7bc3</span></div><div class="rb"><span class="nove">main → da984aa</span><span class="">oprava → 34a7bc3</span></div><div class="rm">📝 poznámky v .git</div><div class="rb prazdne">nic</div><div class="rb"><span class="nove">ORIG_HEAD  e85f420</span></div><div class="rm">🧱 objekty v .git</div><div class="rb"><span class="pryc">volných 15, v balících 0</span></div><div class="rb"><span class="nove">volných 16, v balících 0</span></div></div></div></div>
     <div class="blok" data-k="2"><div class="pozn">Beze změny: <b>🧑‍🔧 stůl (soubory), 📦 krabice (index), 📥 přihrádky (refs/remotes), 🏰 hrad (server)</b></div></div>
@@ -52,7 +52,7 @@ Applying: Oprava navodu</pre></div></div>
     <div class="blok" data-k="1"><div class="sloupy"><div class="obsah"><h4>navod.txt PŘED</h4><pre>1. zapni hlavni vypinac
 2. zkontroluj tlak</pre></div><div class="obsah"><h4>navod.txt PO</h4><pre>1. zapni hlavni vypinac
 2. zkontroluj tlak</pre></div></div></div>
-    <div class="blok" data-k="2"><div class="term male"><pre><span class="p">pc&gt; git log --graph --all --oneline --decorate</span>
+    <div class="blok" data-k="2"><div class="term male"><pre><span class="p">projekt $ git log --graph --all --oneline --decorate</span>
 * da984aa (HEAD -&gt; main) Oprava navodu
 | * 34a7bc3 (oprava) Oprava navodu
 |/  
@@ -64,14 +64,14 @@ Applying: Oprava navodu</pre></div></div>
 
   <section class="slide pohadka" id="r12-updateref">
     <h2>Rentgen: git update-ref</h2>
-    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc&gt; git update-ref refs/heads/zaloha HEAD~1</span></pre></div></div>
+    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">projekt $ git update-ref refs/heads/zaloha HEAD~1</span></pre></div></div>
     <div class="blok" data-k="1"><div class="rentgen"><div class="rtab"><div class="rh">místo</div><div class="rh">PŘED</div><div class="rh">PO</div><div class="rm">🔖 moje větve (refs/heads)</div><div class="rb"><span class="">main → da984aa</span><span class="">oprava → 34a7bc3</span></div><div class="rb"><span class="">main → da984aa</span><span class="">oprava → 34a7bc3</span><span class="nove">zaloha → e85f420</span></div></div></div></div>
     <div class="blok" data-k="2"><div class="pozn">Beze změny: <b>🧑‍🔧 stůl (soubory), 📦 krabice (index), 📍 HEAD, 📥 přihrádky (refs/remotes), 📝 poznámky v .git, 🧱 objekty v .git, 🏰 hrad (server)</b></div></div>
   </section>
 
   <section class="slide pohadka" id="r12-shallow">
     <h2>Rentgen: mělký klon</h2>
-    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc&gt; git clone --depth 1 file://C:/dilna/hrad.git ../melky</span>
+    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">projekt $ git clone --depth 1 file://~/git_kurz/hrad.git ../melky</span>
 Cloning into &#x27;../melky&#x27;...</pre></div></div>
     <div class="blok" data-k="1"><div class="rentgen"><div class="potreba"><b>V repozitáři se nezměnilo nic.</b></div></div></div>
     <div class="blok" data-k="2"><div class="pozn">Beze změny: <b>🧑‍🔧 stůl (soubory), 📦 krabice (index), 📍 HEAD, 🔖 moje větve (refs/heads), 📥 přihrádky (refs/remotes), 📝 poznámky v .git, 🧱 objekty v .git, 🏰 hrad (server)</b></div></div>

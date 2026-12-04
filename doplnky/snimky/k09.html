@@ -1,6 +1,6 @@
   <section class="slide pohadka" id="r9-blame">
     <h2>Rentgen: kdo a kdy <span class="mute">git blame linka.txt</span></h2>
-    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc&gt; git blame linka.txt</span>
+    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">projekt $ git blame linka.txt</span>
 06bd023d (Technik 2026-03-14 09:07:00 +0100 1) dopravnik = 350
 ^1c135e7 (Technik 2026-03-14 09:03:00 +0100 2) otoc = 95
 ^1c135e7 (Technik 2026-03-14 09:03:00 +0100 3) pas = 160</pre></div></div>
@@ -10,19 +10,19 @@
 
   <section class="slide pohadka" id="r9-archive">
     <h2>Rentgen: git archive</h2>
-    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc&gt; git archive -o ../verze.zip HEAD</span></pre></div></div>
+    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">projekt $ git archive -o ../verze.zip HEAD</span></pre></div></div>
     <div class="blok" data-k="1"><div class="rentgen"><div class="potreba"><b>V repozitáři se nezměnilo nic.</b></div></div></div>
     <div class="blok" data-k="2"><div class="pozn">Beze změny: <b>🧑‍🔧 stůl (soubory), 📦 krabice (index), 📍 HEAD, 🔖 moje větve (refs/heads), 🧱 objekty v .git</b></div></div>
   </section>
 
   <section class="slide pohadka" id="r9-worktree">
     <h2>Rentgen: git worktree</h2>
-    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc&gt; git worktree add ../druhy-stul HEAD~1</span>
+    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">projekt $ git worktree add ../druhy-stul HEAD~1</span>
 HEAD is now at 824f000 Pridan navod
 Preparing worktree (detached HEAD 824f000)
-<span class="p">pc&gt; git worktree list</span>
-C:/dilna/pc          06bd023 [main]
-C:/dilna/druhy-stul  824f000 (detached HEAD)</pre></div></div>
+<span class="p">projekt $ git worktree list</span>
+~/git_kurz/projekt     06bd023 [main]
+~/git_kurz/druhy-stul  824f000 (detached HEAD)</pre></div></div>
     <div class="blok" data-k="1"><div class="rentgen"><div class="potreba"><b>V repozitáři se nezměnilo nic.</b></div></div></div>
     <div class="blok" data-k="2"><div class="pozn">Beze změny: <b>🧑‍🔧 stůl (soubory), 📦 krabice (index), 📍 HEAD, 🔖 moje větve (refs/heads), 🧱 objekty v .git</b></div></div>
   </section>

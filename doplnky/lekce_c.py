@@ -11,8 +11,8 @@ def kap7(k):
     k.rentgen("r7-gc", "Rentgen: git gc", [["gc", "-q"]], [
         "Úklid kabely. Gc zabalí volné objekty do balíku.", "Změnil se jen způsob uložení objektů.",
         "Čísla commitů, větve ani soubory se nezměnily."])
-    k.g("pc", "reset", "-q", "--hard", "HEAD~1")
-    k.g("pc", "reflog", "expire", "--expire=now", "--all")
+    k.g("projekt", "reset", "-q", "--hard", "HEAD~1")
+    k.g("projekt", "reflog", "expire", "--expire=now", "--all")
     k.rentgen("r7-fsck", "Rentgen: git fsck", [["fsck", "--unreachable"]], [
         "Smazali jsme commit a i reflog. Fsck najde objekty, na které nic neukazuje.", "Fsck nic nemění.",
         "Dokud je gc neuklidí, jdou ještě zachránit."])
@@ -30,8 +30,8 @@ def kap7(k):
 # ---------------------------------------------------------------- kapitola 8: poradek
 def kap8(k):
     k.zaklad(server=False)
-    k.commit("pc", "Omylem i vystup", beh__log="stary log\n")
-    k.zapis("pc/.gitignore", "*.log\n")
+    k.commit("projekt", "Omylem i vystup", beh__log="stary log\n")
+    k.zapis("projekt/.gitignore", "*.log\n")
     k.rentgen("r8-ignore", "Rentgen: .gitignore nestačí", [["status", "--short"], ["check-ignore", "-v", "--no-index", "beh.log"]], [
         "Do gitignore jsme napsali hvězdička tečka log. Soubor beh log už ale v gitu je.",
         "Nezměnilo se nic. Check ignore potvrdí, které pravidlo sedí.",
@@ -58,7 +58,7 @@ def kap8(k):
 # ---------------------------------------------------------------- kapitola 9: finty
 def kap9(k):
     k.zaklad(server=False)
-    k.commit("pc", "Dopravnik 350", linka__txt=linka(dopravnik=350))
+    k.commit("projekt", "Dopravnik 350", linka__txt=linka(dopravnik=350))
     k.rentgen("r9-blame", "Rentgen: kdo a kdy", [["blame", "linka.txt"]], [
         "Blame u každého řádku ukáže commit, který ho naposledy změnil.", "Jen čte.", "Hledání konkrétní hodnoty umí log mínus velké S."])
     k.rentgen("r9-archive", "Rentgen: git archive", [["archive", "-o", "../verze.zip", "HEAD"]], [
@@ -93,12 +93,12 @@ def kap12(k):
         "Submodul vloží cizí repo do podsložky.",
         "Do krabice se nezapsaly soubory knihovny, jen číslo jejího commitu. Přibyl soubor gitmodules.",
         "Po klonu je potřeba submodule update s přepínačem init."])
-    k.g("pc", "push", "-q")
+    k.g("projekt", "push", "-q")
     k.rentgen("r12-notes", "Rentgen: git notes", [["notes", "add", "-m", "Overeno na stroji"], ["log", "-1"]], [
         "Poznámka ke commitu, která nezmění jeho číslo.", "Přibyly objekty a skrytá reference pro poznámky. Commit zůstal stejný.",
         "Poznámky se samy neposílají."], limit=11)
-    k.g("pc", "switch", "-q", "-c", "oprava")
-    k.commit("pc", "Oprava navodu", navod__txt="1. zapni hlavni vypinac\n2. zkontroluj tlak\n")
+    k.g("projekt", "switch", "-q", "-c", "oprava")
+    k.commit("projekt", "Oprava navodu", navod__txt="1. zapni hlavni vypinac\n2. zkontroluj tlak\n")
     k.rentgen("r12-patch", "Rentgen: poslat změnu jako soubor", [["format-patch", "-1", "-o", "../posta"],
                                                                  ["switch", "main"], ["am", "../posta/0001-Oprava-navodu.patch"]], [
         "Format patch udělá z commitu soubor. Am ho jinde zase promění v commit.",

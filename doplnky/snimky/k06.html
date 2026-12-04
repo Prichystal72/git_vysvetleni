@@ -1,6 +1,6 @@
   <section class="slide pohadka" id="r6-cherry">
     <h2>Rentgen: git cherry-pick <span class="mute">git cherry-pick pokus~1</span></h2>
-    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc&gt; git cherry-pick pokus~1</span>
+    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">projekt $ git cherry-pick pokus~1</span>
 [main b76e134] Oprava: navod
  Date: Sat Mar 14 09:11:00 2026 +0100
  1 file changed, 1 insertion(+)</pre></div></div>
@@ -13,7 +13,7 @@
     <div class="blok" data-k="0"><div class="linie"><div class="uzel"><small>📍 HEAD</small><b>main</b></div><div class="dalsi">➜</div><div class="uzel"><small>📔 commit</small><b>b76e134</b></div><div class="dalsi">➜</div><div class="uzel"><small>🌳 tree (seznam)</small><b>38dbf69</b></div><div class="dalsi">➜</div><div class="uzel"><small>🧱 blob (obsah)</small><b>fa4a737</b></div><div class="dalsi">➜</div><div class="uzel"><small>🧑‍🔧 soubor na stole</small><b>navod.txt</b></div></div></div>
     <div class="blok" data-k="1"><div class="sloupy"><div class="obsah"><h4>navod.txt PŘED</h4><pre>1. zapni hlavni vypinac</pre></div><div class="obsah"><h4>navod.txt PO</h4><pre>1. zapni hlavni vypinac
 2. zkontroluj tlak</pre></div></div></div>
-    <div class="blok" data-k="2"><div class="term male"><pre><span class="p">pc&gt; git log --graph --all --oneline --decorate</span>
+    <div class="blok" data-k="2"><div class="term male"><pre><span class="p">projekt $ git log --graph --all --oneline --decorate</span>
 * b76e134 (HEAD -&gt; main) Oprava: navod
 | * af0bfcb (pokus) Pokus: dopravnik 600
 | * e629e7e Oprava: navod
@@ -24,14 +24,14 @@
 
   <section class="slide pohadka" id="r6-tag">
     <h2>Rentgen: git tag</h2>
-    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc&gt; git tag -a v1.0 -m &quot;Nahrano do stroje&quot;</span></pre></div></div>
+    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">projekt $ git tag -a v1.0 -m &quot;Nahrano do stroje&quot;</span></pre></div></div>
     <div class="blok" data-k="1"><div class="rentgen"><div class="rtab"><div class="rh">místo</div><div class="rh">PŘED</div><div class="rh">PO</div><div class="rm">⭐ štítky (tagy)</div><div class="rb prazdne">nic</div><div class="rb"><span class="nove">v1.0 → 6dc9a7d</span></div><div class="rm">🧱 objekty v .git</div><div class="rb"><span class="pryc">volných 13, v balících 0</span></div><div class="rb"><span class="nove">volných 14, v balících 0</span></div></div></div></div>
     <div class="blok" data-k="2"><div class="pozn">Beze změny: <b>🧑‍🔧 stůl (soubory), 📦 krabice (index), 📍 HEAD, 🔖 moje větve (refs/heads), 📥 přihrádky (refs/remotes), 🏰 hrad (server)</b></div></div>
   </section>
 
   <section class="slide pohadka" id="r6-push-tag">
     <h2>Rentgen: odeslat štítek <span class="mute">git push origin main v1.0</span></h2>
-    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc&gt; git push origin main v1.0</span>
+    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">projekt $ git push origin main v1.0</span>
 To ../hrad.git
    824f000..b76e134  main -&gt; main
  * [new tag]         v1.0 -&gt; v1.0</pre></div></div>
@@ -41,10 +41,10 @@ To ../hrad.git
 
   <section class="slide pohadka" id="r6-squash">
     <h2>Rentgen: merge --squash</h2>
-    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc&gt; git merge --squash -X theirs pokus</span>
+    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">projekt $ git merge --squash -X theirs pokus</span>
 Squash commit -- not updating HEAD
 Automatic merge went well; stopped before committing as requested
-<span class="p">pc&gt; git commit -m &quot;Pokus hotovy&quot;</span>
+<span class="p">projekt $ git commit -m &quot;Pokus hotovy&quot;</span>
 [main 46a2052] Pokus hotovy
  1 file changed, 1 insertion(+), 1 deletion(-)</pre></div></div>
     <div class="blok" data-k="1"><div class="rentgen"><div class="rtab"><div class="rh">místo</div><div class="rh">PŘED</div><div class="rh">PO</div><div class="rm">🧑‍🔧 stůl (soubory)</div><div class="rb"><span class="pryc">linka.txt  36 B  #501cb1</span><span class="">navod.txt  43 B  #0ba919</span></div><div class="rb"><span class="nove">linka.txt  36 B  #c1a9bd</span><span class="">navod.txt  43 B  #0ba919</span></div><div class="rm">📦 krabice (index)</div><div class="rb"><span class="pryc">linka.txt  blob 3847e22</span><span class="">navod.txt  blob fa4a737</span></div><div class="rb"><span class="nove">linka.txt  blob 0fce223</span><span class="">navod.txt  blob fa4a737</span></div><div class="rm">🔖 moje větve (refs/heads)</div><div class="rb"><span class="pryc">main → b76e134</span><span class="">pokus → af0bfcb</span></div><div class="rb"><span class="nove">main → 46a2052</span><span class="">pokus → af0bfcb</span></div><div class="rm">📝 poznámky v .git</div><div class="rb prazdne">nic</div><div class="rb"><span class="nove">ORIG_HEAD  b76e134</span></div><div class="rm">🧱 objekty v .git</div><div class="rb"><span class="pryc">volných 14, v balících 0</span></div><div class="rb"><span class="nove">volných 15, v balících 0</span></div></div></div></div>
@@ -59,7 +59,7 @@ otoc = 95
 pas = 160</pre></div><div class="obsah"><h4>linka.txt PO</h4><pre>dopravnik = 600
 otoc = 95
 pas = 160</pre></div></div></div>
-    <div class="blok" data-k="2"><div class="term male"><pre><span class="p">pc&gt; git log --graph --all --oneline --decorate</span>
+    <div class="blok" data-k="2"><div class="term male"><pre><span class="p">projekt $ git log --graph --all --oneline --decorate</span>
 * 46a2052 (HEAD -&gt; main) Pokus hotovy
 * b76e134 (tag: v1.0, origin/main) Oprava: navod
 | * af0bfcb (pokus) Pokus: dopravnik 600

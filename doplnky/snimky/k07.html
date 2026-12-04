@@ -1,13 +1,13 @@
   <section class="slide pohadka" id="r7-catfile">
     <h2>Rentgen: nahlédnout do objektů <span class="mute">git cat-file -p HEAD</span></h2>
-    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc&gt; git cat-file -p HEAD</span>
+    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">projekt $ git cat-file -p HEAD</span>
 tree 49048429412d17e347cc9979d89303d6bdef3fd7
 parent 1c135e77b2243545bb60083071ee0b900730a921
 author Technik &lt;technik@dilna.local&gt; 1773475500 +0100
 committer Technik &lt;technik@dilna.local&gt; 1773475500 +0100
 
 Pridan navod
-<span class="p">pc&gt; git ls-tree HEAD</span>
+<span class="p">projekt $ git ls-tree HEAD</span>
 100644 blob 3847e22e0b30221c0bad85a05ab89595c0b98d43    linka.txt
 100644 blob 683c52b52ba5b1c6138104d449cbeef4ade34657    navod.txt</pre></div></div>
     <div class="blok" data-k="1"><div class="rentgen"><div class="potreba"><b>V repozitáři se nezměnilo nic.</b></div></div></div>
@@ -16,14 +16,14 @@ Pridan navod
 
   <section class="slide pohadka" id="r7-gc">
     <h2>Rentgen: git gc <span class="mute">git gc -q</span></h2>
-    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc&gt; git gc -q</span></pre></div></div>
+    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">projekt $ git gc -q</span></pre></div></div>
     <div class="blok" data-k="1"><div class="rentgen"><div class="rtab"><div class="rh">místo</div><div class="rh">PŘED</div><div class="rh">PO</div><div class="rm">🧱 objekty v .git</div><div class="rb"><span class="pryc">volných 6, v balících 0</span></div><div class="rb"><span class="nove">volných 0, v balících 6</span></div></div></div></div>
     <div class="blok" data-k="2"><div class="pozn">Beze změny: <b>🧑‍🔧 stůl (soubory), 📦 krabice (index), 📍 HEAD, 🔖 moje větve (refs/heads)</b></div></div>
   </section>
 
   <section class="slide pohadka" id="r7-fsck">
     <h2>Rentgen: git fsck <span class="mute">git fsck --unreachable</span></h2>
-    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc&gt; git fsck --unreachable</span>
+    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">projekt $ git fsck --unreachable</span>
 unreachable commit 824f000f696a9df95c9edc2d7f431f731583c440
 unreachable blob 683c52b52ba5b1c6138104d449cbeef4ade34657
 unreachable tree 49048429412d17e347cc9979d89303d6bdef3fd7</pre></div></div>

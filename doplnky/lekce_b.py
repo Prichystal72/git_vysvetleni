@@ -13,12 +13,12 @@ def kap1(k):
         ("Shift+Insert", "vložení textu do Git Bash")],
         ["Nejdřív nainstaluj Git for Windows z webu git scm. V instalátoru stačí potvrzovat výchozí volby.",
          "Pak otevři Git Bash a ověř verzi. Vlnka znamená tvoji domovskou složku."])
-    (k.d.koren / "pc").mkdir()
+    (k.d.koren / "projekt").mkdir()
     k.rentgen("r1-init", "Rentgen: git init", [["init", "-b", "main"]], [
         "Teď se podíváme Gitíkovi pod ruce. Začínáme prázdnou složkou a příkazem init.",
         "Vznikla složka dot git. HEAD ukazuje na větev main, ta ale ještě nemá žádný commit.",
         "Na stole se nic neobjevilo ani nezmizelo."])
-    k.zapis("pc/linka.txt", linka())
+    k.zapis("projekt/linka.txt", linka())
     k.rentgen("r1-add", "Rentgen: git add", [["add", "linka.txt"]], [
         "Add dá soubor do krabice.",
         "V krabici je záznam se jménem a číslem obsahu a v dot git přibyl jeden objekt. Obsah je uložený už teď.",
@@ -28,13 +28,13 @@ def kap1(k):
         "Soubor na stole se nezměnil."], soubor="linka.txt", vety2=[
         "Tohle je řetěz, který platí vždycky: větev, commit, seznam, obsah.",
         "Obsah souboru je uložený celý.", "A v grafu je první fotka."])
-    k.zapis("pc/linka.txt", linka(dopravnik=350))
+    k.zapis("projekt/linka.txt", linka(dopravnik=350))
     k.rentgen("r1-diff", "Rentgen: git diff", [["diff"]], [
         "Diff ukáže rozdíl mezi stolem a krabicí.", "Nezměnilo se nic. Diff jen čte.",
         "Co už je v krabici, ukáže diff s přepínačem staged."], limit=9)
-    k.g("pc", "commit", "-qam", "Dopravnik 350")
-    k.zapis("pc/navod.txt", "1. zapni hlavni vypinac\n")
-    k.g("pc", "add", "navod.txt")
+    k.g("projekt", "commit", "-qam", "Dopravnik 350")
+    k.zapis("projekt/navod.txt", "1. zapni hlavni vypinac\n")
+    k.g("projekt", "add", "navod.txt")
     k.rentgen("r1-amend", "Rentgen: git commit --amend", [["commit", "--amend", "-m", "Dopravnik 350 a navod"]], [
         "Zapomněli jsme přibalit návod. Amend poslední fotku vyfotí znovu.",
         "Větev main teď ukazuje na jiný commit. Starý se nesmazal, jen ho nahradil nový.",
@@ -59,10 +59,10 @@ def kap1(k):
 # ---------------------------------------------------------------- kapitola 6: tresne a stitky
 def kap6(k):
     k.zaklad()
-    k.g("pc", "switch", "-q", "-c", "pokus")
-    k.commit("pc", "Oprava: navod", navod__txt="1. zapni hlavni vypinac\n2. zkontroluj tlak\n")
-    k.commit("pc", "Pokus: dopravnik 600", linka__txt=linka(dopravnik=600))
-    k.g("pc", "switch", "-q", "main")
+    k.g("projekt", "switch", "-q", "-c", "pokus")
+    k.commit("projekt", "Oprava: navod", navod__txt="1. zapni hlavni vypinac\n2. zkontroluj tlak\n")
+    k.commit("projekt", "Pokus: dopravnik 600", linka__txt=linka(dopravnik=600))
+    k.g("projekt", "switch", "-q", "main")
     k.rentgen("r6-cherry", "Rentgen: git cherry-pick", [["cherry-pick", "pokus~1"]], [
         "Utrhneme jen jednu třešeň: opravu návodu, bez pokusu s dopravníkem.",
         "Na main vznikl nový commit s vlastním číslem a na stole se změnil návod.", "Větev pokus zůstala beze změny."],
@@ -100,12 +100,12 @@ def kap11(k):
         '<div class="prirovnani">Gitík fotky <b>nepřesouvá</b>. Vyfotí je znovu na novém místě a staré nechá ležet.</div>'],
         ["Kapitola jedenáctá. O přestěhované svatbě.", "Rebase je kopírování commitů na nový základ."],
         trida="uvod pohadka")
-    k.g("pc", "switch", "-q", "-c", "navod")
-    k.commit("pc", "Navod: tlak", navod__txt="1. zapni hlavni vypinac\n2. zkontroluj tlak\n")
-    k.commit("pc", "Navod: kryt", kryt__txt="zavri kryt\n")
-    k.g("pc", "switch", "-q", "main")
-    k.commit("pc", "Pas 170", linka__txt=linka(pas=170))
-    k.g("pc", "switch", "-q", "navod")
+    k.g("projekt", "switch", "-q", "-c", "navod")
+    k.commit("projekt", "Navod: tlak", navod__txt="1. zapni hlavni vypinac\n2. zkontroluj tlak\n")
+    k.commit("projekt", "Navod: kryt", kryt__txt="zavri kryt\n")
+    k.g("projekt", "switch", "-q", "main")
+    k.commit("projekt", "Pas 170", linka__txt=linka(pas=170))
+    k.g("projekt", "switch", "-q", "navod")
     k.rentgen("r11-rebase", "Rentgen: git rebase", [["rebase", "main"]], [
         "Stojíme na větvi navod a přeneseme ji na konec main.",
         "Větev navod ukazuje na nové commity. Na stůl přibyla změna z main. ORIG HEAD si pamatuje starou špičku.",
@@ -125,10 +125,10 @@ def kap11(k):
         ("drop", "commit vyhodit"), ("exec příkaz", "po kroku něco spustit, třeba test"),
         ("přehodit řádky", "změnit pořadí commitů")],
         ["Na řádku může být pick, reword, edit nebo squash.", "Dál fixup, drop, exec. A řádky jdou přehazovat."])
-    k.g("pc", "switch", "-q", "-c", "filtr", "main")
-    k.commit("pc", "Filtr: zaklad", filtr__txt="filtr\n")
-    k.g("pc", "switch", "-q", "-c", "filtr-jemny")
-    k.commit("pc", "Filtr: jemny", jemny__txt="jemny\n")
+    k.g("projekt", "switch", "-q", "-c", "filtr", "main")
+    k.commit("projekt", "Filtr: zaklad", filtr__txt="filtr\n")
+    k.g("projekt", "switch", "-q", "-c", "filtr-jemny")
+    k.commit("projekt", "Filtr: jemny", jemny__txt="jemny\n")
     k.rentgen("r11-onto", "Rentgen: rebase --onto", [["rebase", "--onto", "main", "filtr", "filtr-jemny"]], [
         "Onto vezme jen commity za větví filtr a posadí je na main.",
         "Soubor filtr ze stolu zmizel, protože commit s ním se nepřenesl.", "Větev filtr zůstala."],

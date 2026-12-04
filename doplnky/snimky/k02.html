@@ -16,8 +16,8 @@
 
   <section class="slide pohadka" id="r2-remote">
     <h2>Rentgen: zapsat adresu hradu</h2>
-    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc&gt; git remote add origin ../hrad.git</span>
-<span class="p">pc&gt; git remote -v</span>
+    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">projekt $ git remote add origin ../hrad.git</span>
+<span class="p">projekt $ git remote -v</span>
 origin  ../hrad.git (fetch)
 origin  ../hrad.git (push)</pre></div></div>
     <div class="blok" data-k="1"><div class="rentgen"><div class="potreba"><b>V repozitáři se nezměnilo nic.</b></div></div></div>
@@ -26,7 +26,7 @@ origin  ../hrad.git (push)</pre></div></div>
 
   <section class="slide pohadka" id="r2-push">
     <h2>Rentgen: git push <span class="mute">git push -u origin main</span></h2>
-    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc&gt; git push -u origin main</span>
+    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">projekt $ git push -u origin main</span>
 branch &#x27;main&#x27; set up to track &#x27;origin/main&#x27;.
 To ../hrad.git
  * [new branch]      main -&gt; main</pre></div></div>
@@ -36,7 +36,7 @@ To ../hrad.git
 
   <section class="slide pohadka" id="r2-fetch">
     <h2>Rentgen: git fetch <span class="mute">git fetch origin</span></h2>
-    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc&gt; git fetch origin</span>
+    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">projekt $ git fetch origin</span>
 From ../hrad
    824f000..f0f0cf4  main       -&gt; origin/main</pre></div></div>
     <div class="blok" data-k="1"><div class="rentgen"><div class="rtab"><div class="rh">místo</div><div class="rh">PŘED</div><div class="rh">PO</div><div class="rm">📥 přihrádky (refs/remotes)</div><div class="rb"><span class="pryc">origin/main → 824f000</span></div><div class="rb"><span class="nove">origin/main → f0f0cf4</span></div><div class="rm">📝 poznámky v .git</div><div class="rb prazdne">nic</div><div class="rb"><span class="nove">FETCH_HEAD  f0f0cf4</span></div><div class="rm">🧱 objekty v .git</div><div class="rb"><span class="pryc">volných 6, v balících 0</span></div><div class="rb"><span class="nove">volných 9, v balících 0</span></div></div></div></div>
@@ -51,7 +51,7 @@ otoc = 95
 pas = 160</pre></div><div class="obsah"><h4>linka.txt PO</h4><pre>dopravnik = 300
 otoc = 95
 pas = 160</pre></div></div></div>
-    <div class="blok" data-k="2"><div class="term male"><pre><span class="p">pc&gt; git log --graph --all --oneline --decorate</span>
+    <div class="blok" data-k="2"><div class="term male"><pre><span class="p">projekt $ git log --graph --all --oneline --decorate</span>
 * f0f0cf4 (origin/main, origin/HEAD) Franta: dopravnik 350
 * 824f000 (HEAD -&gt; main) Pridan navod
 * 1c135e7 Prvni verze linky</pre></div></div>
@@ -59,7 +59,7 @@ pas = 160</pre></div></div></div>
 
   <section class="slide pohadka" id="r2-pull">
     <h2>Rentgen: git pull <span class="mute">git pull --ff-only</span></h2>
-    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc&gt; git pull --ff-only</span>
+    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">projekt $ git pull --ff-only</span>
 Updating 824f000..f0f0cf4
 Fast-forward
  linka.txt | 2 +-
@@ -76,7 +76,7 @@ otoc = 95
 pas = 160</pre></div><div class="obsah"><h4>linka.txt PO</h4><pre>dopravnik = 350
 otoc = 95
 pas = 160</pre></div></div></div>
-    <div class="blok" data-k="2"><div class="term male"><pre><span class="p">pc&gt; git log --graph --all --oneline --decorate</span>
+    <div class="blok" data-k="2"><div class="term male"><pre><span class="p">projekt $ git log --graph --all --oneline --decorate</span>
 * f0f0cf4 (HEAD -&gt; main, origin/main, origin/HEAD) Franta: dopravnik 350
 * 824f000 Pridan navod
 * 1c135e7 Prvni verze linky</pre></div></div>
@@ -84,10 +84,10 @@ pas = 160</pre></div></div></div>
 
   <section class="slide pohadka" id="r2-fetch-vetev">
     <h2>Rentgen: na hradě je nová větev <span class="mute">git fetch</span></h2>
-    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc&gt; git fetch</span>
+    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">projekt $ git fetch</span>
 From ../hrad
  * [new branch]      pokus      -&gt; origin/pokus
-<span class="p">pc&gt; git switch pokus</span>
+<span class="p">projekt $ git switch pokus</span>
 branch &#x27;pokus&#x27; set up to track &#x27;origin/pokus&#x27;.
 Switched to a new branch &#x27;pokus&#x27;</pre></div></div>
     <div class="blok" data-k="1"><div class="rentgen husty"><div class="rtab"><div class="rh">místo</div><div class="rh">PŘED</div><div class="rh">PO</div><div class="rm">🧑‍🔧 stůl (soubory)</div><div class="rb"><span class="">linka.txt  36 B  #7d986e</span><span class="">navod.txt  24 B  #f551d9</span></div><div class="rb"><span class="">linka.txt  36 B  #7d986e</span><span class="">navod.txt  24 B  #f551d9</span><span class="nove">pokus.txt  8 B  #709cb7</span></div><div class="rm">📦 krabice (index)</div><div class="rb"><span class="">linka.txt  blob 7a57879</span><span class="">navod.txt  blob 683c52b</span></div><div class="rb"><span class="">linka.txt  blob 7a57879</span><span class="">navod.txt  blob 683c52b</span><span class="nove">pokus.txt  blob a54b1b8</span></div><div class="rm">📍 HEAD</div><div class="rb"><span class="pryc">ref: refs/heads/main</span></div><div class="rb"><span class="nove">ref: refs/heads/pokus</span></div><div class="rm">🔖 moje větve (refs/heads)</div><div class="rb"><span class="">main → f0f0cf4</span></div><div class="rb"><span class="">main → f0f0cf4</span><span class="nove">pokus → 592490a</span></div><div class="rm">📥 přihrádky (refs/remotes)</div><div class="rb"><span class="">origin/main → f0f0cf4</span></div><div class="rb"><span class="">origin/main → f0f0cf4</span><span class="nove">origin/pokus → 592490a</span></div><div class="rm">🧱 objekty v .git</div><div class="rb"><span class="pryc">volných 9, v balících 0</span></div><div class="rb"><span class="nove">volných 12, v balících 0</span></div></div></div></div>
@@ -96,10 +96,10 @@ Switched to a new branch &#x27;pokus&#x27;</pre></div></div>
 
   <section class="slide pohadka" id="r2-prune">
     <h2>Rentgen: větev na hradě zmizela <span class="mute">git fetch --prune</span></h2>
-    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc&gt; git fetch --prune</span>
+    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">projekt $ git fetch --prune</span>
 From ../hrad
  - [deleted]         (none)     -&gt; origin/pokus
-<span class="p">pc&gt; git branch -vv</span>
+<span class="p">projekt $ git branch -vv</span>
 * main  f0f0cf4 [origin/main] Franta: dopravnik 350
   pokus 592490a [origin/pokus: gone] Franta: pokus</pre></div></div>
     <div class="blok" data-k="1"><div class="rentgen"><div class="rtab"><div class="rh">místo</div><div class="rh">PŘED</div><div class="rh">PO</div><div class="rm">📥 přihrádky (refs/remotes)</div><div class="rb"><span class="">origin/main → f0f0cf4</span><span class="pryc">origin/pokus → 592490a</span></div><div class="rb"><span class="">origin/main → f0f0cf4</span></div></div></div></div>
