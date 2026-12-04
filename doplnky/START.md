@@ -41,7 +41,7 @@ python doplnky/kontrola.py
 Po úspěšné kontrole commitni výsledek (včetně `prezentace/screeny` a zvuku), pushni `main` a řekni uživateli,
 co je hotové a co ne.
 
-Náhledy všech snímků nejsou v gitu (jen kapitola 1); vyrobíš je snímkováním sestavených stránek.
+Náhledy všech snímků jsou v `nahledy/` (kapitola 1 přímo, ostatní v `kap02`–`kap12`).
 
 ## 2. Co uživatel chce a ještě to není (dodělat ve všech kapitolách)
 
