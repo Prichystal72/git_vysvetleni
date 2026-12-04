@@ -3,15 +3,24 @@
 Jediný soubor, od kterého začít. Když uživatel po sloučení řekne **„pracuj“**, proveď body 1 až 3.
 Hotové věci **nepřepisuj od nuly**, navazuj na ně. Platí i pravidla z `CLAUDE.md` v kořeni.
 
+## Uživatel nedělá nic ručně
+
+Všechny příkazy spouštíš ty. Uživateli nedávej seznamy kroků k opsání. Ptej se jen tehdy, když:
+sloučení skončí konfliktem, který nejde rozhodnout, push selže na přihlášení, nebo by se měla něčí práce zahodit.
+Nic nemaž a nepřepisuj historii (`reset --hard`, `push --force`).
+
 ## 0. Sloučení (jako první)
 
-1. `git status -sb` – domácí práce musí být commitnutá.
-2. `git bundle create ../git_vysvetleni_zaloha.bundle --all` – záloha.
-3. `git push origin main` – když selže, ukaž uživateli celé hlášení (v práci příčina není známá).
+1. `git status -sb` – necommitnutou domácí práci commitni (nejdřív se podívej, co v ní je).
+2. `git bundle create ../git_vysvetleni_zaloha.bundle --all` – záloha celého repa.
+3. `git push origin main` – když selže, zjisti příčinu z hlášení a oprav ji (v práci není známá).
 4. `git fetch origin`
 5. `git merge origin/priprava/rentgen`
 
 Větev proti `main` z práce jen přidává soubory. Staré snímky mění až `vloz.py`.
+
+Potřebné nástroje, chybějící doinstaluj: Git for Windows (s Git LFS), Python, `pip install edge-tts playwright numpy pillow`,
+Chrome, `ffmpeg` v PATH.
 
 ## 1. Sestavit, co je hotové
 
@@ -28,6 +37,11 @@ python doplnky/kontrola.py
 - `test_kurz.py` projde celý kurz v Git Bash v dočasné složce. Musí hlásit `chyb 0`. Trvá několik minut.
 - `vloz.py` vloží bloky za jejich snímky (`umisteni.json`) a opraví staré snímky (`opravy.py`). `POZOR` = zkontroluj.
 - `sestav.py` vyrobí i zvuk (`edge-tts`). `kontrola.py` potřebuje `playwright` a Chrome, hlásí `s problémem 0`.
+
+Po úspěšné kontrole commitni výsledek (včetně `prezentace/screeny` a zvuku), pushni `main` a řekni uživateli,
+co je hotové a co ne.
+
+Náhledy všech snímků nejsou v gitu (jen kapitola 1); vyrobíš je snímkováním sestavených stránek.
 
 ## 2. Co uživatel chce a ještě to není (dodělat ve všech kapitolách)
 
