@@ -1,0 +1,54 @@
+[
+ {
+  "id": "r8-ignore",
+  "titul": "Rentgen: .gitignore nestačí",
+  "vety": [
+   "Do gitignore jsme napsali hvězdička tečka log. Soubor beh log už ale v gitu je.",
+   "Nezměnilo se nic. Check ignore potvrdí, které pravidlo sedí.",
+   "Na už sledované soubory gitignore neplatí."
+  ]
+ },
+ {
+  "id": "r8-rm",
+  "titul": "Rentgen: git rm --cached",
+  "vety": [
+   "Rm s přepínačem cached vyřadí soubor ze sledování.",
+   "Z krabice zmizel, na stole zůstal.",
+   "Pozor, ostatním ho příští pull ze stolu smaže."
+  ]
+ },
+ {
+  "id": "r8-mv",
+  "titul": "Rentgen: git mv",
+  "vety": [
+   "Přejmenování přes git mv.",
+   "Na stole i v krabici je nové jméno se stejným číslem obsahu.",
+   "Git přejmenování neukládá, pozná ho podle stejného obsahu."
+  ]
+ },
+ {
+  "id": "r8-karta",
+  "titul": "Karta: pořádek",
+  "vety": [
+   "Karta pro ignorování, atributy a hooky.",
+   "A kam se co zapisuje."
+  ]
+ },
+ {
+  "id": "r8-ukol",
+  "titul": "⏸️ Zastav a vyzkoušej",
+  "vety": [
+   "Teď ty. Na svém počítači spusť přípravu cvičení číslo 8.",
+   "Splň tyhle úkoly. Nic nepokazíš, cvičné repo je jen na hraní.",
+   "Zastav si video. Až to zkusíš, pokračuj na řešení."
+  ]
+ },
+ {
+  "id": "r8-reseni",
+  "titul": "Řešení a kontrola",
+  "vety": [
+   "Tady je řešení krok za krokem. Porovnej si, co ti git napsal.",
+   "A nakonec kontrola. Pokud ti to sedí, máš splněno."
+  ]
+ }
+]

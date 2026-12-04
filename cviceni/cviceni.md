@@ -2,6 +2,58 @@
 
 Spusťte `cviceni\priprav.cmd <číslo>`. Otevře příkazový řádek v nové cvičné složce (`%USERPROFILE%\git_cviceni`). Příkazy pište do něj, ne do PowerShellu.
 
+## 1. První fotky
+
+1. V prázdném repu vytvoř soubor a vyfoť ho.
+2. Změň ho a podívej se na rozdíl.
+3. Vyfoť změnu a pak oprav zprávu posledního commitu.
+
+<details><summary>Řešení</summary>
+
+```
+cd pc
+```
+vejdi do repa
+
+```
+echo ahoj> pozdrav.txt
+```
+nový soubor
+
+```
+git add pozdrav.txt
+```
+do krabice
+
+```
+git commit -m "Pozdrav"
+```
+cvak
+
+```
+echo nazdar> pozdrav.txt
+```
+změna
+
+```
+git diff
+```
+-ahoj +nazdar
+
+```
+git commit -am "Zmena"
+```
+druhá fotka
+
+```
+git commit --amend -m "Jiny pozdrav"
+```
+opravená zpráva
+
+**Kontrola:** <code>git log --oneline</code> ukazuje dva commity, horní se jmenuje Jiny pozdrav.
+
+</details>
+
 ## 2. Hrad na vlastním disku
 
 1. Ve složce <code>pc</code> zjisti, kde bydlí hrad.
@@ -200,6 +252,156 @@ zpátky
 
 </details>
 
+## 6. Najdi vadný commit
+
+1. Repo má šest commitů. V jednom se do <code>linka.txt</code> dostalo <code>CHYBA</code>.
+2. Najdi ho pomocí <code>git bisect</code>.
+3. Bisect ukonči.
+
+<details><summary>Řešení</summary>
+
+```
+cd pc
+```
+vejdi do repa
+
+```
+git bisect start HEAD HEAD~5
+```
+špatná je teď, dobrá první
+
+```
+type linka.txt
+```
+je tam CHYBA?
+
+```
+git bisect good  /  git bisect bad
+```
+odpovídej, dokud nenajde viníka
+
+```
+git bisect reset
+```
+zpátky na main
+
+**Kontrola:** Git napíše <code>... is the first bad commit</code> a pod tím <code>Verze 4</code>.
+
+</details>
+
+## 7. Najdi svůj soubor v kabele
+
+1. Zjisti číslo seznamu a obsahu souboru <code>linka.txt</code>.
+2. Vypiš obsah přímo z objektu.
+
+<details><summary>Řešení</summary>
+
+```
+cd pc
+```
+vejdi do repa
+
+```
+git cat-file -p HEAD
+```
+řádek tree
+
+```
+git ls-tree HEAD
+```
+řádek blob
+
+```
+git rev-parse HEAD:linka.txt
+```
+číslo obsahu
+
+```
+git cat-file -p HEAD:linka.txt
+```
+dopravnik = 300
+
+**Kontrola:** Číslo z <code>rev-parse</code> je stejné jako u řádku blob v <code>ls-tree</code>.
+
+</details>
+
+## 8. Vyhoď nezvaného hosta
+
+1. Zjisti, proč git sleduje <code>tmp.log</code>, i když je v gitignore.
+2. Přestaň ho sledovat, ale nesmaž ho.
+
+<details><summary>Řešení</summary>
+
+```
+cd pc
+```
+vejdi do repa
+
+```
+git ls-files
+```
+tmp.log je sledovaný
+
+```
+git rm --cached tmp.log
+```
+vyřadit
+
+```
+git commit -m "Log ven"
+```
+cvak
+
+```
+dir
+```
+soubor na disku je
+
+```
+git status --short
+```
+nic
+
+**Kontrola:** <code>git ls-files</code> už <code>tmp.log</code> neukazuje, ale <code>dir</code> ano.
+
+</details>
+
+## 9. Přenes repo bez sítě
+
+1. Zabal repo do jednoho souboru.
+2. Naklonuj ho do složky <code>kopie</code>.
+
+<details><summary>Řešení</summary>
+
+```
+cd pc
+```
+vejdi do repa
+
+```
+git bundle create ../balik.bundle --all
+```
+zabalit
+
+```
+cd ..
+```
+o složku výš
+
+```
+git clone balik.bundle kopie
+```
+obnovit
+
+```
+git -C kopie log --oneline
+```
+stejná historie
+
+**Kontrola:** Číslo commitu v <code>kopie</code> je stejné jako v <code>pc</code>.
+
+</details>
+
 ## 10. Spoj dvě kroniky
 
 1. Ve složce <code>pc</code> zkus push a přečti si, proč neprošel.
@@ -239,5 +441,78 @@ git push
 projde
 
 **Kontrola:** <code>git status -sb</code> je bez čísel a <code>git log --oneline --graph</code> ukazuje obě práce.
+
+</details>
+
+## 11. Přestěhuj větev
+
+1. Přenes větev <code>navod</code> na konec <code>main</code>.
+2. Prohlédni graf před a po.
+3. Vrať to zpátky.
+
+<details><summary>Řešení</summary>
+
+```
+cd pc
+```
+stojíš na větvi navod
+
+```
+git log --oneline --graph --all
+```
+rozcestí
+
+```
+git rebase main
+```
+Successfully rebased
+
+```
+git log --oneline --graph --all
+```
+rovná linie
+
+```
+git reset --keep ORIG_HEAD
+```
+zpátky
+
+```
+git log --oneline --graph --all
+```
+zase rozcestí
+
+**Kontrola:** Po posledním kroku má commit Navod stejné číslo jako na začátku.
+
+</details>
+
+## 12. Změna na flashce
+
+1. Z commitu ve větvi <code>oprava</code> udělej soubor.
+2. Použij ho na <code>main</code>.
+
+<details><summary>Řešení</summary>
+
+```
+cd pc
+```
+stojíš na main
+
+```
+git format-patch -1 oprava -o ../posta
+```
+vznikne 0001-Oprava.patch
+
+```
+git am --keep-cr ../posta/0001-Oprava.patch
+```
+Applying: Oprava
+
+```
+type linka.txt
+```
+dopravnik = 320
+
+**Kontrola:** <code>git log --oneline</code> na main ukazuje commit Oprava.
 
 </details>

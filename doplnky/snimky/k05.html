@@ -1,19 +1,19 @@
   <section class="slide pohadka" id="r5-restore">
-    <h2>Rentgen: git restore <span class="mute">rentgen: git restore linka.txt</span></h2>
+    <h2>Rentgen: git restore <span class="mute">git restore linka.txt</span></h2>
     <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc&gt; git restore linka.txt</span></pre></div></div>
     <div class="blok" data-k="1"><div class="rentgen"><div class="rtab"><div class="rh">místo</div><div class="rh">PŘED</div><div class="rh">PO</div><div class="rm">🧑‍🔧 stůl (soubory)</div><div class="rb"><span class="pryc">linka.txt  34 B  #44df49</span><span class="">navod.txt  24 B  #f551d9</span></div><div class="rb"><span class="nove">linka.txt  36 B  #1ec6a7</span><span class="">navod.txt  24 B  #f551d9</span></div></div></div></div>
     <div class="blok" data-k="2"><div class="pozn">Beze změny: <b>📦 krabice (index), 📍 HEAD, 🔖 moje větve (refs/heads), 🧱 objekty v .git</b></div></div>
   </section>
 
   <section class="slide pohadka" id="r5-restore-source">
-    <h2>Rentgen: soubor ze starší fotky <span class="mute">rentgen: git restore --source=HEAD~1 linka.txt</span></h2>
+    <h2>Rentgen: soubor ze starší fotky</h2>
     <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc&gt; git restore --source=HEAD~1 linka.txt</span></pre></div></div>
     <div class="blok" data-k="1"><div class="rentgen"><div class="rtab"><div class="rh">místo</div><div class="rh">PŘED</div><div class="rh">PO</div><div class="rm">🧑‍🔧 stůl (soubory)</div><div class="rb"><span class="pryc">linka.txt  36 B  #1ec6a7</span><span class="">navod.txt  24 B  #f551d9</span></div><div class="rb"><span class="nove">linka.txt  36 B  #501cb1</span><span class="">navod.txt  24 B  #f551d9</span></div></div></div></div>
     <div class="blok" data-k="2"><div class="pozn">Beze změny: <b>📦 krabice (index), 📍 HEAD, 🔖 moje větve (refs/heads), 🧱 objekty v .git</b></div></div>
   </section>
 
   <section class="slide pohadka" id="r5-revert">
-    <h2>Rentgen: git revert <span class="mute">rentgen: git revert --no-edit HEAD</span></h2>
+    <h2>Rentgen: git revert <span class="mute">git revert --no-edit HEAD</span></h2>
     <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc&gt; git revert --no-edit HEAD</span>
 [main d7ed996] Revert &quot;Chyba: dopravnik 900&quot;
  Date: Sat Mar 14 09:41:00 2026 +0100
@@ -38,7 +38,7 @@ pas = 160</pre></div></div></div>
   </section>
 
   <section class="slide pohadka" id="r5-reset">
-    <h2>Rentgen: git reset --hard <span class="mute">rentgen: git reset --hard HEAD~2</span></h2>
+    <h2>Rentgen: git reset --hard <span class="mute">git reset --hard HEAD~2</span></h2>
     <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc&gt; git reset --hard HEAD~2</span>
 HEAD is now at 824f000 Pridan navod</pre></div></div>
     <div class="blok" data-k="1"><div class="rentgen"><div class="rtab"><div class="rh">místo</div><div class="rh">PŘED</div><div class="rh">PO</div><div class="rm">🔖 moje větve (refs/heads)</div><div class="rb"><span class="pryc">main → d7ed996</span></div><div class="rb"><span class="nove">main → 824f000</span></div><div class="rm">📝 poznámky v .git</div><div class="rb prazdne">nic</div><div class="rb"><span class="nove">ORIG_HEAD  d7ed996</span></div></div></div></div>
@@ -46,14 +46,14 @@ HEAD is now at 824f000 Pridan navod</pre></div></div>
   </section>
 
   <section class="slide pohadka" id="r5-zachrana">
-    <h2>Rentgen: záchrana přes ORIG_HEAD <span class="mute">rentgen: git reset --keep ORIG_HEAD</span></h2>
+    <h2>Rentgen: záchrana přes ORIG_HEAD</h2>
     <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc&gt; git reset --keep ORIG_HEAD</span></pre></div></div>
     <div class="blok" data-k="1"><div class="rentgen"><div class="rtab"><div class="rh">místo</div><div class="rh">PŘED</div><div class="rh">PO</div><div class="rm">🔖 moje větve (refs/heads)</div><div class="rb"><span class="pryc">main → 824f000</span></div><div class="rb"><span class="nove">main → d7ed996</span></div><div class="rm">📝 poznámky v .git</div><div class="rb"><span class="pryc">ORIG_HEAD  d7ed996</span></div><div class="rb"><span class="nove">ORIG_HEAD  824f000</span></div></div></div></div>
     <div class="blok" data-k="2"><div class="pozn">Beze změny: <b>🧑‍🔧 stůl (soubory), 📦 krabice (index), 📍 HEAD, 🧱 objekty v .git</b></div></div>
   </section>
 
   <section class="slide pohadka" id="r5-clean">
-    <h2>Rentgen: git clean <span class="mute">rentgen: git clean -n -d ; git clean -f -d</span></h2>
+    <h2>Rentgen: git clean <span class="mute">git clean -n -d</span></h2>
     <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc&gt; git clean -n -d</span>
 Would remove log/
 Would remove smeti.tmp

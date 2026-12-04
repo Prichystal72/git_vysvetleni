@@ -22,6 +22,8 @@ JS = """(i) => {
   const mez = 1080 - 112 - nej, chyby = [];
   const h2 = el.querySelector('h2');
   const horni = h2 ? h2.getBoundingClientRect().bottom : 0;
+  const logo = document.querySelector('.logo').getBoundingClientRect();
+  if (h2) { const r = h2.getBoundingClientRect(); if (r.height > 100 || r.right > logo.left) chyby.push('dlouhý nadpis'); }
   for (const b of el.querySelectorAll(':scope > .blok')) {
     const r = b.getBoundingClientRect();
     if (r.bottom > mez + 2) chyby.push('dole o ' + Math.round(r.bottom - mez) + ' px');

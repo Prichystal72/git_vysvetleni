@@ -24,6 +24,7 @@ python doplnky/kontrola.py
 ```
 
 - `generuj.py` pouští skutečný git v dočasné složce. Mění jen `doplnky/snimky`, `doplnky/scenar`, `cviceni/` a `priklad/vystupy5.txt`.
+- V cvičení 12 se používá `git am --keep-cr` (bez toho na Windows patch s CRLF neprojde). Varování `quoted CRLF detected` je v pořádku.
 - `vloz.py` jde spouštět opakovaně. Upraví `sablona.html`, `prezentace.js`, `sestav.py` (nové kapitoly) a snímky kapitol. Když nenajde místo pro úpravu, skončí s hlášením – uprav ručně.
 - `sestav.py` bez `--bez-zvuku` vyrobí zvuk nových vět (`edge-tts`).
 - `kontrola.py` (`pip install playwright`, použije Chrome) musí hlásit `s problémem 0`.
@@ -34,8 +35,9 @@ python doplnky/kontrola.py
 1. Poslechni nové věty. Špatnou výslovnost doplň do `VYSLOVNOST` v `sestav.py`.
 2. Proveď [opravy.md](opravy.md).
 3. Vygeneruj obrázky podle [obrazky.md](obrazky.md) (nepovinné).
-4. Video: `python video/export.py` (viz hlavička souboru).
-5. Aktualizuj `README.md` a `CLAUDE.md`.
+4. Video: `python video/export.py 2 --sekund 60` na zkoušku, pak `python video/export.py` (hodiny; `--pokracovat` naváže po přerušení).
+5. Tahák: `python doplnky/soupis.py` -> `doplnky/tahak.html`, popisy doplňuj do `popisy_cs.txt`.
+6. Aktualizuj `README.md` a `CLAUDE.md`.
 
 ## Úpravy obsahu
 

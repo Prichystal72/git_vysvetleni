@@ -68,7 +68,7 @@ def main():
         (TADY / "scenar" / f"k{cislo:02}.json").write_text(
             json.dumps(kap.scenar, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
         protokol.append(f"\n##### KAPITOLA {cislo} #####")
-        text = "\n".join(kap.d.radky).replace("\r", "")
+        text = "\n".join(kap.d.radky).replace("\r\n", "\n").replace("\r", "\n")
         for tvar in (str(kap.d.koren), kap.d.koren.as_posix()):
             text = text.replace(tvar, "C:/dilna")
         protokol.append(text)

@@ -1,0 +1,103 @@
+  <section class="slide uvod pohadka" id="r12-uvod">
+    <h2>O pokročilých kouzlech <span class="mute">z tlusté knihy</span></h2>
+    <div class="blok" data-k="0"><div class="mala">KAPITOLA DVANÁCTÁ</div><h1>Tlustá kniha <span class="grad">kouzel</span></h1></div>
+    <div class="blok" data-k="1"><div class="prirovnani">Tahle kouzla nepotřebuješ každý den. <b>Je ale dobré vědět, že existují.</b></div></div>
+  </section>
+
+  <section class="slide pohadka" id="r12-submodule">
+    <h2>Rentgen: git submodule</h2>
+    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc&gt; git submodule add ../knihovna lib</span>
+Cloning into &#x27;C:/dilna/pc/lib&#x27;...
+done.
+<span class="p">pc&gt; git commit -m &quot;Knihovna jako submodul&quot;</span>
+[main e85f420] Knihovna jako submodul
+ 2 files changed, 4 insertions(+)
+…</pre></div></div>
+    <div class="blok" data-k="1"><div class="rentgen husty"><div class="rtab"><div class="rh">místo</div><div class="rh">PŘED</div><div class="rh">PO</div><div class="rm">🧑‍🔧 stůl (soubory)</div><div class="rb"><span class="">linka.txt  36 B  #501cb1</span><span class="">navod.txt  24 B  #f551d9</span></div><div class="rb"><span class="nove">.gitmodules  49 B  #a3e345</span><span class="nove">lib/ventil.txt  10 B  #367d6b</span><span class="">linka.txt  36 B  #501cb1</span><span class="">navod.txt  24 B  #f551d9</span></div><div class="rm">📦 krabice (index)</div><div class="rb"><span class="">linka.txt  blob 3847e22</span><span class="">navod.txt  blob 683c52b</span></div><div class="rb"><span class="nove">.gitmodules  blob 4b93fad</span><span class="nove">lib  commit 82fa4c5</span><span class="">linka.txt  blob 3847e22</span><span class="">navod.txt  blob 683c52b</span></div><div class="rm">🔖 moje větve (refs/heads)</div><div class="rb"><span class="pryc">main → 824f000</span></div><div class="rb"><span class="nove">main → e85f420</span></div><div class="rm">🧱 objekty v .git</div><div class="rb"><span class="pryc">volných 6, v balících 0</span></div><div class="rb"><span class="nove">volných 9, v balících 0</span></div></div></div></div>
+    <div class="blok" data-k="2"><div class="pozn">Beze změny: <b>📍 HEAD, 📥 přihrádky (refs/remotes), 🏰 hrad (server)</b></div></div>
+  </section>
+
+  <section class="slide pohadka" id="r12-notes">
+    <h2>Rentgen: git notes</h2>
+    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc&gt; git notes add -m &quot;Overeno na stroji&quot;</span>
+<span class="p">pc&gt; git log -1</span>
+commit e85f420f3a6b6970b95651fde047d4ce1ac11f9b
+Author: Technik &lt;technik@dilna.local&gt;
+Date:   Sat Mar 14 09:21:00 2026 +0100
+
+    Knihovna jako submodul
+
+Notes:
+    Overeno na stroji</pre></div></div>
+    <div class="blok" data-k="1"><div class="rentgen"><div class="rtab"><div class="rh">místo</div><div class="rh">PŘED</div><div class="rh">PO</div><div class="rm">🧱 objekty v .git</div><div class="rb"><span class="pryc">volných 9, v balících 0</span></div><div class="rb"><span class="nove">volných 12, v balících 0</span></div></div></div></div>
+    <div class="blok" data-k="2"><div class="pozn">Beze změny: <b>🧑‍🔧 stůl (soubory), 📦 krabice (index), 📍 HEAD, 🔖 moje větve (refs/heads), 📥 přihrádky (refs/remotes), 🏰 hrad (server)</b></div></div>
+  </section>
+
+  <section class="slide pohadka" id="r12-patch">
+    <h2>Rentgen: poslat změnu jako soubor</h2>
+    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc&gt; git format-patch -1 -o ../posta</span>
+../posta/0001-Oprava-navodu.patch
+<span class="p">pc&gt; git switch main</span>
+Your branch is up to date with &#x27;origin/main&#x27;.
+Switched to branch &#x27;main&#x27;
+<span class="p">pc&gt; git am ../posta/0001-Oprava-navodu.patch</span>
+Applying: Oprava navodu</pre></div></div>
+    <div class="blok" data-k="1"><div class="rentgen"><div class="rtab"><div class="rh">místo</div><div class="rh">PŘED</div><div class="rh">PO</div><div class="rm">📍 HEAD</div><div class="rb"><span class="pryc">ref: refs/heads/oprava</span></div><div class="rb"><span class="nove">ref: refs/heads/main</span></div><div class="rm">🔖 moje větve (refs/heads)</div><div class="rb"><span class="pryc">main → e85f420</span><span class="">oprava → 34a7bc3</span></div><div class="rb"><span class="nove">main → da984aa</span><span class="">oprava → 34a7bc3</span></div><div class="rm">📝 poznámky v .git</div><div class="rb prazdne">nic</div><div class="rb"><span class="nove">ORIG_HEAD  e85f420</span></div><div class="rm">🧱 objekty v .git</div><div class="rb"><span class="pryc">volných 15, v balících 0</span></div><div class="rb"><span class="nove">volných 16, v balících 0</span></div></div></div></div>
+    <div class="blok" data-k="2"><div class="pozn">Beze změny: <b>🧑‍🔧 stůl (soubory), 📦 krabice (index), 📥 přihrádky (refs/remotes), 🏰 hrad (server)</b></div></div>
+  </section>
+
+  <section class="slide pohadka" id="r12-patch-obsah">
+    <h2>Odkud se to vzalo</h2>
+    <div class="blok" data-k="0"><div class="linie"><div class="uzel"><small>📍 HEAD</small><b>main</b></div><div class="dalsi">➜</div><div class="uzel"><small>📔 commit</small><b>da984aa</b></div><div class="dalsi">➜</div><div class="uzel"><small>🌳 tree (seznam)</small><b>a92407a</b></div><div class="dalsi">➜</div><div class="uzel"><small>🧱 blob (obsah)</small><b>fa4a737</b></div><div class="dalsi">➜</div><div class="uzel"><small>🧑‍🔧 soubor na stole</small><b>navod.txt</b></div></div></div>
+    <div class="blok" data-k="1"><div class="sloupy"><div class="obsah"><h4>navod.txt PŘED</h4><pre>1. zapni hlavni vypinac
+2. zkontroluj tlak</pre></div><div class="obsah"><h4>navod.txt PO</h4><pre>1. zapni hlavni vypinac
+2. zkontroluj tlak</pre></div></div></div>
+    <div class="blok" data-k="2"><div class="term male"><pre><span class="p">pc&gt; git log --graph --all --oneline --decorate</span>
+* da984aa (HEAD -&gt; main) Oprava navodu
+| * 34a7bc3 (oprava) Oprava navodu
+|/  
+* e85f420 (origin/main) Knihovna jako submodul
+* 824f000 Pridan navod
+* 1c135e7 Prvni verze linky
+* 77149ad Notes added by &#x27;git notes add&#x27;</pre></div></div>
+  </section>
+
+  <section class="slide pohadka" id="r12-updateref">
+    <h2>Rentgen: git update-ref</h2>
+    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc&gt; git update-ref refs/heads/zaloha HEAD~1</span></pre></div></div>
+    <div class="blok" data-k="1"><div class="rentgen"><div class="rtab"><div class="rh">místo</div><div class="rh">PŘED</div><div class="rh">PO</div><div class="rm">🔖 moje větve (refs/heads)</div><div class="rb"><span class="">main → da984aa</span><span class="">oprava → 34a7bc3</span></div><div class="rb"><span class="">main → da984aa</span><span class="">oprava → 34a7bc3</span><span class="nove">zaloha → e85f420</span></div></div></div></div>
+    <div class="blok" data-k="2"><div class="pozn">Beze změny: <b>🧑‍🔧 stůl (soubory), 📦 krabice (index), 📍 HEAD, 📥 přihrádky (refs/remotes), 📝 poznámky v .git, 🧱 objekty v .git, 🏰 hrad (server)</b></div></div>
+  </section>
+
+  <section class="slide pohadka" id="r12-shallow">
+    <h2>Rentgen: mělký klon</h2>
+    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc&gt; git clone --depth 1 file://C:/dilna/hrad.git ../melky</span>
+Cloning into &#x27;../melky&#x27;...</pre></div></div>
+    <div class="blok" data-k="1"><div class="rentgen"><div class="potreba"><b>V repozitáři se nezměnilo nic.</b></div></div></div>
+    <div class="blok" data-k="2"><div class="pozn">Beze změny: <b>🧑‍🔧 stůl (soubory), 📦 krabice (index), 📍 HEAD, 🔖 moje větve (refs/heads), 📥 přihrádky (refs/remotes), 📝 poznámky v .git, 🧱 objekty v .git, 🏰 hrad (server)</b></div></div>
+  </section>
+
+  <section class="slide pohadka" id="r12-dalsi">
+    <h2>Další kouzla z tlusté knihy <span class="mute">přehled</span></h2>
+    <div class="blok" data-k="0"><div class="kvar siroka"><code>git sparse-checkout set slozka</code><span>rozbalit jen část repa</span><code>git clone --filter=blob:none</code><span>obsahy stahovat až při potřebě</span><code>git subtree add --prefix=lib ...</code><span>cizí repo vložit i se soubory</span><code>git filter-repo</code><span>přepsat celou historii (doplněk)</span></div></div>
+    <div class="blok" data-k="1"><div class="kvar siroka"><code>git commit -S / git tag -s</code><span>podepsat klíčem</span><code>git replace A B</code><span>tvářit se, že je commit jiný</span><code>git bisect run test.cmd</code><span>hledat viníka automaticky</span><code>git instaweb / git daemon</code><span>prohlížet nebo sdílet přes síť</span></div></div>
+  </section>
+
+  <section class="slide pohadka" id="r12-karta">
+    <h2>Karta: submodul, patch, mělký klon <span class="mute">technicky</span></h2>
+    <div class="blok" data-k="0"><div class="kmriz"><div class="kpole"><h4>Co dělá</h4><p>Skládání rep, přenos změn soubory, úsporné klony.</p></div><div class="kpole"><h4>Co čte</h4><p>Cizí repo, commity.</p></div><div class="kpole"><h4>Co zapisuje</h4><p><code>.gitmodules</code>, odkaz na commit, soubory patchů.</p></div><div class="kpole"><h4>Soubory na stole</h4><p>submodul vytvoří podsložku, <code>am</code> přepíše dotčené soubory.</p></div><div class="kpole"><h4>Kdy odmítne</h4><p><code>am</code> když patch nesedí; submodul do obsazené složky.</p></div><div class="kpole"><h4>Jak zpět</h4><p><code>git am --abort</code>, <code>git submodule deinit</code> a <code>git rm</code>.</p></div></div></div>
+    <div class="blok" data-k="1"><div class="kvar"><code>git clone --recurse-submodules</code><span>klon i se submoduly</span><code>git submodule update --init</code><span>dorozbalit submoduly</span><code>git submodule update --remote</code><span>posunout na novější</span><code>git apply zmena.patch</code><span>použít bez commitu</span><code>git am --keep-cr</code><span>Windows: zachovat konce řádků CRLF</span><code>git fetch --unshallow</code><span>doplnit historii</span><code>git push origin refs/notes/*</code><span>odeslat poznámky</span><code>git sparse-checkout disable</code><span>zase všechno</span></div></div>
+  </section>
+
+  <section class="slide pohadka zastav" id="r12-ukol">
+    <h2>⏸️ Zastav a vyzkoušej <span class="mute">Změna na flashce</span></h2>
+    <div class="blok" data-k="0"><div class="term velke"><pre><span class="p">cviceni\priprav.cmd 12</span></pre></div></div>
+    <div class="blok" data-k="1"><ol class="seznam ukoly"><li>Z commitu ve větvi <code>oprava</code> udělej soubor.</li><li>Použij ho na <code>main</code>.</li></ol></div>
+    <div class="blok" data-k="2"><div class="hlaska">Zastav si prezentaci. Mezerníkem pokračuješ na řešení.</div></div>
+  </section>
+
+  <section class="slide pohadka" id="r12-reseni">
+    <h2>Řešení a kontrola <span class="mute">Změna na flashce</span></h2>
+    <div class="blok" data-k="0"><div class="kvar siroka"><code>cd pc</code><span>stojíš na main</span><code>git format-patch -1 oprava -o ../posta</code><span>vznikne 0001-Oprava.patch</span><code>git am --keep-cr ../posta/0001-Oprava.patch</code><span>Applying: Oprava</span><code>type linka.txt</code><span>dopravnik = 320</span></div></div>
+    <div class="blok" data-k="1"><div class="potreba"><b>Kontrola:</b> <code>git log --oneline</code> na main ukazuje commit Oprava.</div></div>
+  </section>

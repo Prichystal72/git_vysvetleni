@@ -1,0 +1,51 @@
+  <section class="slide pohadka" id="r7-catfile">
+    <h2>Rentgen: nahlédnout do objektů <span class="mute">git cat-file -p HEAD</span></h2>
+    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc&gt; git cat-file -p HEAD</span>
+tree 49048429412d17e347cc9979d89303d6bdef3fd7
+parent 1c135e77b2243545bb60083071ee0b900730a921
+author Technik &lt;technik@dilna.local&gt; 1773475500 +0100
+committer Technik &lt;technik@dilna.local&gt; 1773475500 +0100
+
+Pridan navod
+<span class="p">pc&gt; git ls-tree HEAD</span>
+100644 blob 3847e22e0b30221c0bad85a05ab89595c0b98d43    linka.txt
+100644 blob 683c52b52ba5b1c6138104d449cbeef4ade34657    navod.txt</pre></div></div>
+    <div class="blok" data-k="1"><div class="rentgen"><div class="potreba"><b>V repozitáři se nezměnilo nic.</b></div></div></div>
+    <div class="blok" data-k="2"><div class="pozn">Beze změny: <b>🧑‍🔧 stůl (soubory), 📦 krabice (index), 📍 HEAD, 🔖 moje větve (refs/heads), 🧱 objekty v .git</b></div></div>
+  </section>
+
+  <section class="slide pohadka" id="r7-gc">
+    <h2>Rentgen: git gc <span class="mute">git gc -q</span></h2>
+    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc&gt; git gc -q</span></pre></div></div>
+    <div class="blok" data-k="1"><div class="rentgen"><div class="rtab"><div class="rh">místo</div><div class="rh">PŘED</div><div class="rh">PO</div><div class="rm">🧱 objekty v .git</div><div class="rb"><span class="pryc">volných 6, v balících 0</span></div><div class="rb"><span class="nove">volných 0, v balících 6</span></div></div></div></div>
+    <div class="blok" data-k="2"><div class="pozn">Beze změny: <b>🧑‍🔧 stůl (soubory), 📦 krabice (index), 📍 HEAD, 🔖 moje větve (refs/heads)</b></div></div>
+  </section>
+
+  <section class="slide pohadka" id="r7-fsck">
+    <h2>Rentgen: git fsck <span class="mute">git fsck --unreachable</span></h2>
+    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc&gt; git fsck --unreachable</span>
+unreachable commit 824f000f696a9df95c9edc2d7f431f731583c440
+unreachable blob 683c52b52ba5b1c6138104d449cbeef4ade34657
+unreachable tree 49048429412d17e347cc9979d89303d6bdef3fd7</pre></div></div>
+    <div class="blok" data-k="1"><div class="rentgen"><div class="potreba"><b>V repozitáři se nezměnilo nic.</b></div></div></div>
+    <div class="blok" data-k="2"><div class="pozn">Beze změny: <b>🧑‍🔧 stůl (soubory), 📦 krabice (index), 📍 HEAD, 🔖 moje větve (refs/heads), 📝 poznámky v .git, 🧱 objekty v .git</b></div></div>
+  </section>
+
+  <section class="slide pohadka" id="r7-karta">
+    <h2>Karta: pod kapotou <span class="mute">technicky</span></h2>
+    <div class="blok" data-k="0"><div class="kmriz"><div class="kpole"><h4>Co dělá</h4><p>Čtou a udržují databázi objektů.</p></div><div class="kpole"><h4>Co čte</h4><p><code>.git/objects</code>, reference.</p></div><div class="kpole"><h4>Co zapisuje</h4><p>Jen <code>gc</code>, <code>maintenance</code>, <code>update-ref</code>.</p></div><div class="kpole"><h4>Soubory na stole</h4><p>Nemění.</p></div><div class="kpole"><h4>Kdy odmítne</h4><p>Poškozený objekt: příkaz skončí chybou.</p></div><div class="kpole"><h4>Jak zpět</h4><p>Po <code>gc --prune=now</code> osiřelé objekty zpět nejdou.</p></div></div></div>
+    <div class="blok" data-k="1"><div class="kvar"><code>git cat-file -t / -s SHA</code><span>typ a velikost objektu</span><code>git rev-parse HEAD~2</code><span>přeložit jméno na číslo</span><code>git ls-files -s</code><span>obsah krabice</span><code>git count-objects -vH</code><span>kolik místa objekty zabírají</span><code>git for-each-ref</code><span>všechny reference</span><code>git hash-object -w soubor</code><span>uložit obsah jako blob</span><code>git fsck --lost-found</code><span>vytáhnout osiřelé</span><code>git maintenance start</code><span>údržba na pozadí</span></div></div>
+  </section>
+
+  <section class="slide pohadka zastav" id="r7-ukol">
+    <h2>⏸️ Zastav a vyzkoušej <span class="mute">Najdi svůj soubor v kabele</span></h2>
+    <div class="blok" data-k="0"><div class="term velke"><pre><span class="p">cviceni\priprav.cmd 7</span></pre></div></div>
+    <div class="blok" data-k="1"><ol class="seznam ukoly"><li>Zjisti číslo seznamu a obsahu souboru <code>linka.txt</code>.</li><li>Vypiš obsah přímo z objektu.</li></ol></div>
+    <div class="blok" data-k="2"><div class="hlaska">Zastav si prezentaci. Mezerníkem pokračuješ na řešení.</div></div>
+  </section>
+
+  <section class="slide pohadka" id="r7-reseni">
+    <h2>Řešení a kontrola <span class="mute">Najdi svůj soubor v kabele</span></h2>
+    <div class="blok" data-k="0"><div class="kvar siroka"><code>cd pc</code><span>vejdi do repa</span><code>git cat-file -p HEAD</code><span>řádek tree</span><code>git ls-tree HEAD</code><span>řádek blob</span><code>git rev-parse HEAD:linka.txt</code><span>číslo obsahu</span><code>git cat-file -p HEAD:linka.txt</code><span>dopravnik = 300</span></div></div>
+    <div class="blok" data-k="1"><div class="potreba"><b>Kontrola:</b> Číslo z <code>rev-parse</code> je stejné jako u řádku blob v <code>ls-tree</code>.</div></div>
+  </section>

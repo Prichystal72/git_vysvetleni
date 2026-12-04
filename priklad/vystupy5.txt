@@ -1,4 +1,28 @@
 
+##### KAPITOLA 1 #####
+pc> git init -b main
+Initialized empty Git repository in C:/dilna/pc/.git/
+pc> git add linka.txt
+pc> git commit -m "Prvni verze linky"
+[main (root-commit) 5e177a3] Prvni verze linky
+ 1 file changed, 3 insertions(+)
+ create mode 100644 linka.txt
+pc> git diff
+diff --git a/linka.txt b/linka.txt
+index 3847e22..7a57879 100644
+--- a/linka.txt
++++ b/linka.txt
+@@ -1,3 +1,3 @@
+-dopravnik = 300
++dopravnik = 350
+ otoc = 95
+ pas = 160
+pc> git commit --amend -m "Dopravnik 350 a navod"
+[main d1729e3] Dopravnik 350 a navod
+ Date: Sat Mar 14 09:52:00 2026 +0100
+ 2 files changed, 2 insertions(+), 1 deletion(-)
+ create mode 100644 navod.txt
+
 ##### KAPITOLA 2 #####
 pc> git remote add origin ../hrad.git
 pc> git remote -v
@@ -93,6 +117,70 @@ pc> git clean -f -d
 Removing log/
 Removing smeti.tmp
 
+##### KAPITOLA 6 #####
+pc> git cherry-pick pokus~1
+[main b76e134] Oprava: navod
+ Date: Sat Mar 14 09:11:00 2026 +0100
+ 1 file changed, 1 insertion(+)
+pc> git tag -a v1.0 -m "Nahrano do stroje"
+pc> git push origin main v1.0
+To ../hrad.git
+   824f000..b76e134  main -> main
+ * [new tag]         v1.0 -> v1.0
+pc> git merge --squash -X theirs pokus
+Squash commit -- not updating HEAD
+Automatic merge went well; stopped before committing as requested
+pc> git commit -m "Pokus hotovy"
+[main 46a2052] Pokus hotovy
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+##### KAPITOLA 7 #####
+pc> git cat-file -p HEAD
+tree 49048429412d17e347cc9979d89303d6bdef3fd7
+parent 1c135e77b2243545bb60083071ee0b900730a921
+author Technik <technik@dilna.local> 1773475500 +0100
+committer Technik <technik@dilna.local> 1773475500 +0100
+
+Pridan navod
+pc> git ls-tree HEAD
+100644 blob 3847e22e0b30221c0bad85a05ab89595c0b98d43	linka.txt
+100644 blob 683c52b52ba5b1c6138104d449cbeef4ade34657	navod.txt
+pc> git gc -q
+pc> git fsck --unreachable
+unreachable commit 824f000f696a9df95c9edc2d7f431f731583c440
+unreachable blob 683c52b52ba5b1c6138104d449cbeef4ade34657
+unreachable tree 49048429412d17e347cc9979d89303d6bdef3fd7
+
+##### KAPITOLA 8 #####
+pc> git status --short
+?? .gitignore
+pc> git check-ignore -v --no-index beh.log
+.gitignore:1:*.log	beh.log
+pc> git rm --cached beh.log
+rm 'beh.log'
+pc> git add .gitignore
+pc> git commit -m "Log uz nesledovat"
+[main b5289dc] Log uz nesledovat
+ 2 files changed, 1 insertion(+), 1 deletion(-)
+ create mode 100644 .gitignore
+ delete mode 100644 beh.log
+pc> git mv navod.txt obsluha.txt
+pc> git status --short
+R  navod.txt -> obsluha.txt
+
+##### KAPITOLA 9 #####
+pc> git blame linka.txt
+06bd023d (Technik 2026-03-14 09:07:00 +0100 1) dopravnik = 350
+^1c135e7 (Technik 2026-03-14 09:03:00 +0100 2) otoc = 95
+^1c135e7 (Technik 2026-03-14 09:03:00 +0100 3) pas = 160
+pc> git archive -o ../verze.zip HEAD
+pc> git worktree add ../druhy-stul HEAD~1
+HEAD is now at 824f000 Pridan navod
+Preparing worktree (detached HEAD 824f000)
+pc> git worktree list
+C:/dilna/pc          06bd023 [main]
+C:/dilna/druhy-stul  824f000 (detached HEAD)
+
 ##### KAPITOLA 10 #####
 pc> git push
 To ../hrad.git
@@ -124,3 +212,45 @@ Merge made by the 'ort' strategy.
 pc> git push
 To ../hrad.git
    9d50c32..fb217f8  main -> main
+
+##### KAPITOLA 11 #####
+pc> git rebase main
+Rebasing (1/2)
+Rebasing (2/2)
+Successfully rebased and updated refs/heads/navod.
+pc> git rebase -i main
+Rebasing (2/2)
+Successfully rebased and updated refs/heads/navod.
+pc> git rebase --onto main filtr filtr-jemny
+Rebasing (1/1)
+Successfully rebased and updated refs/heads/filtr-jemny.
+
+##### KAPITOLA 12 #####
+pc> git submodule add ../knihovna lib
+Cloning into 'C:/dilna/pc/lib'...
+done.
+pc> git commit -m "Knihovna jako submodul"
+[main e85f420] Knihovna jako submodul
+ 2 files changed, 4 insertions(+)
+ create mode 100644 .gitmodules
+ create mode 160000 lib
+pc> git notes add -m "Overeno na stroji"
+pc> git log -1
+commit e85f420f3a6b6970b95651fde047d4ce1ac11f9b
+Author: Technik <technik@dilna.local>
+Date:   Sat Mar 14 09:21:00 2026 +0100
+
+    Knihovna jako submodul
+
+Notes:
+    Overeno na stroji
+pc> git format-patch -1 -o ../posta
+../posta/0001-Oprava-navodu.patch
+pc> git switch main
+Your branch is up to date with 'origin/main'.
+Switched to branch 'main'
+pc> git am ../posta/0001-Oprava-navodu.patch
+Applying: Oprava navodu
+pc> git update-ref refs/heads/zaloha HEAD~1
+pc> git clone --depth 1 file://C:/dilna/hrad.git ../melky
+Cloning into '../melky'...

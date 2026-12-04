@@ -2,15 +2,29 @@
 
 ## Hotovo
 
-- Lekce A (`lekce_a.py`): kap. 2, 3, 4, 5 a nová 10 – rentgeny, karty, cvičení. 55 snímků.
-- Vyzkoušeno na kopii repa: `vloz.py` (i dvakrát po sobě), `sestav.py --bez-zvuku`, `kontrola.py` bez problému.
-- Všech 5 cvičení prošlo v `cmd.exe` přes `cviceni/priprav.cmd`.
+- 114 snímků: rentgeny, karty a cvičení pro kapitoly 1–9 a nové 10 (dvě kroniky), 11 (rebase), 12 (pokročilé).
+- 12 cvičení: `cviceni/priprav.cmd`, `cviceni/cviceni.md`.
+- `video/export.py` – export pro YouTube.
+- `doplnky/tahak.html` – 151 příkazů, 2566 přepínačů z dokumentace gitu 2.48.1.
+- `vloz.py`, `kontrola.py`, `opravy.md`, `obrazky.md`, `START.md`.
+
+## Vyzkoušeno (na kopii repa)
+
+- `generuj.py` → `vloz.py` (i dvakrát) → `sestav.py --bez-zvuku` → `kontrola.py` bez problému.
+- Všech 12 cvičení prošlo v `cmd.exe`.
+- Přehrávač se na cvičení zastaví a mezerník pokračuje na řešení.
+- Export zkoušen jen na krátkých úsecích, celé video ne. Rychlost asi 2,3× délka videa.
 
 ## Zbývá
 
-- Export videa, lekce B (kap. 1, 6, 11), lekce C (kap. 7, 8, 9, 12), tahák příkazů.
+- Zvuk nových vět (na pracovním PC není `edge-tts`) a poslech výslovnosti.
+- Opravy z `opravy.md`, obrázky z `obrazky.md`.
+- Tahák: české popisy má 175 z 2566 přepínačů a 97 ze 151 příkazů; ostatní jsou anglicky.
+  Doplňuj `popisy_cs.txt`, `python doplnky/soupis.py <příkaz>` vypíše chybějící.
+- Bez rentgenu, jen v kartě nebo přehledu: `add -p`, `rerere`, strategie mimo `-X theirs`, `sparse-checkout`,
+  `subtree`, `filter-repo`, podpisy, `maintenance`, hooky a LFS (ty mají kapitoly 8 už z dřívějška).
+- Před zveřejněním videa ověřit licenci `znelka.mp3` (nebo `--bez-znelky`), podmínky hlasu `edge-tts`, logo EPT.
 
 ## Nezkoušeno
 
-- Zvuk nových vět (na pracovním PC není `edge-tts`).
-- Auto-zastavení na cvičení v živém přehrávání se zvukem.
+- Přehrávání a export se skutečným zvukem nových vět.

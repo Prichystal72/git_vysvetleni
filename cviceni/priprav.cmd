@@ -30,6 +30,10 @@ git -C %1 config user.name Ucastnik
 git -C %1 config user.email ucastnik@kurz.local
 exit /b 0
 
+:kap1
+call :repo pc
+exit /b 0
+
 :kap2
 call :repo pc
 >pc\linka.txt echo dopravnik = 300
@@ -74,6 +78,47 @@ git -C pc commit -qm "Prvni verze"
 git -C pc commit -qam "Rychlejsi dopravnik"
 exit /b 0
 
+:kap6
+call :repo pc
+>pc\linka.txt echo verze 1
+git -C pc add -A
+git -C pc commit -qm "Verze 1"
+>>pc\linka.txt echo verze 2
+git -C pc commit -qam "Verze 2"
+>>pc\linka.txt echo verze 3
+git -C pc commit -qam "Verze 3"
+>>pc\linka.txt echo CHYBA
+git -C pc commit -qam "Verze 4"
+>>pc\linka.txt echo verze 5
+git -C pc commit -qam "Verze 5"
+>>pc\linka.txt echo verze 6
+git -C pc commit -qam "Verze 6"
+exit /b 0
+
+:kap7
+call :repo pc
+>pc\linka.txt echo dopravnik = 300
+git -C pc add -A
+git -C pc commit -qm "Prvni verze"
+exit /b 0
+
+:kap8
+call :repo pc
+>pc\tmp.log echo log
+git -C pc add -A
+git -C pc commit -qm "S logem"
+>pc\.gitignore echo *.log
+git -C pc add .gitignore
+git -C pc commit -qm "Ignore"
+exit /b 0
+
+:kap9
+call :repo pc
+>pc\linka.txt echo dopravnik = 300
+git -C pc add -A
+git -C pc commit -qm "Prvni verze"
+exit /b 0
+
 :kap10
 call :repo pc
 >pc\linka.txt echo dopravnik = 300
@@ -89,4 +134,30 @@ git -C franta commit -qm "Prace: navod"
 git -C franta push -q
 >pc\linka.txt echo dopravnik = 360
 git -C pc commit -qam "Doma: dopravnik"
+exit /b 0
+
+:kap11
+call :repo pc
+>pc\linka.txt echo dopravnik = 300
+git -C pc add -A
+git -C pc commit -qm "Prvni verze"
+git -C pc switch -q -c navod
+>pc\navod.txt echo navod
+git -C pc add -A
+git -C pc commit -qm "Navod"
+git -C pc switch -q main
+>pc\linka.txt echo dopravnik = 350
+git -C pc commit -qam "Rychleji"
+git -C pc switch -q navod
+exit /b 0
+
+:kap12
+call :repo pc
+>pc\linka.txt echo dopravnik = 300
+git -C pc add -A
+git -C pc commit -qm "Prvni verze"
+git -C pc switch -q -c oprava
+>pc\linka.txt echo dopravnik = 320
+git -C pc commit -qam "Oprava"
+git -C pc switch -q main
 exit /b 0

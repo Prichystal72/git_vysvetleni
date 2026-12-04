@@ -1,0 +1,50 @@
+  <section class="slide pohadka" id="r8-ignore">
+    <h2>Rentgen: .gitignore nestačí <span class="mute">git status --short</span></h2>
+    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc&gt; git status --short</span>
+?? .gitignore
+<span class="p">pc&gt; git check-ignore -v --no-index beh.log</span>
+.gitignore:1:*.log  beh.log</pre></div></div>
+    <div class="blok" data-k="1"><div class="rentgen"><div class="potreba"><b>V repozitáři se nezměnilo nic.</b></div></div></div>
+    <div class="blok" data-k="2"><div class="pozn">Beze změny: <b>🧑‍🔧 stůl (soubory), 📦 krabice (index), 📍 HEAD, 🔖 moje větve (refs/heads), 🧱 objekty v .git</b></div></div>
+  </section>
+
+  <section class="slide pohadka" id="r8-rm">
+    <h2>Rentgen: git rm --cached <span class="mute">git rm --cached beh.log</span></h2>
+    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc&gt; git rm --cached beh.log</span>
+rm &#x27;beh.log&#x27;
+<span class="p">pc&gt; git add .gitignore</span>
+<span class="p">pc&gt; git commit -m &quot;Log uz nesledovat&quot;</span>
+[main b5289dc] Log uz nesledovat
+ 2 files changed, 1 insertion(+), 1 deletion(-)
+…</pre></div></div>
+    <div class="blok" data-k="1"><div class="rentgen"><div class="rtab"><div class="rh">místo</div><div class="rh">PŘED</div><div class="rh">PO</div><div class="rm">📦 krabice (index)</div><div class="rb"><span class="pryc">beh.log  blob a2cf93f</span><span class="">linka.txt  blob 3847e22</span><span class="">navod.txt  blob 683c52b</span></div><div class="rb"><span class="nove">.gitignore  blob 397b4a7</span><span class="">linka.txt  blob 3847e22</span><span class="">navod.txt  blob 683c52b</span></div><div class="rm">🔖 moje větve (refs/heads)</div><div class="rb"><span class="pryc">main → 0eaeeef</span></div><div class="rb"><span class="nove">main → b5289dc</span></div><div class="rm">🧱 objekty v .git</div><div class="rb"><span class="pryc">volných 9, v balících 0</span></div><div class="rb"><span class="nove">volných 12, v balících 0</span></div></div></div></div>
+    <div class="blok" data-k="2"><div class="pozn">Beze změny: <b>🧑‍🔧 stůl (soubory), 📍 HEAD</b></div></div>
+  </section>
+
+  <section class="slide pohadka" id="r8-mv">
+    <h2>Rentgen: git mv <span class="mute">git mv navod.txt obsluha.txt</span></h2>
+    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc&gt; git mv navod.txt obsluha.txt</span>
+<span class="p">pc&gt; git status --short</span>
+R  navod.txt -&gt; obsluha.txt</pre></div></div>
+    <div class="blok" data-k="1"><div class="rentgen"><div class="rtab"><div class="rh">místo</div><div class="rh">PŘED</div><div class="rh">PO</div><div class="rm">🧑‍🔧 stůl (soubory)</div><div class="rb"><span class="">.gitignore  6 B  #464b56</span><span class="">beh.log  10 B  #85eb47</span><span class="">linka.txt  36 B  #501cb1</span><span class="pryc">navod.txt  24 B  #f551d9</span></div><div class="rb"><span class="">.gitignore  6 B  #464b56</span><span class="">beh.log  10 B  #85eb47</span><span class="">linka.txt  36 B  #501cb1</span><span class="nove">obsluha.txt  24 B  #f551d9</span></div><div class="rm">📦 krabice (index)</div><div class="rb"><span class="">.gitignore  blob 397b4a7</span><span class="">linka.txt  blob 3847e22</span><span class="pryc">navod.txt  blob 683c52b</span></div><div class="rb"><span class="">.gitignore  blob 397b4a7</span><span class="">linka.txt  blob 3847e22</span><span class="nove">obsluha.txt  blob 683c52b</span></div></div></div></div>
+    <div class="blok" data-k="2"><div class="pozn">Beze změny: <b>📍 HEAD, 🔖 moje větve (refs/heads), 🧱 objekty v .git</b></div></div>
+  </section>
+
+  <section class="slide pohadka" id="r8-karta">
+    <h2>Karta: pořádek <span class="mute">technicky</span></h2>
+    <div class="blok" data-k="0"><div class="kmriz"><div class="kpole"><h4>Co dělá</h4><p><code>.gitignore</code> skrývá nesledované, <code>.gitattributes</code> řídí konce řádků a typy, hooky hlídají akce.</p></div><div class="kpole"><h4>Co čte</h4><p>Soubory pravidel v repu, <code>.git/info/exclude</code>, <code>.git/hooks</code>.</p></div><div class="kpole"><h4>Co zapisuje</h4><p><code>rm</code>, <code>mv</code> mění krabici.</p></div><div class="kpole"><h4>Soubory na stole</h4><p><code>rm</code> bez <code>--cached</code> soubor smaže.</p></div><div class="kpole"><h4>Kdy odmítne</h4><p><code>rm</code> souboru s neuloženou změnou.</p></div><div class="kpole"><h4>Jak zpět</h4><p>Před commitem <code>git restore --staged --worktree</code>.</p></div></div></div>
+    <div class="blok" data-k="1"><div class="kvar"><code>!dulezity.log</code><span>výjimka z pravidla</span><code>slozka/</code><span>ignorovat celou složku</span><code>.git/info/exclude</code><span>ignorovat jen u mě</span><code>git add -f soubor</code><span>přidat i ignorovaný</span><code>*.pro binary</code><span>v .gitattributes: nesahat na bajty</span><code>git add --renormalize .</code><span>přepočítat konce řádků</span><code>git config core.hooksPath hooks</code><span>hooky sdílené v repu</span><code>git commit --no-verify</code><span>hook přeskočit</span></div></div>
+  </section>
+
+  <section class="slide pohadka zastav" id="r8-ukol">
+    <h2>⏸️ Zastav a vyzkoušej <span class="mute">Vyhoď nezvaného hosta</span></h2>
+    <div class="blok" data-k="0"><div class="term velke"><pre><span class="p">cviceni\priprav.cmd 8</span></pre></div></div>
+    <div class="blok" data-k="1"><ol class="seznam ukoly"><li>Zjisti, proč git sleduje <code>tmp.log</code>, i když je v gitignore.</li><li>Přestaň ho sledovat, ale nesmaž ho.</li></ol></div>
+    <div class="blok" data-k="2"><div class="hlaska">Zastav si prezentaci. Mezerníkem pokračuješ na řešení.</div></div>
+  </section>
+
+  <section class="slide pohadka" id="r8-reseni">
+    <h2>Řešení a kontrola <span class="mute">Vyhoď nezvaného hosta</span></h2>
+    <div class="blok" data-k="0"><div class="kvar siroka"><code>cd pc</code><span>vejdi do repa</span><code>git ls-files</code><span>tmp.log je sledovaný</span><code>git rm --cached tmp.log</code><span>vyřadit</span><code>git commit -m &quot;Log ven&quot;</code><span>cvak</span><code>dir</code><span>soubor na disku je</span><code>git status --short</code><span>nic</span></div></div>
+    <div class="blok" data-k="1"><div class="potreba"><b>Kontrola:</b> <code>git ls-files</code> už <code>tmp.log</code> neukazuje, ale <code>dir</code> ano.</div></div>
+  </section>

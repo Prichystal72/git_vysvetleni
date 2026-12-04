@@ -1,0 +1,54 @@
+[
+ {
+  "id": "r7-catfile",
+  "titul": "Rentgen: nahlédnout do objektů",
+  "vety": [
+   "Cat file mínus p ukáže commit, ls tree ukáže jeho seznam souborů.",
+   "Oba příkazy jen čtou.",
+   "Takhle si řetěz commit, seznam, obsah projdeš vlastníma rukama."
+  ]
+ },
+ {
+  "id": "r7-gc",
+  "titul": "Rentgen: git gc",
+  "vety": [
+   "Úklid kabely. Gc zabalí volné objekty do balíku.",
+   "Změnil se jen způsob uložení objektů.",
+   "Čísla commitů, větve ani soubory se nezměnily."
+  ]
+ },
+ {
+  "id": "r7-fsck",
+  "titul": "Rentgen: git fsck",
+  "vety": [
+   "Smazali jsme commit a i reflog. Fsck najde objekty, na které nic neukazuje.",
+   "Fsck nic nemění.",
+   "Dokud je gc neuklidí, jdou ještě zachránit."
+  ]
+ },
+ {
+  "id": "r7-karta",
+  "titul": "Karta: pod kapotou",
+  "vety": [
+   "Karta vnitřních příkazů.",
+   "A jejich varianty."
+  ]
+ },
+ {
+  "id": "r7-ukol",
+  "titul": "⏸️ Zastav a vyzkoušej",
+  "vety": [
+   "Teď ty. Na svém počítači spusť přípravu cvičení číslo 7.",
+   "Splň tyhle úkoly. Nic nepokazíš, cvičné repo je jen na hraní.",
+   "Zastav si video. Až to zkusíš, pokračuj na řešení."
+  ]
+ },
+ {
+  "id": "r7-reseni",
+  "titul": "Řešení a kontrola",
+  "vety": [
+   "Tady je řešení krok za krokem. Porovnej si, co ti git napsal.",
+   "A nakonec kontrola. Pokud ti to sedí, máš splněno."
+  ]
+ }
+]

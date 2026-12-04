@@ -19,7 +19,7 @@
  },
  {
   "id": "r4-zpet-obsah",
-  "titul": "Rentgen: přepnout na jinou větev: odkud se to vzalo",
+  "titul": "Odkud se to vzalo",
   "vety": [
    "HEAD teď ukazuje na main, a ten na jiný commit.",
    "Git rozbalil obsah z toho commitu a přepsal jím soubor na stole.",

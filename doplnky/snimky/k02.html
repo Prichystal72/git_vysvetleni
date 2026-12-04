@@ -1,5 +1,5 @@
   <section class="slide pohadka" id="r2-remote">
-    <h2>Rentgen: zapsat adresu hradu <span class="mute">rentgen: git remote add origin ../hrad.git ; git remote -v</span></h2>
+    <h2>Rentgen: zapsat adresu hradu</h2>
     <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc&gt; git remote add origin ../hrad.git</span>
 <span class="p">pc&gt; git remote -v</span>
 origin  ../hrad.git (fetch)
@@ -9,7 +9,7 @@ origin  ../hrad.git (push)</pre></div></div>
   </section>
 
   <section class="slide pohadka" id="r2-push">
-    <h2>Rentgen: git push <span class="mute">rentgen: git push -u origin main</span></h2>
+    <h2>Rentgen: git push <span class="mute">git push -u origin main</span></h2>
     <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc&gt; git push -u origin main</span>
 branch &#x27;main&#x27; set up to track &#x27;origin/main&#x27;.
 To ../hrad.git
@@ -19,7 +19,7 @@ To ../hrad.git
   </section>
 
   <section class="slide pohadka" id="r2-fetch">
-    <h2>Rentgen: git fetch <span class="mute">rentgen: git fetch origin</span></h2>
+    <h2>Rentgen: git fetch <span class="mute">git fetch origin</span></h2>
     <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc&gt; git fetch origin</span>
 From ../hrad
    824f000..f0f0cf4  main       -&gt; origin/main</pre></div></div>
@@ -42,7 +42,7 @@ pas = 160</pre></div></div></div>
   </section>
 
   <section class="slide pohadka" id="r2-pull">
-    <h2>Rentgen: git pull <span class="mute">rentgen: git pull --ff-only</span></h2>
+    <h2>Rentgen: git pull <span class="mute">git pull --ff-only</span></h2>
     <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc&gt; git pull --ff-only</span>
 Updating 824f000..f0f0cf4
 Fast-forward
@@ -67,7 +67,7 @@ pas = 160</pre></div></div></div>
   </section>
 
   <section class="slide pohadka" id="r2-fetch-vetev">
-    <h2>Rentgen: na hradě je nová větev <span class="mute">rentgen: git fetch ; git switch pokus</span></h2>
+    <h2>Rentgen: na hradě je nová větev <span class="mute">git fetch</span></h2>
     <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc&gt; git fetch</span>
 From ../hrad
  * [new branch]      pokus      -&gt; origin/pokus
@@ -79,7 +79,7 @@ Switched to a new branch &#x27;pokus&#x27;</pre></div></div>
   </section>
 
   <section class="slide pohadka" id="r2-prune">
-    <h2>Rentgen: větev na hradě zmizela <span class="mute">rentgen: git fetch --prune ; git branch -vv</span></h2>
+    <h2>Rentgen: větev na hradě zmizela <span class="mute">git fetch --prune</span></h2>
     <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc&gt; git fetch --prune</span>
 From ../hrad
  - [deleted]         (none)     -&gt; origin/pokus

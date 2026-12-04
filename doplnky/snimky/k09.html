@@ -1,0 +1,47 @@
+  <section class="slide pohadka" id="r9-blame">
+    <h2>Rentgen: kdo a kdy <span class="mute">git blame linka.txt</span></h2>
+    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc&gt; git blame linka.txt</span>
+06bd023d (Technik 2026-03-14 09:07:00 +0100 1) dopravnik = 350
+^1c135e7 (Technik 2026-03-14 09:03:00 +0100 2) otoc = 95
+^1c135e7 (Technik 2026-03-14 09:03:00 +0100 3) pas = 160</pre></div></div>
+    <div class="blok" data-k="1"><div class="rentgen"><div class="potreba"><b>V repozitáři se nezměnilo nic.</b></div></div></div>
+    <div class="blok" data-k="2"><div class="pozn">Beze změny: <b>🧑‍🔧 stůl (soubory), 📦 krabice (index), 📍 HEAD, 🔖 moje větve (refs/heads), 🧱 objekty v .git</b></div></div>
+  </section>
+
+  <section class="slide pohadka" id="r9-archive">
+    <h2>Rentgen: git archive</h2>
+    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc&gt; git archive -o ../verze.zip HEAD</span></pre></div></div>
+    <div class="blok" data-k="1"><div class="rentgen"><div class="potreba"><b>V repozitáři se nezměnilo nic.</b></div></div></div>
+    <div class="blok" data-k="2"><div class="pozn">Beze změny: <b>🧑‍🔧 stůl (soubory), 📦 krabice (index), 📍 HEAD, 🔖 moje větve (refs/heads), 🧱 objekty v .git</b></div></div>
+  </section>
+
+  <section class="slide pohadka" id="r9-worktree">
+    <h2>Rentgen: git worktree</h2>
+    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc&gt; git worktree add ../druhy-stul HEAD~1</span>
+HEAD is now at 824f000 Pridan navod
+Preparing worktree (detached HEAD 824f000)
+<span class="p">pc&gt; git worktree list</span>
+C:/dilna/pc          06bd023 [main]
+C:/dilna/druhy-stul  824f000 (detached HEAD)</pre></div></div>
+    <div class="blok" data-k="1"><div class="rentgen"><div class="potreba"><b>V repozitáři se nezměnilo nic.</b></div></div></div>
+    <div class="blok" data-k="2"><div class="pozn">Beze změny: <b>🧑‍🔧 stůl (soubory), 📦 krabice (index), 📍 HEAD, 🔖 moje větve (refs/heads), 🧱 objekty v .git</b></div></div>
+  </section>
+
+  <section class="slide pohadka" id="r9-karta">
+    <h2>Karta: finty do práce <span class="mute">technicky</span></h2>
+    <div class="blok" data-k="0"><div class="kmriz"><div class="kpole"><h4>Co dělá</h4><p>Hledají v historii a přenášejí repo nebo soubory.</p></div><div class="kpole"><h4>Co čte</h4><p>Historii a soubory.</p></div><div class="kpole"><h4>Co zapisuje</h4><p>Soubory mimo repo (zip, bundle, patch) nebo další pracovní složku.</p></div><div class="kpole"><h4>Soubory na stole</h4><p>Na tvém stole nic.</p></div><div class="kpole"><h4>Kdy odmítne</h4><p><code>worktree add</code> větve, která už je jinde rozbalená.</p></div><div class="kpole"><h4>Jak zpět</h4><p><code>git worktree remove</code>, soubory smazat.</p></div></div></div>
+    <div class="blok" data-k="1"><div class="kvar"><code>git log -p -- soubor</code><span>historie souboru se změnami</span><code>git log -S text</code><span>kdy se text objevil nebo zmizel</span><code>git log --follow soubor</code><span>i přes přejmenování</span><code>git log --since=&quot;2 weeks&quot;</code><span>za poslední dobu</span><code>git shortlog -sn</code><span>kdo kolik commitů</span><code>git grep -n text v1.0</code><span>hledat ve staré verzi</span><code>git bundle create x.bundle --all</code><span>repo do jednoho souboru</span><code>git clone x.bundle slozka</code><span>obnovit z balíku</span></div></div>
+  </section>
+
+  <section class="slide pohadka zastav" id="r9-ukol">
+    <h2>⏸️ Zastav a vyzkoušej <span class="mute">Přenes repo bez sítě</span></h2>
+    <div class="blok" data-k="0"><div class="term velke"><pre><span class="p">cviceni\priprav.cmd 9</span></pre></div></div>
+    <div class="blok" data-k="1"><ol class="seznam ukoly"><li>Zabal repo do jednoho souboru.</li><li>Naklonuj ho do složky <code>kopie</code>.</li></ol></div>
+    <div class="blok" data-k="2"><div class="hlaska">Zastav si prezentaci. Mezerníkem pokračuješ na řešení.</div></div>
+  </section>
+
+  <section class="slide pohadka" id="r9-reseni">
+    <h2>Řešení a kontrola <span class="mute">Přenes repo bez sítě</span></h2>
+    <div class="blok" data-k="0"><div class="kvar siroka"><code>cd pc</code><span>vejdi do repa</span><code>git bundle create ../balik.bundle --all</code><span>zabalit</span><code>cd ..</code><span>o složku výš</span><code>git clone balik.bundle kopie</code><span>obnovit</span><code>git -C kopie log --oneline</code><span>stejná historie</span></div></div>
+    <div class="blok" data-k="1"><div class="potreba"><b>Kontrola:</b> Číslo commitu v <code>kopie</code> je stejné jako v <code>pc</code>.</div></div>
+  </section>

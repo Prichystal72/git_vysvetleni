@@ -5,7 +5,7 @@
   </section>
 
   <section class="slide pohadka" id="r10-odmitnut">
-    <h2>Rentgen: odmítnutý push <span class="mute">rentgen: git push</span></h2>
+    <h2>Rentgen: odmítnutý push <span class="mute">git push</span></h2>
     <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc&gt; git push</span>
 To ../hrad.git
 <span class="c"> ! [rejected]        main -&gt; main (fetch first)</span>
@@ -18,7 +18,7 @@ hint: have locally. This is usually caused by another repository pushing to
   </section>
 
   <section class="slide pohadka" id="r10-zaloha">
-    <h2>Rentgen: nejdřív záloha <span class="mute">rentgen: git bundle create ../zaloha.bundle --all ; git bundle verify</span></h2>
+    <h2>Rentgen: nejdřív záloha</h2>
     <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc&gt; git bundle create ../zaloha.bundle --all</span>
 <span class="p">pc&gt; git bundle verify ../zaloha.bundle</span>
 The bundle contains these 3 refs:
@@ -31,7 +31,7 @@ The bundle contains these 3 refs:
   </section>
 
   <section class="slide pohadka" id="r10-fetch">
-    <h2>Rentgen: podívat se, co je nového <span class="mute">rentgen: git fetch ; git status -sb</span></h2>
+    <h2>Rentgen: podívat se, co je nového <span class="mute">git fetch</span></h2>
     <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc&gt; git fetch</span>
 From ../hrad
    824f000..9d50c32  main       -&gt; origin/main
@@ -42,7 +42,7 @@ From ../hrad
   </section>
 
   <section class="slide pohadka" id="r10-fetch-obsah">
-    <h2>Rentgen: podívat se, co je nového: odkud se to vzalo</h2>
+    <h2>Odkud se to vzalo</h2>
     <div class="blok" data-k="0"><div class="linie"><div class="uzel"><small>📍 HEAD</small><b>main</b></div><div class="dalsi">➜</div><div class="uzel"><small>📔 commit</small><b>0946232</b></div><div class="dalsi">➜</div><div class="uzel"><small>🌳 tree (seznam)</small><b>b36e408</b></div><div class="dalsi">➜</div><div class="uzel"><small>🧱 blob (obsah)</small><b>84e99a8</b></div><div class="dalsi">➜</div><div class="uzel"><small>🧑‍🔧 soubor na stole</small><b>linka.txt</b></div></div></div>
     <div class="blok" data-k="1"><div class="sloupy"><div class="obsah"><h4>linka.txt PŘED</h4><pre>dopravnik = 360
 otoc = 95
@@ -58,7 +58,7 @@ pas = 160</pre></div></div></div>
   </section>
 
   <section class="slide pohadka" id="r10-merge">
-    <h2>Rentgen: spojit obě kroniky <span class="mute">rentgen: git merge --no-edit origin/main</span></h2>
+    <h2>Rentgen: spojit obě kroniky</h2>
     <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc&gt; git merge --no-edit origin/main</span>
 Merge made by the &#x27;ort&#x27; strategy.
  navod.txt | 1 +
@@ -83,7 +83,7 @@ Merge made by the &#x27;ort&#x27; strategy.
   </section>
 
   <section class="slide pohadka" id="r10-push">
-    <h2>Rentgen: a teď už pošťák projde <span class="mute">rentgen: git push</span></h2>
+    <h2>Rentgen: a teď už pošťák projde <span class="mute">git push</span></h2>
     <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc&gt; git push</span>
 To ../hrad.git
    9d50c32..fb217f8  main -&gt; main</pre></div></div>

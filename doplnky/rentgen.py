@@ -27,7 +27,8 @@ class Kapitola:
         koren = Path(koren)
         koren.mkdir(parents=True)
         self.d = Dilna(koren)
-        self.d.env.update(GIT_EDITOR="true", GIT_MERGE_AUTOEDIT="no")
+        self.d.env.update(GIT_EDITOR="true", GIT_MERGE_AUTOEDIT="no", GIT_CONFIG_COUNT="1",
+                          GIT_CONFIG_KEY_0="protocol.file.allow", GIT_CONFIG_VALUE_0="always")
         self.snimky = []
         self.scenar = []
         self.cviceni = None
@@ -91,8 +92,9 @@ class Kapitola:
         index = []
         for r in radky("ls-files", "-s"):
             meta, jmeno = r.split("\t", 1)
-            _, blob, stupen = meta.split()
-            index.append(f"{jmeno}  blob {blob[:7]}" + (f"  stupeň {stupen}" if stupen != "0" else ""))
+            rezim, blob, stupen = meta.split()
+            druh = "commit" if rezim == "160000" else "blob"
+            index.append(f"{jmeno}  {druh} {blob[:7]}" + (f"  stupeň {stupen}" if stupen != "0" else ""))
         mista["📦 krabice (index)"] = index
         mista["📍 HEAD"] = [(gitdir / "HEAD").read_text().strip()] if (gitdir / "HEAD").exists() else []
         mista["🔖 moje větve (refs/heads)"] = refs("refs/heads")
@@ -143,7 +145,7 @@ class Kapitola:
         for p in prikazy:
             self.d.git(repo, *p, smi_selhat=True)
         vystup = "\n".join(self.d.radky[od:]).replace(str(self.d.koren), "C:/dilna").replace(
-            self.d.koren.as_posix(), "C:/dilna").replace("\r", "").splitlines()
+            self.d.koren.as_posix(), "C:/dilna").replace("\r\n", "\n").replace("\r", "\n").splitlines()
         po = self.stav(repo, server)
 
         zmenena, stejna = [], []
@@ -169,10 +171,13 @@ class Kapitola:
         tabulka = "".join(tab) if zmenena else '<div class="potreba"><b>V repozitáři se nezměnilo nic.</b></div>'
         beze = '<div class="pozn">Beze změny: <b>' + (", ".join(stejna) or "—") + "</b></div>"
         hustota = " husty" if sum(max(len(a[:5]), len(b[:5]), 1) for _, a, b in zmenena) > 9 else ""
-        self.snimek(ident, nadpis, mute or "rentgen: " + " ; ".join("git " + " ".join(p) for p in prikazy)[:60],
+        popisek = mute or "git " + " ".join(prikazy[0])
+        if len(nadpis) + len(popisek) > 50:
+            popisek = ""  # prikaz je stejne videt v terminalu
+        self.snimek(ident, nadpis, popisek,
                     [self.terminal(vystup, limit=limit), f'<div class="rentgen{hustota}">{tabulka}</div>', beze], vety)
         if vety2:
-            self.odkud(ident + "-obsah", nadpis + ": odkud se to vzalo", pred, po, repo, soubor, vety2)
+            self.odkud(ident + "-obsah", nadpis + ": odkud se to vzalo" if len(nadpis) <= 30 else "Odkud se to vzalo", pred, po, repo, soubor, vety2)
 
     def odkud(self, ident, nadpis, pred, po, repo, soubor, vety):
         """Retez vetev -> commit -> tree -> blob a obsah souboru pred a po."""

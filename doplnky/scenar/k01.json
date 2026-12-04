@@ -1,0 +1,90 @@
+[
+ {
+  "id": "r1-init",
+  "titul": "Rentgen: git init",
+  "vety": [
+   "Teď se podíváme Gitíkovi pod ruce. Začínáme prázdnou složkou a příkazem init.",
+   "Vznikla složka dot git. HEAD ukazuje na větev main, ta ale ještě nemá žádný commit.",
+   "Na stole se nic neobjevilo ani nezmizelo."
+  ]
+ },
+ {
+  "id": "r1-add",
+  "titul": "Rentgen: git add",
+  "vety": [
+   "Add dá soubor do krabice.",
+   "V krabici je záznam se jménem a číslem obsahu a v dot git přibyl jeden objekt. Obsah je uložený už teď.",
+   "Commit zatím žádný."
+  ]
+ },
+ {
+  "id": "r1-commit",
+  "titul": "Rentgen: git commit",
+  "vety": [
+   "Commit udělá z krabice fotku.",
+   "Vznikla větev main s prvním commitem a přibyly dva objekty: seznam a commit.",
+   "Soubor na stole se nezměnil."
+  ]
+ },
+ {
+  "id": "r1-commit-obsah",
+  "titul": "Rentgen: git commit: odkud se to vzalo",
+  "vety": [
+   "Tohle je řetěz, který platí vždycky: větev, commit, seznam, obsah.",
+   "Obsah souboru je uložený celý.",
+   "A v grafu je první fotka."
+  ]
+ },
+ {
+  "id": "r1-diff",
+  "titul": "Rentgen: git diff",
+  "vety": [
+   "Diff ukáže rozdíl mezi stolem a krabicí.",
+   "Nezměnilo se nic. Diff jen čte.",
+   "Co už je v krabici, ukáže diff s přepínačem staged."
+  ]
+ },
+ {
+  "id": "r1-amend",
+  "titul": "Rentgen: git commit --amend",
+  "vety": [
+   "Zapomněli jsme přibalit návod. Amend poslední fotku vyfotí znovu.",
+   "Větev main teď ukazuje na jiný commit. Starý se nesmazal, jen ho nahradil nový.",
+   "Amend dělej jen u commitu, který jsi ještě neodeslal."
+  ]
+ },
+ {
+  "id": "r1-amend-obsah",
+  "titul": "Rentgen: git commit --amend: odkud se to vzalo",
+  "vety": [
+   "Nový commit má jiné číslo.",
+   "Návod je v něm.",
+   "V grafu je jen nová verze."
+  ]
+ },
+ {
+  "id": "r1-karta",
+  "titul": "Karta: init, add, commit",
+  "vety": [
+   "Karta základních příkazů.",
+   "A varianty, které se hodí každý den."
+  ]
+ },
+ {
+  "id": "r1-ukol",
+  "titul": "⏸️ Zastav a vyzkoušej",
+  "vety": [
+   "Teď ty. Na svém počítači spusť přípravu cvičení číslo 1.",
+   "Splň tyhle úkoly. Nic nepokazíš, cvičné repo je jen na hraní.",
+   "Zastav si video. Až to zkusíš, pokračuj na řešení."
+  ]
+ },
+ {
+  "id": "r1-reseni",
+  "titul": "Řešení a kontrola",
+  "vety": [
+   "Tady je řešení krok za krokem. Porovnej si, co ti git napsal.",
+   "A nakonec kontrola. Pokud ti to sedí, máš splněno."
+  ]
+ }
+]

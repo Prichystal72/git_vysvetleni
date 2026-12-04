@@ -1,0 +1,54 @@
+[
+ {
+  "id": "r9-blame",
+  "titul": "Rentgen: kdo a kdy",
+  "vety": [
+   "Blame u každého řádku ukáže commit, který ho naposledy změnil.",
+   "Jen čte.",
+   "Hledání konkrétní hodnoty umí log mínus velké S."
+  ]
+ },
+ {
+  "id": "r9-archive",
+  "titul": "Rentgen: git archive",
+  "vety": [
+   "Archive zabalí soubory jedné verze bez historie.",
+   "V repozitáři se nic nezměnilo.",
+   "Zip vznikl mimo repo."
+  ]
+ },
+ {
+  "id": "r9-worktree",
+  "titul": "Rentgen: git worktree",
+  "vety": [
+   "Druhý stůl ke stejné kabele.",
+   "Tady se nic nezměnilo. Soubory starší verze jsou ve vedlejší složce.",
+   "Hodí se, když potřebuješ nahlédnout do staré verze a nechceš uklízet."
+  ]
+ },
+ {
+  "id": "r9-karta",
+  "titul": "Karta: finty do práce",
+  "vety": [
+   "Karta hledacích a přenášecích příkazů.",
+   "A užitečné varianty."
+  ]
+ },
+ {
+  "id": "r9-ukol",
+  "titul": "⏸️ Zastav a vyzkoušej",
+  "vety": [
+   "Teď ty. Na svém počítači spusť přípravu cvičení číslo 9.",
+   "Splň tyhle úkoly. Nic nepokazíš, cvičné repo je jen na hraní.",
+   "Zastav si video. Až to zkusíš, pokračuj na řešení."
+  ]
+ },
+ {
+  "id": "r9-reseni",
+  "titul": "Řešení a kontrola",
+  "vety": [
+   "Tady je řešení krok za krokem. Porovnej si, co ti git napsal.",
+   "A nakonec kontrola. Pokud ti to sedí, máš splněno."
+  ]
+ }
+]

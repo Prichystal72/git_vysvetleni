@@ -1,0 +1,97 @@
+[
+ {
+  "id": "r12-uvod",
+  "titul": "O pokročilých kouzlech",
+  "vety": [
+   "Kapitola dvanáctá. O pokročilých kouzlech.",
+   "Nemusíš je umět z hlavy. Stačí vědět, kde hledat."
+  ]
+ },
+ {
+  "id": "r12-submodule",
+  "titul": "Rentgen: git submodule",
+  "vety": [
+   "Submodul vloží cizí repo do podsložky.",
+   "Do krabice se nezapsaly soubory knihovny, jen číslo jejího commitu. Přibyl soubor gitmodules.",
+   "Po klonu je potřeba submodule update s přepínačem init."
+  ]
+ },
+ {
+  "id": "r12-notes",
+  "titul": "Rentgen: git notes",
+  "vety": [
+   "Poznámka ke commitu, která nezmění jeho číslo.",
+   "Přibyly objekty a skrytá reference pro poznámky. Commit zůstal stejný.",
+   "Poznámky se samy neposílají."
+  ]
+ },
+ {
+  "id": "r12-patch",
+  "titul": "Rentgen: poslat změnu jako soubor",
+  "vety": [
+   "Format patch udělá z commitu soubor. Am ho jinde zase promění v commit.",
+   "Na main vznikl commit se stejnou zprávou a autorem.",
+   "Takhle se přenáší změny e-mailem nebo na flashce."
+  ]
+ },
+ {
+  "id": "r12-patch-obsah",
+  "titul": "Odkud se to vzalo",
+  "vety": [
+   "Main ukazuje na nový commit.",
+   "Návod je opravený.",
+   "Graf ukazuje obě kopie."
+  ]
+ },
+ {
+  "id": "r12-updateref",
+  "titul": "Rentgen: git update-ref",
+  "vety": [
+   "Nejnižší úroveň: jmenovku zapíšeme ručně.",
+   "Přibyla jen reference.",
+   "V běžné práci použij git branch, ten hlídá chyby."
+  ]
+ },
+ {
+  "id": "r12-shallow",
+  "titul": "Rentgen: mělký klon",
+  "vety": [
+   "Mělký klon stáhne jen poslední commit.",
+   "V našem repu se nic nezměnilo.",
+   "Hodí se u velkých rep. Celou historii doplní fetch s přepínačem unshallow."
+  ]
+ },
+ {
+  "id": "r12-dalsi",
+  "titul": "Další kouzla z tlusté knihy",
+  "vety": [
+   "Na velká repa je sparse checkout a částečný klon.",
+   "Na historii a podpisy filter repo, podpisy a replace."
+  ]
+ },
+ {
+  "id": "r12-karta",
+  "titul": "Karta: submodul, patch, mělký klon",
+  "vety": [
+   "Karta pokročilých příkazů.",
+   "A jejich varianty."
+  ]
+ },
+ {
+  "id": "r12-ukol",
+  "titul": "⏸️ Zastav a vyzkoušej",
+  "vety": [
+   "Teď ty. Na svém počítači spusť přípravu cvičení číslo 12.",
+   "Splň tyhle úkoly. Nic nepokazíš, cvičné repo je jen na hraní.",
+   "Zastav si video. Až to zkusíš, pokračuj na řešení."
+  ]
+ },
+ {
+  "id": "r12-reseni",
+  "titul": "Řešení a kontrola",
+  "vety": [
+   "Tady je řešení krok za krokem. Porovnej si, co ti git napsal.",
+   "A nakonec kontrola. Pokud ti to sedí, máš splněno."
+  ]
+ }
+]

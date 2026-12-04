@@ -1,5 +1,5 @@
   <section class="slide pohadka" id="r3-ff">
-    <h2>Rentgen: merge bez svatby (fast-forward) <span class="mute">rentgen: git merge rychlost</span></h2>
+    <h2>Rentgen: merge bez svatby (fast-forward)</h2>
     <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc&gt; git merge rychlost</span>
 Updating 824f000..d265111
 Fast-forward
@@ -10,7 +10,7 @@ Fast-forward
   </section>
 
   <section class="slide pohadka" id="r3-ff-obsah">
-    <h2>Rentgen: merge bez svatby (fast-forward): odkud se to vzalo</h2>
+    <h2>Odkud se to vzalo</h2>
     <div class="blok" data-k="0"><div class="linie"><div class="uzel"><small>📍 HEAD</small><b>main</b></div><div class="dalsi">➜</div><div class="uzel"><small>📔 commit</small><b>d265111</b></div><div class="dalsi">➜</div><div class="uzel"><small>🌳 tree (seznam)</small><b>0daf688</b></div><div class="dalsi">➜</div><div class="uzel"><small>🧱 blob (obsah)</small><b>7a57879</b></div><div class="dalsi">➜</div><div class="uzel"><small>🧑‍🔧 soubor na stole</small><b>linka.txt</b></div></div></div>
     <div class="blok" data-k="1"><div class="sloupy"><div class="obsah"><h4>linka.txt PŘED</h4><pre>dopravnik = 300
 otoc = 95
@@ -24,7 +24,7 @@ pas = 160</pre></div></div></div>
   </section>
 
   <section class="slide pohadka" id="r3-svatba">
-    <h2>Rentgen: opravdová svatba <span class="mute">rentgen: git merge-base main navod ; git merge --no-edit navod</span></h2>
+    <h2>Rentgen: opravdová svatba <span class="mute">git merge-base main navod</span></h2>
     <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc&gt; git merge-base main navod</span>
 d26511185fe9d17bc221722e497773cb6e77728b
 <span class="p">pc&gt; git merge --no-edit navod</span>
@@ -52,7 +52,7 @@ Merge made by the &#x27;ort&#x27; strategy.
   </section>
 
   <section class="slide pohadka" id="r3-konflikt">
-    <h2>Rentgen: konflikt <span class="mute">rentgen: git merge rychle ; git status --short</span></h2>
+    <h2>Rentgen: konflikt <span class="mute">git merge rychle</span></h2>
     <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc&gt; git merge rychle</span>
 Auto-merging linka.txt
 <span class="c">CONFLICT (content): Merge conflict in linka.txt</span>
@@ -87,14 +87,14 @@ pas = 170</pre></div></div></div>
   </section>
 
   <section class="slide pohadka" id="r3-abort">
-    <h2>Rentgen: útěk od oltáře <span class="mute">rentgen: git merge --abort</span></h2>
+    <h2>Rentgen: útěk od oltáře <span class="mute">git merge --abort</span></h2>
     <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc&gt; git merge --abort</span></pre></div></div>
     <div class="blok" data-k="1"><div class="rentgen"><div class="rtab"><div class="rh">místo</div><div class="rh">PŘED</div><div class="rh">PO</div><div class="rm">🧑‍🔧 stůl (soubory)</div><div class="rb"><span class="pryc">linka.txt  88 B  #a1e0ea</span><span class="">navod.txt  55 B  #b02b10</span></div><div class="rb"><span class="nove">linka.txt  36 B  #9a1fba</span><span class="">navod.txt  55 B  #b02b10</span></div><div class="rm">📦 krabice (index)</div><div class="rb"><span class="pryc">linka.txt  blob 82ab673  stupeň 1</span><span class="pryc">linka.txt  blob 690b2d6  stupeň 2</span><span class="pryc">linka.txt  blob f4bf6ac  stupeň 3</span><span class="">navod.txt  blob f885f50</span></div><div class="rb"><span class="nove">linka.txt  blob 690b2d6</span><span class="">navod.txt  blob f885f50</span></div><div class="rm">📝 poznámky v .git</div><div class="rb"><span class="">ORIG_HEAD  9b2c25c</span><span class="pryc">MERGE_HEAD  34c3a7b</span></div><div class="rb"><span class="">ORIG_HEAD  9b2c25c</span></div></div></div></div>
     <div class="blok" data-k="2"><div class="pozn">Beze změny: <b>📍 HEAD, 🔖 moje větve (refs/heads), 🧱 objekty v .git</b></div></div>
   </section>
 
   <section class="slide pohadka" id="r3-theirs">
-    <h2>Rentgen: strategie -X theirs <span class="mute">rentgen: git merge -X theirs --no-edit rychle</span></h2>
+    <h2>Rentgen: strategie -X theirs</h2>
     <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc&gt; git merge -X theirs --no-edit rychle</span>
 Auto-merging linka.txt
 Merge made by the &#x27;ort&#x27; strategy.

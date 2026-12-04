@@ -1,0 +1,89 @@
+  <section class="slide pohadka" id="r6-cherry">
+    <h2>Rentgen: git cherry-pick <span class="mute">git cherry-pick pokus~1</span></h2>
+    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc&gt; git cherry-pick pokus~1</span>
+[main b76e134] Oprava: navod
+ Date: Sat Mar 14 09:11:00 2026 +0100
+ 1 file changed, 1 insertion(+)</pre></div></div>
+    <div class="blok" data-k="1"><div class="rentgen"><div class="rtab"><div class="rh">místo</div><div class="rh">PŘED</div><div class="rh">PO</div><div class="rm">🧑‍🔧 stůl (soubory)</div><div class="rb"><span class="">linka.txt  36 B  #501cb1</span><span class="pryc">navod.txt  24 B  #f551d9</span></div><div class="rb"><span class="">linka.txt  36 B  #501cb1</span><span class="nove">navod.txt  43 B  #0ba919</span></div><div class="rm">📦 krabice (index)</div><div class="rb"><span class="">linka.txt  blob 3847e22</span><span class="pryc">navod.txt  blob 683c52b</span></div><div class="rb"><span class="">linka.txt  blob 3847e22</span><span class="nove">navod.txt  blob fa4a737</span></div><div class="rm">🔖 moje větve (refs/heads)</div><div class="rb"><span class="pryc">main → 824f000</span><span class="">pokus → af0bfcb</span></div><div class="rb"><span class="nove">main → b76e134</span><span class="">pokus → af0bfcb</span></div><div class="rm">🧱 objekty v .git</div><div class="rb"><span class="pryc">volných 12, v balících 0</span></div><div class="rb"><span class="nove">volných 13, v balících 0</span></div></div></div></div>
+    <div class="blok" data-k="2"><div class="pozn">Beze změny: <b>📍 HEAD, 📥 přihrádky (refs/remotes), 🏰 hrad (server)</b></div></div>
+  </section>
+
+  <section class="slide pohadka" id="r6-cherry-obsah">
+    <h2>Rentgen: git cherry-pick: odkud se to vzalo</h2>
+    <div class="blok" data-k="0"><div class="linie"><div class="uzel"><small>📍 HEAD</small><b>main</b></div><div class="dalsi">➜</div><div class="uzel"><small>📔 commit</small><b>b76e134</b></div><div class="dalsi">➜</div><div class="uzel"><small>🌳 tree (seznam)</small><b>38dbf69</b></div><div class="dalsi">➜</div><div class="uzel"><small>🧱 blob (obsah)</small><b>fa4a737</b></div><div class="dalsi">➜</div><div class="uzel"><small>🧑‍🔧 soubor na stole</small><b>navod.txt</b></div></div></div>
+    <div class="blok" data-k="1"><div class="sloupy"><div class="obsah"><h4>navod.txt PŘED</h4><pre>1. zapni hlavni vypinac</pre></div><div class="obsah"><h4>navod.txt PO</h4><pre>1. zapni hlavni vypinac
+2. zkontroluj tlak</pre></div></div></div>
+    <div class="blok" data-k="2"><div class="term male"><pre><span class="p">pc&gt; git log --graph --all --oneline --decorate</span>
+* b76e134 (HEAD -&gt; main) Oprava: navod
+| * af0bfcb (pokus) Pokus: dopravnik 600
+| * e629e7e Oprava: navod
+|/  
+* 824f000 (origin/main) Pridan navod
+* 1c135e7 Prvni verze linky</pre></div></div>
+  </section>
+
+  <section class="slide pohadka" id="r6-tag">
+    <h2>Rentgen: git tag</h2>
+    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc&gt; git tag -a v1.0 -m &quot;Nahrano do stroje&quot;</span></pre></div></div>
+    <div class="blok" data-k="1"><div class="rentgen"><div class="rtab"><div class="rh">místo</div><div class="rh">PŘED</div><div class="rh">PO</div><div class="rm">⭐ štítky (tagy)</div><div class="rb prazdne">nic</div><div class="rb"><span class="nove">v1.0 → 6dc9a7d</span></div><div class="rm">🧱 objekty v .git</div><div class="rb"><span class="pryc">volných 13, v balících 0</span></div><div class="rb"><span class="nove">volných 14, v balících 0</span></div></div></div></div>
+    <div class="blok" data-k="2"><div class="pozn">Beze změny: <b>🧑‍🔧 stůl (soubory), 📦 krabice (index), 📍 HEAD, 🔖 moje větve (refs/heads), 📥 přihrádky (refs/remotes), 🏰 hrad (server)</b></div></div>
+  </section>
+
+  <section class="slide pohadka" id="r6-push-tag">
+    <h2>Rentgen: odeslat štítek <span class="mute">git push origin main v1.0</span></h2>
+    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc&gt; git push origin main v1.0</span>
+To ../hrad.git
+   824f000..b76e134  main -&gt; main
+ * [new tag]         v1.0 -&gt; v1.0</pre></div></div>
+    <div class="blok" data-k="1"><div class="rentgen"><div class="rtab"><div class="rh">místo</div><div class="rh">PŘED</div><div class="rh">PO</div><div class="rm">📥 přihrádky (refs/remotes)</div><div class="rb"><span class="pryc">origin/main → 824f000</span></div><div class="rb"><span class="nove">origin/main → b76e134</span></div><div class="rm">🏰 hrad (server)</div><div class="rb"><span class="pryc">main → 824f000</span></div><div class="rb"><span class="nove">main → b76e134</span><span class="nove">v1.0 → 6dc9a7d</span></div></div></div></div>
+    <div class="blok" data-k="2"><div class="pozn">Beze změny: <b>🧑‍🔧 stůl (soubory), 📦 krabice (index), 📍 HEAD, 🔖 moje větve (refs/heads), ⭐ štítky (tagy), 🧱 objekty v .git</b></div></div>
+  </section>
+
+  <section class="slide pohadka" id="r6-squash">
+    <h2>Rentgen: merge --squash</h2>
+    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc&gt; git merge --squash -X theirs pokus</span>
+Squash commit -- not updating HEAD
+Automatic merge went well; stopped before committing as requested
+<span class="p">pc&gt; git commit -m &quot;Pokus hotovy&quot;</span>
+[main 46a2052] Pokus hotovy
+ 1 file changed, 1 insertion(+), 1 deletion(-)</pre></div></div>
+    <div class="blok" data-k="1"><div class="rentgen"><div class="rtab"><div class="rh">místo</div><div class="rh">PŘED</div><div class="rh">PO</div><div class="rm">🧑‍🔧 stůl (soubory)</div><div class="rb"><span class="pryc">linka.txt  36 B  #501cb1</span><span class="">navod.txt  43 B  #0ba919</span></div><div class="rb"><span class="nove">linka.txt  36 B  #c1a9bd</span><span class="">navod.txt  43 B  #0ba919</span></div><div class="rm">📦 krabice (index)</div><div class="rb"><span class="pryc">linka.txt  blob 3847e22</span><span class="">navod.txt  blob fa4a737</span></div><div class="rb"><span class="nove">linka.txt  blob 0fce223</span><span class="">navod.txt  blob fa4a737</span></div><div class="rm">🔖 moje větve (refs/heads)</div><div class="rb"><span class="pryc">main → b76e134</span><span class="">pokus → af0bfcb</span></div><div class="rb"><span class="nove">main → 46a2052</span><span class="">pokus → af0bfcb</span></div><div class="rm">📝 poznámky v .git</div><div class="rb prazdne">nic</div><div class="rb"><span class="nove">ORIG_HEAD  b76e134</span></div><div class="rm">🧱 objekty v .git</div><div class="rb"><span class="pryc">volných 14, v balících 0</span></div><div class="rb"><span class="nove">volných 15, v balících 0</span></div></div></div></div>
+    <div class="blok" data-k="2"><div class="pozn">Beze změny: <b>📍 HEAD, 📥 přihrádky (refs/remotes), ⭐ štítky (tagy), 🏰 hrad (server)</b></div></div>
+  </section>
+
+  <section class="slide pohadka" id="r6-squash-obsah">
+    <h2>Rentgen: merge --squash: odkud se to vzalo</h2>
+    <div class="blok" data-k="0"><div class="linie"><div class="uzel"><small>📍 HEAD</small><b>main</b></div><div class="dalsi">➜</div><div class="uzel"><small>📔 commit</small><b>46a2052</b></div><div class="dalsi">➜</div><div class="uzel"><small>🌳 tree (seznam)</small><b>90c5651</b></div><div class="dalsi">➜</div><div class="uzel"><small>🧱 blob (obsah)</small><b>0fce223</b></div><div class="dalsi">➜</div><div class="uzel"><small>🧑‍🔧 soubor na stole</small><b>linka.txt</b></div></div></div>
+    <div class="blok" data-k="1"><div class="sloupy"><div class="obsah"><h4>linka.txt PŘED</h4><pre>dopravnik = 300
+otoc = 95
+pas = 160</pre></div><div class="obsah"><h4>linka.txt PO</h4><pre>dopravnik = 600
+otoc = 95
+pas = 160</pre></div></div></div>
+    <div class="blok" data-k="2"><div class="term male"><pre><span class="p">pc&gt; git log --graph --all --oneline --decorate</span>
+* 46a2052 (HEAD -&gt; main) Pokus hotovy
+* b76e134 (tag: v1.0, origin/main) Oprava: navod
+| * af0bfcb (pokus) Pokus: dopravnik 600
+| * e629e7e Oprava: navod
+|/  
+* 824f000 Pridan navod
+* 1c135e7 Prvni verze linky</pre></div></div>
+  </section>
+
+  <section class="slide pohadka" id="r6-karta">
+    <h2>Karta: cherry-pick, tag, squash <span class="mute">technicky</span></h2>
+    <div class="blok" data-k="0"><div class="kmriz"><div class="kpole"><h4>Co dělá</h4><p><code>cherry-pick</code> zkopíruje změnu commitu, <code>tag</code> pojmenuje commit, <code>--squash</code> sloučí změny do jedné.</p></div><div class="kpole"><h4>Co čte</h4><p>Zadaný commit a jeho rodiče.</p></div><div class="kpole"><h4>Co zapisuje</h4><p>Nový commit, <code>refs/tags</code>, krabici.</p></div><div class="kpole"><h4>Soubory na stole</h4><p>cherry-pick a squash přepíší dotčené soubory, tag nic.</p></div><div class="kpole"><h4>Kdy odmítne</h4><p>Rozdělaná práce v cestě; štítek už existuje.</p></div><div class="kpole"><h4>Jak zpět</h4><p><code>git reset --keep ORIG_HEAD</code> nebo <code>git revert</code>; <code>git tag -d</code>.</p></div></div></div>
+    <div class="blok" data-k="1"><div class="kvar"><code>git cherry-pick -x SHA</code><span>zapsat do zprávy, odkud je kopie</span><code>git cherry-pick A^..B</code><span>rozsah commitů</span><code>git cherry-pick --abort</code><span>utéct z konfliktu</span><code>git tag -l &quot;v1.*&quot;</code><span>vypsat štítky</span><code>git tag -d v1.0</code><span>smazat u sebe</span><code>git push origin --delete v1.0</code><span>smazat na serveru</span><code>git describe --tags</code><span>nejbližší štítek a vzdálenost</span><code>git bisect start / good / bad</code><span>půlením najít vadný commit</span></div></div>
+  </section>
+
+  <section class="slide pohadka zastav" id="r6-ukol">
+    <h2>⏸️ Zastav a vyzkoušej <span class="mute">Najdi vadný commit</span></h2>
+    <div class="blok" data-k="0"><div class="term velke"><pre><span class="p">cviceni\priprav.cmd 6</span></pre></div></div>
+    <div class="blok" data-k="1"><ol class="seznam ukoly"><li>Repo má šest commitů. V jednom se do <code>linka.txt</code> dostalo <code>CHYBA</code>.</li><li>Najdi ho pomocí <code>git bisect</code>.</li><li>Bisect ukonči.</li></ol></div>
+    <div class="blok" data-k="2"><div class="hlaska">Zastav si prezentaci. Mezerníkem pokračuješ na řešení.</div></div>
+  </section>
+
+  <section class="slide pohadka" id="r6-reseni">
+    <h2>Řešení a kontrola <span class="mute">Najdi vadný commit</span></h2>
+    <div class="blok" data-k="0"><div class="kvar siroka"><code>cd pc</code><span>vejdi do repa</span><code>git bisect start HEAD HEAD~5</code><span>špatná je teď, dobrá první</span><code>type linka.txt</code><span>je tam CHYBA?</span><code>git bisect good  /  git bisect bad</code><span>odpovídej, dokud nenajde viníka</span><code>git bisect reset</code><span>zpátky na main</span></div></div>
+    <div class="blok" data-k="1"><div class="potreba"><b>Kontrola:</b> Git napíše <code>... is the first bad commit</code> a pod tím <code>Verze 4</code>.</div></div>
+  </section>

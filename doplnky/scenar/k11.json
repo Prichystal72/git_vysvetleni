@@ -1,0 +1,97 @@
+[
+ {
+  "id": "r11-uvod",
+  "titul": "O přestěhované svatbě",
+  "vety": [
+   "Kapitola jedenáctá. O přestěhované svatbě.",
+   "Rebase je kopírování commitů na nový základ."
+  ]
+ },
+ {
+  "id": "r11-rebase",
+  "titul": "Rentgen: git rebase",
+  "vety": [
+   "Stojíme na větvi navod a přeneseme ji na konec main.",
+   "Větev navod ukazuje na nové commity. Na stůl přibyla změna z main. ORIG HEAD si pamatuje starou špičku.",
+   "Main se nepohnul."
+  ]
+ },
+ {
+  "id": "r11-rebase-obsah",
+  "titul": "Rentgen: git rebase: odkud se to vzalo",
+  "vety": [
+   "Navod ukazuje na kopii, ne na původní commit.",
+   "Linka má teď pás z main.",
+   "Graf je rovný, bez svatebního uzlu."
+  ]
+ },
+ {
+  "id": "r11-interaktivni",
+  "titul": "Rentgen: git rebase -i",
+  "vety": [
+   "Interaktivní rebase otevře seznam commitů. Tady jsme druhému řádku přepsali pick na fixup.",
+   "Ze dvou commitů je jeden. Soubory na stole zůstaly stejné.",
+   "Opět vznikl nový commit s novým číslem."
+  ]
+ },
+ {
+  "id": "r11-interaktivni-obsah",
+  "titul": "Rentgen: git rebase -i: odkud se to vzalo",
+  "vety": [
+   "Větev ukazuje na sloučený commit.",
+   "Obsah je stejný jako před úpravou.",
+   "V grafu je jeden commit místo dvou."
+  ]
+ },
+ {
+  "id": "r11-todo",
+  "titul": "Seznam v rebase -i: co jde na řádek napsat",
+  "vety": [
+   "Na řádku může být pick, reword, edit nebo squash.",
+   "Dál fixup, drop, exec. A řádky jdou přehazovat."
+  ]
+ },
+ {
+  "id": "r11-onto",
+  "titul": "Rentgen: rebase --onto",
+  "vety": [
+   "Onto vezme jen commity za větví filtr a posadí je na main.",
+   "Soubor filtr ze stolu zmizel, protože commit s ním se nepřenesl.",
+   "Větev filtr zůstala."
+  ]
+ },
+ {
+  "id": "r11-onto-obsah",
+  "titul": "Rentgen: rebase --onto: odkud se to vzalo",
+  "vety": [
+   "Větev ukazuje na kopii postavenou na main.",
+   "Jemný filtr zůstal.",
+   "V grafu větev vyrůstá přímo z main."
+  ]
+ },
+ {
+  "id": "r11-karta",
+  "titul": "Karta: rebase",
+  "vety": [
+   "Karta pro rebase. Základní pravidlo: nepřepisuj, co už mají ostatní.",
+   "A varianty včetně rerere, které si pamatuje vyřešené konflikty."
+  ]
+ },
+ {
+  "id": "r11-ukol",
+  "titul": "⏸️ Zastav a vyzkoušej",
+  "vety": [
+   "Teď ty. Na svém počítači spusť přípravu cvičení číslo 11.",
+   "Splň tyhle úkoly. Nic nepokazíš, cvičné repo je jen na hraní.",
+   "Zastav si video. Až to zkusíš, pokračuj na řešení."
+  ]
+ },
+ {
+  "id": "r11-reseni",
+  "titul": "Řešení a kontrola",
+  "vety": [
+   "Tady je řešení krok za krokem. Porovnej si, co ti git napsal.",
+   "A nakonec kontrola. Pokud ti to sedí, máš splněno."
+  ]
+ }
+]
