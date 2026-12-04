@@ -1,0 +1,165 @@
+7fa9cc|Ukáže obsah převedený filtrem textconv (objekt jako <tree-ish>:<cesta>).
+74c09d|Ukáže obsah po filtrech working tree (smudge, konce řádků).
+3d68fc|S --textconv/--filters: cestu lze zadat zvlášť od objektu.
+69a248|Vypíše informace i obsah každého objektu ze stdin.
+8e608d|Vypíše jen informace o každém objektu ze stdin.
+87fc3b|Režim, kdy čte příkazy s argumenty ze stdin.
+0f3ba5|Dávkovou operaci provede nad všemi objekty repozitáře.
+c30b06|Výstup bufferuje místo vyprázdnění po každém objektu.
+19fa07|S --batch-all-objects: prochází objekty v pořadí výhodnějším pro čtení.
+c181c3|Dovolí -s a -t i u poškozených objektů neznámého typu.
+e65f91|V dávkovém režimu následuje symbolické odkazy uvnitř repozitáře.
+b19f55|V dávkovém režimu odděluje vstup i výstup znakem NUL.
+f23cdc|Zastaralé: jen vstup oddělený NUL; použij -Z.
+fd7ee8|Vypíše všechny atributy daných cest.
+2cf53d|Bere .gitattributes jen z indexu.
+e256b6|Cesty čte ze standardního vstupu.
+0aacd3|Strojově čitelný výstup oddělený NUL.
+889e28|Atributy podle zadaného tree-ish.
+670ef7|Vše před „--“ jsou atributy, vše za ním cesty.
+e456a1|Nic nevypisuje, jen nastaví návratový kód.
+ae0a25|U každé cesty ukáže i pravidlo, které ji zachytilo.
+46ab10|Cesty čte ze standardního vstupu.
+ad1015|Strojově čitelný výstup oddělený NUL.
+61dea3|S --verbose ukáže i cesty, které neodpovídají žádnému pravidlu.
+061746|Nedívá se do indexu; pomůže zjistit, proč se soubor stal sledovaným.
+ec538a|Další kontakty čte ze standardního vstupu.
+74089a|Přečte navíc zadaný mailmap soubor; má přednost.
+3ddf04|Jako --mailmap-file, ale zdrojem je blob z repozitáře.
+7b591d|Zda přijmout jednoúrovňová jména ref (bez „/“).
+300d09|Bere jméno jako vzor pro refspec (smí obsahovat jednu *).
+dcad28|Odstraní úvodní a zdvojená lomítka ze jména ref.
+3a11ac|Tichý režim.
+cefdf8|Vynutí zobrazení průběhu.
+37d36a|U nové branche nastaví upstream.
+1128ce|Upstream nenastaví.
+409392|Když branch neexistuje lokálně, ale je právě na jednom remote, založí ji s upstreamem.
+6631f9|Vytvoří reflog nové branche.
+b3a466|Založí novou branch bez historie (orphan) a přepne na ni.
+582222|Ve sparse checkout ignoruje omezení sparse vzorů.
+30580d|Při přepnutí s lokálními změnami provede 3-way merge a přenese je.
+7d8b3c|Jako --merge, ale zvolí styl zobrazení konfliktů.
+c69c6d|Udělá checkout i branche, kterou už používá jiný worktree.
+3de1c8|Ignorované soubory při přepnutí potichu přepíše (výchozí).
+5b9569|Aktualizuje i obsah aktivních submodules.
+d3502d|Overlay režim nikdy nemaže soubory; --no-overlay smaže ty, které ve zdroji nejsou.
+6b5bd4|Další argumenty už nebere jako přepínače.
+de7ed0|Aktualizuje stat informace v indexu.
+b7c7d5|Mlčí, když soubory existují nebo nejsou v indexu.
+5fa722|Přepíše existující soubory.
+603fe3|Vybalí všechny soubory z indexu.
+889439|Nové soubory nevytváří, jen obnoví už vybalené.
+4235ef|Před jména vytvářených souborů přidá řetězec (obvykle složku).
+e980a9|U konfliktu vybalí soubory z daného stage (1–3 nebo all).
+f0192d|Obsah zapíše do dočasných souborů a vypíše jejich jména.
+64eb29|Vybalí i soubory s příznakem skip-worktree.
+dd6e4f|Seznam cest čte ze stdin.
+9cb3f9|Se --stdin: cesty oddělené NUL.
+8a1797|Vedle SHA-1 ukáže i předmět commitu.
+877d5d|Před commitem dovolí upravit zprávu.
+1361f8|Jak vyčistit zprávu commitu.
+0293bc|Dnes bez účinku.
+e5ba65|Přidá trailer Signed-off-by.
+a33e38|Když to jde, udělá jen fast-forward.
+7dea18|Povolí cherry-pick prázdného commitu.
+859edf|Povolí cherry-pick commitu s prázdnou zprávou.
+56eba4|Co s commity, které už nic nemění: zahodit, ponechat, zastavit.
+d757a4|Zastaralý zápis pro --empty=keep.
+d1afba|Použije zadanou merge strategii.
+2bf8f9|Předá volbu merge strategii.
+81bdf7|Zapomene rozdělanou operaci (po neúspěšném cherry-pick nebo revert).
+5a76ff|Hlásí jen chyby.
+4423de|Navíc vyloučí soubory podle vzoru.
+6eade5|U lokálního zdroje obejde přenosový protokol a kopíruje soubory přímo.
+46bdd8|Objekty zkopíruje místo vytvoření hardlinků.
+2a98ae|Objekty sdílí se zdrojovým repozitářem (alternates).
+cd231e|Využije objekty z jiného lokálního repozitáře.
+98823a|Referenční repozitář použije jen při klonování, pak se od něj odpojí.
+976297|Tichý režim.
+0580e4|Podrobnější výpis.
+410eed|Vynutí zobrazení průběhu.
+9d9ca2|Pošle serveru zadaný řetězec (protokol v2).
+a30453|Selže, pokud je zdroj shallow repozitář.
+d0cb0f|Sparse checkout: zpočátku jen soubory v kořeni.
+a12b0a|Filtr partial clone použije i na submodules.
+a96423|Přes ssh: jiná cesta k příkazu na serveru.
+42fd7c|Složka se šablonami.
+07595a|Nastaví konfigurační proměnnou v novém repozitáři ještě před fetch.
+1c95e8|Shallow clone s historií od daného času.
+81a994|Shallow clone bez commitů dosažitelných z dané branche nebo tagu.
+f87c5f|Neklonuje tagy a ani je později nestahuje.
+c5bff8|Submodules naklonuje shallow s hloubkou 1.
+933901|Submodules aktualizuje podle jejich remote-tracking branche místo zaznamenaného commitu.
+4166be|Adresář .git umístí jinam a v pracovní složce nechá odkaz.
+42fc9f|Formát ukládání refs (files nebo reftable).
+67c64d|Počet submodules stahovaných souběžně.
+f19ca5|Nejdřív stáhne a rozbalí bundle z dané URI.
+43875b|Rozložení vezme z nastavení column.<jméno>.
+6b6c51|Určí režim rozložení.
+7da4c7|Režim rozložení zadaný číslem.
+c2ec65|Šířka terminálu.
+5ab8d5|Text na začátku každého řádku.
+382f9b|Text na konci každého řádku.
+c5ad10|Počet mezer mezi sloupci.
+be5260|Interaktivně vybere hunky do commitu.
+5e45b7|Jako -C, ale otevře editor.
+81ec7d|Autorem výsledného commitu bude ten, kdo commituje.
+23d328|Zkušební běh se stručným výpisem.
+4bcbe1|Ukáže branch a upstream i ve stručném výpisu.
+9ed048|Zkušební běh se strojovým výstupem.
+075053|Zkušební běh s dlouhým výpisem.
+e7b765|Položky výpisu ukončuje znakem NUL.
+1c1845|Editor otevře s obsahem zadané šablony.
+34c0ed|Přidá do zprávy trailer (klíč a hodnota).
+45aa6c|Přeskočí hooky pre-commit a commit-msg.
+ddcd3a|Povolí prázdnou zprávu commitu.
+854640|Jak vyčistit zprávu (strip, whitespace, verbatim, scissors, default).
+71b3a0|Dovolí upravit zprávu převzatou ze souboru, z příkazové řádky nebo z commitu.
+2fbc7b|Přeskočí hook post-rewrite.
+0a0fe2|Před commitem přidá do stage i zadané cesty.
+bf2a12|Commitne jen zadané cesty a ostatní stage ignoruje.
+b5d593|Jak zobrazit untracked soubory.
+e799a6|Nevypisuje shrnutí commitu.
+3def5f|Do šablony zprávy v editoru vloží výstup git status.
+eedf5b|Výstup git status do šablony nevloží.
+69e799|Jiná složka s packy a souborem commit-graph.
+ff597c|Zapne nebo vypne zobrazení průběhu.
+e636e0|ID rodičovského commitu; lze opakovat.
+f0da55|Odstavec zprávy; lze opakovat.
+9ae3fd|Zprávu čte ze souboru („-“ = stdin).
+7b1ccb|Podepíše commit pomocí GPG.
+a6ea22|Nahradí všechny řádky odpovídající klíči, ne jen jeden.
+b09f82|Přidá další hodnotu a stávající nechá.
+34878c|Přidá komentář na konec řádku.
+aec85f|U get vrátí všechny hodnoty klíče.
+340b25|U get bere jméno jako regulární výraz.
+cf1448|Vrátí hodnotu, jejíž URL v klíči nejlépe odpovídá zadané.
+6569c6|Pracuje s uživatelským ~/.gitconfig.
+ffa715|Pracuje se systémovou konfigurací.
+184714|Pracuje s .git/config repozitáře (výchozí).
+01f594|Pracuje s konfigurací konkrétního worktree.
+00881a|Pracuje se zadaným souborem.
+70cc8d|Čte konfiguraci z blobu (např. master:.gitmodules).
+97a75b|Vzor hodnoty bere jako přesný text, ne regulární výraz.
+d8f162|Ověří a sjednotí hodnoty podle daného typu.
+76dd89|Staré zápisy typu; použij --type.
+46946c|Zruší dříve zadaný typ.
+ce6b70|Hodnoty a klíče ukončuje znakem NUL.
+389d92|Vypíše jen jména proměnných.
+6945a0|U každé hodnoty ukáže, odkud pochází (soubor, řádka…).
+efa8c6|U každé hodnoty ukáže úroveň (system, global, local, worktree, command).
+a45114|Zjistí, zda se má pro dané nastavení barvit.
+da6457|Zda respektovat direktivy include.*.
+d543c2|Hodnota, která se použije, když proměnná není nastavená.
+c6df9b|Nahrazeno příkazem git config list.
+379893|Nahrazeno příkazem git config get.
+b04602|Nahrazeno příkazem git config get --all.
+47d3d6|Nahrazeno příkazem git config get --all --show-names --regexp.
+4c2c64|Nahrazeno příkazem git config get --url.
+5e17e9|Nahrazeno příkazem git config get --type=color.
+1c47b0|Nahrazeno příkazem git config set --append.
+9167b8|Nahrazeno příkazem git config unset.
+9c346b|Nahrazeno příkazem git config unset --all.
+6ba78f|Nahrazeno příkazem git config rename-section.
+1ea2c3|Nahrazeno příkazem git config remove-section.
+a6344e|Nahrazeno příkazem git config edit.

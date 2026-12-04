@@ -1,0 +1,185 @@
+fe4290|Pro komunikaci s IMAP použije libcurl.
+6ec916|Jen commity na přímé cestě mezi konci rozsahu.
+66e6ad|Vždy sleduje všechny rodiče merge, i když se od jednoho neliší.
+5420bd|Běžné commity jen tehdy, když danou cestu mění.
+fc0432|Rodiče až po všech potomcích, jinak podle data commitu.
+8b60cb|Rodiče až po všech potomcích, jinak podle data autora.
+68201a|Topologické pořadí: linie historie se nepromíchají.
+4ad46f|Jen zadané commity, bez procházení předků.
+066682|Zruší dřívější --no-walk.
+d639af|Totéž co --date=relative.
+364a96|Formát data.
+f522e0|Vypíše i rodiče commitu.
+8f4b6b|Vypíše i potomky commitu.
+5c14db|Značí < a >, z které strany symetrického rozdílu commit je.
+b8a057|Bez --graph vyznačí přeryv mezi nenavazujícími commity.
+59b83a|Ukáže diffy i u merge commitů.
+2adae2|Kombinovaný diff u merge commitů.
+53a0c2|Zhuštěný kombinovaný diff u merge commitů.
+479f33|Diff proti prvnímu rodiči i u merge.
+81e104|Rozdíl mezi automatickým merge a skutečným výsledkem.
+3157d0|Merge commity bez diffu.
+796232|Formát diffu u merge commitů.
+2cbe7b|V kombinovaném diffu jména souboru u všech rodičů.
+d2cb78|Shrnutí změn v surovém formátu.
+951131|V diffu ukáže i tree objekty.
+08e1f9|Commity oddělí znakem NUL.
+18792d|Detekuje přejmenování.
+6db8b5|Všechny sledované soubory v indexu (výchozí).
+5c1127|Soubory smazané bez stage.
+d4593e|Soubory změněné bez stage.
+bcce9c|Untracked soubory.
+fc293c|Jen ignorované soubory.
+61630b|Režim, ID objektu a stage číslo z indexu.
+be29d1|Celou untracked složku jen jako jedno jméno.
+0ec876|Nevypisuje prázdné složky.
+1d020e|Nesloučené (konfliktní) soubory.
+32c01a|Untracked soubory, které brání zapsání sledovaných.
+b9bd51|Soubory s informací pro obnovení konfliktu (resolve-undo).
+d0b23d|Řádky ukončí znakem NUL, jména neupravuje.
+e827c1|Potlačí duplicitní jména.
+53b34c|Přeskočí untracked soubory podle vzoru.
+e0c43b|Vzory pro vynechání ze souboru.
+1ef9a2|Další vzory ze souborů v jednotlivých složkách.
+fbccfb|Standardní pravidla ignorování (.gitignore, info/exclude, globální).
+956f3f|Chyba, když zadaný soubor v indexu není.
+7d38ec|S --error-unmatch bere v úvahu i soubory z daného tree.
+42e443|Před jména přidá značky stavu.
+35613a|Jako -t; malými písmeny soubory assume-unchanged.
+b58430|Jako -t; malými písmeny soubory fsmonitor valid.
+b86a54|Projde i submodules.
+3836c5|Zkrácená ID objektů.
+1e8e9a|Podrobné údaje o položce indexu.
+4c53f1|Konce řádků v indexu, ve working tree a atributy.
+ea2447|U sparse indexu ukáže složky bez rozbalení.
+1dc161|Vlastní formát s %(pole).
+e6c0b9|Jen branche, nebo jen tagy.
+d783f4|Bez „peeled“ tagů a pseudorefs.
+ca4c10|Nevypisuje URL na stderr.
+4b4a10|Cesta k git-upload-pack na serveru.
+f661c1|Kód 2, když nic neodpovídá.
+96eeef|Jen rozvine URL podle insteadOf a skončí.
+9d2884|U symbolických refs ukáže, kam odkazují.
+6c9e84|Řazení podle klíče (i podle verzí).
+217b60|Pošle serveru zadaný řetězec.
+be1dc5|Jen samotnou položku tree, ne její obsah.
+9948a8|Při rekurzi ukáže i položky tree.
+f771bb|Ukáže velikost blobů.
+8bc9ef|Řádky ukončí znakem NUL.
+019d4b|Jen jména souborů.
+f44231|Jen ID objektů.
+0ac504|Celé cesty.
+d96f65|Neomezuje se na aktuální složku.
+f75688|Vlastní formát s %(pole).
+d3cb97|Předmět e-mailu neupravuje.
+170b24|Odstraní jen závorky obsahující PATCH.
+b48374|Zprávu a autora překóduje (UTF-8).
+1a3358|Překóduje do zadaného kódování.
+8effb3|Nepřekódovává.
+d8b3dc|Připojí Message-ID na konec zprávy.
+5c33ed|Odstraní vše před řádkem scissors.
+2348d1|Řádky scissors ignoruje.
+ee175b|Co dělat s CRLF v zakódovaných zprávách.
+9885bf|Složka pro jednotlivé zprávy.
+4c05e1|Soubor bez řádku From bere jako jednu zprávu.
+f146d5|Počet číslic v názvech souborů.
+5d48fd|Číslování začne až za <nn>.
+2d57ef|Ponechá CR na koncích řádků.
+0535e6|Vstup ve formátu mboxrd.
+430edf|Úlohy spustí jen po překročení prahů.
+ad06f6|Úlohy spustí jen podle časového plánu.
+ea0f16|Bez hlášení průběhu.
+f74237|Spustí jen zadané úlohy v daném pořadí.
+4a1bac|Který plánovač použít (cron, systemd, schtasks…).
+b8a2a3|Otevře editor pro zprávu merge commitu.
+d0b633|Jak vyčistit zprávu merge.
+294bef|Podepíše merge commit pomocí GPG.
+a6d0e7|Do zprávy přidá popisy slučovaných commitů.
+36fccd|Přidá trailer Signed-off-by.
+6f5256|Na konci ukáže diffstat.
+1617bf|Zapne nebo přeskočí hooky pre-merge a commit-msg.
+645918|Ověří podpis špičky slučované branche.
+c9c7aa|Zastaralé zápisy pro --stat a --no-stat.
+869e04|Tichý režim.
+b63e20|Zapne nebo vypne průběh.
+cecc56|Zprávu připraví, jako by se slučovalo do zadané branche.
+507fde|Zprávu merge commitu čte ze souboru.
+1c2f47|Ignorované soubory potichu přepíše (výchozí).
+6e7ff8|Společný předek pro merge více větví.
+b530ad|Z commitů vypíše ty, které nejsou dosažitelné z ostatních.
+a153df|Ověří, zda je první commit předkem druhého (návratový kód).
+61d0ad|Najde místo, kde se branch odštěpila, i podle reflogu.
+86b8e4|Vypíše všechny merge base.
+e5a8b5|Vstupy jsou bloby místo souborů.
+f5ddf0|Popisky použité ve značkách konfliktu.
+8509d1|Výsledek na výstup místo přepsání souboru.
+e1baed|Nevaruje před konflikty.
+655091|Konflikty ve stylu diff3 (i s předkem).
+c15ba3|Konflikty ve stylu zdiff3.
+f0ef88|Konflikty vyřeší ve prospěch naší, jejich nebo obou stran.
+aaf22a|Jiný diff algoritmus při merge.
+f367a0|Merge všech souborů, které ho potřebují.
+a675a0|Po neúspěchu pokračuje dalšími soubory.
+032bbf|Nehlásí selhání merge programu.
+2fc285|Jména bez úprav, oddělená NUL.
+37f936|U konfliktních souborů jen jména.
+240f02|Zda vypsat informativní zprávy a CONFLICT.
+f6e439|Povolí merge historií bez společného předka.
+9579ce|Ručně zadaný merge base.
+466ddf|Který merge nástroj použít.
+b09390|Vypíše dostupné merge nástroje.
+69cc8c|Neptá se před spuštěním.
+60f482|Před každým souborem se zeptá.
+c91526|Použije grafický nástroj z merge.guitool.
+afe0cd|Zruší -g a použije merge.tool.
+badccb|Pořadí souborů podle zadaného souboru.
+c5c761|Přísná kontrola (výchozí).
+b64907|Vstup oddělený NUL.
+ffa4a0|Povolí i neexistující objekty.
+a3c13f|Vytvoří víc tree objektů; odděluje je prázdný řádek.
+ddcf41|Jiná složka s objekty.
+fd5e0a|Zapne nebo vypne průběh.
+e55e99|Který pack má přednost u duplicitních objektů.
+9f1f33|Zda zapsat bitmapu.
+bea6e2|Indexuje jen packy zadané na stdin.
+e3147e|Soubor se snímkem refs pro bitmapu.
+aac98e|Zapíše inkrementální index jen pro nové packy.
+37b8ce|Přesune i přes existující cíl.
+3e0dfb|Přeskočí přesuny, které by selhaly.
+a72712|Jen ukáže, co by se stalo.
+b0782f|Vypisuje přesouvané soubory.
+267f50|K pojmenování použije jen tagy.
+f49da1|Jen refs odpovídající vzoru.
+66233b|Refs odpovídající vzoru nepoužije.
+12ac07|Vypíše všechny commity dosažitelné z refs.
+65002f|Ke každému SHA-1 ve vstupu doplní jméno.
+e5ebe6|Vypíše jen jméno bez SHA-1.
+f05217|Neznámé jméno je chyba.
+36125e|Přepíše existující note.
+62700c|Text note přímo; více -m = více odstavců.
+7ddead|Text note ze souboru.
+08d477|Text vezme z existujícího blobu.
+fd55a2|Jako -C, ale otevře editor.
+e0a681|Povolí prázdnou note.
+0b58b5|Oddělovač mezi odstavci.
+2ec1fc|Ořízne prázdné znaky a řádky.
+24c51d|Pracuje s jinou ref pro notes.
+e869fb|Odstranění neexistující note není chyba.
+dd9960|Objekty k odstranění notes čte ze stdin.
+5f6ac3|Nic neodstraní, jen vypíše.
+aa089c|Strategie řešení konfliktů notes.
+91667c|Dokončí rozpracovaný merge notes.
+ef1592|Zruší rozpracovaný merge notes.
+2a6ffb|Tichý merge notes.
+fe1811|Podrobnější výpis.
+d73cde|Nastaví GIT_DIR.
+ce1130|Podrobnější průběh.
+6e2ce4|Importuje do zadané ref.
+b5ec70|Detekuje branche v Perforce.
+dfec12|Importuje jen čísla změn ze souboru.
+d083af|Bez hlášení průběhu.
+ec85d3|Z labels vytvoří tagy (zastaralé).
+bc1da8|Importuje labels z Perforce.
+d8f7b1|Branche ukládá jako lokální, ne remote-tracking.
+0fbd5b|Importuje nejvýše <n> změn.
+b7d42f|Velikost bloku při zjišťování čísel změn.

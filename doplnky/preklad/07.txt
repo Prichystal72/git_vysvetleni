@@ -1,0 +1,195 @@
+2c5f70|Zachová celou depot cestu z Perforce.
+0ec5fe|Seznam souborů určí podle client spec.
+87263b|Vynechá zadané depot cesty.
+1047cd|Kam vytvořit repozitář.
+4f026f|Bare klon bez working tree.
+551fe8|Od kterého commitu se počítají commity k odeslání do p4.
+3c4e64|Detekuje přejmenování.
+7b0a88|Zachová autora změn (vyžaduje admina p4).
+265e5c|Tagy z gitu vyexportuje jako p4 labels.
+d2d64d|Jen ukáže, co by se odeslalo.
+f6093b|Připraví vše v p4 workspace, ale neprovede submit.
+de32bc|Místo submit vytvoří shelved changelisty.
+82e59b|Aktualizuje existující shelved changelist.
+3e7c47|Co dělat při konfliktu: zeptat se, přeskočit, skončit.
+8ebae7|Po submitu synchronizuje zadanou branch.
+f3de51|Odešle jen zadaný commit nebo rozsah.
+850c7a|Po submitu neprovede automatický rebase.
+70abb3|Po submitu nesynchronizuje p4/master.
+223bc7|Proti čemu se porovnává shelved changelist.
+7ee51e|Pack zapíše na standardní výstup.
+3567dd|Čte argumenty revizí ze stdin.
+0fa247|Balí jen dosud nezabalené objekty.
+ac2036|Zahrne všechny refs.
+798a42|Přibalí anotované tagy zabalených objektů.
+7b0b03|Čte jména packů ze stdin a sloučí je.
+56ae99|Nedosažitelné objekty sbalí do cruft packu.
+effc57|Z cruft packu vyřadí starší objekty.
+91149c|Okno a hloubka delta komprese.
+986f04|Omezí paměť pro okno delt.
+6f98a6|Největší velikost jednoho packu.
+f18c14|Vynechá objekty z packů s .keep.
+f8ef49|Vynechá objekty ze zadaného packu.
+3b2c5a|Vynechá objekty, které už v nějakém packu jsou.
+9fad47|Vynechá objekty z alternativního úložiště.
+941066|Pack vytvoří jen neprázdný.
+774911|Průběh i s --stdout ve všech fázích.
+698fb7|Jako --all-progress, ale jen když se průběh zobrazuje.
+e93240|Delty nepřebírá, počítá znovu.
+0e7d47|Nepřebírá žádná data objektů, vše komprimuje znovu.
+5fd153|Úroveň komprese.
+5eb50c|Řídký algoritmus výběru objektů.
+918c3c|„Thin“ pack bez společných objektů (menší přenos).
+573db3|Optimalizuje pack pro shallow klienta.
+c10aa6|Základ delty zapíše jako offset.
+927778|Počet vláken.
+cbb1ff|Zabalí i rodiče skryté přes grafts.
+7be947|Vynechá objekty podle filtru.
+764470|Zruší dřívější --filter.
+97978a|Ladicí volba: co s chybějícími objekty.
+a11795|Vynechá objekty dostupné z promisor remote.
+3f027a|Přidá i nedosažitelné objekty.
+ec5164|Zabalí nedosažitelné volné objekty.
+69afcd|Nedosažitelné objekty nechá jako volné.
+9851dc|Omezí delty podle „ostrovů“.
+95932a|Prochází objekty po cestách (lepší delty).
+0782c5|Zpracuje všechny packy.
+24e9a9|Nevyžaduje, aby objekty z alternativ byly i lokálně.
+12aec1|Statistiky na stderr.
+fae71b|Sbalí všechny refs, i branche.
+c6a002|Po sbalení neodstraní volné refs.
+065f50|Sbalí jen podle potřeby.
+e678f4|Sbalí refs odpovídající vzoru.
+107dce|Refs odpovídající vzoru nebalí.
+cd5a02|Spočítá ID bez úprav bílých znaků.
+67640e|Stabilní patch ID nezávislé na pořadí souborů.
+c9e3ed|Patch ID kompatibilní se starým gitem.
+e1b8d1|Jen vypíše, co by smazal.
+1c7de5|Vypíše smazané objekty.
+873f06|Ukazuje průběh.
+8b79d5|Maže jen objekty starší než čas.
+76197c|Jen ukáže, co by smazal.
+d3e102|Bez ukazatele průběhu.
+c2dfec|Tichý fetch i merge.
+c1e733|Podrobný fetch i merge.
+ad4265|Zda stahovat a aktualizovat i submodules.
+28cb5c|Provede merge a commitne.
+996b45|Jak naložit s možností fast-forward.
+18ffb2|Do zprávy přidá popisy slučovaných commitů.
+4256b7|Změny připraví jako merge, ale necommitne ani nezaznamená spojení.
+a4f521|Zapne nebo přeskočí hooky pre-merge a commit-msg.
+b055ad|Merge strategie.
+884616|Volba pro merge strategii.
+1d69e2|Povolí merge historií bez společného předka.
+30988f|Fetch ze všech remotes.
+a85d17|Omezí hloubku stahované historie.
+3c8cd7|Ze shallow repozitáře udělá úplný.
+df9413|Jen ukáže, co by udělal.
+68d4ab|Vynutí aktualizaci lokální branche podle refspec.
+fbca91|Smaže zaniklé remote-tracking branche.
+2b202e|Nestahuje automaticky tagy.
+63cf7c|Stáhne všechny tagy.
+69db68|Smaže vzdálené branche, které nemají lokální protějšek.
+221bd6|Strojově čitelný výstup.
+c486dc|Podepíše push pomocí GPG.
+32c804|Řetězec předaný serverovým hookům.
+d65b44|Cesta k git-receive-pack na serveru.
+a59f7a|S force: jen pokud jsi vzdálenou špičku už začlenil.
+71beac|Totéž co argument repozitáře.
+993905|Úsporný přenos pomocí thin packu.
+994699|Tichý režim, jen chyby.
+4fcf87|Kontrola, že commity submodules jsou na remote.
+c78b30|Zapne nebo přeskočí hook pre-push.
+9f3131|Značka ve výpisu: úspěšně smazaná ref.
+246770|Jen projde sérii a upozorní na chybějící údaje.
+0849ab|Autor, když v patchi chybí.
+3e56ce|Složka s quilt patchi.
+79a20e|Soubor se sérií quilt.
+027114|Jednobarevné zobrazení bez dvojího obarvení.
+20de62|Ladí párování commitů (výchozí 60).
+f65ab9|Skryje commity chybějící v prvním rozsahu.
+80b629|Skryje commity chybějící ve druhém rozsahu.
+c6e6ec|Zahrne i merge commity.
+f29e4f|Totéž co --diff-merges=remerge.
+06d009|Předá volbu notes do git log.
+de0f48|Provede merge, nejen čtení.
+f47da9|Jako -m, ale nesloučené položky zahodí.
+e532f3|Aktualizuje i soubory ve working tree.
+584201|Nevyžaduje aktuální working tree.
+e60019|Jen ověří, zda by operace prošla.
+114a9a|Ukazuje průběh checkoutu.
+6754b6|Jen triviální merge bez slučování obsahu.
+015443|Vyřeší i další jednoduché případy.
+a353d1|Načte tree do podsložky a stávající index zachová.
+cf7c51|Index zapíše do jiného souboru.
+9ba2b3|Zda aktualizovat i submodules.
+8ae979|Vypne sparse checkout.
+d4a140|Jen vyprázdní index.
+81933d|Upraví todo seznam probíhajícího interaktivního rebase.
+3011ce|Ukáže patch, na kterém rebase stojí.
+9b9fbb|Zachová současný základ branche (merge base).
+6a40ac|Použije backend založený na git am.
+187377|Co s commity, které se po rebase stanou prázdnými.
+005b57|Zahodí commity, které byly prázdné už předtím.
+c99862|Znovu aplikuje i commity, které už upstream má.
+f8302d|Bez účinku.
+0ef4b7|Rebase pomocí merge strategií (výchozí).
+15a575|Jiná merge strategie.
+29f141|Volba strategie (pozor: ours a theirs jsou při rebase obráceně).
+57fac5|Tichý režim.
+e38a34|Podrobný režim.
+328b16|Ukáže, co se v upstream změnilo.
+040575|Bez diffstat.
+e9c3c5|Přeskočí hook pre-rebase.
+1042de|Spustí hook pre-rebase (výchozí).
+021822|Počet shodných řádků kontextu.
+a964b0|Všechny commity vytvoří znovu, i nezměněné.
+2a3713|Společného předka hledá i podle reflogu.
+df44e8|Ignoruje rozdíly v bílých znacích.
+8a4507|Předá volbu whitespace do git apply.
+f0dcf4|Jako datum commitu použije datum autora.
+74a0f0|Jako datum autora použije aktuální čas.
+60e6c2|Ke všem commitům přidá Signed-off-by.
+924c2d|Neúspěšné exec příkazy zařadí znovu.
+3eac1a|Interní pro HTTP server.
+efe0d7|Zpracuje reflogy všech refs.
+1c2eab|Jen reflogy aktuálního worktree.
+0de545|Smaže záznamy starší než čas.
+e4768f|Smaže starší záznamy nedosažitelné ze špičky.
+436a4f|Po smazání vrchního záznamu posune ref.
+00ac1a|Po smazání záznamu opraví navazující SHA-1.
+347c95|Smaže záznamy odkazující na poškozené commity.
+e60712|Jen ukáže, co by smazal.
+dc6bbc|Podrobnější výpis.
+77ba89|Formát, do kterého refs převést.
+acc543|Migraci provede bokem, repozitář nezmění.
+dbd558|Přísná kontrola: varování jsou chyby.
+626806|Podrobný výpis.
+daf546|Vypíše i URL (píše se před podpříkaz).
+9daeb3|Vše zabalí do jednoho packu.
+7dee5e|Jako -a, s -d nechá nedosažitelné objekty volné.
+24aa2f|Po zabalení smaže nadbytečné packy.
+5c1970|Nedosažitelné objekty dá do cruft packu.
+83fa90|Nedosažitelné objekty starší než čas rovnou smaže.
+6274f5|Velikost cruft packů.
+0d654f|Smazané objekty uloží do cruft packu v jiné složce.
+3edea3|Předá --local do pack-objects.
+2aa058|Předá --no-reuse-delta.
+35d80a|Předá --no-reuse-object.
+df9be7|Bez průběhu.
+7f3754|Neaktualizuje údaje pro server.
+cee32d|Počet vláken.
+54720d|Největší velikost packu.
+e6f236|Objekty podle filtru přesune do zvláštního packu.
+014b9e|Složka pro odfiltrovaný pack.
+33e50d|Zapíše bitmapu dosažitelnosti.
+254646|Zahrne i objekty z .keep packů.
+35b73d|Daný pack nepřebaluje.
+0f634a|Příliš staré objekty nerozbaluje.
+bbb7d0|Nedosažitelné objekty ponechá v packu.
+14c6f3|Předá --delta-islands.
+a630c9|Geometrické přebalení: každý pack aspoň <factor>× větší.
+5207a4|Zapíše multi-pack-index.
+e3f1bd|Předá --path-walk.
+98c6f5|Přepíše existující náhradu.
+3627df|Smaže náhrady.

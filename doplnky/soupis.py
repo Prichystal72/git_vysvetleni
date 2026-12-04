@@ -6,6 +6,7 @@
 Zadny git prikaz s -h se nespousti (gui a spol. by otevrely okno), cte se jen HTML dokumentace.
 Ceske popisy jsou v popisy_cs.txt; kde chybi, zustava puvodni anglicky.
 """
+import hashlib
 import html
 import re
 import subprocess
@@ -47,6 +48,21 @@ def stranka(soubor):
     return popis, prepinace
 
 
+def otisk(anglicky):
+    return hashlib.sha1(anglicky.encode("utf-8")).hexdigest()[:6]
+
+
+def preklady():
+    """preklad/*.txt: "otisk anglickeho popisu|cesky" nebo "=prikaz|cesky"."""
+    vysledek = {}
+    for soubor in sorted((TADY / "preklad").glob("*.txt")):
+        for r in soubor.read_text(encoding="utf-8").splitlines():
+            if "|" in r:
+                k, text = r.split("|", 1)
+                vysledek[k] = text
+    return vysledek
+
+
 def main():
     doku = Path(git("--html-path"))
     cs = {}
@@ -54,6 +70,7 @@ def main():
         if r and not r.startswith("#"):
             p, prep, popis = r.split("|", 2)
             cs[p, prep] = popis
+    dle_otisku = preklady()
     hlavni = set(git("--list-cmds=list-mainporcelain").split())
     prikazy = sorted(git("--list-cmds=main,nohelpers").split())
     celkem = prelozeno = prelozene_prikazy = 0
@@ -63,11 +80,11 @@ def main():
         if not soubor.exists():
             continue
         popis, prepinace = stranka(soubor)
-        cesky = cs.get((jmeno, ""))
+        cesky = cs.get((jmeno, "")) or dle_otisku.get("=" + jmeno)
         prelozene_prikazy += bool(cesky)
         radky = []
         for tvary, anglicky in prepinace:
-            text = next((cs[jmeno, klic(t)] for t in tvary if (jmeno, klic(t)) in cs), None)
+            text = next((cs[jmeno, klic(t)] for t in tvary if (jmeno, klic(t)) in cs), None) or dle_otisku.get(otisk(anglicky))
             celkem += 1
             if text:
                 prelozeno += 1
@@ -90,7 +107,7 @@ input {{ width:100%; font-size:18px; padding:8px; background:#1b1e27; color:#e8e
 </style></head><body>
 <h1>Git – tahák</h1>
 <p>{git("--version")}. Příkazů: {len(bloky)}, přepínačů: {celkem}, z toho s českým popisem {prelozeno}.
-Ostatní popisy jsou původní anglické z dokumentace gitu. Nahoře jsou hlavní příkazy.</p>
+Příkazy, přepínače a pojmy gitu (commit, branch, merge…) zůstávají anglicky. Nahoře jsou hlavní příkazy.</p>
 <input id="q" placeholder="Hledat příkaz, přepínač nebo slovo…">
 {"".join(b for _, _, b in sorted(bloky))}
 <script>

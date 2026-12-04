@@ -1,0 +1,175 @@
+a01bb8|Upraví obsah objektu v editoru a vytvoří náhradu.
+d9a6f9|Při úpravě surový obsah objektu.
+d92a05|Náhradní commit se stejným obsahem a jinými rodiči.
+2d2f23|Převede starý soubor grafts na náhradní commity.
+c3c4b0|Vypíše náhrady podle vzoru.
+6e3479|Formát výpisu (short, medium, long).
+dd2008|Nový základ, na kterém vzniknou commity.
+f2b566|Jako --onto, ale zadaná branch se posune.
+1adada|Omezí počet commitů.
+895d62|Commity novější než datum.
+10992a|Commity starší než datum.
+48bd86|Jen od autora odpovídajícího vzoru.
+08ed60|Jen se zprávou odpovídající vzoru.
+c258c2|Bez merge commitů.
+f60235|U merge sleduje jen prvního rodiče.
+a20982|Zahrne všechny refs a HEAD.
+f170b7|Obrácené pořadí.
+0fc670|Textový graf historie.
+3b3acf|Do výstupu zahrne i patch.
+0796ac|Resetuje i working tree submodules.
+f84b05|Jen chyby.
+b14462|Po mixed reset obnoví index (výchozí).
+adcaa7|Zastaralé: cesty ze stdin; použij --pathspec-from-file=-.
+1dcc99|Zastaralé: použij --pathspec-file-nul.
+8126a9|Tichý režim.
+f0267a|Obnoví v souboru znovu konfliktní merge.
+3fbd81|Nesloučené položky přeskočí místo ukončení.
+337b5e|Ignoruje sparse vzory.
+314473|Aktualizuje i submodule.
+fab79d|Overlay režim nikdy nemaže soubory; no-overlay ano.
+2b5d87|Omezení na časový rozsah.
+47ee94|Nic nevypisuje, jen návratový kód (kontrola propojení).
+74f9fe|Vypíše místo, které vybrané commity či objekty zabírají.
+b6e6cc|Zrychlí procházení pomocí bitmapy.
+1a8e24|Ukazuje průběh s daným nadpisem.
+cec0a3|Commit zhruba v polovině rozsahu.
+402660|Jako --bisect, výstup pro shell.
+228fd5|Všechny commity seřazené podle vzdálenosti od hranic.
+55cce0|Vypíše i ID objektů, na které commity odkazují.
+99ac22|Tree a bloby v pořadí commitů.
+ce6377|Jako --objects, navíc vyloučené commity s „-“.
+641e91|Důkladnější varianta --objects-edge.
+e37fc7|Zahrne objekty z indexu.
+df0366|Jen objekty mimo packy.
+2de1ff|Vypíše i jména objektů (výchozí).
+624131|Jména objektů nevypisuje.
+f9d113|Vynechá objekty podle filtru.
+e8f343|Zruší dřívější --filter.
+7984d5|Filtruje i výslovně zadané objekty.
+6a7a79|Vypíše i vynechané objekty se značkou „~“.
+b89e2f|Interní pro partial clone.
+395b30|Surový obsah commitu, oddělený NUL.
+c3a7c6|Bez řádku „commit <id>“ u vlastního formátu.
+d736c7|Zruší dřívější --no-commit-header.
+c41640|Vypíše surový timestamp commitu.
+90f333|Vypíše jen počet commitů.
+0f5e1e|Režim pro zpracování přepínačů ve skriptech.
+79a3e7|Režim jen pro uvozování pro shell.
+31b14d|S --parseopt: ponechá první „--“.
+9be892|S --parseopt: skončí u prvního argumentu, který není přepínač.
+721397|S --parseopt: dlouhé tvary přepínačů.
+5719f1|Jen argumenty určené pro rev-list.
+edc8a6|Jen argumenty, které pro rev-list nejsou.
+ee712c|Jen přepínače.
+2523ea|Jen argumenty, které nejsou přepínače.
+9b9f34|Hodnota, když uživatel žádnou nezadá.
+f91d94|Chová se, jako by byl spuštěn z dané podsložky.
+dc19df|Ověří, že argument je platné jméno objektu.
+142160|S --verify bez chybové hlášky.
+11a0de|Vše na jeden řádek uvozovaný pro shell.
+3ee848|Zkrácené ID objektu.
+dcb0c6|Přidá nebo odebere předponu ^.
+4642a2|Krátké jednoznačné jméno ref (např. jméno branche).
+25bc7d|Jména nechá co nejblíž zadání.
+2d9e17|Plná jména refs.
+10851a|Povolí ID z libovolného formátu objektů.
+9dfe13|Všechny refs.
+088362|Všechny branche, tagy nebo remote-tracking branche.
+0b1476|Refs odpovídající vzoru.
+44c27f|Všechny objekty začínající daným prefixem.
+42f93b|Proměnné GIT_* vázané na repozitář.
+f92211|Zda vypisovat cesty absolutně, nebo relativně.
+413b00|Cesta k adresáři .git.
+7d8183|Cesta ke společnému adresáři gitu (u worktrees).
+18ca8a|Ověří, že cesta je repozitář nebo odkaz na něj.
+b788d4|Přeloží cestu uvnitř .git.
+5bedb6|Kořenová složka working tree.
+3ca472|Kořen nadřazeného projektu, jde-li o submodule.
+206514|Cesta ke sdílenému indexu.
+968129|Absolutní cesta k .git.
+e23e26|Zda jsi uvnitř adresáře .git.
+8a7aa5|Zda jsi uvnitř working tree.
+c2d02d|Zda je repozitář bare.
+488189|Zda je repozitář shallow.
+45506e|Cesta ke kořeni (např. ../../).
+e95952|Cesta aktuální složky od kořene.
+98b986|Hash algoritmus repozitáře.
+f511b3|Formát ukládání refs.
+a3c4a5|Převede datum na --max-age.
+e11d3b|Převede datum na --min-age.
+441386|Dovolí upravit zprávu před commitem.
+554b46|Neotevírá editor.
+fbe9be|Ve zprávě odkazuje na commit stručným formátem.
+8024d7|Přeskočí aktuální commit a pokračuje.
+cfee0e|Nic nesmaže, jen ukáže, co by se smazalo.
+3a152e|Nulový návratový kód, i když nic neodpovídá.
+b8d855|Povolí i položky mimo sparse-checkout.
+1c8ccc|Nevypisuje smazané soubory.
+df5dc7|Před odesláním dovolí patche zkontrolovat a upravit.
+b26690|Adresy Bcc:.
+f695e2|Adresy Cc:.
+1c90f0|Otevře editor pro úvodní zprávu.
+9c88e9|Odesílatel.
+961752|Adresa pro odpovědi.
+66b89d|První e-mail jako odpověď na danou zprávu.
+e05f34|Předmět úvodní zprávy.
+49aeaa|Hlavní příjemci.
+c8f7ea|Kódování pro zprávy, které ho neuvádějí.
+6941f6|Kódování úvodní zprávy.
+5dacfc|Přenosové kódování pro SMTP.
+eee2c5|Zda přidat hlavičku X-Mailer.
+b86597|Adresa odesílatele v obálce.
+9f433b|Příkaz typu sendmail pro odeslání.
+54ae3c|Šifrování SMTP (ssl, tls).
+249b52|Doménové jméno pro HELO/EHLO.
+863aeb|Povolené mechanismy SMTP-AUTH.
+abec85|Heslo pro SMTP.
+4cbaca|Bez SMTP autentizace.
+6a2bc7|SMTP server.
+e8f3bc|Port SMTP serveru.
+744f25|Volby pro SMTP server.
+d8b822|Starý zápis pro --smtp-encryption ssl.
+78bba8|Úložiště důvěryhodných certifikátů.
+ddcc5e|Uživatel pro SMTP.
+b1506b|Ladicí výpis SMTP.
+86775d|Počet e-mailů na jedno spojení.
+6964fd|Pauza před novým přihlášením (s).
+119db1|Smaže adresy nastavené v konfiguraci.
+dabd0e|Zruší identitu z konfigurace.
+c1633c|Příkaz, který pro každý patch vrátí adresy To:.
+9da3fe|Příkaz, který pro každý patch vrátí adresy Cc:.
+98de8a|Příkaz generující další hlavičky.
+308055|Vypne příkaz pro hlavičky.
+313d38|Zda každý e-mail navazuje na předchozí.
+818278|Sada nastavení sendemail.<identita>.
+a64a55|Zda přidat do Cc adresy ze Signed-off-by a Cc:.
+3441c1|Adresy Cc z prvního patche použít pro všechny.
+1bde74|Adresy To z prvního patche použít pro všechny.
+3184d8|Které příjemce automaticky nepřidávat.
+da673d|Odesílatele nepřidávat do Cc.
+9c6e36|Zda e-maily řetězit do vlákna.
+d7c220|Adresy přeložit přes mailmap.
+9e40ca|Kdy se ptát před odesláním.
+862f8a|Vše kromě skutečného odeslání.
+6f16f3|Zda nejasný argument brát jako revizi, nebo jako soubor.
+79ee7b|Méně výpisů.
+41e22f|Kontrola patchů před odesláním.
+06c77c|Odešle i přes bezpečnostní kontroly.
+0697f9|Vypíše zkratky adres.
+50cedb|Přeloží zkratky ze stdin na adresy.
+612f9a|Totéž co --receive-pack.
+aece37|Aktualizuje všechny lokální branche.
+3db5f1|Přepíše vzdálenou ref, i když nejde o fast-forward.
+57773e|Pošle „thin“ pack.
+ef4088|Buď se aktualizují všechny refs, nebo žádná.
+395309|Řetězec pro serverové hooky.
+2c6b98|Řadí podle počtu commitů.
+a819bd|Jen počty commitů.
+70f379|Ukáže e-maily autorů.
+3edeef|Místo předmětu vlastní formát.
+de2dbd|Formát data.
+f88c56|Podle čeho commity seskupit.
+a3fc51|Seskupí podle committera.
+b87313|Zalamování řádků.
+af64b8|Formát diffu u merge commitů.
