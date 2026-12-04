@@ -20,7 +20,7 @@ from pathlib import Path
 
 from PIL import Image
 
-from kurz import KURZ
+from kurz import KURZ, VSTUPY
 
 TADY = Path(__file__).resolve().parent
 CIL = TADY / "screeny"
@@ -101,7 +101,7 @@ def skript(vsechny):
                 skutecny = "git remote add origin ../server.git"
             skutecny = skutecny.replace("ADRESA", "server.git").replace("git -c sequence.editor=notepad ", "git ")
             r.append(f"vyzva {shlex.quote(p if 'sequence.editor' in p else skutecny)}")
-            r.append(skutecny)
+            r.append(f"printf '{VSTUPY[p]}' | {skutecny}" if p in VSTUPY else skutecny)
         r.append(f"foto {jmeno}")
     r.append(": > ~/../konec")
     return "\n".join(r) + "\n"

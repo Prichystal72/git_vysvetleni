@@ -12,7 +12,7 @@ import json
 import tempfile
 from pathlib import Path
 
-from kurz import KURZ
+from kurz import KURZ, VSTUPY
 from lekce_a import GITHUB
 from rentgen import Kapitola
 
@@ -36,6 +36,8 @@ def dohnat_sh():
                 if p == "git remote add origin ADRESA":
                     r.append("git init -q --bare -b main ~/dilna/server.git")
                     p = "git remote add origin ../server.git"
+                if p in VSTUPY:
+                    p = f"printf '{VSTUPY[p]}' | {p}"
                 r.append(p.replace("ADRESA", "server.git").replace("git -c sequence.editor=notepad ", "git "))
     return "\n".join(r + ["hotovo"]) + "\n"
 

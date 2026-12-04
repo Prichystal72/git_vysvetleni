@@ -113,6 +113,14 @@ def kap2(k):
 
 # ---------------------------------------------------------------- kapitola 3: spojovani
 def kap3(k):
+    k.prepinace('r3-rerere', 'Gitík si pamatuje řešení: rerere', [
+        ('rerere.enabled true', 'zapne pamatování vyřešených konfliktů'),
+        ('Recorded preimage', 'zapamatoval si, jak konflikt vypadal'),
+        ('Recorded resolution', 'zapamatoval si tvoje řešení'),
+        ('Resolved ... using previous', 'stejný konflikt vyřešil sám'),
+    ], [
+        'Rerere znamená použij zapamatované řešení.',
+        'Hodí se, když stejný konflikt řešíš opakovaně. Výsledek si pořád zkontroluj.'])
     k.zaklad(server=False)
     k.g("pc", "switch", "-q", "-c", "rychlost")
     k.commit("pc", "Rychlost: dopravnik 350", linka__tsm=linka(dopravnik=350))

@@ -80,6 +80,46 @@ def kap9(k):
 
 # ---------------------------------------------------------------- kapitola 12: pokrocila kouzla
 def kap12(k):
+    k.prepinace('r12-sparse', 'Jen část repa: sparse-checkout', [
+        ('git sparse-checkout set složka', 'na disku jen tahle složka a soubory v kořeni'),
+        ('git sparse-checkout disable', 'zase všechno'),
+        ('.git', 'historie zůstává celá'),
+        ('velká repa', 'rychlejší práce'),
+    ], [
+        'U velkého repa nemusíš mít na disku všechno.',
+        'Sparse checkout rozbalí jen vybrané složky. Historie zůstane celá.'])
+    k.prepinace('r12-subtree', 'Cizí repo i se soubory: subtree', [
+        ('git subtree add --prefix=složka', 'vloží cizí repo do složky'),
+        ('--squash', 'cizí historii jako jeden commit'),
+        ('submodule', 'ukládá jen číslo commitu'),
+        ('subtree', 'ukládá skutečné soubory'),
+    ], [
+        'Subtree je druhý způsob, jak vložit knihovnu.',
+        'Na rozdíl od submodulu jsou soubory přímo v tvém repu.'])
+    k.prepinace('r12-podpis', 'Podepsaný commit', [
+        ('ssh-keygen -f klíč', 'cvičný klíč na podepisování'),
+        ('gpg.format ssh', 'podepisovat SSH klíčem'),
+        ('git commit -S', 'podepsat commit'),
+        ('git log --show-signature', 'ověřit podpis'),
+    ], [
+        'Jméno v commitu si může napsat kdokoli. Podpis dokazuje, že je opravdu tvůj.',
+        'Použijeme cvičný klíč, tvůj klíč na GitHub zůstane netknutý.'])
+    k.prepinace('r12-replace', 'Převlek: git replace', [
+        ('git replace starý nový', 'tvářit se, že starý objekt je nový'),
+        ('git --no-replace-objects', 'podívat se bez převleku'),
+        ('git replace -l', 'seznam převleků'),
+        ('git replace -d', 'převlek sundat'),
+    ], [
+        'Replace nic nepřepisuje, jen nasadí commitu převlek.',
+        'Převlek jde kdykoli sundat.'])
+    k.prepinace('r12-filter', 'Vymazat z celé historie: filter-repo', [
+        ('pip install git-filter-repo', 'doplněk, není součástí gitu, potřebuje Python'),
+        ('git clone --no-local', 'pracuj vždy na čerstvém klonu'),
+        ('--invert-paths --path soubor', 'odstranit soubor ze všech commitů'),
+        ('nová čísla commitů', 'ostatní si musí klonovat znovu'),
+    ], [
+        'Filter repo přepíše celou historii, třeba když v ní uvízlo heslo.',
+        'Je to silné kouzlo. Zkoušej ho jen na kopii.'])
     k.zaklad()
     k.snimek("r12-uvod", "O pokročilých kouzlech", "z tlusté knihy", [
         '<div class="mala">KAPITOLA DVANÁCTÁ</div><h1>Tlustá kniha <span class="grad">kouzel</span></h1>',

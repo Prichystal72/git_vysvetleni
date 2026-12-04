@@ -4,6 +4,14 @@ from rentgen import obsah_linky as linka
 
 # ---------------------------------------------------------------- kapitola 1: zaklady
 def kap1(k):
+    k.prepinace('r1-addp', 'Přidávat po kouskách: git add -p', [
+        ('hunk', 'jeden souvislý kus změny v souboru'),
+        ('git add -p', 'u každého hunku se zeptá'),
+        ('y / n', 'tenhle kus do stage / vynechat'),
+        ('s / q', 'rozdělit na menší / skončit'),
+    ], [
+        'Jeden soubor, dvě různé opravy. Přidat po kouskách umí add s přepínačem p.',
+        'U každého kusu odpovíš ypsilon pro ano nebo en pro ne.'])
     k.prepinace("r1-instalace", "Co nainstalovat, než začneme", [
         ("git-scm.com/download/win", "stáhni Git for Windows a spusť instalátor"),
         ("výchozí volby instalátoru", "stačí potvrzovat, nic se nemusí měnit"),
@@ -58,6 +66,14 @@ def kap1(k):
 
 # ---------------------------------------------------------------- kapitola 6: tresne a stitky
 def kap6(k):
+    k.prepinace('r6-bisectrun', 'Detektiv bez tebe: git bisect run', [
+        ('git bisect start vadny dobry', 'vymezí, kde hledat'),
+        ('git bisect run příkaz', 'git sám zkouší commity'),
+        ('návratový kód 0', 'commit je dobrý'),
+        ('jiný kód', 'commit je vadný'),
+    ], [
+        'Když umíš vadu poznat příkazem, nemusíš odpovídat ručně.',
+        'Git spustí tvůj test na každém zkoušeném commitu.'])
     k.zaklad()
     k.g("pc", "switch", "-q", "-c", "pokus")
     k.commit("pc", "Oprava: navod", poznamky__txt="1. zapni hlavni vypinac\n2. zkontroluj tlak\n")
@@ -94,6 +110,14 @@ def kap6(k):
 
 # ---------------------------------------------------------------- kapitola 11: rebase
 def kap11(k):
+    k.prepinace('r11-rangediff', 'Porovnat před a po: git range-diff', [
+        ('git range-diff A..B C..D', 'porovná dvě série commitů'),
+        ('=', 'commit se po přenesení nezměnil'),
+        ('!', 'commit se změnil, rozdíl je pod ním'),
+        ('< nebo >', 'commit je jen v jedné sérii'),
+    ], [
+        'Po rebase můžeš zkontrolovat, že se přenesly stejné změny.',
+        'Range diff porovná starou a novou sérii commitů.'])
     k.zaklad(server=False)
     k.snimek("r11-uvod", "O přestěhované svatbě", "git rebase", [
         '<div class="mala">KAPITOLA JEDENÁCTÁ</div><h1>Přestěhovaná <span class="grad">svatba</span></h1>',

@@ -12,7 +12,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-from kurz import KURZ
+from kurz import KURZ, VSTUPY
 
 REPO = Path(__file__).resolve().parent.parent
 BASH = r"C:\Program Files\Git\bin\bash.exe"
@@ -46,6 +46,8 @@ def main():
                                    env=env, check=True)
                     prikaz = prikaz.replace("ADRESA", "../server.git")
                 prikaz = prikaz.replace("ADRESA", "server.git")
+                if prikaz in VSTUPY:
+                    prikaz = f"printf '{VSTUPY[prikaz]}' | {prikaz}"
                 skript = f'cd "{kde}" || exit 9\n{prikaz}\necho "__CD__$(pwd -W)|$(git branch --show-current 2>/dev/null)"\n'
                 r = subprocess.run([BASH, "-c", skript], env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                                    timeout=120)

@@ -8,6 +8,10 @@ Prikazy jsou pro Git Bash.
 ADRESA = adresa vlastniho repa na GitHubu (bez GitHubu lokalni bare repo).
 """
 
+# prikazy, ktere se ptaji: odpovedi pro test, foceni a dohnat.sh
+VSTUPY = {"git add -p": "y\\nn\\n"}
+
+
 def u(po, titul, kroky, zmena, jinak="", rentgen=()):
     return dict(po=po, titul=titul, kroky=kroky, zmena=zmena, jinak=jinak, rentgen=list(rentgen))
 
@@ -55,6 +59,17 @@ KURZ = {
       ('git commit --amend -m "Dopravnik 350 a navod"', 'nahradí poslední commit'),
       ('git log --oneline', 'pořád dva commity', 'Dopravnik 350 a navod'),
     ], 'Poslední commit nahradil nový s jiným číslem.', '', ['r1-amend']),
+  u('p-otisk', 'Přidej jen jeden kus změny', [
+      ("printf 'zacatek\\n2\\n3\\n4\\n5\\n6\\n7\\n8\\n9\\nkonec\\n' > dlouhy.txt", 'soubor o deseti řádcích'),
+      ('git add dlouhy.txt', 'do stage'),
+      ('git commit -m "Dlouhy soubor"', 'commit'),
+      ("sed -i 's/zacatek/ZACATEK/; s/konec/KONEC/' dlouhy.txt", 'dvě změny daleko od sebe'),
+      ('git add -p', 'odpověz y a potom n', 'Stage this hunk'),
+      ('git diff --staged', 've stage je jen první změna', '+ZACATEK'),
+      ('git diff', 'druhá zůstala venku', '+KONEC'),
+      ('git commit -m "Jen zacatek"', 'commit jen poloviny'),
+      ('git restore dlouhy.txt', 'druhou změnu zahodit'),
+    ], 'Z jednoho souboru šla do commitu jen část změn.', 'Nabídne jen jeden hunk: změny jsou moc blízko, zkus odpověď <code>s</code>.', ['r1-addp']),
  ],
  2: [
   u('k2-mapa', 'Založ si repo na GitHubu', [
@@ -165,6 +180,27 @@ KURZ = {
       ('cat linka.tsm', 'výsledek vždy zkontroluj', '600'),
       ('git push', 'odeslat vše', 'main -> main'),
     ], 'Hrad má celou kapitolu 3.', '', ['r3-theirs']),
+  u('k3-theirs', 'Nauč Gitíka řešení konfliktu', [
+      ('git config rerere.enabled true', 'zapnout pamatování'),
+      ('git switch -c opakovany', 'nová branch'),
+      ('echo "dopravnik = 700" > linka.tsm', 'změna'),
+      ('git commit -am "Opakovany 700"', 'commit'),
+      ('git switch main', 'zpět'),
+      ('echo "dopravnik = 100" > linka.tsm', 'jiná změna'),
+      ('git commit -am "Opatrne 100"', 'commit'),
+      ('git merge opakovany', 'konflikt, Gitík si ho uloží', 'Recorded preimage'),
+      ('echo "dopravnik = 650" > linka.tsm', 'tvoje řešení'),
+      ('git add linka.tsm', 'vyřešeno'),
+      ('git commit --no-edit', 'dokončit', 'Recorded resolution'),
+      ('git reset --hard HEAD~1', 'merge zruš'),
+      ('git merge opakovany', 'stejný konflikt podruhé', 'using previous resolution'),
+      ('cat linka.tsm', 'řešení je doplněné', '650'),
+      ('git add linka.tsm', 'potvrdit'),
+      ('git commit --no-edit', 'dokončit'),
+      ('git config --unset rerere.enabled', 'zase vypnout'),
+      ('git branch -d opakovany', 'ukliď', 'Deleted branch'),
+      ('git push', 'odeslat', 'main -> main'),
+    ], 'Druhý konflikt vyřešil git sám podle prvního.', 'I po automatickém řešení soubor zkontroluj a teprve pak <code>git add</code>.', ['r3-rerere']),
  ],
  4: [
   u('k4-ponk', 'Nový ponk', [
@@ -320,6 +356,19 @@ KURZ = {
       ('git status', 'čisto', 'working tree clean'),
       ('git push', 'odeslat', 'main -> main'),
     ], 'Hrad je zase aktuální.', '', []),
+  u('k6-pomlcky', 'Nech detektiva běžet samotného', [
+      ('echo "ok" > mereni.txt', 'dobrý stav'),
+      ('git add mereni.txt', 'do stage'),
+      ('git commit -m "Mereni dobre"', 'commit'),
+      ('echo "CHYBA" >> mereni.txt', 'vada'),
+      ('git commit -am "Mereni vadne"', 'commit'),
+      ('echo "dalsi" >> mereni.txt', 'práce pokračuje'),
+      ('git commit -am "Mereni dalsi"', 'commit'),
+      ('git bisect start HEAD HEAD~2', 'vymezit rozsah', 'Bisecting'),
+      ("git bisect run sh -c '! grep -q CHYBA mereni.txt'", 'test: v pořádku = řádek CHYBA tam není', 'is the first bad commit'),
+      ('git bisect reset', 'konec pátrání'),
+      ('git push', 'odeslat', 'main -> main'),
+    ], 'Git našel commit „Mereni vadne“ bez jediné tvé odpovědi.', '', ['r6-bisectrun']),
  ],
  7: [
   u('k7-kabela', 'Podívej se do kabely', [
@@ -506,6 +555,23 @@ KURZ = {
       ('git branch -D prestavba spodni horni', 'ukliď', 'Deleted branch'),
       ('git push', 'odeslat', 'main -> main'),
     ], 'Do <code>main</code> se dostal jen „Vrsek“.', '', []),
+  u('r11-rangediff', 'Porovnej sérii před a po', [
+      ('git switch -c rada', 'nová branch'),
+      ('echo "rada" > rada.txt', 'soubor'),
+      ('git add rada.txt', 'do stage'),
+      ('git commit -m "Rada"', 'commit'),
+      ('git branch pred', 'zapamatuj si stav před'),
+      ('git switch main', 'zpět'),
+      ('echo "main dal" > dal.txt', 'main jde dál'),
+      ('git add dal.txt', 'do stage'),
+      ('git commit -m "Main dal"', 'commit'),
+      ('git switch rada', 'na branch'),
+      ('git rebase main', 'přenést', 'Successfully rebased'),
+      ('git range-diff main~1..pred main..rada', 'porovnat starou a novou sérii', ' = '),
+      ('git switch main', 'zpět'),
+      ('git branch -D rada pred', 'ukliď', 'Deleted branch'),
+      ('git push', 'odeslat', 'main -> main'),
+    ], 'Znak <code>=</code> říká, že se commit přenesl beze změny.', '', ['r11-rangediff']),
  ],
  12: [
   u('r12-submodule', 'Cizí knihovna uvnitř', [
@@ -551,6 +617,58 @@ KURZ = {
       ('git -C melky log --oneline', 'jeden řádek', 'Oprava'),
       ('cd pc', 'zpět'),
       ('git push', 'a naposledy odeslat', 'main -> main'),
-    ], 'Máš za sebou celý kurz na vlastním repu.', '', []),
+    ], 'Mělký klon obsahuje jen poslední commit.', '', []),
+  u('r12-sparse', 'Rozbal jen jednu složku', [
+      ('mkdir knihovny dokumentace', 'dvě složky'),
+      ('echo "pohony" > knihovny/pohony.txt', 'soubor'),
+      ('echo "postup" > dokumentace/postup.txt', 'soubor'),
+      ('git add knihovny dokumentace', 'do stage'),
+      ('git commit -m "Slozky"', 'commit'),
+      ('cd ..', 'o složku výš'),
+      ('git clone pc ridky', 'nový klon', "Cloning into 'ridky'"),
+      ('cd ridky', 'vejdi'),
+      ('git sparse-checkout set knihovny', 'jen knihovny'),
+      ('ls', 'dokumentace tu není', 'knihovny'),
+      ('git sparse-checkout disable', 'zase všechno'),
+      ('ls', 'je zpátky', 'dokumentace'),
+      ('cd ../pc', 'zpět'),
+      ('git push', 'odeslat', 'main -> main'),
+    ], 'Soubory zmizely jen z disku, ne z historie.', '', ['r12-sparse']),
+  u('r12-subtree', 'Vlož knihovnu i se soubory', [
+      ('git subtree add --prefix=cizi ../knihovna main --squash', 'knihovna z dřívějška', 'Added dir'),
+      ('ls cizi', 'skutečné soubory', 'ventil.txt'),
+      ('git log --oneline -3', 'dva nové commity', 'Squashed'),
+      ('git push', 'odeslat', 'main -> main'),
+    ], 'Soubory knihovny jsou obyčejnou součástí tvého repa.', 'Hlásí rozdělanou práci: nejdřív commitni nebo ulož do stash.', ['r12-subtree']),
+  u('r12-podpis', 'Podepiš commit', [
+      ('ssh-keygen -q -t ed25519 -N "" -C "ty@example.com" -f ~/dilna/podpis', 'cvičný klíč bez hesla'),
+      ('git config gpg.format ssh', 'podepisovat SSH klíčem'),
+      ('git config user.signingkey ~/dilna/podpis.pub', 'kterým klíčem'),
+      ('echo "ty@example.com $(cat ../podpis.pub)" > ../povoleni', 'komu věřit'),
+      ('git config gpg.ssh.allowedSignersFile ../povoleni', 'kde je seznam'),
+      ('echo "podpis" > podpis.txt', 'soubor'),
+      ('git add podpis.txt', 'do stage'),
+      ('git commit -S -m "Podepsany"', 'podepsaný commit'),
+      ('git log --show-signature -1', 'ověření', 'Good "git" signature'),
+      ('git push', 'odeslat', 'main -> main'),
+    ], 'V commitu je uložený podpis.', 'Cvičný klíč v <code>~/dilna</code> na nic jiného nepoužívej.', ['r12-podpis']),
+  u('r12-replace', 'Nasaď commitu převlek', [
+      ('git replace HEAD HEAD~1', 'poslední commit se bude tvářit jako předchozí'),
+      ('git log --oneline -2', 's převlekem', 'replaced'),
+      ('git --no-replace-objects log --oneline -2', 'bez převleku', 'Podepsany'),
+      ('git replace -l', 'seznam převleků'),
+      ('git replace -d HEAD', 'sundat', 'Deleted replace ref'),
+      ('git log --oneline -2', 'zase normálně', 'Podepsany'),
+    ], 'Historie se nezměnila, převlek byl jen u tebe.', '', ['r12-replace']),
+  u('r12-filter', 'Vymaž soubor z celé historie', [
+      ('cd ..', 'o složku výš'),
+      ('git clone --no-local pc cistka', 'čerstvá kopie', "Cloning into 'cistka'"),
+      ('cd cistka', 'vejdi'),
+      ('git log --oneline -- dlouhy.txt', 'soubor v historii je', 'Dlouhy soubor'),
+      ('git filter-repo --invert-paths --path dlouhy.txt', 'odstranit ze všech commitů', 'Parsed'),
+      ('git log --oneline -- dlouhy.txt', 'nic: v historii už není'),
+      ('ls', 'ani na disku'),
+      ('cd ../pc', 'zpět do svého repa'),
+    ], 'Přepsala se jen kopie <code>cistka</code>. Tvoje <code>pc</code> je beze změny. Máš za sebou celý kurz.', "<code>'filter-repo' is not a git command</code>: spusť <code>pip install git-filter-repo</code> (potřebuje Python).", ['r12-filter']),
  ],
 }
