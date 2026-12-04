@@ -30,7 +30,7 @@ KURZ = {
       ('git config --list --local', 'kontrola', 'user.name=Tvoje Jmeno'),
     ], 'Zapsalo se do <code>.git/config</code>, jen pro tohle repo.', '', []),
   u('p-status', 'Zeptej se na stav', [
-      ('echo "dopravnik = 300" > linka.tsm', 'první soubor'),
+      ('echo \'<Axis Name="Dopravnik" Velo="200"/>\' > linka.tsm', 'první soubor'),
       ('git status', 'zeptej se', 'Untracked files'),
     ], 'Soubor leží ve working tree. Git ho vidí, ale nesleduje.', '', []),
   u('p-add', 'Přidej soubor do stage', [
@@ -43,17 +43,17 @@ KURZ = {
       ('git status', 'čisto', 'working tree clean'),
     ], 'Vznikla branch <code>main</code> s prvním commitem. Tvoje číslo commitu bude jiné než na snímcích.', '<code>Author identity unknown</code>: vrať se ke jménu a e-mailu.', ['r1-commit']),
   u('p-otisk', 'Uprav soubor a porovnej', [
-      ('echo "dopravnik = 350" > linka.tsm', 'změna'),
-      ('git diff', 'working tree proti stage', '+dopravnik = 350'),
+      ('echo \'<Axis Name="Dopravnik" Velo="250"/>\' > linka.tsm', 'změna'),
+      ('git diff', 'working tree proti stage', 'Velo="250"'),
       ('git add linka.tsm', 'do stage'),
-      ('git diff --staged', 'stage proti commitu', '+dopravnik = 350'),
-      ('git commit -m "Dopravnik 350"', 'druhý commit'),
+      ('git diff --staged', 'stage proti commitu', 'Velo="250"'),
+      ('git commit -m "Zrychlen dopravnik na 250"', 'druhý commit'),
     ], 'V historii jsou dva commity.', 'Prázdný <code>git diff</code> po <code>add</code> je správně.', ['r1-diff']),
   u('r1-amend', 'Oprav poslední commit', [
       ('echo "zapni vypinac" > poznamky.txt', 'zapomenutý soubor'),
       ('git add poznamky.txt', 'do stage'),
-      ('git commit --amend -m "Dopravnik 350 a navod"', 'nahradí poslední commit'),
-      ('git log --oneline', 'pořád dva commity', 'Dopravnik 350 a navod'),
+      ('git commit --amend -m "Zrychlen dopravnik na 250 a navod"', 'nahradí poslední commit'),
+      ('git log --oneline', 'pořád dva commity', 'Zrychlen dopravnik na 250 a navod'),
     ], 'Poslední commit nahradil nový s jiným číslem.', '', ['r1-amend']),
  ],
  2: [
@@ -74,7 +74,7 @@ KURZ = {
       ('git config user.email "franta@example.com"', 'jeho e-mail'),
     ], 'Máš dvě samostatné kopie: <code>pc</code> a <code>stroj</code>.', 'Bez GitHubu: místo ADRESA dej <code>server.git</code>.', []),
   u('k2-franta', 'Franta něco opraví', [
-      ('echo "dopravnik = 400" > linka.tsm', 'změna u Franty'),
+      ('echo \'<Axis Name="Dopravnik" Velo="400"/>\' > linka.tsm', 'změna u Franty'),
       ('git commit -am "Franta: dopravnik 400"', 'commit'),
       ('git push', 'na hrad', 'main -> main'),
       ('cd ../pc', 'zpátky jsi to ty'),
@@ -82,7 +82,7 @@ KURZ = {
   u('k2-fetch', 'Zeptej se na novinky', [
       ('git fetch', 'stáhnout, nic nepřepsat'),
       ('git status', 'jak jsi na tom', 'behind'),
-      ('cat linka.tsm', 'soubor je pořád starý', '350'),
+      ('cat linka.tsm', 'soubor je pořád starý', '250'),
       ('git log --oneline origin/main', 'co má hrad', 'Franta'),
     ], 'Posunula se jen <code>origin/main</code>. Working tree je netknutý.', '', ['r2-fetch']),
   u('k2-pull', 'Stáhni novinky i na stůl', [
@@ -116,7 +116,7 @@ KURZ = {
   u('k3-ff', 'Merge bez svatby', [
       ('cd ~/dilna/pc', 'vejdi do svého repa'),
       ('git switch -c rychlost', 'nová branch'),
-      ('echo "dopravnik = 450" > linka.tsm', 'změna'),
+      ('echo \'<Axis Name="Dopravnik" Velo="450"/>\' > linka.tsm', 'změna'),
       ('git commit -am "Rychlost 450"', 'commit'),
       ('git switch main', 'zpět'),
       ('git merge rychlost', 'sloučit', 'Fast-forward'),
@@ -134,27 +134,27 @@ KURZ = {
     ], 'Vznikl merge commit se dvěma rodiči.', 'Otevřel se editor <code>vim</code>: napiš <code>:wq</code> a Enter.', ['r3-svatba']),
   u('k3-znacky', 'Vyvolej konflikt', [
       ('git switch -c rychle', 'nová branch'),
-      ('echo "dopravnik = 500" > linka.tsm', 'Franta chce rychle'),
+      ('echo \'<Axis Name="Dopravnik" Velo="500"/>\' > linka.tsm', 'Franta chce rychle'),
       ('git commit -am "Rychle 500"', 'commit'),
       ('git switch main', 'zpět'),
-      ('echo "dopravnik = 200" > linka.tsm', 'ty chceš pomalu'),
+      ('echo \'<Axis Name="Dopravnik" Velo="200"/>\' > linka.tsm', 'ty chceš pomalu'),
       ('git commit -am "Opatrne 200"', 'commit'),
       ('git merge rychle', 'střet', 'CONFLICT'),
       ('cat linka.tsm', 'značky v souboru', '<<<<<<< HEAD'),
       ('git status', 'co se po tobě chce', 'both modified'),
     ], 'Merge stojí v půlce. Commit ještě nevznikl.', 'Nic nepanikař, na dalším kroku ho vyřešíš.', ['r3-konflikt']),
   u('k3-soudce', 'Rozhodni konflikt', [
-      ('echo "dopravnik = 480" > linka.tsm', 'tvoje rozhodnutí (bez značek)'),
+      ('echo \'<Axis Name="Dopravnik" Velo="480"/>\' > linka.tsm', 'tvoje rozhodnutí (bez značek)'),
       ('git add linka.tsm', 'vyřešeno'),
       ('git commit --no-edit', 'dokončit merge'),
       ('git status', 'čisto', 'working tree clean'),
     ], 'Konflikt je uzavřený merge commitem.', '', []),
   u('k3-abort', 'Uteč z konfliktu', [
       ('git switch -c rychle2', 'nová branch'),
-      ('echo "dopravnik = 600" > linka.tsm', 'změna'),
+      ('echo \'<Axis Name="Dopravnik" Velo="600"/>\' > linka.tsm', 'změna'),
       ('git commit -am "Rychle 600"', 'commit'),
       ('git switch main', 'zpět'),
-      ('echo "dopravnik = 150" > linka.tsm', 'jiná změna'),
+      ('echo \'<Axis Name="Dopravnik" Velo="150"/>\' > linka.tsm', 'jiná změna'),
       ('git commit -am "Opatrne 150"', 'commit'),
       ('git merge rychle2', 'střet', 'CONFLICT'),
       ('git merge --abort', 'útěk'),
@@ -197,7 +197,7 @@ KURZ = {
       ('git switch main', 'zpátky do přítomnosti'),
     ], 'Nic se neztratilo, jen ses díval jinam.', '', []),
   u('k4-supl', 'Schovej rozdělanou práci', [
-      ('echo "dopravnik = 999" > linka.tsm', 'rozdělaná změna'),
+      ('echo \'<Axis Name="Dopravnik" Velo="999"/>\' > linka.tsm', 'rozdělaná změna'),
       ('echo "nove" > nove.txt', 'nový soubor'),
       ('git stash -u', 'všechno do stash', 'Saved working directory'),
       ('git status', 'čisto', 'working tree clean'),
@@ -215,7 +215,7 @@ KURZ = {
       ('cd ~/dilna/pc', 'vejdi do svého repa'),
       ('echo "omyl" > linka.tsm', 'zničený soubor'),
       ('git restore linka.tsm', 'vrátit z indexu'),
-      ('cat linka.tsm', 'je zpátky', 'dopravnik'),
+      ('cat linka.tsm', 'je zpátky', 'Dopravnik'),
     ], 'Neuložená změna je nenávratně pryč.', '', ['r5-restore', 'r5-restore-source']),
   u('k5-staged', 'Vyndej ze stage', [
       ('echo "tajne" > heslo.txt', 'tohle commitnout nechceš'),
@@ -225,7 +225,7 @@ KURZ = {
       ('rm heslo.txt', 'ukliď'),
     ], 'Soubor na disku zůstal, zmizel jen ze stage.', '', []),
   u('k5-revert', 'Protikouzlo', [
-      ('echo "dopravnik = 900" > linka.tsm', 'chyba'),
+      ('echo \'<Axis Name="Dopravnik" Velo="900"/>\' > linka.tsm', 'chyba'),
       ('git commit -am "Chyba 900"', 'commit'),
       ('git revert --no-edit HEAD', 'opačný commit', 'Revert'),
       ('git log --oneline -3', 'chyba i oprava', 'Chyba 900'),
@@ -330,7 +330,7 @@ KURZ = {
     ], 'Jen čteš, nic se nemění.', '', ['r7-catfile']),
   u('k7-cele', 'Obsah přímo z objektu', [
       ('git rev-parse HEAD:linka.tsm', 'číslo obsahu'),
-      ('git cat-file -p HEAD:linka.tsm', 'celý soubor', 'dopravnik'),
+      ('git cat-file -p HEAD:linka.tsm', 'celý soubor', 'Dopravnik'),
     ], 'V <code>.git</code> je uložený celý soubor, ne rozdíl.', '', []),
   u('k7-gc', 'Ukliď kabelu', [
       ('git count-objects -v', 'před', 'count:'),
@@ -419,8 +419,8 @@ KURZ = {
       ('cd pc', 'zpět'),
     ], 'Takhle se repo přenese na stroj bez sítě.', '', []),
   u('k9-stopar', 'Stopař', [
-      ('git blame linka.tsm', 'kdo změnil řádek', 'dopravnik'),
-      ('git log -S "dopravnik = 900" --oneline', 'kde se hodnota objevila a zmizela', 'Chyba 900'),
+      ('git blame linka.tsm', 'kdo změnil řádek', 'Dopravnik'),
+      ("git log -S 'Velo=\"900\"' --oneline", 'kde se hodnota objevila a zmizela', 'Chyba 900'),
     ], 'Jen čteš.', '', ['r9-blame']),
   u('k9-obnovit', 'Vrať smazaný soubor', [
       ('git log --diff-filter=D --oneline -- teplota.txt', 'kdy zmizel', 'Bez teploty'),
@@ -429,7 +429,7 @@ KURZ = {
       ('git commit -m "Teplota zpet"', 'commit'),
     ], 'Smazaný soubor je zpátky jako nový commit.', '', []),
   u('k9-hledat', 'Hledání a zkratky', [
-      ('git grep -n dopravnik', 'hledat v souborech', 'linka.tsm'),
+      ('git grep -n Dopravnik', 'hledat v souborech', 'linka.tsm'),
       ('git config alias.graf "log --oneline --graph --all"', 'vlastní zkratka'),
       ('git graf -5', 'a použít ji', 'Teplota zpet'),
     ], 'Zkratka je v <code>.git/config</code>.', '', []),

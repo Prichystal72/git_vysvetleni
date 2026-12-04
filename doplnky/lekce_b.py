@@ -28,14 +28,14 @@ def kap1(k):
         "Soubor na stole se nezměnil."], soubor="linka.tsm", vety2=[
         "Tohle je řetěz, který platí vždycky: větev, commit, seznam, obsah.",
         "Obsah souboru je uložený celý.", "A v grafu je první fotka."])
-    k.zapis("pc/linka.tsm", linka(dopravnik=350))
+    k.zapis("pc/linka.tsm", linka(dopravnik=250))
     k.rentgen("r1-diff", "Rentgen: git diff", [["diff"]], [
         "Diff ukáže rozdíl mezi stolem a krabicí.", "Nezměnilo se nic. Diff jen čte.",
         "Co už je v krabici, ukáže diff s přepínačem staged."], limit=9)
-    k.g("pc", "commit", "-qam", "Dopravnik 350")
+    k.g("pc", "commit", "-qam", "Zrychlen dopravnik na 250")
     k.zapis("pc/poznamky.txt", "1. zapni hlavni vypinac\n")
     k.g("pc", "add", "poznamky.txt")
-    k.rentgen("r1-amend", "Rentgen: git commit --amend", [["commit", "--amend", "-m", "Dopravnik 350 a navod"]], [
+    k.rentgen("r1-amend", "Rentgen: git commit --amend", [["commit", "--amend", "-m", "Zrychlen dopravnik na 250 a navod"]], [
         "Zapomněli jsme přibalit návod. Amend poslední fotku vyfotí znovu.",
         "Větev main teď ukazuje na jiný commit. Starý se nesmazal, jen ho nahradil nový.",
         "Amend dělej jen u commitu, který jsi ještě neodeslal."], soubor="poznamky.txt", vety2=[

@@ -16,21 +16,21 @@ git config user.name "Tvoje Jmeno"
 git config user.email "ty@example.com"
 git config core.autocrlf false
 git config --list --local
-echo "dopravnik = 300" > linka.tsm
+echo '<Axis Name="Dopravnik" Velo="200"/>' > linka.tsm
 git status
 git add linka.tsm
 git status
 git commit -m "Prvni verze linky"
 git log --oneline
 git status
-echo "dopravnik = 350" > linka.tsm
+echo '<Axis Name="Dopravnik" Velo="250"/>' > linka.tsm
 git diff
 git add linka.tsm
 git diff --staged
-git commit -m "Dopravnik 350"
+git commit -m "Zrychlen dopravnik na 250"
 echo "zapni vypinac" > poznamky.txt
 git add poznamky.txt
-git commit --amend -m "Dopravnik 350 a navod"
+git commit --amend -m "Zrychlen dopravnik na 250 a navod"
 git log --oneline
 [ "$1" -le 2 ] && hotovo
 echo "=== kapitola 2 ==="
@@ -45,7 +45,7 @@ git clone -c core.autocrlf=false server.git stroj
 cd stroj
 git config user.name "Franta"
 git config user.email "franta@example.com"
-echo "dopravnik = 400" > linka.tsm
+echo '<Axis Name="Dopravnik" Velo="400"/>' > linka.tsm
 git commit -am "Franta: dopravnik 400"
 git push
 cd ../pc
@@ -77,7 +77,7 @@ git branch -D pokus
 echo "=== kapitola 3 ==="
 cd ~/dilna/pc
 git switch -c rychlost
-echo "dopravnik = 450" > linka.tsm
+echo '<Axis Name="Dopravnik" Velo="450"/>' > linka.tsm
 git commit -am "Rychlost 450"
 git switch main
 git merge rychlost
@@ -91,23 +91,23 @@ git commit -m "Pas"
 git merge --no-edit navod
 git log --oneline --graph -5
 git switch -c rychle
-echo "dopravnik = 500" > linka.tsm
+echo '<Axis Name="Dopravnik" Velo="500"/>' > linka.tsm
 git commit -am "Rychle 500"
 git switch main
-echo "dopravnik = 200" > linka.tsm
+echo '<Axis Name="Dopravnik" Velo="200"/>' > linka.tsm
 git commit -am "Opatrne 200"
 git merge rychle
 cat linka.tsm
 git status
-echo "dopravnik = 480" > linka.tsm
+echo '<Axis Name="Dopravnik" Velo="480"/>' > linka.tsm
 git add linka.tsm
 git commit --no-edit
 git status
 git switch -c rychle2
-echo "dopravnik = 600" > linka.tsm
+echo '<Axis Name="Dopravnik" Velo="600"/>' > linka.tsm
 git commit -am "Rychle 600"
 git switch main
-echo "dopravnik = 150" > linka.tsm
+echo '<Axis Name="Dopravnik" Velo="150"/>' > linka.tsm
 git commit -am "Opatrne 150"
 git merge rychle2
 git merge --abort
@@ -136,7 +136,7 @@ git switch --detach HEAD~2
 git status
 cat linka.tsm
 git switch main
-echo "dopravnik = 999" > linka.tsm
+echo '<Axis Name="Dopravnik" Velo="999"/>' > linka.tsm
 echo "nove" > nove.txt
 git stash -u
 git status
@@ -156,7 +156,7 @@ git add heslo.txt
 git restore --staged heslo.txt
 git status
 rm heslo.txt
-echo "dopravnik = 900" > linka.tsm
+echo '<Axis Name="Dopravnik" Velo="900"/>' > linka.tsm
 git commit -am "Chyba 900"
 git revert --no-edit HEAD
 git log --oneline -3
@@ -303,12 +303,12 @@ cd ..
 git clone balik.bundle zbalicku
 cd pc
 git blame linka.tsm
-git log -S "dopravnik = 900" --oneline
+git log -S 'Velo="900"' --oneline
 git log --diff-filter=D --oneline -- teplota.txt
 git restore --source=v1.0 teplota.txt
 git add teplota.txt
 git commit -m "Teplota zpet"
-git grep -n dopravnik
+git grep -n Dopravnik
 git config alias.graf "log --oneline --graph --all"
 git graf -5
 git worktree add ../druhy-stul v1.0

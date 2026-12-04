@@ -79,7 +79,7 @@ origin  ../server.git (push)</pre></div></div>
 branch &#x27;main&#x27; set up to track &#x27;origin/main&#x27;.
 To ../server.git
  * [new branch]      main -&gt; main</pre></div></div>
-    <div class="blok" data-k="1"><div class="rentgen"><div class="rtab"><div class="rh">místo</div><div class="rh">PŘED</div><div class="rh">PO</div><div class="rm">📥 přihrádky (refs/remotes)</div><div class="rb prazdne">nic</div><div class="rb"><span class="nove">origin/main → d39577c</span></div><div class="rm">🏰 hrad (server)</div><div class="rb prazdne">nic</div><div class="rb"><span class="nove">main → d39577c</span></div></div></div></div>
+    <div class="blok" data-k="1"><div class="rentgen"><div class="rtab"><div class="rh">místo</div><div class="rh">PŘED</div><div class="rh">PO</div><div class="rm">📥 přihrádky (refs/remotes)</div><div class="rb prazdne">nic</div><div class="rb"><span class="nove">origin/main → 514ebf3</span></div><div class="rm">🏰 hrad (server)</div><div class="rb prazdne">nic</div><div class="rb"><span class="nove">main → 514ebf3</span></div></div></div></div>
     <div class="blok" data-k="2"><div class="pozn">Beze změny: <b>🧑‍🔧 stůl (soubory), 📦 krabice (index), 📍 HEAD, 🔖 moje větve (refs/heads), 🧱 objekty v .git</b></div></div>
   </section>
   <section class="slide pohadka zastav" id="r2-ty2">
@@ -138,7 +138,7 @@ To ../server.git
 <!--doplnek-start-->
   <section class="slide pohadka zastav" id="r2-ty4">
     <h2>⌨️ Teď ty: Franta něco opraví <span class="mute">na svém PC</span></h2>
-    <div class="blok" data-k="0"><div class="kvar ty"><code>echo &quot;dopravnik = 400&quot; &gt; linka.tsm</code><span>změna u Franty</span><code>git commit -am &quot;Franta: dopravnik 400&quot;</code><span>commit</span><code>git push</code><span>na hrad → <i>main -&gt; main</i></span><code>cd ../pc</code><span>zpátky jsi to ty</span></div></div>
+    <div class="blok" data-k="0"><div class="kvar ty"><code>echo &#x27;&lt;Axis Name=&quot;Dopravnik&quot; Velo=&quot;400&quot;/&gt;&#x27; &gt; linka.tsm</code><span>změna u Franty</span><code>git commit -am &quot;Franta: dopravnik 400&quot;</code><span>commit</span><code>git push</code><span>na hrad → <i>main -&gt; main</i></span><code>cd ../pc</code><span>zpátky jsi to ty</span></div></div>
     <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Hrad má commit, který tvoje <code>pc</code> ještě nemá.</div></div>
   </section>
   <section class="slide pohadka ukazka" id="r2-ty4-uk">
@@ -182,26 +182,26 @@ To ../server.git
     <h2>Rentgen: git fetch <span class="mute">git fetch origin</span></h2>
     <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc $ git fetch origin</span>
 From ../server
-   d39577c..2bcd735  main       -&gt; origin/main</pre></div></div>
-    <div class="blok" data-k="1"><div class="rentgen"><div class="rtab"><div class="rh">místo</div><div class="rh">PŘED</div><div class="rh">PO</div><div class="rm">📥 přihrádky (refs/remotes)</div><div class="rb"><span class="pryc">origin/main → d39577c</span></div><div class="rb"><span class="nove">origin/main → 2bcd735</span></div><div class="rm">📝 poznámky v .git</div><div class="rb prazdne">nic</div><div class="rb"><span class="nove">FETCH_HEAD  2bcd735</span></div><div class="rm">🧱 objekty v .git</div><div class="rb"><span class="pryc">volných 6, v balících 0</span></div><div class="rb"><span class="nove">volných 9, v balících 0</span></div></div></div></div>
+   514ebf3..aa0d1e3  main       -&gt; origin/main</pre></div></div>
+    <div class="blok" data-k="1"><div class="rentgen"><div class="rtab"><div class="rh">místo</div><div class="rh">PŘED</div><div class="rh">PO</div><div class="rm">📥 přihrádky (refs/remotes)</div><div class="rb"><span class="pryc">origin/main → 514ebf3</span></div><div class="rb"><span class="nove">origin/main → aa0d1e3</span></div><div class="rm">📝 poznámky v .git</div><div class="rb prazdne">nic</div><div class="rb"><span class="nove">FETCH_HEAD  aa0d1e3</span></div><div class="rm">🧱 objekty v .git</div><div class="rb"><span class="pryc">volných 6, v balících 0</span></div><div class="rb"><span class="nove">volných 9, v balících 0</span></div></div></div></div>
     <div class="blok" data-k="2"><div class="pozn">Beze změny: <b>🧑‍🔧 stůl (soubory), 📦 krabice (index), 📍 HEAD, 🔖 moje větve (refs/heads), 🏰 hrad (server)</b></div></div>
   </section>
   <section class="slide pohadka" id="r2-fetch-obsah">
     <h2>Rentgen: git fetch: odkud se to vzalo</h2>
-    <div class="blok" data-k="0"><div class="linie"><div class="uzel"><small>📍 HEAD</small><b>main</b></div><div class="dalsi">➜</div><div class="uzel"><small>📔 commit</small><b>d39577c</b></div><div class="dalsi">➜</div><div class="uzel"><small>🌳 tree (seznam)</small><b>9ed5cd0</b></div><div class="dalsi">➜</div><div class="uzel"><small>🧱 blob (obsah)</small><b>3847e22</b></div><div class="dalsi">➜</div><div class="uzel"><small>🧑‍🔧 soubor na stole</small><b>linka.tsm</b></div></div></div>
-    <div class="blok" data-k="1"><div class="sloupy"><div class="obsah"><h4>linka.tsm PŘED</h4><pre>dopravnik = 300
-otoc = 95
-pas = 160</pre></div><div class="obsah"><h4>linka.tsm PO</h4><pre>dopravnik = 300
-otoc = 95
-pas = 160</pre></div></div></div>
+    <div class="blok" data-k="0"><div class="linie"><div class="uzel"><small>📍 HEAD</small><b>main</b></div><div class="dalsi">➜</div><div class="uzel"><small>📔 commit</small><b>514ebf3</b></div><div class="dalsi">➜</div><div class="uzel"><small>🌳 tree (seznam)</small><b>f12aab7</b></div><div class="dalsi">➜</div><div class="uzel"><small>🧱 blob (obsah)</small><b>a09f99f</b></div><div class="dalsi">➜</div><div class="uzel"><small>🧑‍🔧 soubor na stole</small><b>linka.tsm</b></div></div></div>
+    <div class="blok" data-k="1"><div class="sloupy"><div class="obsah"><h4>linka.tsm PŘED</h4><pre>&lt;Axis Name=&quot;Dopravnik&quot; Velo=&quot;200&quot;/&gt;
+&lt;Axis Name=&quot;Otoc&quot; Velo=&quot;95&quot;/&gt;
+&lt;Axis Name=&quot;Pas&quot; Velo=&quot;160&quot;/&gt;</pre></div><div class="obsah"><h4>linka.tsm PO</h4><pre>&lt;Axis Name=&quot;Dopravnik&quot; Velo=&quot;200&quot;/&gt;
+&lt;Axis Name=&quot;Otoc&quot; Velo=&quot;95&quot;/&gt;
+&lt;Axis Name=&quot;Pas&quot; Velo=&quot;160&quot;/&gt;</pre></div></div></div>
     <div class="blok" data-k="2"><div class="term male"><pre><span class="p">pc $ git log --graph --all --oneline --decorate</span>
-* 2bcd735 (origin/main) Franta: dopravnik 350
-* d39577c (HEAD -&gt; main) Pridan navod
-* de8fe94 Prvni verze linky</pre></div></div>
+* aa0d1e3 (origin/main) Franta: dopravnik 350
+* 514ebf3 (HEAD -&gt; main) Pridan navod
+* c970615 Prvni verze linky</pre></div></div>
   </section>
   <section class="slide pohadka zastav" id="r2-ty5">
     <h2>⌨️ Teď ty: Zeptej se na novinky <span class="mute">na svém PC</span></h2>
-    <div class="blok" data-k="0"><div class="kvar ty"><code>git fetch</code><span>stáhnout, nic nepřepsat</span><code>git status</code><span>jak jsi na tom → <i>behind</i></span><code>cat linka.tsm</code><span>soubor je pořád starý → <i>350</i></span><code>git log --oneline origin/main</code><span>co má hrad → <i>Franta</i></span></div></div>
+    <div class="blok" data-k="0"><div class="kvar ty"><code>git fetch</code><span>stáhnout, nic nepřepsat</span><code>git status</code><span>jak jsi na tom → <i>behind</i></span><code>cat linka.tsm</code><span>soubor je pořád starý → <i>250</i></span><code>git log --oneline origin/main</code><span>co má hrad → <i>Franta</i></span></div></div>
     <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Posunula se jen <code>origin/main</code>. Working tree je netknutý.</div></div>
   </section>
   <section class="slide pohadka ukazka" id="r2-ty5-uk">
@@ -238,25 +238,25 @@ pas = 160</pre></div></div></div>
   <section class="slide pohadka" id="r2-pull">
     <h2>Rentgen: git pull <span class="mute">git pull --ff-only</span></h2>
     <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc $ git pull --ff-only</span>
-Updating d39577c..2bcd735
+Updating 514ebf3..aa0d1e3
 Fast-forward
  linka.tsm | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)</pre></div></div>
-    <div class="blok" data-k="1"><div class="rentgen"><div class="rtab"><div class="rh">místo</div><div class="rh">PŘED</div><div class="rh">PO</div><div class="rm">🧑‍🔧 stůl (soubory)</div><div class="rb"><span class="pryc">linka.tsm  36 B  #501cb1</span><span class="">poznamky.txt  24 B  #f551d9</span></div><div class="rb"><span class="nove">linka.tsm  36 B  #7d986e</span><span class="">poznamky.txt  24 B  #f551d9</span></div><div class="rm">📦 krabice (index)</div><div class="rb"><span class="pryc">linka.tsm  blob 3847e22</span><span class="">poznamky.txt  blob 683c52b</span></div><div class="rb"><span class="nove">linka.tsm  blob 7a57879</span><span class="">poznamky.txt  blob 683c52b</span></div><div class="rm">🔖 moje větve (refs/heads)</div><div class="rb"><span class="pryc">main → d39577c</span></div><div class="rb"><span class="nove">main → 2bcd735</span></div><div class="rm">📝 poznámky v .git</div><div class="rb"><span class="">FETCH_HEAD  2bcd735</span></div><div class="rb"><span class="">FETCH_HEAD  2bcd735</span><span class="nove">ORIG_HEAD  d39577c</span></div></div></div></div>
+    <div class="blok" data-k="1"><div class="rentgen"><div class="rtab"><div class="rh">místo</div><div class="rh">PŘED</div><div class="rh">PO</div><div class="rm">🧑‍🔧 stůl (soubory)</div><div class="rb"><span class="pryc">linka.tsm  96 B  #7cde39</span><span class="">poznamky.txt  24 B  #f551d9</span></div><div class="rb"><span class="nove">linka.tsm  96 B  #b252b6</span><span class="">poznamky.txt  24 B  #f551d9</span></div><div class="rm">📦 krabice (index)</div><div class="rb"><span class="pryc">linka.tsm  blob a09f99f</span><span class="">poznamky.txt  blob 683c52b</span></div><div class="rb"><span class="nove">linka.tsm  blob bba2f17</span><span class="">poznamky.txt  blob 683c52b</span></div><div class="rm">🔖 moje větve (refs/heads)</div><div class="rb"><span class="pryc">main → 514ebf3</span></div><div class="rb"><span class="nove">main → aa0d1e3</span></div><div class="rm">📝 poznámky v .git</div><div class="rb"><span class="">FETCH_HEAD  aa0d1e3</span></div><div class="rb"><span class="">FETCH_HEAD  aa0d1e3</span><span class="nove">ORIG_HEAD  514ebf3</span></div></div></div></div>
     <div class="blok" data-k="2"><div class="pozn">Beze změny: <b>📍 HEAD, 📥 přihrádky (refs/remotes), 🧱 objekty v .git, 🏰 hrad (server)</b></div></div>
   </section>
   <section class="slide pohadka" id="r2-pull-obsah">
     <h2>Rentgen: git pull: odkud se to vzalo</h2>
-    <div class="blok" data-k="0"><div class="linie"><div class="uzel"><small>📍 HEAD</small><b>main</b></div><div class="dalsi">➜</div><div class="uzel"><small>📔 commit</small><b>2bcd735</b></div><div class="dalsi">➜</div><div class="uzel"><small>🌳 tree (seznam)</small><b>1e329b3</b></div><div class="dalsi">➜</div><div class="uzel"><small>🧱 blob (obsah)</small><b>7a57879</b></div><div class="dalsi">➜</div><div class="uzel"><small>🧑‍🔧 soubor na stole</small><b>linka.tsm</b></div></div></div>
-    <div class="blok" data-k="1"><div class="sloupy"><div class="obsah"><h4>linka.tsm PŘED</h4><pre>dopravnik = 300
-otoc = 95
-pas = 160</pre></div><div class="obsah"><h4>linka.tsm PO</h4><pre>dopravnik = 350
-otoc = 95
-pas = 160</pre></div></div></div>
+    <div class="blok" data-k="0"><div class="linie"><div class="uzel"><small>📍 HEAD</small><b>main</b></div><div class="dalsi">➜</div><div class="uzel"><small>📔 commit</small><b>aa0d1e3</b></div><div class="dalsi">➜</div><div class="uzel"><small>🌳 tree (seznam)</small><b>5e322c7</b></div><div class="dalsi">➜</div><div class="uzel"><small>🧱 blob (obsah)</small><b>bba2f17</b></div><div class="dalsi">➜</div><div class="uzel"><small>🧑‍🔧 soubor na stole</small><b>linka.tsm</b></div></div></div>
+    <div class="blok" data-k="1"><div class="sloupy"><div class="obsah"><h4>linka.tsm PŘED</h4><pre>&lt;Axis Name=&quot;Dopravnik&quot; Velo=&quot;200&quot;/&gt;
+&lt;Axis Name=&quot;Otoc&quot; Velo=&quot;95&quot;/&gt;
+&lt;Axis Name=&quot;Pas&quot; Velo=&quot;160&quot;/&gt;</pre></div><div class="obsah"><h4>linka.tsm PO</h4><pre>&lt;Axis Name=&quot;Dopravnik&quot; Velo=&quot;350&quot;/&gt;
+&lt;Axis Name=&quot;Otoc&quot; Velo=&quot;95&quot;/&gt;
+&lt;Axis Name=&quot;Pas&quot; Velo=&quot;160&quot;/&gt;</pre></div></div></div>
     <div class="blok" data-k="2"><div class="term male"><pre><span class="p">pc $ git log --graph --all --oneline --decorate</span>
-* 2bcd735 (HEAD -&gt; main, origin/main) Franta: dopravnik 350
-* d39577c Pridan navod
-* de8fe94 Prvni verze linky</pre></div></div>
+* aa0d1e3 (HEAD -&gt; main, origin/main) Franta: dopravnik 350
+* 514ebf3 Pridan navod
+* c970615 Prvni verze linky</pre></div></div>
   </section>
   <section class="slide pohadka zastav" id="r2-ty6">
     <h2>⌨️ Teď ty: Stáhni novinky i na stůl <span class="mute">na svém PC</span></h2>
@@ -276,7 +276,7 @@ From ../server
 <span class="p">pc $ git switch pokus</span>
 branch &#x27;pokus&#x27; set up to track &#x27;origin/pokus&#x27;.
 Switched to a new branch &#x27;pokus&#x27;</pre></div></div>
-    <div class="blok" data-k="1"><div class="rentgen husty"><div class="rtab"><div class="rh">místo</div><div class="rh">PŘED</div><div class="rh">PO</div><div class="rm">🧑‍🔧 stůl (soubory)</div><div class="rb"><span class="">linka.tsm  36 B  #7d986e</span><span class="">poznamky.txt  24 B  #f551d9</span></div><div class="rb"><span class="">linka.tsm  36 B  #7d986e</span><span class="nove">pokus.txt  8 B  #709cb7</span><span class="">poznamky.txt  24 B  #f551d9</span></div><div class="rm">📦 krabice (index)</div><div class="rb"><span class="">linka.tsm  blob 7a57879</span><span class="">poznamky.txt  blob 683c52b</span></div><div class="rb"><span class="">linka.tsm  blob 7a57879</span><span class="nove">pokus.txt  blob a54b1b8</span><span class="">poznamky.txt  blob 683c52b</span></div><div class="rm">📍 HEAD</div><div class="rb"><span class="pryc">ref: refs/heads/main</span></div><div class="rb"><span class="nove">ref: refs/heads/pokus</span></div><div class="rm">🔖 moje větve (refs/heads)</div><div class="rb"><span class="">main → 2bcd735</span></div><div class="rb"><span class="">main → 2bcd735</span><span class="nove">pokus → 42c9190</span></div><div class="rm">📥 přihrádky (refs/remotes)</div><div class="rb"><span class="">origin/main → 2bcd735</span></div><div class="rb"><span class="">origin/main → 2bcd735</span><span class="nove">origin/pokus → 42c9190</span></div><div class="rm">🧱 objekty v .git</div><div class="rb"><span class="pryc">volných 9, v balících 0</span></div><div class="rb"><span class="nove">volných 12, v balících 0</span></div></div></div></div>
+    <div class="blok" data-k="1"><div class="rentgen husty"><div class="rtab"><div class="rh">místo</div><div class="rh">PŘED</div><div class="rh">PO</div><div class="rm">🧑‍🔧 stůl (soubory)</div><div class="rb"><span class="">linka.tsm  96 B  #b252b6</span><span class="">poznamky.txt  24 B  #f551d9</span></div><div class="rb"><span class="">linka.tsm  96 B  #b252b6</span><span class="nove">pokus.txt  8 B  #709cb7</span><span class="">poznamky.txt  24 B  #f551d9</span></div><div class="rm">📦 krabice (index)</div><div class="rb"><span class="">linka.tsm  blob bba2f17</span><span class="">poznamky.txt  blob 683c52b</span></div><div class="rb"><span class="">linka.tsm  blob bba2f17</span><span class="nove">pokus.txt  blob a54b1b8</span><span class="">poznamky.txt  blob 683c52b</span></div><div class="rm">📍 HEAD</div><div class="rb"><span class="pryc">ref: refs/heads/main</span></div><div class="rb"><span class="nove">ref: refs/heads/pokus</span></div><div class="rm">🔖 moje větve (refs/heads)</div><div class="rb"><span class="">main → aa0d1e3</span></div><div class="rb"><span class="">main → aa0d1e3</span><span class="nove">pokus → 696b743</span></div><div class="rm">📥 přihrádky (refs/remotes)</div><div class="rb"><span class="">origin/main → aa0d1e3</span></div><div class="rb"><span class="">origin/main → aa0d1e3</span><span class="nove">origin/pokus → 696b743</span></div><div class="rm">🧱 objekty v .git</div><div class="rb"><span class="pryc">volných 9, v balících 0</span></div><div class="rb"><span class="nove">volných 12, v balících 0</span></div></div></div></div>
     <div class="blok" data-k="2"><div class="pozn">Beze změny: <b>📝 poznámky v .git, 🏰 hrad (server)</b></div></div>
   </section>
   <section class="slide pohadka zastav" id="r2-ty7">
@@ -305,9 +305,9 @@ Switched to a new branch &#x27;pokus&#x27;</pre></div></div>
 From ../server
  - [deleted]         (none)     -&gt; origin/pokus
 <span class="p">pc $ git branch -vv</span>
-* main  2bcd735 [origin/main] Franta: dopravnik 350
-  pokus 42c9190 [origin/pokus: gone] Franta: pokus</pre></div></div>
-    <div class="blok" data-k="1"><div class="rentgen"><div class="rtab"><div class="rh">místo</div><div class="rh">PŘED</div><div class="rh">PO</div><div class="rm">📥 přihrádky (refs/remotes)</div><div class="rb"><span class="">origin/main → 2bcd735</span><span class="pryc">origin/pokus → 42c9190</span></div><div class="rb"><span class="">origin/main → 2bcd735</span></div></div></div></div>
+* main  aa0d1e3 [origin/main] Franta: dopravnik 350
+  pokus 696b743 [origin/pokus: gone] Franta: pokus</pre></div></div>
+    <div class="blok" data-k="1"><div class="rentgen"><div class="rtab"><div class="rh">místo</div><div class="rh">PŘED</div><div class="rh">PO</div><div class="rm">📥 přihrádky (refs/remotes)</div><div class="rb"><span class="">origin/main → aa0d1e3</span><span class="pryc">origin/pokus → 696b743</span></div><div class="rb"><span class="">origin/main → aa0d1e3</span></div></div></div></div>
     <div class="blok" data-k="2"><div class="pozn">Beze změny: <b>🧑‍🔧 stůl (soubory), 📦 krabice (index), 📍 HEAD, 🔖 moje větve (refs/heads), 📝 poznámky v .git, 🧱 objekty v .git, 🏰 hrad (server)</b></div></div>
   </section>
   <section class="slide pohadka zastav" id="r2-ty8">

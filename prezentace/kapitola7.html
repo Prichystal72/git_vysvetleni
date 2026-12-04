@@ -60,14 +60,14 @@ ref: refs/heads/main
   <section class="slide pohadka" id="r7-catfile">
     <h2>Rentgen: nahlédnout do objektů <span class="mute">git cat-file -p HEAD</span></h2>
     <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc $ git cat-file -p HEAD</span>
-tree 9ed5cd00299dea06818dca366bd6516e1bedff7c
-parent de8fe94b9d9df7b37e382226adfaa78beb600abf
+tree f12aab7a722b00d75b81c631ccd77b3eac7669db
+parent c97061587f8821140f7676be8dd7ea79ce8c53b4
 author Technik &lt;technik@dilna.local&gt; 1773475500 +0100
 committer Technik &lt;technik@dilna.local&gt; 1773475500 +0100
 
 Pridan navod
 <span class="p">pc $ git ls-tree HEAD</span>
-100644 blob 3847e22e0b30221c0bad85a05ab89595c0b98d43    linka.tsm
+100644 blob a09f99f4e96066bc0e8405ee1fb25b3f703d5313    linka.tsm
 100644 blob 683c52b52ba5b1c6138104d449cbeef4ade34657    poznamky.txt</pre></div></div>
     <div class="blok" data-k="1"><div class="rentgen"><div class="potreba"><b>V repozitáři se nezměnilo nic.</b></div></div></div>
     <div class="blok" data-k="2"><div class="pozn">Beze změny: <b>🧑‍🔧 stůl (soubory), 📦 krabice (index), 📍 HEAD, 🔖 moje větve (refs/heads), 🧱 objekty v .git</b></div></div>
@@ -126,7 +126,7 @@ knihovny/Pohony.lib  HEAD    blob 4eb81c5  obsah  12000 B  na disku  12022 B</pr
 <!--doplnek-start-->
   <section class="slide pohadka zastav" id="r7-ty2">
     <h2>⌨️ Teď ty: Obsah přímo z objektu <span class="mute">na svém PC</span></h2>
-    <div class="blok" data-k="0"><div class="kvar ty"><code>git rev-parse HEAD:linka.tsm</code><span>číslo obsahu</span><code>git cat-file -p HEAD:linka.tsm</code><span>celý soubor → <i>dopravnik</i></span></div></div>
+    <div class="blok" data-k="0"><div class="kvar ty"><code>git rev-parse HEAD:linka.tsm</code><span>číslo obsahu</span><code>git cat-file -p HEAD:linka.tsm</code><span>celý soubor → <i>Dopravnik</i></span></div></div>
     <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> V <code>.git</code> je uložený celý soubor, ne rozdíl.</div></div>
   </section>
   <section class="slide pohadka ukazka" id="r7-ty2-uk">
@@ -266,8 +266,8 @@ HEAD is now at a621959 Prvni verze linky
     <h2>Rentgen: git fsck <span class="mute">git fsck --unreachable</span></h2>
     <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc $ git fsck --unreachable</span>
 unreachable blob 683c52b52ba5b1c6138104d449cbeef4ade34657
-unreachable commit d39577c09f5d971bd465e5120845c66474287b9a
-unreachable tree 9ed5cd00299dea06818dca366bd6516e1bedff7c</pre></div></div>
+unreachable tree f12aab7a722b00d75b81c631ccd77b3eac7669db
+unreachable commit 514ebf33fa6f2fc6e27e2cacb09ff540a90dfab3</pre></div></div>
     <div class="blok" data-k="1"><div class="rentgen"><div class="potreba"><b>V repozitáři se nezměnilo nic.</b></div></div></div>
     <div class="blok" data-k="2"><div class="pozn">Beze změny: <b>🧑‍🔧 stůl (soubory), 📦 krabice (index), 📍 HEAD, 🔖 moje větve (refs/heads), 📝 poznámky v .git, 🧱 objekty v .git</b></div></div>
   </section>

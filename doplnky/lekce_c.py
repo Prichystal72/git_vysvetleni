@@ -58,7 +58,7 @@ def kap8(k):
 # ---------------------------------------------------------------- kapitola 9: finty
 def kap9(k):
     k.zaklad(server=False)
-    k.commit("pc", "Dopravnik 350", linka__tsm=linka(dopravnik=350))
+    k.commit("pc", "Zrychlen dopravnik na 250", linka__tsm=linka(dopravnik=250))
     k.rentgen("r9-blame", "Rentgen: kdo a kdy", [["blame", "linka.tsm"]], [
         "Blame u každého řádku ukáže commit, který ho naposledy změnil.", "Jen čte.", "Hledání konkrétní hodnoty umí log mínus velké S."])
     k.rentgen("r9-archive", "Rentgen: git archive", [["archive", "-o", "../verze.zip", "HEAD"]], [

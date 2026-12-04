@@ -15,9 +15,9 @@ E = html.escape
 
 
 def obsah_linky(**zmeny):
-    hodnoty = dict(dopravnik=300, otoc=95, pas=160)
+    hodnoty = dict(dopravnik=200, otoc=95, pas=160)
     hodnoty.update(zmeny)
-    return "".join(f"{k} = {v}\n" for k, v in hodnoty.items()).encode()
+    return "".join(f'<Axis Name="{k.capitalize()}" Velo="{v}"/>\n' for k, v in hodnoty.items()).encode()  # tvar jako v pohadce
 
 
 class Kapitola:

@@ -81,7 +81,7 @@ git config --list --local
 první soubor
 
 ```
-echo "dopravnik = 300" > linka.tsm
+echo '<Axis Name="Dopravnik" Velo="200"/>' > linka.tsm
 ```
 
 zeptej se – uvidíš `Untracked files`
@@ -139,10 +139,10 @@ git status
 změna
 
 ```
-echo "dopravnik = 350" > linka.tsm
+echo '<Axis Name="Dopravnik" Velo="250"/>' > linka.tsm
 ```
 
-working tree proti stage – uvidíš `+dopravnik = 350`
+working tree proti stage – uvidíš `Velo="250"`
 
 ```
 git diff
@@ -154,7 +154,7 @@ do stage
 git add linka.tsm
 ```
 
-stage proti commitu – uvidíš `+dopravnik = 350`
+stage proti commitu – uvidíš `Velo="250"`
 
 ```
 git diff --staged
@@ -163,7 +163,7 @@ git diff --staged
 druhý commit
 
 ```
-git commit -m "Dopravnik 350"
+git commit -m "Zrychlen dopravnik na 250"
 ```
 
 **Co se změnilo:** V historii jsou dva commity.
@@ -187,10 +187,10 @@ git add poznamky.txt
 nahradí poslední commit
 
 ```
-git commit --amend -m "Dopravnik 350 a navod"
+git commit --amend -m "Zrychlen dopravnik na 250 a navod"
 ```
 
-pořád dva commity – uvidíš `Dopravnik 350 a navod`
+pořád dva commity – uvidíš `Zrychlen dopravnik na 250 a navod`
 
 ```
 git log --oneline
@@ -283,7 +283,7 @@ git config user.email "franta@example.com"
 změna u Franty
 
 ```
-echo "dopravnik = 400" > linka.tsm
+echo '<Axis Name="Dopravnik" Velo="400"/>' > linka.tsm
 ```
 
 commit
@@ -320,7 +320,7 @@ jak jsi na tom – uvidíš `behind`
 git status
 ```
 
-soubor je pořád starý – uvidíš `350`
+soubor je pořád starý – uvidíš `250`
 
 ```
 cat linka.tsm
@@ -525,7 +525,7 @@ git switch -c rychlost
 změna
 
 ```
-echo "dopravnik = 450" > linka.tsm
+echo '<Axis Name="Dopravnik" Velo="450"/>' > linka.tsm
 ```
 
 commit
@@ -619,7 +619,7 @@ git switch -c rychle
 Franta chce rychle
 
 ```
-echo "dopravnik = 500" > linka.tsm
+echo '<Axis Name="Dopravnik" Velo="500"/>' > linka.tsm
 ```
 
 commit
@@ -637,7 +637,7 @@ git switch main
 ty chceš pomalu
 
 ```
-echo "dopravnik = 200" > linka.tsm
+echo '<Axis Name="Dopravnik" Velo="200"/>' > linka.tsm
 ```
 
 commit
@@ -673,7 +673,7 @@ git status
 tvoje rozhodnutí (bez značek)
 
 ```
-echo "dopravnik = 480" > linka.tsm
+echo '<Axis Name="Dopravnik" Velo="480"/>' > linka.tsm
 ```
 
 vyřešeno
@@ -707,7 +707,7 @@ git switch -c rychle2
 změna
 
 ```
-echo "dopravnik = 600" > linka.tsm
+echo '<Axis Name="Dopravnik" Velo="600"/>' > linka.tsm
 ```
 
 commit
@@ -725,7 +725,7 @@ git switch main
 jiná změna
 
 ```
-echo "dopravnik = 150" > linka.tsm
+echo '<Axis Name="Dopravnik" Velo="150"/>' > linka.tsm
 ```
 
 commit
@@ -917,7 +917,7 @@ git switch main
 rozdělaná změna
 
 ```
-echo "dopravnik = 999" > linka.tsm
+echo '<Axis Name="Dopravnik" Velo="999"/>' > linka.tsm
 ```
 
 nový soubor
@@ -996,7 +996,7 @@ vrátit z indexu
 git restore linka.tsm
 ```
 
-je zpátky – uvidíš `dopravnik`
+je zpátky – uvidíš `Dopravnik`
 
 ```
 cat linka.tsm
@@ -1043,7 +1043,7 @@ rm heslo.txt
 chyba
 
 ```
-echo "dopravnik = 900" > linka.tsm
+echo '<Axis Name="Dopravnik" Velo="900"/>' > linka.tsm
 ```
 
 commit
@@ -1564,7 +1564,7 @@ git ls-tree HEAD
 git rev-parse HEAD:linka.tsm
 ```
 
-celý soubor – uvidíš `dopravnik`
+celý soubor – uvidíš `Dopravnik`
 
 ```
 git cat-file -p HEAD:linka.tsm
@@ -1978,7 +1978,7 @@ cd pc
 
 ### Stopař
 
-kdo změnil řádek – uvidíš `dopravnik`
+kdo změnil řádek – uvidíš `Dopravnik`
 
 ```
 git blame linka.tsm
@@ -1987,7 +1987,7 @@ git blame linka.tsm
 kde se hodnota objevila a zmizela – uvidíš `Chyba 900`
 
 ```
-git log -S "dopravnik = 900" --oneline
+git log -S 'Velo="900"' --oneline
 ```
 
 **Co se změnilo:** Jen čteš.
@@ -2025,7 +2025,7 @@ git commit -m "Teplota zpet"
 hledat v souborech – uvidíš `linka.tsm`
 
 ```
-git grep -n dopravnik
+git grep -n Dopravnik
 ```
 
 vlastní zkratka

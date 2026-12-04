@@ -4,21 +4,21 @@ pc> git init -b main
 Initialized empty Git repository in C:/dilna/pc/.git/
 pc> git add linka.tsm
 pc> git commit -m "Prvni verze linky"
-[main (root-commit) 5beb362] Prvni verze linky
+[main (root-commit) 0fe1a4f] Prvni verze linky
  1 file changed, 3 insertions(+)
  create mode 100644 linka.tsm
 pc> git diff
 diff --git a/linka.tsm b/linka.tsm
-index 3847e22..7a57879 100644
+index a09f99f..3d0fea5 100644
 --- a/linka.tsm
 +++ b/linka.tsm
 @@ -1,3 +1,3 @@
--dopravnik = 300
-+dopravnik = 350
- otoc = 95
- pas = 160
-pc> git commit --amend -m "Dopravnik 350 a navod"
-[main f73cdaa] Dopravnik 350 a navod
+-<Axis Name="Dopravnik" Velo="200"/>
++<Axis Name="Dopravnik" Velo="250"/>
+ <Axis Name="Otoc" Velo="95"/>
+ <Axis Name="Pas" Velo="160"/>
+pc> git commit --amend -m "Zrychlen dopravnik na 250 a navod"
+[main e828a1f] Zrychlen dopravnik na 250 a navod
  Date: Sat Mar 14 09:52:00 2026 +0100
  2 files changed, 2 insertions(+), 1 deletion(-)
  create mode 100644 poznamky.txt
@@ -34,9 +34,9 @@ To ../server.git
  * [new branch]      main -> main
 pc> git fetch origin
 From ../server
-   d39577c..2bcd735  main       -> origin/main
+   514ebf3..aa0d1e3  main       -> origin/main
 pc> git pull --ff-only
-Updating d39577c..2bcd735
+Updating 514ebf3..aa0d1e3
 Fast-forward
  linka.tsm | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
@@ -50,17 +50,17 @@ pc> git fetch --prune
 From ../server
  - [deleted]         (none)     -> origin/pokus
 pc> git branch -vv
-* main  2bcd735 [origin/main] Franta: dopravnik 350
-  pokus 42c9190 [origin/pokus: gone] Franta: pokus
+* main  aa0d1e3 [origin/main] Franta: dopravnik 350
+  pokus 696b743 [origin/pokus: gone] Franta: pokus
 
 ##### KAPITOLA 3 #####
 pc> git merge rychlost
-Updating d39577c..4914f88
+Updating 514ebf3..d9aff1b
 Fast-forward
  linka.tsm | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 pc> git merge-base main navod
-4914f88c0e2d08527523174d2e77d3c8d208b099
+d9aff1bc7791eb58fa79d02fa69a9953bea4a4e3
 pc> git merge --no-edit navod
 Merge made by the 'ort' strategy.
  poznamky.txt | 1 +
@@ -98,17 +98,17 @@ Untracked files:
 
 no changes added to commit (use "git add" and/or "git commit -a")
 pc> git stash drop
-Dropped refs/stash@{0} (dfe99c278ed6870b3adfc8305e6203ac45efa6e4)
+Dropped refs/stash@{0} (3dff10f784167e05cac3f6d3d918f40f196466ec)
 
 ##### KAPITOLA 5 #####
 pc> git restore linka.tsm
 pc> git restore --source=HEAD~1 linka.tsm
 pc> git revert --no-edit HEAD
-[main c2acb21] Revert "Chyba: dopravnik 900"
+[main 3219563] Revert "Chyba: dopravnik 900"
  Date: Sat Mar 14 09:41:00 2026 +0100
  1 file changed, 1 insertion(+), 1 deletion(-)
 pc> git reset --hard HEAD~2
-HEAD is now at d39577c Pridan navod
+HEAD is now at 514ebf3 Pridan navod
 pc> git reset --keep ORIG_HEAD
 pc> git clean -n -d
 Would remove log/
@@ -119,37 +119,37 @@ Removing smeti.tmp
 
 ##### KAPITOLA 6 #####
 pc> git cherry-pick pokus~1
-[main bd95db5] Oprava: navod
+[main 998b88f] Oprava: navod
  Date: Sat Mar 14 09:11:00 2026 +0100
  1 file changed, 1 insertion(+)
 pc> git tag -a v1.0 -m "Nahrano do stroje"
 pc> git push origin main v1.0
 To ../server.git
-   d39577c..bd95db5  main -> main
+   514ebf3..998b88f  main -> main
  * [new tag]         v1.0 -> v1.0
 pc> git merge --squash -X theirs pokus
 Squash commit -- not updating HEAD
 Automatic merge went well; stopped before committing as requested
 pc> git commit -m "Pokus hotovy"
-[main 2f9a4b1] Pokus hotovy
+[main 0a1c909] Pokus hotovy
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 ##### KAPITOLA 7 #####
 pc> git cat-file -p HEAD
-tree 9ed5cd00299dea06818dca366bd6516e1bedff7c
-parent de8fe94b9d9df7b37e382226adfaa78beb600abf
+tree f12aab7a722b00d75b81c631ccd77b3eac7669db
+parent c97061587f8821140f7676be8dd7ea79ce8c53b4
 author Technik <technik@dilna.local> 1773475500 +0100
 committer Technik <technik@dilna.local> 1773475500 +0100
 
 Pridan navod
 pc> git ls-tree HEAD
-100644 blob 3847e22e0b30221c0bad85a05ab89595c0b98d43	linka.tsm
+100644 blob a09f99f4e96066bc0e8405ee1fb25b3f703d5313	linka.tsm
 100644 blob 683c52b52ba5b1c6138104d449cbeef4ade34657	poznamky.txt
 pc> git gc -q
 pc> git fsck --unreachable
 unreachable blob 683c52b52ba5b1c6138104d449cbeef4ade34657
-unreachable commit d39577c09f5d971bd465e5120845c66474287b9a
-unreachable tree 9ed5cd00299dea06818dca366bd6516e1bedff7c
+unreachable tree f12aab7a722b00d75b81c631ccd77b3eac7669db
+unreachable commit 514ebf33fa6f2fc6e27e2cacb09ff540a90dfab3
 
 ##### KAPITOLA 8 #####
 pc> git status --short
@@ -160,7 +160,7 @@ pc> git rm --cached beh.log
 rm 'beh.log'
 pc> git add .gitignore
 pc> git commit -m "Log uz nesledovat"
-[main b370fce] Log uz nesledovat
+[main 0905787] Log uz nesledovat
  2 files changed, 1 insertion(+), 1 deletion(-)
  create mode 100644 .gitignore
  delete mode 100644 beh.log
@@ -170,16 +170,16 @@ R  poznamky.txt -> obsluha.txt
 
 ##### KAPITOLA 9 #####
 pc> git blame linka.tsm
-2e0f51a0 (Technik 2026-03-14 09:07:00 +0100 1) dopravnik = 350
-^de8fe94 (Technik 2026-03-14 09:03:00 +0100 2) otoc = 95
-^de8fe94 (Technik 2026-03-14 09:03:00 +0100 3) pas = 160
+c8d3c94a (Technik 2026-03-14 09:07:00 +0100 1) <Axis Name="Dopravnik" Velo="250"/>
+^c970615 (Technik 2026-03-14 09:03:00 +0100 2) <Axis Name="Otoc" Velo="95"/>
+^c970615 (Technik 2026-03-14 09:03:00 +0100 3) <Axis Name="Pas" Velo="160"/>
 pc> git archive -o ../verze.zip HEAD
 pc> git worktree add ../druhy-stul HEAD~1
-HEAD is now at d39577c Pridan navod
-Preparing worktree (detached HEAD d39577c)
+HEAD is now at 514ebf3 Pridan navod
+Preparing worktree (detached HEAD 514ebf3)
 pc> git worktree list
-C:/dilna/pc          2e0f51a [main]
-C:/dilna/druhy-stul  d39577c (detached HEAD)
+C:/dilna/pc          c8d3c94 [main]
+C:/dilna/druhy-stul  514ebf3 (detached HEAD)
 
 ##### KAPITOLA 10 #####
 pc> git push
@@ -194,15 +194,15 @@ hint: See the 'Note about fast-forwards' in 'git push --help' for details.
 pc> git bundle create ../zaloha.bundle --all
 pc> git bundle verify ../zaloha.bundle
 The bundle contains these 3 refs:
-63bf50f7c1ff080b3a47e7714afe5593fe721815 refs/heads/main
-d39577c09f5d971bd465e5120845c66474287b9a refs/remotes/origin/main
-63bf50f7c1ff080b3a47e7714afe5593fe721815 HEAD
+deecbdaadc49be988b06d578c7bb5dfdb9c28de3 refs/heads/main
+514ebf33fa6f2fc6e27e2cacb09ff540a90dfab3 refs/remotes/origin/main
+deecbdaadc49be988b06d578c7bb5dfdb9c28de3 HEAD
 The bundle records a complete history.
 The bundle uses this hash algorithm: sha1
 ../zaloha.bundle is okay
 pc> git fetch
 From ../server
-   d39577c..a870133  main       -> origin/main
+   514ebf3..475f8c6  main       -> origin/main
 pc> git status -sb
 ## main...origin/main [ahead 1, behind 1]
 pc> git merge --no-edit origin/main
@@ -211,7 +211,7 @@ Merge made by the 'ort' strategy.
  1 file changed, 1 insertion(+)
 pc> git push
 To ../server.git
-   a870133..8d1cdf9  main -> main
+   475f8c6..a0898ac  main -> main
 
 ##### KAPITOLA 11 #####
 pc> git rebase main
@@ -233,13 +233,13 @@ pc> git submodule add ../knihovna lib
 Cloning into 'C:/dilna/pc/lib'...
 done.
 pc> git commit -m "Knihovna jako submodul"
-[main 2b510bd] Knihovna jako submodul
+[main 1205186] Knihovna jako submodul
  2 files changed, 4 insertions(+)
  create mode 100644 .gitmodules
  create mode 160000 lib
 pc> git notes add -m "Overeno na stroji"
 pc> git log -1
-commit 2b510bdbd81e0424c3cea48d96d1ddebbafcaedd
+commit 1205186f6340d9fdf042d98f16f88bafa76177d0
 Author: Technik <technik@dilna.local>
 Date:   Sat Mar 14 09:21:00 2026 +0100
 

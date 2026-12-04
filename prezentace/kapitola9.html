@@ -149,15 +149,15 @@ d014aec Stroj: dopravnik 260</pre></div>
   <section class="slide pohadka" id="r9-blame">
     <h2>Rentgen: kdo a kdy <span class="mute">git blame linka.tsm</span></h2>
     <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc $ git blame linka.tsm</span>
-2e0f51a0 (Technik 2026-03-14 09:07:00 +0100 1) dopravnik = 350
-^de8fe94 (Technik 2026-03-14 09:03:00 +0100 2) otoc = 95
-^de8fe94 (Technik 2026-03-14 09:03:00 +0100 3) pas = 160</pre></div></div>
+c8d3c94a (Technik 2026-03-14 09:07:00 +0100 1) &lt;Axis Name=&quot;Dopravnik&quot; Velo=&quot;250&quot;/&gt;
+^c970615 (Technik 2026-03-14 09:03:00 +0100 2) &lt;Axis Name=&quot;Otoc&quot; Velo=&quot;95&quot;/&gt;
+^c970615 (Technik 2026-03-14 09:03:00 +0100 3) &lt;Axis Name=&quot;Pas&quot; Velo=&quot;160&quot;/&gt;</pre></div></div>
     <div class="blok" data-k="1"><div class="rentgen"><div class="potreba"><b>V repozitáři se nezměnilo nic.</b></div></div></div>
     <div class="blok" data-k="2"><div class="pozn">Beze změny: <b>🧑‍🔧 stůl (soubory), 📦 krabice (index), 📍 HEAD, 🔖 moje větve (refs/heads), 🧱 objekty v .git</b></div></div>
   </section>
   <section class="slide pohadka zastav" id="r9-ty4">
     <h2>⌨️ Teď ty: Stopař <span class="mute">na svém PC</span></h2>
-    <div class="blok" data-k="0"><div class="kvar ty"><code>git blame linka.tsm</code><span>kdo změnil řádek → <i>dopravnik</i></span><code>git log -S &quot;dopravnik = 900&quot; --oneline</code><span>kde se hodnota objevila a zmizela → <i>Chyba 900</i></span></div></div>
+    <div class="blok" data-k="0"><div class="kvar ty"><code>git blame linka.tsm</code><span>kdo změnil řádek → <i>Dopravnik</i></span><code>git log -S &#x27;Velo=&quot;900&quot;&#x27; --oneline</code><span>kde se hodnota objevila a zmizela → <i>Chyba 900</i></span></div></div>
     <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Jen čteš.</div></div>
   </section>
   <section class="slide pohadka ukazka" id="r9-ty4-uk">
@@ -215,7 +215,7 @@ stroj-2026-11-20:linka.tsm:4</pre></div>
 <!--doplnek-start-->
   <section class="slide pohadka zastav" id="r9-ty6">
     <h2>⌨️ Teď ty: Hledání a zkratky <span class="mute">na svém PC</span></h2>
-    <div class="blok" data-k="0"><div class="kvar ty"><code>git grep -n dopravnik</code><span>hledat v souborech → <i>linka.tsm</i></span><code>git config alias.graf &quot;log --oneline --graph --all&quot;</code><span>vlastní zkratka</span><code>git graf -5</code><span>a použít ji → <i>Teplota zpet</i></span></div></div>
+    <div class="blok" data-k="0"><div class="kvar ty"><code>git grep -n Dopravnik</code><span>hledat v souborech → <i>linka.tsm</i></span><code>git config alias.graf &quot;log --oneline --graph --all&quot;</code><span>vlastní zkratka</span><code>git graf -5</code><span>a použít ji → <i>Teplota zpet</i></span></div></div>
     <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Zkratka je v <code>.git/config</code>.</div></div>
   </section>
   <section class="slide pohadka ukazka" id="r9-ty6-uk">
@@ -243,11 +243,11 @@ C:/dilna/linka_stara  8aaee5f (detached HEAD)</pre></div>
   <section class="slide pohadka" id="r9-worktree">
     <h2>Rentgen: git worktree</h2>
     <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc $ git worktree add ../druhy-stul HEAD~1</span>
-HEAD is now at d39577c Pridan navod
-Preparing worktree (detached HEAD d39577c)
+HEAD is now at 514ebf3 Pridan navod
+Preparing worktree (detached HEAD 514ebf3)
 <span class="p">pc $ git worktree list</span>
-~/dilna/pc          2e0f51a [main]
-~/dilna/druhy-stul  d39577c (detached HEAD)</pre></div></div>
+~/dilna/pc          c8d3c94 [main]
+~/dilna/druhy-stul  514ebf3 (detached HEAD)</pre></div></div>
     <div class="blok" data-k="1"><div class="rentgen"><div class="potreba"><b>V repozitáři se nezměnilo nic.</b></div></div></div>
     <div class="blok" data-k="2"><div class="pozn">Beze změny: <b>🧑‍🔧 stůl (soubory), 📦 krabice (index), 📍 HEAD, 🔖 moje větve (refs/heads), 🧱 objekty v .git</b></div></div>
   </section>

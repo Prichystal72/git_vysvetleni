@@ -1,54 +1,54 @@
   <section class="slide pohadka" id="r3-ff">
     <h2>Rentgen: merge bez svatby (fast-forward)</h2>
     <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc $ git merge rychlost</span>
-Updating d39577c..4914f88
+Updating 514ebf3..d9aff1b
 Fast-forward
  linka.tsm | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)</pre></div></div>
-    <div class="blok" data-k="1"><div class="rentgen"><div class="rtab"><div class="rh">místo</div><div class="rh">PŘED</div><div class="rh">PO</div><div class="rm">🧑‍🔧 stůl (soubory)</div><div class="rb"><span class="pryc">linka.tsm  36 B  #501cb1</span><span class="">poznamky.txt  24 B  #f551d9</span></div><div class="rb"><span class="nove">linka.tsm  36 B  #7d986e</span><span class="">poznamky.txt  24 B  #f551d9</span></div><div class="rm">📦 krabice (index)</div><div class="rb"><span class="pryc">linka.tsm  blob 3847e22</span><span class="">poznamky.txt  blob 683c52b</span></div><div class="rb"><span class="nove">linka.tsm  blob 7a57879</span><span class="">poznamky.txt  blob 683c52b</span></div><div class="rm">🔖 moje větve (refs/heads)</div><div class="rb"><span class="pryc">main → d39577c</span><span class="">rychlost → 4914f88</span></div><div class="rb"><span class="nove">main → 4914f88</span><span class="">rychlost → 4914f88</span></div><div class="rm">📝 poznámky v .git</div><div class="rb prazdne">nic</div><div class="rb"><span class="nove">ORIG_HEAD  d39577c</span></div></div></div></div>
+    <div class="blok" data-k="1"><div class="rentgen"><div class="rtab"><div class="rh">místo</div><div class="rh">PŘED</div><div class="rh">PO</div><div class="rm">🧑‍🔧 stůl (soubory)</div><div class="rb"><span class="pryc">linka.tsm  96 B  #7cde39</span><span class="">poznamky.txt  24 B  #f551d9</span></div><div class="rb"><span class="nove">linka.tsm  96 B  #b252b6</span><span class="">poznamky.txt  24 B  #f551d9</span></div><div class="rm">📦 krabice (index)</div><div class="rb"><span class="pryc">linka.tsm  blob a09f99f</span><span class="">poznamky.txt  blob 683c52b</span></div><div class="rb"><span class="nove">linka.tsm  blob bba2f17</span><span class="">poznamky.txt  blob 683c52b</span></div><div class="rm">🔖 moje větve (refs/heads)</div><div class="rb"><span class="pryc">main → 514ebf3</span><span class="">rychlost → d9aff1b</span></div><div class="rb"><span class="nove">main → d9aff1b</span><span class="">rychlost → d9aff1b</span></div><div class="rm">📝 poznámky v .git</div><div class="rb prazdne">nic</div><div class="rb"><span class="nove">ORIG_HEAD  514ebf3</span></div></div></div></div>
     <div class="blok" data-k="2"><div class="pozn">Beze změny: <b>📍 HEAD, 🧱 objekty v .git</b></div></div>
   </section>
 
   <section class="slide pohadka" id="r3-ff-obsah">
     <h2>Odkud se to vzalo</h2>
-    <div class="blok" data-k="0"><div class="linie"><div class="uzel"><small>📍 HEAD</small><b>main</b></div><div class="dalsi">➜</div><div class="uzel"><small>📔 commit</small><b>4914f88</b></div><div class="dalsi">➜</div><div class="uzel"><small>🌳 tree (seznam)</small><b>1e329b3</b></div><div class="dalsi">➜</div><div class="uzel"><small>🧱 blob (obsah)</small><b>7a57879</b></div><div class="dalsi">➜</div><div class="uzel"><small>🧑‍🔧 soubor na stole</small><b>linka.tsm</b></div></div></div>
-    <div class="blok" data-k="1"><div class="sloupy"><div class="obsah"><h4>linka.tsm PŘED</h4><pre>dopravnik = 300
-otoc = 95
-pas = 160</pre></div><div class="obsah"><h4>linka.tsm PO</h4><pre>dopravnik = 350
-otoc = 95
-pas = 160</pre></div></div></div>
+    <div class="blok" data-k="0"><div class="linie"><div class="uzel"><small>📍 HEAD</small><b>main</b></div><div class="dalsi">➜</div><div class="uzel"><small>📔 commit</small><b>d9aff1b</b></div><div class="dalsi">➜</div><div class="uzel"><small>🌳 tree (seznam)</small><b>5e322c7</b></div><div class="dalsi">➜</div><div class="uzel"><small>🧱 blob (obsah)</small><b>bba2f17</b></div><div class="dalsi">➜</div><div class="uzel"><small>🧑‍🔧 soubor na stole</small><b>linka.tsm</b></div></div></div>
+    <div class="blok" data-k="1"><div class="sloupy"><div class="obsah"><h4>linka.tsm PŘED</h4><pre>&lt;Axis Name=&quot;Dopravnik&quot; Velo=&quot;200&quot;/&gt;
+&lt;Axis Name=&quot;Otoc&quot; Velo=&quot;95&quot;/&gt;
+&lt;Axis Name=&quot;Pas&quot; Velo=&quot;160&quot;/&gt;</pre></div><div class="obsah"><h4>linka.tsm PO</h4><pre>&lt;Axis Name=&quot;Dopravnik&quot; Velo=&quot;350&quot;/&gt;
+&lt;Axis Name=&quot;Otoc&quot; Velo=&quot;95&quot;/&gt;
+&lt;Axis Name=&quot;Pas&quot; Velo=&quot;160&quot;/&gt;</pre></div></div></div>
     <div class="blok" data-k="2"><div class="term male"><pre><span class="p">pc $ git log --graph --all --oneline --decorate</span>
-* 4914f88 (HEAD -&gt; main, rychlost) Rychlost: dopravnik 350
-* d39577c Pridan navod
-* de8fe94 Prvni verze linky</pre></div></div>
+* d9aff1b (HEAD -&gt; main, rychlost) Rychlost: dopravnik 350
+* 514ebf3 Pridan navod
+* c970615 Prvni verze linky</pre></div></div>
   </section>
 
   <section class="slide pohadka" id="r3-svatba">
     <h2>Rentgen: opravdová svatba <span class="mute">git merge-base main navod</span></h2>
     <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc $ git merge-base main navod</span>
-4914f88c0e2d08527523174d2e77d3c8d208b099
+d9aff1bc7791eb58fa79d02fa69a9953bea4a4e3
 <span class="p">pc $ git merge --no-edit navod</span>
 Merge made by the &#x27;ort&#x27; strategy.
  poznamky.txt | 1 +
  1 file changed, 1 insertion(+)</pre></div></div>
-    <div class="blok" data-k="1"><div class="rentgen"><div class="rtab"><div class="rh">místo</div><div class="rh">PŘED</div><div class="rh">PO</div><div class="rm">🧑‍🔧 stůl (soubory)</div><div class="rb"><span class="">linka.tsm  36 B  #c74e28</span><span class="pryc">poznamky.txt  24 B  #f551d9</span></div><div class="rb"><span class="">linka.tsm  36 B  #c74e28</span><span class="nove">poznamky.txt  55 B  #b02b10</span></div><div class="rm">📦 krabice (index)</div><div class="rb"><span class="">linka.tsm  blob 82ab673</span><span class="pryc">poznamky.txt  blob 683c52b</span></div><div class="rb"><span class="">linka.tsm  blob 82ab673</span><span class="nove">poznamky.txt  blob f885f50</span></div><div class="rm">🔖 moje větve (refs/heads)</div><div class="rb"><span class="pryc">main → 79087be</span><span class="">navod → f7987a8</span><span class="">rychlost → 4914f88</span></div><div class="rb"><span class="nove">main → 584470e</span><span class="">navod → f7987a8</span><span class="">rychlost → 4914f88</span></div><div class="rm">📝 poznámky v .git</div><div class="rb"><span class="pryc">ORIG_HEAD  d39577c</span></div><div class="rb"><span class="nove">ORIG_HEAD  79087be</span></div><div class="rm">🧱 objekty v .git</div><div class="rb"><span class="pryc">volných 15, v balících 0</span></div><div class="rb"><span class="nove">volných 17, v balících 0</span></div></div></div></div>
+    <div class="blok" data-k="1"><div class="rentgen"><div class="rtab"><div class="rh">místo</div><div class="rh">PŘED</div><div class="rh">PO</div><div class="rm">🧑‍🔧 stůl (soubory)</div><div class="rb"><span class="">linka.tsm  96 B  #8bf3fe</span><span class="pryc">poznamky.txt  24 B  #f551d9</span></div><div class="rb"><span class="">linka.tsm  96 B  #8bf3fe</span><span class="nove">poznamky.txt  55 B  #b02b10</span></div><div class="rm">📦 krabice (index)</div><div class="rb"><span class="">linka.tsm  blob 0570413</span><span class="pryc">poznamky.txt  blob 683c52b</span></div><div class="rb"><span class="">linka.tsm  blob 0570413</span><span class="nove">poznamky.txt  blob f885f50</span></div><div class="rm">🔖 moje větve (refs/heads)</div><div class="rb"><span class="pryc">main → 7068350</span><span class="">navod → 5a65c9e</span><span class="">rychlost → d9aff1b</span></div><div class="rb"><span class="nove">main → ed01600</span><span class="">navod → 5a65c9e</span><span class="">rychlost → d9aff1b</span></div><div class="rm">📝 poznámky v .git</div><div class="rb"><span class="pryc">ORIG_HEAD  514ebf3</span></div><div class="rb"><span class="nove">ORIG_HEAD  7068350</span></div><div class="rm">🧱 objekty v .git</div><div class="rb"><span class="pryc">volných 15, v balících 0</span></div><div class="rb"><span class="nove">volných 17, v balících 0</span></div></div></div></div>
     <div class="blok" data-k="2"><div class="pozn">Beze změny: <b>📍 HEAD</b></div></div>
   </section>
 
   <section class="slide pohadka" id="r3-svatba-obsah">
     <h2>Rentgen: opravdová svatba: odkud se to vzalo</h2>
-    <div class="blok" data-k="0"><div class="linie"><div class="uzel"><small>📍 HEAD</small><b>main</b></div><div class="dalsi">➜</div><div class="uzel"><small>📔 commit</small><b>584470e</b></div><div class="dalsi">➜</div><div class="uzel"><small>🌳 tree (seznam)</small><b>fa24d5f</b></div><div class="dalsi">➜</div><div class="uzel"><small>🧱 blob (obsah)</small><b>f885f50</b></div><div class="dalsi">➜</div><div class="uzel"><small>🧑‍🔧 soubor na stole</small><b>poznamky.txt</b></div></div></div>
+    <div class="blok" data-k="0"><div class="linie"><div class="uzel"><small>📍 HEAD</small><b>main</b></div><div class="dalsi">➜</div><div class="uzel"><small>📔 commit</small><b>ed01600</b></div><div class="dalsi">➜</div><div class="uzel"><small>🌳 tree (seznam)</small><b>cf0f1fd</b></div><div class="dalsi">➜</div><div class="uzel"><small>🧱 blob (obsah)</small><b>f885f50</b></div><div class="dalsi">➜</div><div class="uzel"><small>🧑‍🔧 soubor na stole</small><b>poznamky.txt</b></div></div></div>
     <div class="blok" data-k="1"><div class="sloupy"><div class="obsah"><h4>poznamky.txt PŘED</h4><pre>1. zapni hlavni vypinac</pre></div><div class="obsah"><h4>poznamky.txt PO</h4><pre>1. zapni hlavni vypinac
 2. zkontroluj nouzove tlacitko</pre></div></div></div>
     <div class="blok" data-k="2"><div class="term male"><pre><span class="p">pc $ git log --graph --all --oneline --decorate</span>
-*   584470e (HEAD -&gt; main) Merge branch &#x27;navod&#x27;
+*   ed01600 (HEAD -&gt; main) Merge branch &#x27;navod&#x27;
 |\  
-| * f7987a8 (navod) Navod: nouzove tlacitko
-* | 79087be Pas 170
+| * 5a65c9e (navod) Navod: nouzove tlacitko
+* | 7068350 Pas 170
 |/  
-* 4914f88 (rychlost) Rychlost: dopravnik 350
-* d39577c Pridan navod
-* de8fe94 Prvni verze linky</pre></div></div>
+* d9aff1b (rychlost) Rychlost: dopravnik 350
+* 514ebf3 Pridan navod
+* c970615 Prvni verze linky</pre></div></div>
   </section>
 
   <section class="slide pohadka" id="r3-konflikt">
@@ -59,37 +59,37 @@ Auto-merging linka.tsm
 Automatic merge failed; fix conflicts and then commit the result.
 <span class="p">pc $ git status --short</span>
 UU linka.tsm</pre></div></div>
-    <div class="blok" data-k="1"><div class="rentgen"><div class="rtab"><div class="rh">místo</div><div class="rh">PŘED</div><div class="rh">PO</div><div class="rm">🧑‍🔧 stůl (soubory)</div><div class="rb"><span class="pryc">linka.tsm  36 B  #9a1fba</span><span class="">poznamky.txt  55 B  #b02b10</span></div><div class="rb"><span class="nove">linka.tsm  88 B  #a1e0ea</span><span class="">poznamky.txt  55 B  #b02b10</span></div><div class="rm">📦 krabice (index)</div><div class="rb"><span class="pryc">linka.tsm  blob 690b2d6</span><span class="">poznamky.txt  blob f885f50</span></div><div class="rb"><span class="nove">linka.tsm  blob 82ab673  stupeň 1</span><span class="nove">linka.tsm  blob 690b2d6  stupeň 2</span><span class="nove">linka.tsm  blob f4bf6ac  stupeň 3</span><span class="">poznamky.txt  blob f885f50</span></div><div class="rm">📝 poznámky v .git</div><div class="rb"><span class="pryc">ORIG_HEAD  79087be</span></div><div class="rb"><span class="nove">ORIG_HEAD  418acd6</span><span class="nove">MERGE_HEAD  4dad65a</span></div><div class="rm">🧱 objekty v .git</div><div class="rb"><span class="pryc">volných 23, v balících 0</span></div><div class="rb"><span class="nove">volných 25, v balících 0</span></div></div></div></div>
+    <div class="blok" data-k="1"><div class="rentgen"><div class="rtab"><div class="rh">místo</div><div class="rh">PŘED</div><div class="rh">PO</div><div class="rm">🧑‍🔧 stůl (soubory)</div><div class="rb"><span class="pryc">linka.tsm  96 B  #0a28f8</span><span class="">poznamky.txt  55 B  #b02b10</span></div><div class="rb"><span class="nove">linka.tsm  168 B  #f81c24</span><span class="">poznamky.txt  55 B  #b02b10</span></div><div class="rm">📦 krabice (index)</div><div class="rb"><span class="pryc">linka.tsm  blob 1efb876</span><span class="">poznamky.txt  blob f885f50</span></div><div class="rb"><span class="nove">linka.tsm  blob 0570413  stupeň 1</span><span class="nove">linka.tsm  blob 1efb876  stupeň 2</span><span class="nove">linka.tsm  blob adc19b3  stupeň 3</span><span class="">poznamky.txt  blob f885f50</span></div><div class="rm">📝 poznámky v .git</div><div class="rb"><span class="pryc">ORIG_HEAD  7068350</span></div><div class="rb"><span class="nove">ORIG_HEAD  d0ab98d</span><span class="nove">MERGE_HEAD  45407ff</span></div><div class="rm">🧱 objekty v .git</div><div class="rb"><span class="pryc">volných 23, v balících 0</span></div><div class="rb"><span class="nove">volných 25, v balících 0</span></div></div></div></div>
     <div class="blok" data-k="2"><div class="pozn">Beze změny: <b>📍 HEAD, 🔖 moje větve (refs/heads)</b></div></div>
   </section>
 
   <section class="slide pohadka" id="r3-konflikt-obsah">
     <h2>Rentgen: konflikt: odkud se to vzalo</h2>
-    <div class="blok" data-k="0"><div class="linie"><div class="uzel"><small>📍 HEAD</small><b>main</b></div><div class="dalsi">➜</div><div class="uzel"><small>📔 commit</small><b>418acd6</b></div><div class="dalsi">➜</div><div class="uzel"><small>🌳 tree (seznam)</small><b>d4f0cf0</b></div><div class="dalsi">➜</div><div class="uzel"><small>🧱 blob (obsah)</small><b>690b2d6</b></div><div class="dalsi">➜</div><div class="uzel"><small>🧑‍🔧 soubor na stole</small><b>linka.tsm</b></div></div></div>
-    <div class="blok" data-k="1"><div class="sloupy"><div class="obsah"><h4>linka.tsm PŘED</h4><pre>dopravnik = 200
-otoc = 95
-pas = 170</pre></div><div class="obsah"><h4>linka.tsm PO</h4><pre>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
-dopravnik = 200
+    <div class="blok" data-k="0"><div class="linie"><div class="uzel"><small>📍 HEAD</small><b>main</b></div><div class="dalsi">➜</div><div class="uzel"><small>📔 commit</small><b>d0ab98d</b></div><div class="dalsi">➜</div><div class="uzel"><small>🌳 tree (seznam)</small><b>24b0831</b></div><div class="dalsi">➜</div><div class="uzel"><small>🧱 blob (obsah)</small><b>1efb876</b></div><div class="dalsi">➜</div><div class="uzel"><small>🧑‍🔧 soubor na stole</small><b>linka.tsm</b></div></div></div>
+    <div class="blok" data-k="1"><div class="sloupy"><div class="obsah"><h4>linka.tsm PŘED</h4><pre>&lt;Axis Name=&quot;Dopravnik&quot; Velo=&quot;200&quot;/&gt;
+&lt;Axis Name=&quot;Otoc&quot; Velo=&quot;95&quot;/&gt;
+&lt;Axis Name=&quot;Pas&quot; Velo=&quot;170&quot;/&gt;</pre></div><div class="obsah"><h4>linka.tsm PO</h4><pre>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+&lt;Axis Name=&quot;Dopravnik&quot; Velo=&quot;200&quot;/&gt;
 =======
-dopravnik = 500
+&lt;Axis Name=&quot;Dopravnik&quot; Velo=&quot;500&quot;/&gt;
 &gt;&gt;&gt;&gt;&gt;&gt;&gt; rychle
-otoc = 95
-pas = 170</pre></div></div></div>
+&lt;Axis Name=&quot;Otoc&quot; Velo=&quot;95&quot;/&gt;
+&lt;Axis Name=&quot;Pas&quot; Velo=&quot;170&quot;/&gt;</pre></div></div></div>
     <div class="blok" data-k="2"><div class="term male"><pre><span class="p">pc $ git log --graph --all --oneline --decorate</span>
-* 418acd6 (HEAD -&gt; main) Opatrne: dopravnik 200
-| * 4dad65a (rychle) Rychle: dopravnik 500
+* d0ab98d (HEAD -&gt; main) Opatrne: dopravnik 200
+| * 45407ff (rychle) Rychle: dopravnik 500
 |/  
-*   584470e Merge branch &#x27;navod&#x27;
+*   ed01600 Merge branch &#x27;navod&#x27;
 |\  
-| * f7987a8 (navod) Navod: nouzove tlacitko
-* | 79087be Pas 170
+| * 5a65c9e (navod) Navod: nouzove tlacitko
+* | 7068350 Pas 170
 …</pre></div></div>
   </section>
 
   <section class="slide pohadka" id="r3-abort">
     <h2>Rentgen: útěk od oltáře <span class="mute">git merge --abort</span></h2>
     <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc $ git merge --abort</span></pre></div></div>
-    <div class="blok" data-k="1"><div class="rentgen"><div class="rtab"><div class="rh">místo</div><div class="rh">PŘED</div><div class="rh">PO</div><div class="rm">🧑‍🔧 stůl (soubory)</div><div class="rb"><span class="pryc">linka.tsm  88 B  #a1e0ea</span><span class="">poznamky.txt  55 B  #b02b10</span></div><div class="rb"><span class="nove">linka.tsm  36 B  #9a1fba</span><span class="">poznamky.txt  55 B  #b02b10</span></div><div class="rm">📦 krabice (index)</div><div class="rb"><span class="pryc">linka.tsm  blob 82ab673  stupeň 1</span><span class="pryc">linka.tsm  blob 690b2d6  stupeň 2</span><span class="pryc">linka.tsm  blob f4bf6ac  stupeň 3</span><span class="">poznamky.txt  blob f885f50</span></div><div class="rb"><span class="nove">linka.tsm  blob 690b2d6</span><span class="">poznamky.txt  blob f885f50</span></div><div class="rm">📝 poznámky v .git</div><div class="rb"><span class="">ORIG_HEAD  418acd6</span><span class="pryc">MERGE_HEAD  4dad65a</span></div><div class="rb"><span class="">ORIG_HEAD  418acd6</span></div></div></div></div>
+    <div class="blok" data-k="1"><div class="rentgen"><div class="rtab"><div class="rh">místo</div><div class="rh">PŘED</div><div class="rh">PO</div><div class="rm">🧑‍🔧 stůl (soubory)</div><div class="rb"><span class="pryc">linka.tsm  168 B  #f81c24</span><span class="">poznamky.txt  55 B  #b02b10</span></div><div class="rb"><span class="nove">linka.tsm  96 B  #0a28f8</span><span class="">poznamky.txt  55 B  #b02b10</span></div><div class="rm">📦 krabice (index)</div><div class="rb"><span class="pryc">linka.tsm  blob 0570413  stupeň 1</span><span class="pryc">linka.tsm  blob 1efb876  stupeň 2</span><span class="pryc">linka.tsm  blob adc19b3  stupeň 3</span><span class="">poznamky.txt  blob f885f50</span></div><div class="rb"><span class="nove">linka.tsm  blob 1efb876</span><span class="">poznamky.txt  blob f885f50</span></div><div class="rm">📝 poznámky v .git</div><div class="rb"><span class="">ORIG_HEAD  d0ab98d</span><span class="pryc">MERGE_HEAD  45407ff</span></div><div class="rb"><span class="">ORIG_HEAD  d0ab98d</span></div></div></div></div>
     <div class="blok" data-k="2"><div class="pozn">Beze změny: <b>📍 HEAD, 🔖 moje větve (refs/heads), 🧱 objekty v .git</b></div></div>
   </section>
 
@@ -100,25 +100,25 @@ Auto-merging linka.tsm
 Merge made by the &#x27;ort&#x27; strategy.
  linka.tsm | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)</pre></div></div>
-    <div class="blok" data-k="1"><div class="rentgen"><div class="rtab"><div class="rh">místo</div><div class="rh">PŘED</div><div class="rh">PO</div><div class="rm">🧑‍🔧 stůl (soubory)</div><div class="rb"><span class="pryc">linka.tsm  36 B  #9a1fba</span><span class="">poznamky.txt  55 B  #b02b10</span></div><div class="rb"><span class="nove">linka.tsm  36 B  #cde2e6</span><span class="">poznamky.txt  55 B  #b02b10</span></div><div class="rm">📦 krabice (index)</div><div class="rb"><span class="pryc">linka.tsm  blob 690b2d6</span><span class="">poznamky.txt  blob f885f50</span></div><div class="rb"><span class="nove">linka.tsm  blob f4bf6ac</span><span class="">poznamky.txt  blob f885f50</span></div><div class="rm">🔖 moje větve (refs/heads)</div><div class="rb"><span class="pryc">main → 418acd6</span><span class="">navod → f7987a8</span><span class="">rychle → 4dad65a</span><span class="">rychlost → 4914f88</span></div><div class="rb"><span class="nove">main → 39182fa</span><span class="">navod → f7987a8</span><span class="">rychle → 4dad65a</span><span class="">rychlost → 4914f88</span></div><div class="rm">🧱 objekty v .git</div><div class="rb"><span class="pryc">volných 25, v balících 0</span></div><div class="rb"><span class="nove">volných 26, v balících 0</span></div></div></div></div>
+    <div class="blok" data-k="1"><div class="rentgen"><div class="rtab"><div class="rh">místo</div><div class="rh">PŘED</div><div class="rh">PO</div><div class="rm">🧑‍🔧 stůl (soubory)</div><div class="rb"><span class="pryc">linka.tsm  96 B  #0a28f8</span><span class="">poznamky.txt  55 B  #b02b10</span></div><div class="rb"><span class="nove">linka.tsm  96 B  #e244d1</span><span class="">poznamky.txt  55 B  #b02b10</span></div><div class="rm">📦 krabice (index)</div><div class="rb"><span class="pryc">linka.tsm  blob 1efb876</span><span class="">poznamky.txt  blob f885f50</span></div><div class="rb"><span class="nove">linka.tsm  blob adc19b3</span><span class="">poznamky.txt  blob f885f50</span></div><div class="rm">🔖 moje větve (refs/heads)</div><div class="rb"><span class="pryc">main → d0ab98d</span><span class="">navod → 5a65c9e</span><span class="">rychle → 45407ff</span><span class="">rychlost → d9aff1b</span></div><div class="rb"><span class="nove">main → 7f47bfb</span><span class="">navod → 5a65c9e</span><span class="">rychle → 45407ff</span><span class="">rychlost → d9aff1b</span></div><div class="rm">🧱 objekty v .git</div><div class="rb"><span class="pryc">volných 25, v balících 0</span></div><div class="rb"><span class="nove">volných 26, v balících 0</span></div></div></div></div>
     <div class="blok" data-k="2"><div class="pozn">Beze změny: <b>📍 HEAD, 📝 poznámky v .git</b></div></div>
   </section>
 
   <section class="slide pohadka" id="r3-theirs-obsah">
     <h2>Rentgen: strategie -X theirs: odkud se to vzalo</h2>
-    <div class="blok" data-k="0"><div class="linie"><div class="uzel"><small>📍 HEAD</small><b>main</b></div><div class="dalsi">➜</div><div class="uzel"><small>📔 commit</small><b>39182fa</b></div><div class="dalsi">➜</div><div class="uzel"><small>🌳 tree (seznam)</small><b>9a5d50c</b></div><div class="dalsi">➜</div><div class="uzel"><small>🧱 blob (obsah)</small><b>f4bf6ac</b></div><div class="dalsi">➜</div><div class="uzel"><small>🧑‍🔧 soubor na stole</small><b>linka.tsm</b></div></div></div>
-    <div class="blok" data-k="1"><div class="sloupy"><div class="obsah"><h4>linka.tsm PŘED</h4><pre>dopravnik = 200
-otoc = 95
-pas = 170</pre></div><div class="obsah"><h4>linka.tsm PO</h4><pre>dopravnik = 500
-otoc = 95
-pas = 170</pre></div></div></div>
+    <div class="blok" data-k="0"><div class="linie"><div class="uzel"><small>📍 HEAD</small><b>main</b></div><div class="dalsi">➜</div><div class="uzel"><small>📔 commit</small><b>7f47bfb</b></div><div class="dalsi">➜</div><div class="uzel"><small>🌳 tree (seznam)</small><b>c15e0fc</b></div><div class="dalsi">➜</div><div class="uzel"><small>🧱 blob (obsah)</small><b>adc19b3</b></div><div class="dalsi">➜</div><div class="uzel"><small>🧑‍🔧 soubor na stole</small><b>linka.tsm</b></div></div></div>
+    <div class="blok" data-k="1"><div class="sloupy"><div class="obsah"><h4>linka.tsm PŘED</h4><pre>&lt;Axis Name=&quot;Dopravnik&quot; Velo=&quot;200&quot;/&gt;
+&lt;Axis Name=&quot;Otoc&quot; Velo=&quot;95&quot;/&gt;
+&lt;Axis Name=&quot;Pas&quot; Velo=&quot;170&quot;/&gt;</pre></div><div class="obsah"><h4>linka.tsm PO</h4><pre>&lt;Axis Name=&quot;Dopravnik&quot; Velo=&quot;500&quot;/&gt;
+&lt;Axis Name=&quot;Otoc&quot; Velo=&quot;95&quot;/&gt;
+&lt;Axis Name=&quot;Pas&quot; Velo=&quot;170&quot;/&gt;</pre></div></div></div>
     <div class="blok" data-k="2"><div class="term male"><pre><span class="p">pc $ git log --graph --all --oneline --decorate</span>
-*   39182fa (HEAD -&gt; main) Merge branch &#x27;rychle&#x27;
+*   7f47bfb (HEAD -&gt; main) Merge branch &#x27;rychle&#x27;
 |\  
-| * 4dad65a (rychle) Rychle: dopravnik 500
-* | 418acd6 Opatrne: dopravnik 200
+| * 45407ff (rychle) Rychle: dopravnik 500
+* | d0ab98d Opatrne: dopravnik 200
 |/  
-*   584470e Merge branch &#x27;navod&#x27;
+*   ed01600 Merge branch &#x27;navod&#x27;
 |\  
 …</pre></div></div>
   </section>
@@ -131,7 +131,7 @@ pas = 170</pre></div></div></div>
 
   <section class="slide pohadka zastav" id="r3-ty1">
     <h2>⌨️ Teď ty: Merge bez svatby <span class="mute">na svém PC</span></h2>
-    <div class="blok" data-k="0"><div class="kvar ty"><code>cd ~/dilna/pc</code><span>vejdi do svého repa</span><code>git switch -c rychlost</code><span>nová branch</span><code>echo &quot;dopravnik = 450&quot; &gt; linka.tsm</code><span>změna</span><code>git commit -am &quot;Rychlost 450&quot;</code><span>commit</span><code>git switch main</code><span>zpět</span><code>git merge rychlost</code><span>sloučit → <i>Fast-forward</i></span></div></div>
+    <div class="blok" data-k="0"><div class="kvar ty"><code>cd ~/dilna/pc</code><span>vejdi do svého repa</span><code>git switch -c rychlost</code><span>nová branch</span><code>echo &#x27;&lt;Axis Name=&quot;Dopravnik&quot; Velo=&quot;450&quot;/&gt;&#x27; &gt; linka.tsm</code><span>změna</span><code>git commit -am &quot;Rychlost 450&quot;</code><span>commit</span><code>git switch main</code><span>zpět</span><code>git merge rychlost</code><span>sloučit → <i>Fast-forward</i></span></div></div>
     <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> <code>main</code> se jen posunula, nový commit nevznikl.</div></div>
   </section>
 
@@ -167,7 +167,7 @@ pas = 170</pre></div></div></div>
 
   <section class="slide pohadka zastav" id="r3-ty3">
     <h2>⌨️ Teď ty: Vyvolej konflikt <span class="mute">(1/2)</span></h2>
-    <div class="blok" data-k="0"><div class="kvar ty husty"><code>git switch -c rychle</code><span>nová branch</span><code>echo &quot;dopravnik = 500&quot; &gt; linka.tsm</code><span>Franta chce rychle</span><code>git commit -am &quot;Rychle 500&quot;</code><span>commit</span><code>git switch main</code><span>zpět</span><code>echo &quot;dopravnik = 200&quot; &gt; linka.tsm</code><span>ty chceš pomalu</span><code>git commit -am &quot;Opatrne 200&quot;</code><span>commit</span><code>git merge rychle</code><span>střet → <i>CONFLICT</i></span><code>cat linka.tsm</code><span>značky v souboru → <i>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</i></span></div></div>
+    <div class="blok" data-k="0"><div class="kvar ty husty"><code>git switch -c rychle</code><span>nová branch</span><code>echo &#x27;&lt;Axis Name=&quot;Dopravnik&quot; Velo=&quot;500&quot;/&gt;&#x27; &gt; linka.tsm</code><span>Franta chce rychle</span><code>git commit -am &quot;Rychle 500&quot;</code><span>commit</span><code>git switch main</code><span>zpět</span><code>echo &#x27;&lt;Axis Name=&quot;Dopravnik&quot; Velo=&quot;200&quot;/&gt;&#x27; &gt; linka.tsm</code><span>ty chceš pomalu</span><code>git commit -am &quot;Opatrne 200&quot;</code><span>commit</span><code>git merge rychle</code><span>střet → <i>CONFLICT</i></span><code>cat linka.tsm</code><span>značky v souboru → <i>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</i></span></div></div>
     <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> pokračuje na dalším snímku.</div></div>
   </section>
 
@@ -191,7 +191,7 @@ pas = 170</pre></div></div></div>
 
   <section class="slide pohadka zastav" id="r3-ty4">
     <h2>⌨️ Teď ty: Rozhodni konflikt <span class="mute">na svém PC</span></h2>
-    <div class="blok" data-k="0"><div class="kvar ty"><code>echo &quot;dopravnik = 480&quot; &gt; linka.tsm</code><span>tvoje rozhodnutí (bez značek)</span><code>git add linka.tsm</code><span>vyřešeno</span><code>git commit --no-edit</code><span>dokončit merge</span><code>git status</code><span>čisto → <i>working tree clean</i></span></div></div>
+    <div class="blok" data-k="0"><div class="kvar ty"><code>echo &#x27;&lt;Axis Name=&quot;Dopravnik&quot; Velo=&quot;480&quot;/&gt;&#x27; &gt; linka.tsm</code><span>tvoje rozhodnutí (bez značek)</span><code>git add linka.tsm</code><span>vyřešeno</span><code>git commit --no-edit</code><span>dokončit merge</span><code>git status</code><span>čisto → <i>working tree clean</i></span></div></div>
     <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Konflikt je uzavřený merge commitem.</div></div>
   </section>
 
@@ -203,7 +203,7 @@ pas = 170</pre></div></div></div>
 
   <section class="slide pohadka zastav" id="r3-ty5">
     <h2>⌨️ Teď ty: Uteč z konfliktu <span class="mute">(1/2)</span></h2>
-    <div class="blok" data-k="0"><div class="kvar ty husty"><code>git switch -c rychle2</code><span>nová branch</span><code>echo &quot;dopravnik = 600&quot; &gt; linka.tsm</code><span>změna</span><code>git commit -am &quot;Rychle 600&quot;</code><span>commit</span><code>git switch main</code><span>zpět</span><code>echo &quot;dopravnik = 150&quot; &gt; linka.tsm</code><span>jiná změna</span><code>git commit -am &quot;Opatrne 150&quot;</code><span>commit</span><code>git merge rychle2</code><span>střet → <i>CONFLICT</i></span><code>git merge --abort</code><span>útěk</span></div></div>
+    <div class="blok" data-k="0"><div class="kvar ty husty"><code>git switch -c rychle2</code><span>nová branch</span><code>echo &#x27;&lt;Axis Name=&quot;Dopravnik&quot; Velo=&quot;600&quot;/&gt;&#x27; &gt; linka.tsm</code><span>změna</span><code>git commit -am &quot;Rychle 600&quot;</code><span>commit</span><code>git switch main</code><span>zpět</span><code>echo &#x27;&lt;Axis Name=&quot;Dopravnik&quot; Velo=&quot;150&quot;/&gt;&#x27; &gt; linka.tsm</code><span>jiná změna</span><code>git commit -am &quot;Opatrne 150&quot;</code><span>commit</span><code>git merge rychle2</code><span>střet → <i>CONFLICT</i></span><code>git merge --abort</code><span>útěk</span></div></div>
     <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> pokračuje na dalším snímku.</div></div>
   </section>
 
