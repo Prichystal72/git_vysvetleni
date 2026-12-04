@@ -13,7 +13,8 @@ window.SCENAR = [
    "Na ponku zkouška visí opravená knihovna. Pepa ji chce na main, ale bez zbytku pokusů.",
    "Nejdřív se podívá, co má zkouška navíc.",
    "Pak utrhne jedinou třešeň: git cherry-pick a otisk té fotky.",
-   "Git hlásí: na main je nová fotka se stejnou změnou a přibyl soubor Snimac.lib."
+   "Git hlásí: na main je nová fotka se stejnou změnou a přibyl soubor Snimac.lib.",
+   "Utrhni jednu třešeň, ne celý strom."
   ],
   "titul": "Utrhnout jednu třešeň"
  },
@@ -32,7 +33,7 @@ window.SCENAR = [
   "vety": [
    "Zip na silnici. Dvě řady aut se střídavě zařadí do jedné.",
    "Graf ukazuje rozjetou linii: Franta poslal svou fotku, Pepa má svou.",
-   "Pull s přepínačem rebase nespojuje svatbou, ale zařadí Pepovu fotku až za Frantovu."
+   "Pull s přepínačem rebase nespojuje svatbou, ale zařadí Pepovu fotku až za Frantovu. Technicky: git si Pepovu fotku odloží, stáhne Frantovu a Pepovu znovu vyfotí za ni. Proto má Pepova fotka potom jiný otisk."
   ],
   "titul": "Zip na silnici"
  },
@@ -52,8 +53,9 @@ window.SCENAR = [
   "vety": [
    "Drtič. Na větvi ladění jsou čtyři pokusy, nikdo je nechce v kronice vidět.",
    "Tady jsou: čtyři malé fotky.",
-   "Merge s přepínačem squash je slisuje do krabice.",
-   "Git říká: slisoval jsem to, fotku udělej sám. Ze čtyř pokusů je jedna úhledná fotka."
+   "Merge s přepínačem squash je slisuje do krabice. Squash nic nevyfotí. Jen sloučí všechny změny z větve do krabice a komit uděláš ty, s jednou pořádnou zprávou.",
+   "Git říká: slisoval jsem to, fotku udělej sám. Ze čtyř pokusů je jedna úhledná fotka.",
+   "Deset fotek oprava zmáčkni do jedné rozumné."
   ],
   "titul": "Drtič"
  },
@@ -70,9 +72,10 @@ window.SCENAR = [
   "id": "k6-hvezda",
   "vety": [
    "Zlatá hvězda. Verzi, která běží na stroji, si Pepa označí štítkem.",
-   "Git tag přilepí hvězdu na fotku.",
+   "Git tag přilepí hvězdu na fotku. Tag je jako větev, jen se nikdy nehýbe. Mínus a udělá takzvaný anotovaný tag, který si pamatuje i autora, datum a popisek.",
    "Ale pozor! Obyčejný puš hvězdu nepošle. Musí se poslat zvlášť.",
-   "Git řekne: všechno aktuální. Jenže hrad hvězdu nemá. Teprve puš se jménem štítku ji tam dostane."
+   "Git řekne: všechno aktuální. Jenže hrad hvězdu nemá. Teprve puš se jménem štítku ji tam dostane.",
+   "Větev ujíždí, hvězda svítí pořád na stejném místě."
   ],
   "titul": "Zlatá hvězda"
  },
@@ -80,8 +83,9 @@ window.SCENAR = [
   "id": "k6-detektiv",
   "vety": [
    "Stroj zlobí a nikdo neví, od které verze. Přichází detektiv bisect.",
-   "Řekneš mu, kde bylo dobře a kde špatně, a on položí na stůl verzi uprostřed.",
-   "Git píše: zbývají čtyři podezřelí, stačí asi dva výslechy."
+   "Řekneš mu, kde bylo dobře a kde špatně, a on položí na stůl verzi uprostřed. Na každou verzi odpovíš good, dobře, nebo bad, špatně. Bisect pokaždé zahodí polovinu podezřelých.",
+   "Git píše: zbývají čtyři podezřelí, stačí asi dva výslechy.",
+   "Bisect půlí. Tisíc fotek, jen deset otázek."
   ],
   "titul": "Detektiv půlí"
  },

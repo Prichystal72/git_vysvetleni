@@ -59,7 +59,7 @@ window.SCENAR = [
   "vety": [
    "Teď svatba. Merge origin main spojí obě fotky do jedné svatební.",
    "Graf ukazuje vidličku, která se zase spojila.",
-   "A pozor na zvláštnost: status teď hlásí ahead dva. Proč dva? Hrad nemá můj deník a nemá ani novou svatební fotku.",
+   "A pozor na zvláštnost: status teď hlásí ahead dva. Proč dva? Hrad nemá můj deník a nemá ani novou svatební fotku. Ahead dva počítá všechny fotky, které hrad ještě neviděl. Deník je jedna, svatební fotka druhá.",
    "Bouchal odnese obě na hrad a jsme zase srovnaní. Konec rozebírání."
   ]
  },
@@ -114,8 +114,8 @@ window.SCENAR = [
   "titul": "Značky konfliktu",
   "vety": [
    "Podíváme se do souboru. Gitík tam položil oba kousky dortu vedle sebe.",
-   "Nahoře za sedmi šipkami a slovem HEAD je Pepův kousek. Rovnítka jsou nůž mezi kousky.",
-   "A dole za šipkami doprava je Frantův kousek s otiskem jeho commitu.",
+   "Nahoře za sedmi šipkami a slovem HEAD je Pepův kousek. Rovnítka jsou nůž mezi kousky. Sedm menšítek znamená začátek sporu. HEAD je tvoje aktuální verze, tedy Pepova.",
+   "A dole za šipkami doprava je Frantův kousek s otiskem jeho commitu. Sedm většítek znamená konec sporu. Mezi rovnítky a většítky je cizí verze. Značky musíš smazat ručně, jinak by v souboru zůstaly.",
    "Gitík neupekl nový dort. Jen oba kousky položil vedle sebe a čeká na tebe."
   ]
  },
@@ -125,7 +125,8 @@ window.SCENAR = [
   "vety": [
    "Kde co teď je? Na stole leží soubor se značkami.",
    "V krabici jsou tři talíře. Jednička je původní dort, dvojka Pepův, trojka Frantův. Ls files s u je ukáže i s otisky.",
-   "V albu jsou oba commity. Svatba zatím nebyla."
+   "V albu jsou oba commity. Svatba zatím nebyla.",
+   "Pozor: při rebase se ours a theirs prohodí."
   ]
  },
  {
@@ -142,7 +143,7 @@ window.SCENAR = [
   "id": "k3-binar",
   "titul": "Binární konflikt",
   "vety": [
-   "A teď to horší. Oba změnili binární projekt linka.pro. Git hlásí: binární soubory spojit neumím.",
+   "A teď to horší. Oba změnili binární projekt linka.pro. Git hlásí: binární soubory spojit neumím. Binární soubor není text na řádky, ale hromada bajtů. Git v něm nenajde řádek, který by mohl porovnat.",
    "Žádné cedulky. Na stole leží celý Pepův dort. Frantův je schovaný v krabici pod trojkou.",
    "Slepit dva projekty PLC je jako slepit dva dorty izolepou. Nejí se to."
   ]
@@ -152,7 +153,8 @@ window.SCENAR = [
   "titul": "merge --abort",
   "vety": [
    "Nechce se ti to teď řešit? Merge abort, útěk od oltáře.",
-   "Vše je jako před svatbou. Jen soubory, které sis mezitím vytáhl, zůstaly ležet. O těch Gitík neví."
+   "Vše je jako před svatbou. Jen soubory, které sis mezitím vytáhl, zůstaly ležet. O těch Gitík neví.",
+   "Když svatba nevyjde, abort ji zruší, jako by nikdy nebyla."
   ]
  },
  {

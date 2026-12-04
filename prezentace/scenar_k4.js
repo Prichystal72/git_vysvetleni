@@ -32,7 +32,8 @@ window.SCENAR = [
   "vety": [
    "Pepa se vrátí k hlavnímu ponku. Branch s v ukáže oba ponky.",
    "Přeloženo: main je srovnaný s hradem. Hvězdička znamená, tady teď stojíš. A druhý ponk má svou vlastní fotku.",
-   "Na stole je zase rychlost z main. Zkouška nezmizela, jen leží na svém ponku."
+   "Na stole je zase rychlost z main. Zkouška nezmizela, jen leží na svém ponku.",
+   "Switch mínus je tlačítko zpět."
   ]
  },
  {
@@ -68,7 +69,8 @@ window.SCENAR = [
   "titul": "Stroj času",
   "vety": [
    "A teď stroj času. Pepa chce vidět, jak linka vypadala v první verzi.",
-   "Switch detach a otisk první fotky. Přeloženo: stojíš u první fotky a stůl se přestavěl na tehdejší stav."
+   "Switch detach a otisk první fotky. Přeloženo: stojíš u první fotky a stůl se přestavěl na tehdejší stav. Detach znamená odpojit. Hed, tedy ukazatel kde stojíš, se odpojí od jmenovky main a ukazuje rovnou na starou fotku. Main zůstal tam, kde byl.",
+   "Odpojený hed znamená výlet do minulosti. Nic tam nestav bez větve."
   ]
  },
  {
@@ -77,7 +79,8 @@ window.SCENAR = [
   "vety": [
    "Rozebereme to do šroubku. Před cestou: deset souborů, každý se svým otiskem.",
    "Po cestě: devět souborů.",
-   "Knihovna snímače zmizela, v první verzi ještě nebyla. Projekt a jeho soubory mají jiné otisky, jsou to tehdejší bajty. A log s poznámkou zůstaly, protože na ignorované a nesledované Gitík nesahá."
+   "Knihovna snímače zmizela, v první verzi ještě nebyla. Projekt a jeho soubory mají jiné otisky, jsou to tehdejší bajty. A log s poznámkou zůstaly, protože na ignorované a nesledované Gitík nesahá.",
+   "Než přepneš ponk, ukliď stůl, nebo ho schovej do stashe."
   ]
  },
  {
@@ -95,7 +98,8 @@ window.SCENAR = [
   "titul": "Nepustím tě",
   "vety": [
    "Jindy měl Pepa na stole rozdělanou úpravu a chtěl cestovat. Gitík ho nepustil.",
-   "Přeloženo: tvou rozdělanou práci bych přepsal. Vyfoť ji, nebo ji schovej do šuplíku. A slovo aborting znamená: nikam nejdu a nic neměním."
+   "Přeloženo: tvou rozdělanou práci bych přepsal. Vyfoť ji, nebo ji schovej do šuplíku. A slovo aborting znamená: nikam nejdu a nic neměním.",
+   "Git tě nepustí, aby ti nesnědl práci. Hodný git."
   ]
  },
  {
@@ -104,7 +108,7 @@ window.SCENAR = [
   "vety": [
    "Na to je tajný šuplík. Stash.",
    "Stash push s popiskem schová stůl i krabici do šuplíku. Stash list ukáže, co v šuplíku je.",
-   "Přeloženo: uklidil jsem to do šuplíku s cedulkou rozdělané. Šuplík nula je ten poslední. A stůl je čistý, můžeš cestovat."
+   "Přeloženo: uklidil jsem to do šuplíku s cedulkou rozdělané. Šuplík nula je ten poslední. A stůl je čistý, můžeš cestovat. Stash zavináč nula je adresa šuplíku. Vrátíš ho příkazem stash pop: věci se vybalí na stůl a šuplík se vyprázdní."
   ]
  },
  {
@@ -122,7 +126,7 @@ window.SCENAR = [
   "titul": "Dědeček checkout",
   "vety": [
    "Na konec dědeček checkout. Umí udělat ponk, přejít k ponku i vrátit soubor.",
-   "Dnes na to máme dva mladší příkazy. Switch pro ponky a restore pro soubory. Checkout s dvěma pomlčkami a souborem zahodí tvoje úpravy navždy.",
+   "Dnes na to máme dva mladší příkazy. Switch pro ponky a restore pro soubory. Checkout s dvěma pomlčkami a souborem zahodí tvoje úpravy navždy. Dvě pomlčky říkají: dál už nejsou přepínače ani větve, jen jména souborů. Tak git ví, že main je soubor, ne větev.",
    "Checkout je švýcarský nůž. Jedna čepel krájí chleba, druhá tvoji práci. Bez varování."
   ]
  },

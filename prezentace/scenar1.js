@@ -66,7 +66,7 @@ window.SCENAR = [
   "id": "p-status",
   "titul": "git status",
   "vety": [
-   "Nejdůležitější otázka pro Gitíka zní: git status. Kde co je?",
+   "Nejdůležitější otázka pro Gitíka zní: git status. Kde co je? Status nic nemění, jen se dívá. Klidně ho pouštěj po každém kroku.",
    "Untracked znamená, že Gitík soubor vidí na stole, ale nehlídá ho. Kdyby zmizel, nikdo ho nevrátí.",
    "Ignored jsou soubory, které má schválně přehlížet, třeba log.",
    "A no commits yet: album je prázdné. Zatím nic není v bezpečí."
@@ -108,7 +108,7 @@ window.SCENAR = [
   "titul": "git commit",
   "vety": [
    "Commit s přepínačem m a popiskem. Cvak! Sedm souborů vyfoceno.",
-   "Na začátku je kousek otisku. Root commit znamená první fotku, která nemá rodiče. A m je popisek.",
+   "Na začátku je kousek otisku. Root commit znamená první fotku, která nemá rodiče. A m je popisek. Celý otisk má čtyřicet znaků. Git ukazuje jen prvních sedm, to na rozlišení fotek stačí.",
    "Na stole se nic nezměnilo. V krabici je totéž co v albu. A v albu je první fotka.",
    "Bez přepínače m se otevře editor. Kdo v něm uvízne, ať se zeptá kolegy, jak se ukončuje vim."
   ]

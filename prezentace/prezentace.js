@@ -112,11 +112,11 @@ async function prehraj() {
   while (my === token) {
     await hrajVetu();
     if (my !== token) return;
-    await pauza(450);
+    await pauza(1000);
     if (my !== token) return;
     const konecSnimku = k === SC[s].vety.length - 1;
     if (!posun(1)) break;
-    if (konecSnimku) await pauza(700);
+    if (konecSnimku) await pauza(1800);
   }
   if (my === token) zastav();
 }

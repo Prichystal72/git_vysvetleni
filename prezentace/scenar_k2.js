@@ -31,7 +31,7 @@ window.SCENAR = [
   "id": "k2-push",
   "titul": "git push",
   "vety": [
-   "Doopravdy: git push, u minus, origin, main. Git hlásí novou větev i štítek na hradě.",
+   "Doopravdy: git push, u minus, origin, main. Git hlásí novou větev i štítek na hradě. Čteme to po slovech. Git je program, push znamená odnes. Origin je hrad, kam to nese. A main je jméno větve, kterou nese.",
    "V Pepově albu byly tři fotky. Teď jsou všechny tři i na hradě.",
    "A co leží rozdělané na stole, na hrad nedorazilo. To push neposílá.",
    "U minus znamená: zapamatuj si, že moje main patří k hradnímu main. Příště stačí napsat jen git push."
@@ -51,7 +51,7 @@ window.SCENAR = [
   "id": "k2-clone",
   "titul": "git clone",
   "vety": [
-   "Doopravdy: git clone a adresa hradu. Hotovo.",
+   "Doopravdy: git clone a adresa hradu. Hotovo. Clone udělá tři věci najednou: založí složku, stáhne do ní celé album a na stůl rozloží poslední fotku.",
    "Log ukáže, že Franta má všechny tři fotky. A vidí i origin main, tedy jak vypadal hrad, když se Gitík díval naposledy.",
    "Status říká: jsi srovnaný s hradem, na stole nic nového."
   ]
@@ -81,7 +81,7 @@ window.SCENAR = [
   "id": "k2-fetch",
   "titul": "git fetch",
   "vety": [
-   "Doopravdy: git fetch. Origin main se posunul na Frantovu fotku.",
+   "Doopravdy: git fetch. Origin main se posunul na Frantovu fotku. Pozor na rozdíl: main je Pepova jmenovka, origin main je jen poznámka, kde byl hrad naposled. Fetch posune jen tu poznámku.",
    "Status to přeloží do lidštiny: jsi o jeden commit pozadu a dá se to dorovnat hladce.",
    "Na stole je pořád stará linka. V albu se ale už ví, že na hradě je něco nového."
   ]
@@ -101,8 +101,9 @@ window.SCENAR = [
   "titul": "git pull",
   "vety": [
    "Doopravdy: git pull. Linka.pro na stole je teď Frantova verze.",
-   "Fast forward znamená, že Pepa mezitím nic nového neměl. Jmenovka main jen popojela k Frantově fotce.",
-   "Přepínač ff only říká: jen když to jde hladce, jinak radši nic. Bezpečná volba."
+   "Fast forward znamená, že Pepa mezitím nic nového neměl. Jmenovka main jen popojela k Frantově fotce. Představ si dvě jmenovky na jedné koleji. Pepova main stojí o vagon za hradní. Fast forward ji prostě posune o ten jeden vagon dopředu.",
+   "Přepínač ff only říká: jen když to jde hladce, jinak radši nic. Bezpečná volba.",
+   "Pull je fetch a merge v jednom kabátě."
   ]
  },
  {

@@ -36,7 +36,7 @@ DILY = [
     ("snimky6", "scenar6", "dil6.html", "scenar6.js", "vystupy4.txt", "Git – díl 6: Finty do práce"),
 ]
 HLAS = "cs-CZ-AntoninNeural"
-RYCHLOST = "-4%"
+RYCHLOST = "-12%"
 
 # vyslovnost: co je v titulku -> co ma precist hlas (poradi rozhoduje)
 VYSLOVNOST = [

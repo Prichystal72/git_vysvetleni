@@ -32,6 +32,7 @@
     <h2>Jen novinky <span class="mute">bundle main~1..main</span></h2>
     <div class="term male" data-k="0"><pre><!--vystup BUNDLE: REPO V JEDNOM SOUBORU | pc> git bundle create ../flashka/novinky | 8--></pre></div>
     <div class="preklad" data-k="1"><code>main~1..main</code><span>jen fotky, které stroj ještě nemá</span><code>Fast-forward</code><span>stroj se posunul, linie zůstala celá</span></div>
+    <div class="hlaska" data-k="2">Holubice nemusí nosit celé album pokaždé.</div>
   </section>
 
   <section class="slide pohadka" id="k9-stopar">
@@ -51,6 +52,7 @@
     <h2>Smazaný soubor zpátky <span class="mute">--diff-filter=D</span></h2>
     <div class="term male" data-k="0"><pre><!--vystup OBNOVIT SMAZANY SOUBOR | pc> git log --oneline --diff-filter=D | 5--></pre></div>
     <div class="preklad" data-k="1"><code>--diff-filter=D</code><span>jen fotky, kde soubor zmizel (D = deleted)</span><code>--source=HEAD~1</code><span>vezmi ho z fotky před smazáním</span><code>A  knihovny/Stara.lib</code><span>je zpátky a čeká v krabici</span></div>
+    <div class="hlaska" data-k="2">Smazané v gitu neznamená ztracené.</div>
   </section>
 
   <section class="slide pohadka" id="k9-hledat">
@@ -60,6 +62,7 @@
       <div class="term male" data-k="1"><pre><!--vystup HLEDANI A ZKRATKY | pc> git config alias.st | 11--></pre></div>
     </div>
     <div class="preklad" data-k="2"><code>grep -c &lt;Velo&gt; stroj-2026-11-20</code><span>hledá i ve staré verzi, bez přepínání</span><code>alias.graf</code><span>vlastní zkratka: git graf = celý dlouhý log</span></div>
+    <div class="hlaska" data-k="3">git graf: jedno slovo místo řádku přepínačů.</div>
   </section>
 
   <section class="slide pohadka" id="k9-stoly">
@@ -69,6 +72,7 @@
       <div class="term male" data-k="1"><pre><!--vystup 1:DUKAZ: KAZDY COMMIT BAJT PO BAJTU | pc> git worktree add | 6--></pre></div>
     </div>
     <div class="preklad" data-k="2"><code>worktree add ../linka_stara</code><span>druhý stůl se starou verzí, aktuální zůstane</span><code>worktree list</code><span>[main] tady, (detached HEAD) tam</span></div>
+    <div class="hlaska" data-k="3">Dva stoly, jedno album. Žádné kopírování složek.</div>
   </section>
 
   <section class="slide pohadka" id="k9-shrnuti">

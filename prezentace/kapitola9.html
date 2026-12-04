@@ -77,6 +77,7 @@ Fast-forward
 From ../flashka/novinky.bundle
  * branch            main       -&gt; FETCH_HEAD</pre></div>
     <div class="preklad" data-k="1"><code>main~1..main</code><span>jen fotky, které stroj ještě nemá</span><code>Fast-forward</code><span>stroj se posunul, linie zůstala celá</span></div>
+    <div class="hlaska" data-k="2">Holubice nemusí nosit celé album pokaždé.</div>
   </section>
 
   <section class="slide pohadka" id="k9-stopar">
@@ -110,6 +111,7 @@ d014aec Stroj: dopravnik 260</pre></div>
 <span class="p">pc&gt; git status --short</span>
 A  knihovny/Stara.lib</pre></div>
     <div class="preklad" data-k="1"><code>--diff-filter=D</code><span>jen fotky, kde soubor zmizel (D = deleted)</span><code>--source=HEAD~1</code><span>vezmi ho z fotky před smazáním</span><code>A  knihovny/Stara.lib</code><span>je zpátky a čeká v krabici</span></div>
+    <div class="hlaska" data-k="2">Smazané v gitu neznamená ztracené.</div>
   </section>
 
   <section class="slide pohadka" id="k9-hledat">
@@ -132,6 +134,7 @@ stroj-2026-11-20:linka.tsm:4</pre></div>
 * f2db83c Zdvih 120: pri 60 nedojel do koncove polohy</pre></div>
     </div>
     <div class="preklad" data-k="2"><code>grep -c &lt;Velo&gt; stroj-2026-11-20</code><span>hledá i ve staré verzi, bez přepínání</span><code>alias.graf</code><span>vlastní zkratka: git graf = celý dlouhý log</span></div>
+    <div class="hlaska" data-k="3">git graf: jedno slovo místo řádku přepínačů.</div>
   </section>
 
   <section class="slide pohadka" id="k9-stoly">
@@ -146,6 +149,7 @@ C:/dilna/pc           9bc092d [main]
 C:/dilna/linka_stara  8aaee5f (detached HEAD)</pre></div>
     </div>
     <div class="preklad" data-k="2"><code>worktree add ../linka_stara</code><span>druhý stůl se starou verzí, aktuální zůstane</span><code>worktree list</code><span>[main] tady, (detached HEAD) tam</span></div>
+    <div class="hlaska" data-k="3">Dva stoly, jedno album. Žádné kopírování složek.</div>
   </section>
 
   <section class="slide pohadka" id="k9-shrnuti">

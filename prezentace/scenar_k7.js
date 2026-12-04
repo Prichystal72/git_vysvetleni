@@ -22,7 +22,8 @@ window.SCENAR = [
   "vety": [
    "Gitík nosí kabelu. Je to skrytá složka tečka git.",
    "Soubor hed říká, kde stojíš, a záložka main obsahuje číslo poslední fotky.",
-   "Objects je album všech verzí, index je krabice. Víc kouzel tam není."
+   "Objects je album všech verzí, index je krabice. Víc kouzel tam není.",
+   "Gitíkova kabela nosí celé album, ne jeden papír."
   ],
   "titul": "Co nosí Gitík v kabele"
  },
@@ -30,8 +31,9 @@ window.SCENAR = [
   "id": "k7-blob",
   "vety": [
    "Podívejme se do kabely lupou, až na bajty.",
-   "Fotka souboru linka tečka té es em leží na disku zabalená, sto dvacet dva bajtů.",
-   "Po rozbalení je tam štítek blob a za ním celý soubor, bajt po bajtu. Shoda."
+   "Fotka souboru linka tečka té es em leží na disku zabalená, sto dvacet dva bajtů. Zabalená znamená stlačená, jako zip. Proto má jen sto dvacet dva bajtů, i když soubor je větší.",
+   "Po rozbalení je tam štítek blob a za ním celý soubor, bajt po bajtu. Shoda.",
+   "Blob je celý soubor, jen zmáčknutý. Žádné kousíčky."
   ],
   "titul": "Jedna fotka zblízka"
  },
@@ -39,7 +41,7 @@ window.SCENAR = [
   "id": "k7-cele",
   "vety": [
    "Každá verze je uložená celá. Tři verze projektu, tři celé soubory po šedesáti tisících bajtech.",
-   "Knihovna, která se nezměnila, má ve všech verzích stejný otisk. Je uložená jen jednou.",
+   "Knihovna, která se nezměnila, má ve všech verzích stejný otisk. Je uložená jen jednou. Otisk je číslo spočítané z obsahu souboru. Stejný obsah dá vždycky stejné číslo, a proto Gitík pozná, že ho už má.",
    "Gitík je lakomý: co se nezměnilo, uloží jen jednou."
   ],
   "titul": "Celé soubory, ne rozdíly"
@@ -47,8 +49,8 @@ window.SCENAR = [
  {
   "id": "k7-gc",
   "vety": [
-   "Když kabela přetéká, git gc ji zabalí. Starší verze uloží jen jako rozdíl.",
-   "Ale když ji chceš, vydá ji zase celou, šedesát tisíc bajtů.",
+   "Když kabela přetéká, git gc ji zabalí. Starší verze uloží jen jako rozdíl. Gc znamená garbage collect, úklid. Volné fotky nacpe do jednoho balíku, takzvaného packu.",
+   "Ale když ji chceš, vydá ji zase celou, šedesát tisíc bajtů. Rozdíl se po vytažení zase poskládá zpátky do celého souboru. Proto otisk sedí bajt po bajtu.",
    "Uvnitř balí, ven vydává celé."
   ],
   "titul": "Když kabela přetéká"
@@ -76,7 +78,7 @@ window.SCENAR = [
   "id": "k7-dukaz",
   "vety": [
    "Je stará verze opravdu přesně taková, jako tehdy?",
-   "Pro každý komit jsme soubory obnovili a porovnali otisky šá dvě stě padesát šest. Všude shoda.",
+   "Pro každý komit jsme soubory obnovili a porovnali otisky šá dvě stě padesát šest. Všude shoda. Šá dvě stě padesát šest je otisk spočítaný úplně mimo git. Kdyby se změnil jediný bajt, otisk by byl úplně jiný.",
    "Seznam souborů s velikostmi ukáže, co přesně v té fotce je.",
    "Binárky Tvinketu dva se vrátí bajt po bajtu. Jinak by neseděl otisk."
   ],
@@ -105,7 +107,8 @@ window.SCENAR = [
   "vety": [
    "Povodeň v dílně. Soubory pryč, zbyla jen kabela.",
    "Status ukáže písmeno D u všeho: na stole nic není.",
-   "Ristór tečka vrátí všechno z kabely. Dílna je zpátky."
+   "Ristór tečka vrátí všechno z kabely. Dílna je zpátky.",
+   "Dokud žije složka tečka git, žije i projekt."
   ],
   "titul": "Povodeň v dílně"
  },
@@ -116,7 +119,8 @@ window.SCENAR = [
    "Po nahrání do stroje komit a štítek, ať víš, co ve stroji běží.",
    "Do komitu patří tečka pro, tečka té es em, knihovny, tečka er í i tečka cé í.",
    "Hvězdička mínus text v atributech, ať Gitík nesahá na bajty.",
-   "A nikdy puš fórs."
+   "A nikdy puš fórs.",
+   "Flashka nese soubor, git nese příběh."
   ],
   "titul": "Pravidla dílny"
  },

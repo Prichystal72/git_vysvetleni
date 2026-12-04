@@ -32,7 +32,8 @@ window.SCENAR = [
    "Co když nezvaný host už je uvnitř? Seznam ho nevyhodí, ten hlídá jen dveře.",
    "Git rm s přepínačem cached ho vykopne z alba, ale na stole nechá.",
    "Pozor, ve starých fotkách je pořád.",
-   "D znamená smazaný z krabice, dva otazníky, že na stole leží jako cizí soubor."
+   "D znamená smazaný z krabice, dva otazníky, že na stole leží jako cizí soubor.",
+   "Rm kešd vyhodí z alba, ne ze stolu."
   ],
   "titul": "Už je uvnitř"
  },
@@ -49,8 +50,9 @@ window.SCENAR = [
   "id": "k8-celnik",
   "vety": [
    "U alba stojí celník. Je to hook, skript, který se spustí před každou fotkou.",
-   "Zapneš ho přepínačem core hooks path a celník najde zapomenuté značky konfliktu.",
-   "Fotka je zamítnutá a nic se neuložilo. Pokažený soubor nepronikne."
+   "Zapneš ho přepínačem core hooks path a celník najde zapomenuté značky konfliktu. Hook je obyčejný skript, který git spustí sám před každou fotkou. Když skript skončí chybou, fotka se neudělá.",
+   "Fotka je zamítnutá a nic se neuložilo. Pokažený soubor nepronikne.",
+   "Celník nepustí fotku s neuklizeným konfliktem."
   ],
   "titul": "Celník u alba"
  },
@@ -77,14 +79,15 @@ window.SCENAR = [
   "vety": [
    "Obrovské kufry nepatří do alba, ale do šatny. To je git LFS.",
    "Git LFS track hvězdička tečka pro pošle všechny projekty do šatny.",
-   "Pravidlo se zapíše do tečka git atribjůts a s repem putuje ke kolegům."
+   "Pravidlo se zapíše do tečka git atribjůts a s repem putuje ke kolegům.",
+   "Velké kufry do šatny, do alba jen lísteček."
   ],
   "titul": "Šatna na velké kufry"
  },
  {
   "id": "k8-listek",
   "vety": [
-   "V albu je pak jen lísteček se sto třiceti bajty: číslo kufru a jeho váha. Kufr sám leží v šatně.",
+   "V albu je pak jen lísteček se sto třiceti bajty: číslo kufru a jeho váha. Kufr sám leží v šatně. Šatna je složka tečka git lomeno lfs. Lísteček nese otisk šá dvě stě padesát šest, podle kterého se kufr najde.",
    "Šedesát tisíc bajtů v šatně, sto třicet v albu.",
    "Album zůstane lehké, i když projekt váží gigabajty."
   ],
