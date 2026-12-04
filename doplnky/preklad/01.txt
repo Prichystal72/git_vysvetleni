@@ -1,0 +1,150 @@
+4e80f4|Podrobnější výpis.
+e98512|Dovolí upravit v indexu i položky mimo sparse-checkout cone, což git add jinak odmítá.
+577c09|Otevře diff proti indexu v editoru; po zavření upraví hlavičky hunků a patch aplikuje do indexu.
+b67d50|Přidá nové a změněné soubory, ale smazané soubory ignoruje.
+add39c|Soubory nepřidá, jen v indexu obnoví jejich stat() informace.
+a125bc|Když některý soubor nejde přidat, pokračuje ostatními; příkaz přesto skončí chybou.
+774592|Jen s --dry-run: ověří, zda by zadané soubory byly ignorovány, i když neexistují nebo už jsou sledované.
+b5b303|Potlačí varování při přidání vnořeného repozitáře bez git submodule add.
+7f4ef0|Pathspec se čte ze souboru místo z příkazové řádky; „-“ znamená standardní vstup.
+26c3e1|S --pathspec-from-file: položky odděluje znak NUL a berou se doslova.
+dc1c2b|Odděluje přepínače od seznamu souborů (když by si jméno souboru šlo splést s přepínačem).
+3160f8|Přidá do zprávy commitu trailer Signed-off-by s tvou identitou.
+1918c6|Předá -k do git mailinfo.
+0fcb26|Předá -b do git mailinfo.
+ac9c0a|S --keep-cr zachová znaky CR na koncích řádků (předá se do git mailsplit); výchozí lze nastavit v am.keepcr.
+2b5bbe|Odstraní z těla zprávy vše před řádkem „nůžky“ (scissors).
+fe89c5|Řádky scissors ignoruje.
+892eb7|Předá se do git mailinfo (nakládání s quoted CR).
+4dd843|Co dělat s e-mailem bez patche: zahodit, ponechat jako prázdný commit, nebo zastavit.
+2b22df|Přidá do zprávy commitu hlavičku Message-ID.
+7141d6|Nepřidá Message-ID do zprávy commitu.
+35516e|Tichý režim, vypisuje jen chyby.
+0992cc|Předá -u do git mailinfo: zprávu commitu překóduje do UTF-8.
+d3bee2|Předá -n do git mailinfo.
+ea38e8|Když patch nejde aplikovat čistě, zkusí 3-way merge (pokud má potřebné bloby).
+10c4d8|Když rerere znovu použije zaznamenané řešení konfliktu, dovolí rovnou aktualizovat i index.
+b73038|Tyto přepínače se předají do git apply, který patch aplikuje.
+16b005|Ručně určí formát patche místo automatické detekce.
+29a03b|Běží interaktivně.
+8ef461|Přeskočí hooky pre-applypatch a applypatch-msg.
+4ab8c0|Jako datum commitu použije datum autora z e-mailu.
+5f3c78|Datum z e-mailu ignoruje a jako datum autora použije aktuální čas.
+8b89ca|Přeskočí aktuální patch (při pokračování po přerušení).
+3dbc4f|Podepíše commity pomocí GPG; keyid se píše hned za přepínač.
+f8a1c7|Po ručním vyřešení selhaného patche vytvoří commit a pokračuje.
+7080b0|Zpráva, která se vypíše při selhání patche místo výchozí.
+d41459|Obnoví původní branch a soubory a am zruší.
+97a8cc|Ukončí am, ale HEAD a index nechá, jak jsou.
+0c7093|Znovu zkusí aplikovat poslední konfliktní patch, třeba s dalšími přepínači (--3way).
+2f323a|Ukáže zprávu, na které se am zastavil; raw = celý e-mail, diff = jen diff.
+7b8b79|Po selhání u e-mailu bez patche vytvoří prázdný commit s textem e-mailu.
+e59d88|U hraničních commitů ukáže prázdné SHA-1.
+dbf3f2|Root commity nebere jako hranici.
+af14d1|Na konec přidá statistiku blame.
+e99b32|Anotuje jen daný rozsah řádků nebo funkci; lze zadat vícekrát.
+aa7fe5|Ukáže dlouhé revize.
+0aa172|Ukáže surový timestamp.
+e35875|Revize vezme ze souboru místo z git rev-list.
+6e8d13|Prochází historii dopředu: ukáže poslední revizi, ve které řádek existoval.
+37deb1|U merge commitů sleduje jen prvního rodiče (kdy se řádek dostal do integrační branche).
+e68b8e|Výstup ve formátu pro strojové zpracování.
+fc95b3|Jako porcelain, ale informace o commitu opakuje u každého řádku.
+b9c5b2|Vypisuje výsledek postupně, ve strojovém formátu.
+71caaf|Kódování jmen autorů a zpráv commitů; none = nepřevádět.
+86c626|Anotuje obsah zadaného souboru, od <rev> nebo HEAD; „-“ = standardní vstup.
+f0f51c|Formát data; jinak se použije blame.date nebo log.date.
+95cb70|Průběh se jinak ukazuje jen v terminálu; tímto ho vynutíš i mimo něj.
+255484|Najde řádky přesunuté nebo zkopírované uvnitř souboru.
+538282|Jako -M, a navíc najde řádky přesunuté z jiných souborů změněných ve stejném commitu.
+7e9566|Změny z dané revize při blame ignoruje, jako by nenastaly.
+23c053|Ignoruje revize uvedené v souboru; lze zadat vícekrát.
+e02f44|Jinou barvou označí řádky ze stejného commitu jako řádek předchozí.
+6687e5|Barví řádky podle stáří.
+762aaa|Ukáže nápovědu.
+5429ab|Patch neaplikuje, jen ukáže diffstat.
+ad795b|Jako --stat, ale počty přidaných a smazaných řádků čísly (pro strojové čtení).
+cfb422|Patch neaplikuje, jen shrne vytvoření, přejmenování a změny práv.
+881bf5|Jen ověří, zda by patch šel aplikovat.
+fc88ce|Aplikuje patch do indexu i do working tree.
+c01c65|Aplikuje patch jen do indexu.
+9ad149|Při aplikaci jen do working tree označí nové soubory jako intent-to-add.
+8c7e96|Zkusí 3-way merge; případné značky konfliktu zůstanou v souboru.
+be6233|Konflikty rovnou řeší ve prospěch naší, jejich nebo obou stran (s --3way).
+dbb038|Z informací o indexu v patchi sestaví dočasný „předek“ pro merge.
+32e6df|Aplikuje patch obráceně.
+13bacf|Aplikuje hunky, které jdou, a nepoužité uloží do souborů .rej.
+a91af3|S --numstat vypíše cesty beze změn, oddělené NUL.
+e1583b|Odstraní <n> úvodních složek z cest v diffu.
+fd5715|Vyžaduje aspoň <n> shodných řádků kontextu před a po změně.
+4d5972|Povolí patch bez kontextových řádků (méně bezpečné).
+bb1bde|Patch opravdu aplikuje, i když jiný přepínač aplikaci vypíná.
+167a73|Při aplikaci vynechá přidávané řádky.
+3f0024|Dnes bez účinku; binární patche jsou povolené vždy.
+a38f03|Neaplikuje změny souborů odpovídajících vzoru.
+7e0339|Aplikuje jen změny souborů odpovídajících vzoru.
+f09fd0|Podle potřeby ignoruje rozdíly v mezerách v kontextových řádcích.
+0c5d04|Co dělat s chybami v bílých znacích (varovat, opravit, skončit).
+d986fe|Obchází diffy, které špatně poznají chybějící nový řádek na konci souboru.
+23ca62|Vypisuje průběh.
+6fc328|Potlačí hlášení na stderr.
+24a9ef|Nevěří počtům řádků v hlavičkách hunků a spočítá je sám.
+79c8ef|Před všechna jména souborů předřadí <root>.
+434e3c|Povolí patch, který zasahuje mimo pracovní oblast.
+785028|Neskončí chybou u patche bez diffu.
+2f3820|Formát archivu: tar, zip, tar.gz, tgz nebo vlastní.
+2104f8|Vypíše dostupné formáty.
+d29995|Průběh na stderr.
+ac60dd|Předřadí <prefix>/ cestám v archivu.
+852181|Zapíše archiv do souboru místo na výstup.
+2379ad|Přidá do archivu i nesledovaný soubor.
+0f0ad7|Přidá do archivu soubor se zadaným obsahem.
+b35a7e|Čte .gitattributes také z working tree.
+0132c8|Nastaví čas změny položek v archivu.
+897873|Vytvoří archiv ze vzdáleného repozitáře.
+5ec863|S --remote: cesta k git-upload-archive na serveru.
+de5b9d|Úroveň komprese od -0 (jen uložit) po -9 (nejlepší).
+200aca|Úroveň komprese předaná nastavenému kompresnímu příkazu.
+bb7169|Minimální velikost dávky chybějících objektů vyžádaných ze serveru.
+e5f3c3|Stáhne jen objekty z cest v aktuálním sparse-checkout.
+0198de|Při každém kroku nedělá checkout, jen posune BISECT_HEAD.
+fc08e4|U merge commitů sleduje jen prvního rodiče.
+3a0c5e|Stejný formát výstupu jako git annotate.
+6e6a9a|Ladicí údaje o přesunech řádků (skóre pro -M a -C).
+f95469|Ukáže jméno souboru v původním commitu.
+77be67|Ukáže číslo řádku v původním commitu.
+93e56a|Skryje autora a čas.
+2e5fe3|Místo jména ukáže e-mail autora.
+7ee3cf|Ignoruje rozdíly v bílých znacích při hledání původu řádků.
+7be0dd|Délka zkráceného názvu objektu.
+3534e4|Vytvoří reflog branche (umožní zápisy jako branch@{yesterday}).
+18f6cd|Zkratka za --copy --force.
+b13a61|Barevně odliší aktuální, lokální a remote-tracking branche.
+795cf6|Vypne barvy branchí.
+97d057|Řazení a filtrování bez ohledu na velikost písmen.
+bd4761|Nevypisuje prázdný řádek, když je výsledek formátu prázdný.
+cb7472|Výpis branchí do sloupců.
+0c23d5|Vypíše branche, volitelně jen podle vzoru.
+0226bf|Méně výpisů při vytváření a mazání.
+f681ee|Nejmenší délka zkráceného ID commitu v podrobném výpisu.
+93da44|Vypíše celá SHA-1.
+393db4|U nové branche nastaví upstream.
+013f59|Upstream nenastaví.
+3ee62c|EXPERIMENTÁLNÍ: provede příkaz i v submodules.
+e7f9d0|Už není podporováno; použij --track nebo --set-upstream-to.
+868138|Otevře editor pro popis, k čemu branch slouží.
+4c31b6|Jen branche, které daný commit neobsahují.
+1bc687|Řadí podle klíče; „-“ = sestupně; lze opakovat.
+d50bec|Jen branche ukazující na daný objekt.
+e999c9|Vlastní formát výpisu s %(pole), jako u for-each-ref.
+ad3148|Uloží hlášení chyby do zadané složky.
+9fdb73|Jiná přípona jména hlášení (formát jako strftime).
+7f2f5e|Řídí přiložení zipu s diagnostikou počítače, gitu a repozitáře.
+2dcc9c|Vynutí zobrazení průběhu i mimo terminál.
+1e9f52|Verze formátu bundle (2 starší, 3 s rozšířeními).
+7d7413|Nehlásí průběh.
+cc0ff6|Místo obsahu vypíše typ objektu.
+ec9021|Místo obsahu vypíše velikost objektu.
+5cd369|Skončí s nulou, pokud objekt existuje a je platný.
+334688|Čitelně vypíše obsah podle typu objektu.
+89ba73|Přes mailmap převede jména a e-maily na skutečné.

@@ -1,0 +1,185 @@
+[
+ {
+  "id": "r5-restore",
+  "titul": "Rentgen: git restore",
+  "vety": [
+   "Guma technicky. Restore přepíše soubor na stole tím, co je v krabici.",
+   "Změnil se jen soubor na stole.",
+   "Co nebylo v krabici ani v commitu, je pryč natrvalo."
+  ]
+ },
+ {
+  "id": "r5-restore-source",
+  "titul": "Rentgen: soubor ze starší fotky",
+  "vety": [
+   "S přepínačem source vezmeme soubor z předchozího commitu.",
+   "Opět se změnil jen stůl. Krabice ani větev se nehnuly.",
+   "Status teď ukáže, že soubor je upravený."
+  ]
+ },
+ {
+  "id": "r5-revert",
+  "titul": "Rentgen: git revert",
+  "vety": [
+   "Protikouzlo. Revert udělá nový commit s opačnou změnou.",
+   "Větev se posunula dopředu, soubor na stole se vrátil.",
+   "Historie zůstala celá, proto je to bezpečné i po odeslání."
+  ]
+ },
+ {
+  "id": "r5-revert-obsah",
+  "titul": "Rentgen: git revert: odkud se to vzalo",
+  "vety": [
+   "Main ukazuje na nový commit.",
+   "Obsah je zase jako před chybou.",
+   "V grafu je chyba i její oprava."
+  ]
+ },
+ {
+  "id": "r5-reset",
+  "titul": "Rentgen: git reset --hard",
+  "vety": [
+   "Teď tvrdý reset o dva commity zpátky.",
+   "Větev skočila dozadu, krabice i stůl se přepsaly. ORIG HEAD si pamatuje, kde jsme byli.",
+   "Objekty se nesmazaly. Commity jen nemají jmenovku."
+  ]
+ },
+ {
+  "id": "r5-zachrana",
+  "titul": "Rentgen: záchrana přes ORIG_HEAD",
+  "vety": [
+   "Záchrana hned po chybě: reset na ORIG HEAD. Varianta keep navíc nepřepíše rozdělanou práci.",
+   "Větev i stůl jsou zpátky.",
+   "Když už ORIG HEAD ukazuje jinam, pomůže reflog."
+  ]
+ },
+ {
+  "id": "r5-clean",
+  "titul": "Rentgen: git clean",
+  "vety": [
+   "Clean maže nesledované soubory. Nejdřív vždy nanečisto s mínus n, teprve pak mínus f.",
+   "Ze stolu zmizely oba nesledované soubory.",
+   "Tohle git neumí vrátit, protože ty soubory nikdy neviděl."
+  ]
+ },
+ {
+  "id": "r5-karta",
+  "titul": "Karta: pět návratů",
+  "vety": [
+   "Karta všech návratů. Rozhoduje, co chceš vrátit.",
+   "A varianty. Hard a clean mažou, před nimi se podívej na status."
+  ]
+ },
+ {
+  "id": "r5-ty1",
+  "titul": "⌨️ Teď ty: Guma",
+  "vety": [
+   "Teď ty. Guma. Piš příkazy po jednom a porovnávej, co ti git odpoví.",
+   "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."
+  ]
+ },
+ {
+  "id": "r5-ty1-uk",
+  "titul": "Takhle to vypadá: Guma",
+  "vety": [
+   "Takhle to vypadá v Git Bash. Porovnej si to se svým oknem. Čísla commitů a datum budeš mít jiné.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
+  ]
+ },
+ {
+  "id": "r5-ty2",
+  "titul": "⌨️ Teď ty: Vyndej ze stage",
+  "vety": [
+   "Teď ty. Vyndej ze stage. Piš příkazy po jednom a porovnávej, co ti git odpoví.",
+   "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."
+  ]
+ },
+ {
+  "id": "r5-ty2-uk",
+  "titul": "Takhle to vypadá: Vyndej ze stage",
+  "vety": [
+   "Takhle to vypadá v Git Bash. Porovnej si to se svým oknem. Čísla commitů a datum budeš mít jiné.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
+  ]
+ },
+ {
+  "id": "r5-ty3",
+  "titul": "⌨️ Teď ty: Protikouzlo",
+  "vety": [
+   "Teď ty. Protikouzlo. Piš příkazy po jednom a porovnávej, co ti git odpoví.",
+   "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."
+  ]
+ },
+ {
+  "id": "r5-ty3-uk",
+  "titul": "Takhle to vypadá: Protikouzlo",
+  "vety": [
+   "Takhle to vypadá v Git Bash. Porovnej si to se svým oknem. Čísla commitů a datum budeš mít jiné.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
+  ]
+ },
+ {
+  "id": "r5-ty4",
+  "titul": "⌨️ Teď ty: Tři síly resetu",
+  "vety": [
+   "Teď ty. Tři síly resetu. Piš příkazy po jednom a porovnávej, co ti git odpoví.",
+   "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."
+  ]
+ },
+ {
+  "id": "r5-ty4-uk",
+  "titul": "Takhle to vypadá: Tři síly resetu",
+  "vety": [
+   "Takhle to vypadá v Git Bash. Porovnej si to se svým oknem. Čísla commitů a datum budeš mít jiné.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
+  ]
+ },
+ {
+  "id": "r5-ty4-uk2",
+  "titul": "Takhle to vypadá: Tři síly resetu",
+  "vety": [
+   "Pokračování výpisu.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
+  ]
+ },
+ {
+  "id": "r5-ty5",
+  "titul": "⌨️ Teď ty: Smaž a zachraň",
+  "vety": [
+   "Teď ty. Smaž a zachraň. Piš příkazy po jednom a porovnávej, co ti git odpoví.",
+   "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."
+  ]
+ },
+ {
+  "id": "r5-ty5-uk",
+  "titul": "Takhle to vypadá: Smaž a zachraň",
+  "vety": [
+   "Takhle to vypadá v Git Bash. Porovnej si to se svým oknem. Čísla commitů a datum budeš mít jiné.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
+  ]
+ },
+ {
+  "id": "r5-ty5-uk2",
+  "titul": "Takhle to vypadá: Smaž a zachraň",
+  "vety": [
+   "Pokračování výpisu.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
+  ]
+ },
+ {
+  "id": "r5-ty6",
+  "titul": "⌨️ Teď ty: Vymeť smetí",
+  "vety": [
+   "Teď ty. Vymeť smetí. Piš příkazy po jednom a porovnávej, co ti git odpoví.",
+   "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."
+  ]
+ },
+ {
+  "id": "r5-ty6-uk",
+  "titul": "Takhle to vypadá: Vymeť smetí",
+  "vety": [
+   "Takhle to vypadá v Git Bash. Porovnej si to se svým oknem. Čísla commitů a datum budeš mít jiné.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
+  ]
+ }
+]

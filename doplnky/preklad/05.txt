@@ -1,0 +1,179 @@
+f06004|K SHA-1 vypíše i jméno popisující, odkud je objekt dosažitelný.
+0519fd|Zapne nebo vypne zobrazení průběhu.
+2d4965|Důkladnější a pomalejší optimalizace.
+a51cee|Uklidí jen tehdy, když je to potřeba.
+f0690c|Zda běžet na pozadí.
+e85d75|Nedosažitelné objekty sbalí do cruft packu místo volných objektů.
+ef5e0a|Největší velikost nového cruft packu.
+7b9d6d|Smaže volné objekty starší než datum (výchozí 2 týdny; now = všechny).
+2138cd|Volné objekty nemaže.
+c4b3a6|Neukazuje průběh.
+40e296|Spustí se, i když možná běží jiný gc.
+bf78fd|Sloučí vše kromě největšího packu.
+31ae83|Hledá v blobech v indexu místo ve working tree.
+7129d0|Hledá i v untracked souborech.
+c1e6bb|Hledá v souborech bez ohledu na git.
+164397|Hledá i v ignorovaných souborech (s --untracked).
+b577e4|Ignorované soubory vynechá (s --no-index).
+d302f6|Hledá i v submodules.
+81635a|Binární soubory bere jako text.
+173bd8|Použije textconv filtry.
+97bf94|Textconv filtry nepoužije (výchozí).
+14129e|Nerozlišuje velikost písmen.
+e14370|V binárních souborech nehledá.
+b3c63e|Největší hloubka procházení složek.
+5c881e|Bez omezení hloubky (výchozí).
+0af16c|Do podsložek nesestupuje.
+1c5cb9|Shoda jen na hranicích slov.
+5458b5|Vybere řádky, které neodpovídají.
+a9c5d2|Skryje jméno souboru (-H ho ukáže).
+c27ca6|Cesty relativně ke kořeni projektu.
+c24268|Rozšířené (-E) nebo základní (-G) regulární výrazy.
+36e96e|Perl regulární výrazy.
+a4ce68|Vzor je obyčejný text.
+f98eec|Přidá číslo řádku.
+7858ef|Přidá pozici první shody na řádku.
+b3e621|Jen jména souborů se shodou (nebo bez ní).
+b2a5ff|Nalezené soubory otevře v pageru.
+9e0a42|Cesty oddělí znakem NUL.
+fba7bf|Vypíše jen samotné shody.
+f1fdcf|Jen počet shodných řádků.
+f1325c|Zvýrazní shody barvou.
+92374d|Bez zvýraznění.
+f770a9|Prázdný řádek mezi soubory.
+172de3|Jméno souboru jako nadpis nad shodami.
+3ce859|Ukáže i řádek se jménem funkce před shodou.
+670af7|Zadaný počet řádků kontextu před i za.
+3a96a1|Řádky za shodou.
+7792cd|Řádky před shodou.
+64be8f|Ukáže celou funkci kolem shody.
+65f1cd|Nejvýše tolik shod na soubor.
+7b33a5|Počet vláken.
+2a2b2b|Vzory ze souboru.
+9fae1d|Další argument je vzor (i když začíná „-“).
+130c05|Logická kombinace více vzorů (--and, --or, --not).
+dd22f0|Jen soubory, kde se najdou všechny vzory.
+bd17b1|Nic nevypíše, jen návratový kód.
+cb5142|Konec přepínačů; dál už jsou cesty.
+1d1a63|Typ objektu (blob, tree, commit, tag).
+bb483d|Objekt opravdu uloží do databáze.
+9e4092|Čte objekt ze stdin.
+f6c76b|Jména souborů čte ze stdin.
+fe8ccb|Spočítá hash, jako by soubor ležel na dané cestě (kvůli filtrům).
+0082f6|Bez filtrů a převodu konců řádků.
+301ac4|Dovolí vytvořit objekt i z neplatných dat (testování).
+d5de48|Vypíše všechny dostupné příkazy.
+62ed5b|S --all nevypisuje externí příkazy.
+3e7671|S --all nevypisuje aliasy.
+e80739|S --all vypíše i popisy (výchozí).
+5592e6|Vypíše všechny konfigurační proměnné.
+f1ae54|Seznam příruček o pojmech gitu.
+8422e3|Dokumentace uživatelských rozhraní.
+0adc91|Dokumentace formátů a protokolů pro vývojáře.
+3464e1|Nápověda ve formátu info.
+41bac4|Nápověda jako man stránka.
+4f8f58|Nápověda v prohlížeči (HTML).
+b02c67|Soubor, který se hooku pošle na stdin.
+379dbf|Chybějící hook tiše ignoruje.
+894173|Z historických důvodů bez účinku.
+d567f6|Hlásí, co se stahuje.
+0a4f77|Po přenosu zapíše ID commitu do ref.
+b4c1de|Vstup čte ze stdin.
+7d2aac|Interní: stáhne přímo daný pack.
+6cc918|Interní: příkaz pro zpracování staženého packu.
+f2a6ea|Po přerušeném fetch ověří, že je vše stažené.
+76dcdc|Nepředpokládá úplnost vzdáleného repozitáře a ověří všechny objekty.
+1039e5|Přepíše vzdálenou ref, i když nejde o fast-forward.
+c0cf7c|Vše kromě skutečného odeslání.
+ca0ca9|Vypisuje procházené a odeslané objekty.
+f7446d|Smaže ref na vzdáleném repozitáři.
+4f313b|Tichý režim.
+f3f096|IMAP vlastními funkcemi gitu bez libcurl.
+89978c|Podrobné hlášení s průběhem.
+e0d4fc|Zapíše index packu do zadaného souboru.
+4d20a7|Vytvoří (ověří) reverzní index.
+1391fd|Pack čte ze stdin a uloží jeho kopii.
+162798|Doplní do thin packu chybějící základní objekty.
+ec6e96|Vytvoří soubor .keep, aby pack nebyl smazán.
+4bb7b8|Jako --keep, do souboru zapíše zprávu.
+4f74ab|Jen pro testy: vynutí verzi indexu.
+40ea80|Skončí, když pack obsahuje poškozené objekty nebo odkazy.
+50db75|Interní.
+a2efcf|Interní: skončí při přerušených odkazech.
+e8de3a|Skončí při poškozených objektech, přerušené odkazy toleruje.
+74ac81|Počet vláken pro skládání delt.
+24d9d6|Největší povolená velikost packu.
+113b80|Hash algoritmus packu (sha1, sha256).
+accb00|Vytvoří soubor .promisor.
+9b88e4|Jen chyby a varování.
+85ceb6|Hash algoritmus repozitáře (sha1 výchozí, sha256).
+e54cc7|Formát ukládání refs.
+9e017d|Složka se šablonami.
+b0ea50|Adresář .git umístí jinam a nechá na něj odkaz.
+e98087|Repozitář sdílený více uživateli (práva skupiny).
+f8de1f|Server jen na 127.0.0.1.
+f025db|Příkaz HTTP démona.
+e06fa8|Cesta k modulům (pro Apache).
+0cecf3|Port (výchozí 1234).
+366c69|Který prohlížeč použít.
+93ea69|Spustí server a skončí.
+5910df|Zastaví server.
+cc0464|Restartuje server.
+c92b09|Upraví soubory na místě.
+b04b91|Odstraní trailery s prázdnou hodnotou.
+de5bb5|Přidá trailer (klíč a hodnota).
+35503b|Kam nové trailery vložit.
+d5ab3c|Co dělat, když trailer se stejným klíčem už existuje.
+7b114c|Co dělat, když takový trailer chybí.
+86aa1f|Vypíše jen trailery.
+a0cb6d|Jen trailery ze vstupu, žádné nepřidává.
+0892c0|Víceřádkové hodnoty spojí do jednoho řádku.
+e70662|Zkratka za --only-trailers --only-input --unfold.
+30ef0f|„---“ nebere jako konec zprávy.
+4b7469|Které refs použít k popiskům commitů.
+00ccaa|Zruší filtry popisků a použije všechny refs.
+e099bc|U commitu vypíše ref, přes kterou byl nalezen.
+b92408|Přes mailmap převede jména a e-maily.
+c31ca2|U nalezených commitů ukáže celý diff, ne jen dané cesty.
+93d051|Přidá délku zprávy commitu.
+f0c835|Historie zadaného rozsahu řádků nebo funkce v souboru.
+7fc437|Přeskočí daný počet commitů.
+c34f80|Commity novější než datum; prochází celý rozsah.
+453576|Jen commity se záznamem reflogu odpovídajícím vzoru.
+83bc03|Musí odpovídat všem --grep.
+d6caa8|Commity, jejichž zpráva vzoru neodpovídá.
+ca182a|Nerozlišuje velikost písmen.
+d3cbcd|Základní regulární výrazy (výchozí).
+cc8093|Rozšířené regulární výrazy.
+24265b|Vzory jsou obyčejný text.
+8a3a2d|Perl regulární výrazy.
+12d3ba|Skončí, když cesta v tree zmizí.
+ef6904|Jen merge commity.
+8f4692|Podle nejmenšího či největšího počtu rodičů.
+3d534a|Při vylučování sleduje jen prvního rodiče.
+513355|Obrátí význam ^ u dalších revizí.
+9ca231|Jako by byly zadány všechny branche.
+761f0f|Jako by byly zadány všechny tagy.
+364bc8|Jako by byly zadány všechny remote-tracking branche.
+3c9786|Jako by byly zadány refs odpovídající vzoru.
+e5c32e|Vynechá refs podle vzoru z následujícího --all, --branches apod.
+bc2869|Vynechá refs skryté nastavením hideRefs.
+ecbc3c|Zahrne všechny objekty zmíněné v reflogu.
+c5bf07|Zahrne špičky refs z alternativních repozitářů.
+fd8fd3|Bere jen aktuální worktree.
+c95666|Neplatná jména objektů ignoruje.
+ad0c9e|Rozsah podle refs probíhajícího bisect.
+c7459f|Revize čte i ze stdin.
+e23457|Shodné commity označí „=“, odlišné „+“.
+4c6dc2|Vynechá commity se stejnou změnou na druhé straně.
+a504dd|Jen jedna strana symetrického rozdílu.
+ba5539|Commity na naší straně s označením těch, které už druhá strana má.
+23a0ed|Prochází záznamy reflogu místo rodičů.
+e518ef|Commity, které sahaly na konfliktní soubory.
+53b379|Ukáže i hraniční commity.
+e092c6|Jen commity, na které ukazuje branch nebo tag.
+c4b8cf|Zahrne i merge commity, které změnu přinesly.
+eceeb5|Nezjednodušuje historii.
+32e7b8|Jen vybrané commity a nutné spojnice.
+747ced|Všechny commity zjednodušené historie.
+94bf4b|Odstraní zbytečné merge z úplné historie.

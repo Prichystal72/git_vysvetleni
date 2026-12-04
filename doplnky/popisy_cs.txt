@@ -1,0 +1,285 @@
+# Ceske popisy do taháku: "prikaz||popis" nebo "prikaz|prepinac|popis". Doplnuj a spust soupis.py.
+init||založí nový repozitář
+clone||zkopíruje cizí repozitář do nové složky
+add||přidá změny do stage (indexu)
+mv||přejmenuje nebo přesune soubor
+restore||obnoví soubory ve working tree nebo v indexu
+rm||smaže soubor z working tree i z indexu
+bisect||půlením najde commit, který přinesl chybu
+diff||ukáže rozdíly
+grep||hledá text ve sledovaných souborech
+log||historie commitů
+show||ukáže jeden objekt (commit, tag, soubor)
+status||co je změněné, ve stage a untracked
+branch||vypíše, založí, přejmenuje a smaže branche
+commit||ze stage vytvoří commit
+merge||mergne zadanou branch do aktuální
+rebase||přenese commity na nový základ
+reset||posune branch, případně přepíše index a working tree
+switch||přepne na jinou branch
+tag||tagy (jména verzí)
+fetch||stáhne novinky, working tree nemění
+pull||fetch a hned merge
+push||odešle commity na server
+am||udělá commity z patch souborů
+apply||použije patch na soubory
+archive||zabalí soubory verze do archivu
+backfill||dotáhne chybějící objekty částečného klonu
+blame||kdo a kdy naposledy změnil každý řádek
+bundle||repo nebo jeho část v jednom souboru
+checkout||starší příkaz na přepínání i obnovu souborů
+cherry||které commity ještě nejsou v cílové větvi
+cherry-pick||zkopíruje vybraný commit
+citool||grafické okno pro commit
+clean||smaže untracked soubory
+config||čte a zapisuje nastavení
+count-objects||kolik objektů a místa repo zabírá
+describe||pojmenuje commit podle nejbližšího štítku
+filter-branch||starý nástroj na přepis historie (nedoporučuje se)
+format-patch||z commitů udělá patch soubory
+fsck||zkontroluje neporušenost objektů
+gc||úklid a zabalení objektů
+gui||grafické rozhraní
+help||nápověda
+instaweb||webový prohlížeč repa
+maintenance||plánovaná údržba repa
+notes||poznámky ke commitům bez změny jejich čísla
+range-diff||porovná dvě série commitů
+reflog||deník, kam ukazovaly HEAD a branche
+remote||adresy vzdálených repozitářů
+repack||přebalí balíky objektů
+replace||tváří se, že jeden objekt je jiný
+revert||nový commit s opačnou změnou
+shortlog||souhrn historie podle autorů
+sparse-checkout||rozbalí jen část souborů
+stash||stash: odložení rozdělané práce
+submodule||cizí repo v podsložce
+worktree||další pracovní složka ke stejnému repu
+cat-file||obsah, typ a velikost objektu
+check-ignore||proč je soubor ignorovaný
+check-attr||jaké atributy má soubor
+commit-tree||vytvoří commit z tree (nízká úroveň)
+count-objects||statistika objektů
+diff-tree||rozdíl dvou stromů
+for-each-ref||vypíše reference
+hash-object||spočítá (a uloží) objekt ze souboru
+ls-files||obsah indexu a stav souborů
+ls-remote||reference na serveru
+ls-tree||obsah tree objektu
+merge-base||společný předek commitů
+mktag||vytvoří tag (nízká úroveň)
+mktree||vytvoří tree (nízká úroveň)
+name-rev||jméno commitu podle referencí
+pack-refs||sbalí reference do packed-refs
+prune||smaže nedosažitelné objekty
+read-tree||načte tree do indexu
+rev-list||seznam commitů (základ pro log)
+rev-parse||přeloží jméno na číslo objektu
+show-ref||reference a jejich čísla
+symbolic-ref||čte a mění symbolickou referenci (HEAD)
+unpack-objects||rozbalí balík na volné objekty
+update-index||přímé úpravy indexu
+update-ref||přímý zápis reference
+verify-pack||kontrola balíku
+write-tree||z indexu udělá tree
+daemon||jednoduchý server protokolu git
+fast-import||hromadný import historie
+fast-export||export historie do proudu
+svn||obousměrná práce se Subversion
+p4||práce s Perforce
+send-email||pošle patche e-mailem
+mergetool||spustí nástroj na řešení konfliktů
+difftool||rozdíly v externím nástroji
+rerere||pamatuje si vyřešené konflikty
+verify-commit||ověří podpis commitu
+verify-tag||ověří podpis štítku
+whatchanged||starší obdoba log se změnami
+var||vypíše vnitřní proměnné gitu
+bugreport||připraví hlášení chyby
+diagnose||sbalí diagnostické údaje
+
+add|-A|všechny změny včetně smazaných
+add|-u|jen už sledované (tracked) soubory
+add|-p|vybírat změny po kouskách
+add|-n|jen ukázat, co by se přidalo
+add|-f|přidat i ignorovaný soubor
+add|-i|interaktivní nabídka
+add|-N|jen ohlásit nový soubor, obsah později
+add|--chmod|nastavit příznak spustitelnosti
+add|--renormalize|znovu převést konce řádků
+commit|-m|zpráva přímo na řádku
+commit|-a|nejdřív přidat změny tracked souborů
+commit|--amend|nahradit poslední commit
+commit|--no-edit|neotevírat editor
+commit|--allow-empty|dovolit commit beze změn
+commit|--author|jiný autor
+commit|--date|jiné datum autora
+commit|-S|podepsat klíčem
+commit|-s|přidat řádek Signed-off-by
+commit|--no-verify|přeskočit hooky
+commit|--fixup|oprava dřívějšího commitu pro autosquash
+commit|--squash|jako fixup, ale se zprávou
+commit|-v|v editoru ukázat i rozdíl
+commit|-F|zprávu vzít ze souboru
+commit|-C|převzít zprávu jiného commitu
+commit|--dry-run|jen ukázat, co by se commitlo
+status|-s|stručný výpis
+status|-b|ukázat branch i ve stručném výpisu
+status|--ignored|ukázat i ignorované
+status|-u|jak vypisovat untracked
+status|--porcelain|stálý formát pro skripty
+log|--oneline|jeden řádek na commit
+log|--graph|kreslit graf branchí
+log|--all|všechny branche a refs
+log|--decorate|ukázat jména u commitů
+log|-p|se změnami
+log|--stat|se seznamem změněných souborů
+log|--since|od data
+log|--until|do data
+log|--author|jen od autora
+log|--grep|hledat ve zprávách
+log|-S|kde se změnil počet výskytů textu
+log|-G|kde změna odpovídá regulárnímu výrazu
+log|--follow|sledovat soubor i přes přejmenování
+log|--first-parent|jen hlavní linie
+log|--no-merges|bez merge commitů
+log|--reverse|od nejstaršího
+log|-n|omezit počet
+log|--pretty|vlastní formát
+log|--diff-filter|jen určitý druh změny (A, D, M, R)
+diff|--staged|rozdíl indexu proti poslednímu commitu
+diff|--cached|totéž co --staged
+diff|--stat|jen souhrn po souborech
+diff|--name-only|jen jména souborů
+diff|--name-status|jména a druh změny
+diff|-w|ignorovat mezery
+diff|--word-diff|rozdíly po slovech
+diff|--no-index|porovnat soubory mimo repo
+diff|-U|počet řádků okolí
+diff|--ignore-cr-at-eol|ignorovat CR na konci řádku
+branch|-a|i remote-tracking branche
+branch|-r|jen remote-tracking branche
+branch|-v|s posledním commitem
+branch|-d|smazat spojenou branch
+branch|-D|smazat i nespojenou
+branch|-m|přejmenovat
+branch|-M|přejmenovat násilím
+branch|-c|zkopírovat
+branch|-u|nastavit upstream
+branch|--unset-upstream|zrušit upstream
+branch|--merged|už spojené
+branch|--no-merged|ještě nespojené
+branch|--contains|které obsahují commit
+branch|-f|násilím přesunout
+branch|--show-current|jen jméno aktuální branche
+switch|-c|založit a přepnout
+switch|-C|založit nebo přepsat a přepnout
+switch|--detach|na commit bez branche (detached)
+switch|-f|přepnout a zahodit rozdělané
+switch|--discard-changes|zahodit rozdělané
+switch|-m|přenést rozdělaný mergem
+switch|--orphan|branch bez historie
+switch|-t|nastavit upstream
+restore|-s|odkud brát obsah
+restore|-S|obnovit index
+restore|-W|obnovit working tree
+restore|-p|po kouskách
+restore|--ours|při konfliktu naše verze
+restore|--theirs|při konfliktu cizí verze
+checkout|-b|založit a přepnout
+checkout|-B|založit nebo přepsat a přepnout
+checkout|--ours|při konfliktu naše verze
+checkout|--theirs|při konfliktu cizí verze
+checkout|-f|zahodit rozdělané
+checkout|--detach|bez branche
+checkout|-p|po kouskách
+merge|--no-ff|vždy merge commit
+merge|--ff-only|jen posunutí
+merge|--ff|posunout, když to jde
+merge|--squash|jen změny do indexu
+merge|--no-commit|nechat před commitem zkontrolovat
+merge|--abort|zrušit rozdělaný merge
+merge|--continue|dokončit po konfliktu
+merge|--quit|zapomenout na spojení, soubory nechat
+merge|-s|merge strategie
+merge|-X|volba merge strategie (ours, theirs)
+merge|-m|zpráva
+merge|--allow-unrelated-histories|mergnout historie bez společného předka
+merge|--autostash|rozdělané dočasně odložit
+rebase|-i|interaktivně upravit seznam commitů
+rebase|--onto|jiný cíl než základ
+rebase|--continue|pokračovat po konfliktu
+rebase|--abort|vrátit do původního stavu
+rebase|--skip|vynechat commit
+rebase|--quit|ukončit a nechat jak je
+rebase|--autosquash|zařadit fixup commity
+rebase|--autostash|rozdělané dočasně odložit
+rebase|-r|zachovat spojení
+rebase|--update-refs|posunout i mezibranche
+rebase|-x|po každém commitu spustit příkaz
+rebase|--root|včetně prvního commitu
+fetch|--all|ze všech serverů
+fetch|-p|smazat zaniklé remote-tracking branche
+fetch|-t|všechny tagy
+fetch|-n|bez tagů
+fetch|--depth|omezit hloubku historie
+fetch|--unshallow|doplnit celou historii
+fetch|--dry-run|jen ukázat
+fetch|-f|přepsat i při neposunutí
+pull|--rebase|místo mergu rebase
+pull|--no-rebase|spojit mergem
+pull|--ff-only|jen posunutí
+pull|--autostash|rozdělané dočasně odložit
+push|-u|nastavit upstream
+push|-f|přepsat server (nebezpečné)
+push|--force-with-lease|přepsat jen když se server nezměnil
+push|--tags|poslat všechny tagy
+push|--follow-tags|poslat anotované tagy s commity
+push|-d|smazat na serveru
+push|--all|všechny branche
+push|--mirror|zrcadlo všech referencí
+push|-n|jen ukázat
+push|--atomic|buď všechno, nebo nic
+clone|--bare|bez pracovní složky
+clone|--mirror|úplné zrcadlo
+clone|--depth|mělký klon
+clone|-b|vybraná branch nebo tag
+clone|--single-branch|jen jedna branch
+clone|--recurse-submodules|i se submoduly
+clone|--filter|částečný klon
+clone|-o|jiné jméno než origin
+clone|-n|nerozbalovat soubory
+reset|--soft|jen posunout branch
+reset|--mixed|posunout a přepsat index
+reset|--hard|přepsat index i working tree
+reset|--keep|přepsat, ale zachovat rozdělané
+reset|--merge|zrušit merge se zachováním rozdělaného
+reset|-p|po kouskách
+revert|-n|bez automatického commitu
+revert|-m|kterého rodiče zachovat u spojení
+revert|--abort|zrušit
+revert|--continue|pokračovat
+cherry-pick|-x|do zprávy zapsat původ
+cherry-pick|-n|bez commitu
+cherry-pick|--abort|zrušit
+cherry-pick|--continue|pokračovat
+cherry-pick|--skip|vynechat
+cherry-pick|-m|rodič u spojovacího commitu
+clean|-n|jen ukázat
+clean|-f|opravdu smazat
+clean|-d|i složky
+clean|-x|i ignorované
+clean|-X|jen ignorované
+clean|-i|interaktivně
+tag|-a|anotovaný tag
+tag|-m|zpráva
+tag|-d|smazat
+tag|-l|vypsat podle vzoru
+tag|-f|přepsat
+tag|-s|podepsaný
+tag|-v|ověřit podpis
+init|-b|jméno první branche
+init|--bare|repo pro server
+rm|--cached|jen vyřadit ze sledování
+rm|-r|celou složku
+rm|-f|i s neuloženou změnou

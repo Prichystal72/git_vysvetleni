@@ -1,0 +1,104 @@
+  <section class="slide pohadka" id="r7-catfile">
+    <h2>Rentgen: nahlédnout do objektů <span class="mute">git cat-file -p HEAD</span></h2>
+    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc $ git cat-file -p HEAD</span>
+tree 9ed5cd00299dea06818dca366bd6516e1bedff7c
+parent de8fe94b9d9df7b37e382226adfaa78beb600abf
+author Technik &lt;technik@dilna.local&gt; 1773475500 +0100
+committer Technik &lt;technik@dilna.local&gt; 1773475500 +0100
+
+Pridan navod
+<span class="p">pc $ git ls-tree HEAD</span>
+100644 blob 3847e22e0b30221c0bad85a05ab89595c0b98d43    linka.tsm
+100644 blob 683c52b52ba5b1c6138104d449cbeef4ade34657    poznamky.txt</pre></div></div>
+    <div class="blok" data-k="1"><div class="rentgen"><div class="potreba"><b>V repozitáři se nezměnilo nic.</b></div></div></div>
+    <div class="blok" data-k="2"><div class="pozn">Beze změny: <b>🧑‍🔧 stůl (soubory), 📦 krabice (index), 📍 HEAD, 🔖 moje větve (refs/heads), 🧱 objekty v .git</b></div></div>
+  </section>
+
+  <section class="slide pohadka" id="r7-gc">
+    <h2>Rentgen: git gc <span class="mute">git gc -q</span></h2>
+    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc $ git gc -q</span></pre></div></div>
+    <div class="blok" data-k="1"><div class="rentgen"><div class="rtab"><div class="rh">místo</div><div class="rh">PŘED</div><div class="rh">PO</div><div class="rm">🧱 objekty v .git</div><div class="rb"><span class="pryc">volných 6, v balících 0</span></div><div class="rb"><span class="nove">volných 0, v balících 6</span></div></div></div></div>
+    <div class="blok" data-k="2"><div class="pozn">Beze změny: <b>🧑‍🔧 stůl (soubory), 📦 krabice (index), 📍 HEAD, 🔖 moje větve (refs/heads)</b></div></div>
+  </section>
+
+  <section class="slide pohadka" id="r7-fsck">
+    <h2>Rentgen: git fsck <span class="mute">git fsck --unreachable</span></h2>
+    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc $ git fsck --unreachable</span>
+unreachable blob 683c52b52ba5b1c6138104d449cbeef4ade34657
+unreachable commit d39577c09f5d971bd465e5120845c66474287b9a
+unreachable tree 9ed5cd00299dea06818dca366bd6516e1bedff7c</pre></div></div>
+    <div class="blok" data-k="1"><div class="rentgen"><div class="potreba"><b>V repozitáři se nezměnilo nic.</b></div></div></div>
+    <div class="blok" data-k="2"><div class="pozn">Beze změny: <b>🧑‍🔧 stůl (soubory), 📦 krabice (index), 📍 HEAD, 🔖 moje větve (refs/heads), 📝 poznámky v .git, 🧱 objekty v .git</b></div></div>
+  </section>
+
+  <section class="slide pohadka" id="r7-karta">
+    <h2>Karta: pod kapotou <span class="mute">technicky</span></h2>
+    <div class="blok" data-k="0"><div class="kmriz"><div class="kpole"><h4>Co dělá</h4><p>Čtou a udržují databázi objektů.</p></div><div class="kpole"><h4>Co čte</h4><p><code>.git/objects</code>, reference.</p></div><div class="kpole"><h4>Co zapisuje</h4><p>Jen <code>gc</code>, <code>maintenance</code>, <code>update-ref</code>.</p></div><div class="kpole"><h4>Soubory na stole</h4><p>Nemění.</p></div><div class="kpole"><h4>Kdy odmítne</h4><p>Poškozený objekt: příkaz skončí chybou.</p></div><div class="kpole"><h4>Jak zpět</h4><p>Po <code>gc --prune=now</code> osiřelé objekty zpět nejdou.</p></div></div></div>
+    <div class="blok" data-k="1"><div class="kvar"><code>git cat-file -t / -s SHA</code><span>typ a velikost objektu</span><code>git rev-parse HEAD~2</code><span>přeložit jméno na číslo</span><code>git ls-files -s</code><span>obsah krabice</span><code>git count-objects -vH</code><span>kolik místa objekty zabírají</span><code>git for-each-ref</code><span>všechny reference</span><code>git hash-object -w soubor</code><span>uložit obsah jako blob</span><code>git fsck --lost-found</code><span>vytáhnout osiřelé</span><code>git maintenance start</code><span>údržba na pozadí</span></div></div>
+  </section>
+
+  <section class="slide pohadka zastav" id="r7-ty1">
+    <h2>⌨️ Teď ty: Podívej se do kabely <span class="mute">na svém PC</span></h2>
+    <div class="blok" data-k="0"><div class="kvar ty"><code>cd ~/dilna/pc</code><span>vejdi do svého repa</span><code>ls .git</code><span>co Gitík nosí → <i>objects</i></span><code>git cat-file -p HEAD</code><span>commit zevnitř → <i>tree</i></span><code>git ls-tree HEAD</code><span>seznam souborů → <i>blob</i></span></div></div>
+    <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Jen čteš, nic se nemění.</div></div>
+  </section>
+
+  <section class="slide pohadka ukazka" id="r7-ty1-uk">
+    <h2>Takhle to vypadá: Podívej se do kabely <span class="mute">(1/2)</span></h2>
+    <div class="blok" data-k="0"><img class="foto" src="screeny/7-1-1.png" alt=""></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/dilna/pc</h4><ul><li>.git/</li><li>denik.txt</li><li>drt.txt</li><li>franta.txt</li><li>ja.txt</li><li>linka.tsm</li><li>pas.txt</li><li>poznamky.txt</li><li>reset.txt</li><li>teplota.txt</li></ul><h4>~/dilna</h4><ul><li>pc/</li><li>server.git/</li><li>stroj/</li></ul></div></div>
+  </section>
+
+  <section class="slide pohadka ukazka" id="r7-ty1-uk2">
+    <h2>Takhle to vypadá: Podívej se do kabely <span class="mute">(2/2)</span></h2>
+    <div class="blok" data-k="0"><img class="foto" src="screeny/7-1-2.png" alt=""></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/dilna/pc</h4><ul><li>.git/</li><li>denik.txt</li><li>drt.txt</li><li>franta.txt</li><li>ja.txt</li><li>linka.tsm</li><li>pas.txt</li><li>poznamky.txt</li><li>reset.txt</li><li>teplota.txt</li></ul><h4>~/dilna</h4><ul><li>pc/</li><li>server.git/</li><li>stroj/</li></ul></div></div>
+  </section>
+
+  <section class="slide pohadka zastav" id="r7-ty2">
+    <h2>⌨️ Teď ty: Obsah přímo z objektu <span class="mute">na svém PC</span></h2>
+    <div class="blok" data-k="0"><div class="kvar ty"><code>git rev-parse HEAD:linka.tsm</code><span>číslo obsahu</span><code>git cat-file -p HEAD:linka.tsm</code><span>celý soubor → <i>dopravnik</i></span></div></div>
+    <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> V <code>.git</code> je uložený celý soubor, ne rozdíl.</div></div>
+  </section>
+
+  <section class="slide pohadka ukazka" id="r7-ty2-uk">
+    <h2>Takhle to vypadá: Obsah přímo z objektu <span class="mute">Git Bash</span></h2>
+    <div class="blok" data-k="0"><img class="foto" src="screeny/7-2-1.png" alt=""></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/dilna/pc</h4><ul><li>.git/</li><li>denik.txt</li><li>drt.txt</li><li>franta.txt</li><li>ja.txt</li><li>linka.tsm</li><li>pas.txt</li><li>poznamky.txt</li><li>reset.txt</li><li>teplota.txt</li></ul><h4>~/dilna</h4><ul><li>pc/</li><li>server.git/</li><li>stroj/</li></ul></div></div>
+  </section>
+
+  <section class="slide pohadka zastav" id="r7-ty3">
+    <h2>⌨️ Teď ty: Ukliď kabelu <span class="mute">na svém PC</span></h2>
+    <div class="blok" data-k="0"><div class="kvar ty"><code>git count-objects -v</code><span>před → <i>count:</i></span><code>git gc</code><span>zabalit</span><code>git count-objects -v</code><span>po → <i>in-pack:</i></span></div></div>
+    <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Objekty se přesunuly do balíku. Historie je stejná.</div></div>
+  </section>
+
+  <section class="slide pohadka ukazka" id="r7-ty3-uk">
+    <h2>Takhle to vypadá: Ukliď kabelu <span class="mute">Git Bash</span></h2>
+    <div class="blok" data-k="0"><img class="foto" src="screeny/7-3-1.png" alt=""></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/dilna/pc</h4><ul><li>.git/</li><li>denik.txt</li><li>drt.txt</li><li>franta.txt</li><li>ja.txt</li><li>linka.tsm</li><li>pas.txt</li><li>poznamky.txt</li><li>reset.txt</li><li>teplota.txt</li></ul><h4>~/dilna</h4><ul><li>pc/</li><li>server.git/</li><li>stroj/</li></ul></div></div>
+  </section>
+
+  <section class="slide pohadka zastav" id="r7-ty4">
+    <h2>⌨️ Teď ty: Zkontroluj zdraví <span class="mute">na svém PC</span></h2>
+    <div class="blok" data-k="0"><div class="kvar ty"><code>git fsck</code><span>kontrola všech objektů</span></div></div>
+    <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Žádné <code>error</code> ani <code>missing</code> = repo je v pořádku. Řádky <code>dangling</code> nevadí.</div></div>
+  </section>
+
+  <section class="slide pohadka ukazka" id="r7-ty4-uk">
+    <h2>Takhle to vypadá: Zkontroluj zdraví <span class="mute">Git Bash</span></h2>
+    <div class="blok" data-k="0"><img class="foto" src="screeny/7-4-1.png" alt=""></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/dilna/pc</h4><ul><li>.git/</li><li>denik.txt</li><li>drt.txt</li><li>franta.txt</li><li>ja.txt</li><li>linka.tsm</li><li>pas.txt</li><li>poznamky.txt</li><li>reset.txt</li><li>teplota.txt</li></ul><h4>~/dilna</h4><ul><li>pc/</li><li>server.git/</li><li>stroj/</li></ul></div></div>
+  </section>
+
+  <section class="slide pohadka zastav" id="r7-ty5">
+    <h2>⌨️ Teď ty: Stroj času a důkaz <span class="mute">na svém PC</span></h2>
+    <div class="blok" data-k="0"><div class="kvar ty"><code>sha256sum linka.tsm</code><span>otisk teď, opiš si začátek → <i>linka.tsm</i></span><code>git switch --detach v1.0</code><span>do minulosti → <i>HEAD is now at</i></span><code>ls</code><span>tehdejší soubory</span><code>git switch main</code><span>zpátky</span><code>sha256sum linka.tsm</code><span>stejný otisk jako na začátku → <i>linka.tsm</i></span></div></div>
+    <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Po návratu jsou soubory bajt po bajtu stejné.</div></div>
+  </section>
+
+  <section class="slide pohadka ukazka" id="r7-ty5-uk">
+    <h2>Takhle to vypadá: Stroj času a důkaz <span class="mute">Git Bash</span></h2>
+    <div class="blok" data-k="0"><img class="foto" src="screeny/7-5-1.png" alt=""></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/dilna/pc</h4><ul><li>.git/</li><li>denik.txt</li><li>drt.txt</li><li>franta.txt</li><li>ja.txt</li><li>linka.tsm</li><li>pas.txt</li><li>poznamky.txt</li><li>reset.txt</li><li>teplota.txt</li></ul><h4>~/dilna</h4><ul><li>pc/</li><li>server.git/</li><li>stroj/</li></ul></div></div>
+  </section>

@@ -1,0 +1,170 @@
+78fe20|Podrobnější hlášení.
+71b608|Velikosti v čitelných jednotkách.
+5f124a|Kolik sekund držet přihlašovací údaje (výchozí 900).
+669f2d|Cesta k socketu běžícího cache démona.
+6420ca|Soubor s přihlašovacími údaji (chráněný právy, ale nešifrovaný).
+c016cf|Cesty musí sedět přesně, bez domýšlení .git a bez cest relativních k uživateli.
+e48768|Všechny požadované cesty bere relativně k této složce.
+86d9b3|Když hledání s --base-path selže, zkusí cestu i bez něj.
+f048bd|Šablona cesty pro virtual hosting (%H = jméno hostitele).
+1050ae|Zpřístupní všechny repozitáře i bez souboru git-daemon-export-ok.
+60afec|Běží jako služba inetd.
+c5b4e6|Naslouchá jen na zadané adrese nebo jménu.
+5c466f|Jiný port.
+396a56|Časový limit mezi navázáním spojení a přijetím požadavku (s).
+636ca7|Časový limit dílčích požadavků klienta (s).
+9639a9|Nejvýše tolik souběžných klientů (výchozí 32, 0 = bez omezení).
+48a68d|Zkratka za --log-destination=syslog.
+e86d05|Kam posílat log.
+2eb9d5|Povolí v požadavcích zápis ~uživatel.
+ff8e7c|Loguje podrobnosti o spojeních a požadovaných souborech.
+fd46ce|Umožní restart serveru bez čekání na vypršení starých spojení.
+a30dd6|Odpojí se od shellu (běží na pozadí).
+b4f99c|Zapíše ID procesu do souboru.
+b2192f|Před obsluhou přepne na daného uživatele.
+cb33ed|Zapne nebo vypne službu pro celý server.
+8f93db|Povolí či zakáže přepsání nastavení v konfiguraci repozitáře.
+5ffd9c|Zda klientům vracet podrobné chybové hlášky.
+5b9fbc|Při každém připojení spustí externí příkaz pro kontrolu přístupu.
+a750f0|Popíše stav working tree; při lokálních změnách přidá příponu -dirty.
+03fbd7|Použije jakoukoli ref, nejen anotované tagy.
+00d97f|Použije i lightweight tagy.
+c9dd00|Hledá tag, který následuje po commitu a obsahuje ho.
+5442c2|Délka zkráceného ID.
+fdb4d8|Kolik nejnovějších tagů brát jako kandidáty (výchozí 10).
+bf7e12|Jen přesná shoda: tag ukazuje přímo na commit.
+1eee32|Vypíše podrobnosti o hledání na stderr.
+b4e05f|Vždy dlouhý tvar: tag, počet commitů a zkrácené ID.
+dfe10b|Jen tagy odpovídající vzoru.
+d09f3a|Tagy odpovídající vzoru vynechá.
+6ec5cb|Když žádný tag není, vypíše zkrácené ID commitu.
+f48973|U merge commitů sleduje jen prvního rodiče.
+cc300d|Uloží diagnostický archiv do zadané složky.
+d2cd3a|Jiná přípona jména archivu (formát jako strftime).
+0a1a76|Rozsah sbíraných údajů: stats nebo all.
+11f07f|Vytvoří patch (výchozí).
+78a4b3|Potlačí výpis diffu (např. u git show).
+f44ba9|Výstup do souboru.
+59363a|Jiné znaky pro přidané, smazané a kontextové řádky.
+0cceb2|Diff v surovém formátu.
+66419f|Totéž co -p --raw.
+388296|Posouvá hranice hunků, aby se patch lépe četl (výchozí).
+bf4cee|Tuto heuristiku vypne.
+6b695c|Hledá co nejmenší diff (pomalejší).
+5a810f|Algoritmus patience.
+c65b3b|Algoritmus histogram.
+8b4e72|Algoritmus anchored: zadaný text se snaží nechat na místě.
+c88954|Volba diff algoritmu.
+427d66|Stručné shrnutí vytvoření, smazání a změn práv.
+ad6581|Počty přidaných a smazaných řádků čísly (pro strojové čtení).
+ff3ad7|Jen poslední řádek --stat se součty.
+a6cfa0|Rozložení změn po podsložkách v procentech.
+43d64c|Totéž co --dirstat=cumulative.
+c1ff95|Totéž co --dirstat=files.
+02b83b|Shrnutí vytvořených, přejmenovaných souborů a změn práv.
+1d3b56|Totéž co -p --stat.
+7b6a86|Cesty beze změn, pole oddělená NUL.
+dd2780|Jak zobrazit rozdíly v submodules.
+785793|Barevný diff.
+8eaff8|Vypne barvy.
+a46bd0|Přesunuté řádky obarví jinak.
+70bcea|Vypne detekci přesunů.
+d4ff25|Jak při detekci přesunů ignorovat bílé znaky.
+541d80|Při detekci přesunů bílé znaky neignoruje.
+fa69cc|Regulární výraz určující, co je „slovo“.
+d47f8d|Rozdíly po slovech vyznačené barvou.
+b0eb0b|Vypne detekci přejmenování.
+21386b|Zda brát prázdné bloby jako zdroj přejmenování.
+0df638|Varuje před značkami konfliktu a chybami v bílých znacích.
+4dfc95|Zvýrazní chyby v bílých znacích ve vybraných řádcích.
+e1d28b|V hlavičce „index“ ukáže celá ID blobů.
+029059|Binární diff, který jde aplikovat přes git apply.
+3f5366|Zkrácená ID objektů.
+15e019|Úplné přepisy rozdělí na smazání a vytvoření.
+e7bed7|Detekuje přejmenování; <n> je práh podobnosti.
+926c61|Detekuje i kopie.
+ab4aaf|Zdroj kopie hledá i v nezměněných souborech (pomalé).
+115a4a|U smazaných souborů nevypisuje původní obsah.
+15a136|Omezí počet souborů pro náročnou detekci přejmenování.
+9b64ce|Jen vybrané druhy změn (A přidané, M změněné, D smazané, R přejmenované…).
+da1240|Změny, které mění počet výskytů textu.
+3ce51f|Změny, jejichž přidané či smazané řádky odpovídají regulárnímu výrazu.
+a8f4f5|Změny, které mění počet výskytů daného objektu.
+ffb7e2|U nálezu -S/-G ukáže celý changeset.
+922c50|Text pro -S bere jako regulární výraz.
+090f66|Pořadí souborů podle zadaného souboru.
+3f51c2|Soubory před zadaným přeskočí, nebo je přesune na konec.
+f43798|Prohodí obě strany porovnání.
+c94c0d|Jen změny v podsložce a cesty relativně k ní.
+9960fb|Všechny soubory bere jako text.
+dceba3|Ignoruje bílé znaky na konci řádku.
+93adbe|Ignoruje rozdíly v množství bílých znaků.
+f616e5|Ignoruje změny tvořené jen prázdnými řádky.
+994b39|Ignoruje změny, jejichž všechny řádky odpovídají vzoru.
+a09e66|Spojí blízké hunky a ukáže řádky mezi nimi.
+30abf5|Jako kontext ukáže celou funkci.
+b064d6|Návratový kód 1, když jsou rozdíly, 0 když ne.
+899ae9|Žádný výstup, jen návratový kód.
+c9b503|Povolí externí diff driver.
+493a03|Zakáže externí diff driver.
+75f955|Povolí (zakáže) textconv filtry při porovnání binárek.
+73328d|Co v submodules ignorovat.
+b92f88|Jiná předpona zdroje místo „a/“.
+7a2846|Jiná předpona cíle místo „b/“.
+6441f1|Bez předpon.
+f1da81|Výchozí předpony a/ a b/ bez ohledu na konfiguraci.
+bd5196|Předpona před každým řádkem výstupu.
+17be21|Položky z git add -N zobrazí jako nové soubory.
+85e182|Porovná working tree se zvolenou stranou konfliktu (base, ours, theirs).
+e35d3c|U nesloučených souborů jen vypíše „Unmerged“.
+df7eb5|Vytvoří patch.
+88335c|Počet kontextových řádků.
+c49c41|Surový formát (výchozí).
+ea30ce|Souhrn změn po souborech s grafem.
+33a203|Jen jména změněných souborů.
+78541f|Jména a druh změny.
+5c610d|Barevný diff.
+f1f210|Vypne barvy.
+b8fe70|Přesunuté řádky obarví jinak.
+201c86|Jak při detekci přesunů ignorovat bílé znaky.
+96901e|Rozdíly po slovech.
+4eaf7e|Ignoruje CR na konci řádku.
+b8c049|Ignoruje všechny bílé znaky.
+fbf3ba|Porovná se stranou base, ours nebo theirs.
+82f978|Kombinovaný diff stage 2, stage 3 a working tree.
+ec42b4|Mlčí i u neexistujících souborů.
+cbee51|Na soubory na disku se vůbec nedívá.
+64bac6|Porovná se společným předkem <tree-ish> a HEAD.
+180f55|Soubory z indexu bez checkoutu nehlásí jako smazané.
+07417b|Prochází i podstromy.
+46f618|Ukáže i samotné položky tree.
+567221|Počáteční commit ukáže jako vytvoření všech souborů.
+2810db|Jako výchozí stranu použije merge base obou tree-ish.
+86e98d|Commity nebo stromy čte ze stdin.
+df7248|U merge commitů ukáže rozdíly proti všem rodičům.
+69a7fb|Potlačí výpis rozdílů u --stdin.
+aef7fc|Před rozdíly ukáže zprávu commitu.
+c4d780|Formát výpisu commitu (oneline, short, medium, full…).
+da6b0f|Zkrácené ID commitu.
+29a28f|Celé ID commitu.
+e6b70a|Zkratka za --pretty=oneline --abbrev-commit.
+2d0328|Překóduje zprávu commitu do daného kódování.
+cae6f5|Tabulátory ve zprávě nahradí mezerami.
+9e9623|Ukáže notes připojené ke commitu.
+453221|Notes neukáže.
+2e87f5|Ukáže výchozí notes, i když se vybírají konkrétní.
+b8e5bd|Zastaralé; použij --notes / --no-notes.
+04127f|Ověří a zobrazí podpis commitu.
+3196df|Nevypisuje řádek s ID commitu.
+4ce747|U merge commitu kombinovaný diff proti všem rodičům.
+eba355|Jako -c, ale ještě stručnější (jen sporná místa).
+2f1d40|V kombinovaném diffu vypíše jména souboru u všech rodičů.
+59882b|Ukáže commit i s prázdným diffem.
+5a3f70|Změněné soubory zkopíruje do dočasných složek a porovná složky.
+bc87e4|Neptá se před spuštěním nástroje.
+011847|Před každým spuštěním se zeptá (výchozí).
+30e8d5|Začne daným souborem, předchozí přesune na konec.
+96a585|Začne daným souborem, předchozí přeskočí.
+48ebd9|Který diff nástroj použít (meld, vimdiff…).
+b4271c|Vypíše dostupné nástroje.
+e11b64|V režimu složek použije symbolické odkazy na working tree.

@@ -1,0 +1,175 @@
+84cf8c|Vlastní příkaz pro zobrazení rozdílů ($LOCAL, $REMOTE).
+03d5f9|Použije grafický nástroj z diff.guitool.
+d1dc1e|Skončí, když diff nástroj vrátí nenulový kód.
+840069|Každých <n> objektů vloží do proudu hlášení o průběhu.
+37815a|Co s podepsanými tagy.
+2e5b9b|Co s tagy, jejichž objekt byl odfiltrován.
+e19f89|Detekuje přesuny a kopie a vypíše je jako rename/copy.
+f93249|Po dokončení uloží tabulku značek (marks) do souboru.
+b4b187|Před zpracováním načte značky ze souboru.
+8bd071|Značkami označí i tagy.
+f3d95f|Tagům bez taggera nějakého doplní.
+93dff0|Proud uvede feature done a ukončí příkazem done.
+250cec|Nevypisuje bloby, odkazuje na ně přes SHA-1.
+08d1d3|U každého commitu vypíše kompletní seznam souborů.
+866241|Anonymizuje obsah, tvar historie zachová.
+006788|Určí, na co se při anonymizaci převede daný token.
+63efb7|Odkazuje i na rodiče mimo exportovaný rozsah.
+68c489|Do výstupu přidá původní ID commitů a blobů.
+a2caca|Co s hlavičkou encoding v commitech.
+88f807|Na exportované refs použije zadaný refspec.
+8fd076|Vynutí aktualizaci branche, i když by se ztratily commity.
+42663a|Potlačí výpis statistik.
+55a434|Vypíše statistiku vytvořených objektů a paměti.
+8319ce|Povolí nebezpečné volby zadané v samotném proudu.
+db3ac1|Odpovědi na dotazy zapisuje do zadaného file descriptoru.
+9878ea|Formát dat u author, committer a tagger.
+593ca8|Skončí chybou, když proud neukončí příkaz done.
+a8a067|Po dokončení uloží tabulku značek do souboru.
+60c645|Před zpracováním načte značky ze souboru.
+f93e66|Jako --import-marks, ale chybějící soubor přeskočí.
+062b60|Zda jsou cesty k souborům značek relativní k adresáři v repozitáři.
+56e25f|Přepíše ID objektů submodulu podle dvou souborů značek.
+a70fe0|Kolik branchí držet aktivních naráz (výchozí 5).
+d63005|Od jaké velikosti blobu už nepočítat delta (výchozí 512 MiB).
+1452c4|Největší hloubka delta řetězce (výchozí 50).
+53695b|Po vytvoření packu zapíše, které commity branchí obsahuje.
+b8685d|Největší velikost jednoho packu.
+1c1680|Do FETCH_HEAD připisuje místo přepsání.
+1212cd|Aktualizuje buď všechny refs, nebo žádnou.
+ffd633|Prohloubí shallow historii o daný počet commitů.
+8c0d44|Upraví shallow historii podle data.
+461dd8|Upraví shallow historii tak, aby vynechala commity dané branche či tagu.
+ac33ab|Přijme i refs, které vyžadují změnu .git/shallow.
+05fa8f|Omezí commity, kterými se se serverem hledá společná historie.
+ffc40a|Nic nestáhne, jen vypíše společné předky.
+717eeb|Výstup pro strojové zpracování.
+959825|Zda zapisovat FETCH_HEAD (výchozí ano).
+efc112|Ponechá stažený pack.
+b7171e|Dovolí zadat víc repozitářů a skupin naráz.
+01f434|Na konci spustí automatickou údržbu.
+086260|Po fetch zapíše commit-graph.
+7601a2|Stahuje do refs/prefetch/ (pro údržbu).
+8c3bf4|S --prune smaže i lokální tagy, které na remote nejsou.
+6f1f11|Stáhne všechny objekty znovu, jako při čerstvém klonu.
+53a95a|Vlastní mapování stažených refs na remote-tracking branche.
+bf82c6|Zda stahovat i nové commity submodules.
+263d5a|Počet souběžných stahování.
+1c4c27|Submodules nestahuje.
+032551|Po úspěšném fetch nastaví upstream.
+05be4e|Předpona cest v hlášeních (interní pro submodules).
+c00d75|Interní výchozí hodnota pro --recurse-submodules.
+913284|Dovolí aktualizovat aktuální branch (interní pro git pull).
+3a7ca4|Jiná cesta k upload-pack na serveru.
+18fd2e|Tichý režim.
+12fdab|Vždy zjistí, zda byla branch force-updatována.
+80f1a9|Kontrolu force-update přeskočí (rychlejší).
+8fb68f|Jen IPv4.
+d89ac8|Jen IPv6.
+427145|Další refspec čte ze stdin.
+0cf0bc|Značka ve výpisu: úspěšně smazaná (pruned) ref.
+4b2c92|Stáhne všechny vzdálené refs.
+85714d|Seznam refs čte ze stdin.
+8cab14|Méně výpisů (předá -q do unpack-objects).
+585ea5|Objekty nerozbaluje, uloží jeden pack.
+5fa9cb|Stáhne „thin“ pack odkazující na objekty mimo něj (menší přenos).
+dc0cb0|Anotované tagy stáhne ve stejném spojení.
+b3f7c9|Cesta k git-upload-pack na serveru.
+1df423|Totéž co --upload-pack.
+3715ba|Omezí hloubku stahované historie.
+872da4|Hloubka se počítá od současné shallow hranice.
+fa3630|Stáhne všechny odpovídající objekty bez vyjednávání (po změně filtru).
+2e0add|Neukazuje průběh.
+bfba99|Ohlásí, že je přijatý pack úplný a propojený.
+e4350c|Podrobnější výpis.
+467577|Jednorázová příprava před smyčkou filtrů.
+af083f|Ponechá jen historii dané podsložky a udělá z ní kořen.
+eeb612|Upraví prostředí commitu (např. jméno a e-mail autora).
+c43346|Přepisuje obsah souborů v každém commitu (pomalé).
+c22828|Přepisuje index bez checkoutu (rychlejší).
+445545|Přepisuje seznam rodičů commitu.
+ec46b5|Přepisuje zprávy commitů.
+254844|Nahradí samotné vytváření commitu vlastním příkazem.
+515b85|Přepisuje jména tagů.
+28bfa5|Odstraní commity, které po filtru nic nemění.
+b2ff91|Namespace pro zálohu původních commitů (výchozí refs/original).
+56eae5|Dočasná složka pro přepisování.
+3780f0|Spustí se i přes existující dočasnou složku nebo zálohu.
+902295|Ukládá mapování starých a nových objektů do branche (pro opakované běhy).
+cb13ad|Do zprávy přidá jednořádkové popisy slučovaných commitů.
+96b8b2|Popisy slučovaných commitů nevypisuje.
+d87db4|Zastaralé zápisy pro --log a --no-log.
+c896b1|Vlastní první řádek zprávy.
+59b22d|Zprávu připraví, jako by se slučovalo do zadané branche.
+8c2cbc|Seznam slučovaných objektů čte ze souboru.
+8d725c|Vzory čte ze stdin.
+81b422|Nejvýše tolik výsledků.
+afde2d|Řadí podle pole; „-“ = sestupně.
+610b86|Vlastní formát s %(pole).
+0d5690|Respektuje barvy zadané ve --format.
+1380ee|Hodnoty zapíše jako řetězce pro daný skriptovací jazyk.
+13917f|Jen refs ukazující na daný objekt.
+ba8f79|Jen refs dosažitelné z commitu (už sloučené).
+a30457|Jen refs, které z commitu dosažitelné nejsou.
+dc004f|Jen refs obsahující commit.
+2dde66|Jen refs, které commit neobsahují.
+5ce7d7|Řazení a filtrování bez ohledu na velikost písmen.
+a212be|Vynechá refs odpovídající vzoru.
+0caa5a|Vypíše i HEAD a pseudorefs.
+1af057|Konfigurační proměnná se seznamem cest k repozitářům.
+db8579|Po chybě pokračuje dalšími repozitáři.
+0305bd|Patche bez diffstat.
+24d293|Počet kontextových řádků.
+7f3782|Binární diff, který jde aplikovat.
+aaba49|Patche z posledních <n> commitů.
+7f95aa|Soubory uloží do zadané složky.
+d97917|Číslování [PATCH n/m] i u jediného patche.
+702042|Jen [PATCH] bez čísel.
+dd323d|Číslování od <n>.
+c3872e|Soubory pojmenuje jen čísly.
+8ac0d1|Neupravuje [PATCH] v předmětu.
+1605c8|Vše na standardní výstup ve formátu mbox.
+75aca3|Patch jako příloha e-mailu.
+81f651|Bez přílohy.
+c434ec|Patch jako inline příloha.
+819e51|Řetězení e-mailů do jednoho vlákna.
+3cc60d|První e-mail jako odpověď na danou zprávu.
+52b980|Vynechá patche, které už v upstream jsou.
+318983|Zahrne i commity bez změn.
+37b71a|Co v průvodním dopise doplnit z popisu branche.
+78e3f1|Popis pro průvodní dopis ze souboru.
+c9ecfe|Jiná předpona předmětu místo [PATCH].
+5ef671|Největší délka jména souboru (výchozí 64).
+ea8ba5|Přidá do předmětu RFC.
+a93146|Označí sérii jako <n>-tou verzi.
+003bec|Přidá hlavičku To:.
+1a13ba|Přidá hlavičku Cc:.
+8aa9fe|Hlavičku From: nastaví na zadanou identitu, autora uvede v těle.
+065546|Zda do těla vždy dát řádek From: se skutečným autorem.
+f78f8e|Přidá libovolnou hlavičku.
+6c7a07|Vytvoří průvodní dopis se shrnutím.
+bb3c14|Hlavičky s ne-ASCII znaky zakóduje (Q-encoding).
+758362|Do průvodního dopisu vloží rozdíl proti minulé verzi.
+3c89e7|Do průvodního dopisu vloží range-diff proti minulé verzi.
+bd442d|Ladí párování commitů v range-diff.
+ed6762|Za oddělovač přidá notes commitu.
+a6c8ce|Podpis na konci zprávy.
+62159b|Podpis ze souboru.
+5ec540|Jiná přípona místo .patch.
+808049|Nevypisuje jména vytvořených souborů.
+6c8215|U binárek jen poznámka o změně (takový patch nejde aplikovat).
+dc7175|V hlavičce From místo hashe samé nuly.
+f8ee24|Zapíše základ, na který se série aplikuje.
+ee2f6c|Argument bere jako rozsah revizí, i jde-li o jeden commit.
+f20a14|Ukazuje průběh.
+cb5a53|Vypíše objekty nedosažitelné z žádné ref.
+ecd9cd|Vypíše (nevypíše) osiřelé (dangling) objekty.
+40a5b5|Hlásí root commity.
+f3f7b1|Hlásí tagy.
+2e9b2a|Za výchozí body bere i objekty v indexu.
+b763d5|Commity držené jen reflogem bere jako nedosažitelné.
+45fc1c|Kontroluje i alternativní úložiště objektů.
+2cd802|Kontroluje jen propojení objektů (rychlejší).
+d3affc|Přísnější kontrola.
+a106ab|Podrobný výpis.
+0874d3|Osiřelé objekty uloží do .git/lost-found/.

@@ -1,0 +1,155 @@
+  <section class="slide uvod pohadka" id="r11-uvod">
+    <h2>O přestěhované svatbě <span class="mute">git rebase</span></h2>
+    <div class="blok" data-k="0"><div class="mala">KAPITOLA JEDENÁCTÁ</div><h1>Přestěhovaná <span class="grad">svatba</span></h1></div>
+    <div class="blok" data-k="1"><div class="prirovnani">Gitík fotky <b>nepřesouvá</b>. Vyfotí je znovu na novém místě a staré nechá ležet.</div></div>
+  </section>
+
+  <section class="slide pohadka" id="r11-rebase">
+    <h2>Rentgen: git rebase <span class="mute">git rebase main</span></h2>
+    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc $ git rebase main</span>
+Rebasing (1/2)
+Rebasing (2/2)
+Successfully rebased and updated refs/heads/navod.</pre></div></div>
+    <div class="blok" data-k="1"><div class="rentgen husty"><div class="rtab"><div class="rh">místo</div><div class="rh">PŘED</div><div class="rh">PO</div><div class="rm">🧑‍🔧 stůl (soubory)</div><div class="rb"><span class="">kryt.txt  11 B  #dfac44</span><span class="pryc">linka.tsm  36 B  #501cb1</span><span class="">poznamky.txt  43 B  #0ba919</span></div><div class="rb"><span class="">kryt.txt  11 B  #dfac44</span><span class="nove">linka.tsm  36 B  #9f37f3</span><span class="">poznamky.txt  43 B  #0ba919</span></div><div class="rm">📦 krabice (index)</div><div class="rb"><span class="">kryt.txt  blob b26d938</span><span class="pryc">linka.tsm  blob 3847e22</span><span class="">poznamky.txt  blob fa4a737</span></div><div class="rb"><span class="">kryt.txt  blob b26d938</span><span class="nove">linka.tsm  blob c4927b0</span><span class="">poznamky.txt  blob fa4a737</span></div><div class="rm">🔖 moje větve (refs/heads)</div><div class="rb"><span class="">main → d3261e4</span><span class="pryc">navod → 576e4ae</span></div><div class="rb"><span class="">main → d3261e4</span><span class="nove">navod → b0c61de</span></div><div class="rm">📝 poznámky v .git</div><div class="rb prazdne">nic</div><div class="rb"><span class="nove">ORIG_HEAD  576e4ae</span></div><div class="rm">🧱 objekty v .git</div><div class="rb"><span class="pryc">volných 15, v balících 0</span></div><div class="rb"><span class="nove">volných 19, v balících 0</span></div></div></div></div>
+    <div class="blok" data-k="2"><div class="pozn">Beze změny: <b>📍 HEAD</b></div></div>
+  </section>
+
+  <section class="slide pohadka" id="r11-rebase-obsah">
+    <h2>Rentgen: git rebase: odkud se to vzalo</h2>
+    <div class="blok" data-k="0"><div class="linie"><div class="uzel"><small>📍 HEAD</small><b>navod</b></div><div class="dalsi">➜</div><div class="uzel"><small>📔 commit</small><b>b0c61de</b></div><div class="dalsi">➜</div><div class="uzel"><small>🌳 tree (seznam)</small><b>f12243f</b></div><div class="dalsi">➜</div><div class="uzel"><small>🧱 blob (obsah)</small><b>c4927b0</b></div><div class="dalsi">➜</div><div class="uzel"><small>🧑‍🔧 soubor na stole</small><b>linka.tsm</b></div></div></div>
+    <div class="blok" data-k="1"><div class="sloupy"><div class="obsah"><h4>linka.tsm PŘED</h4><pre>dopravnik = 300
+otoc = 95
+pas = 160</pre></div><div class="obsah"><h4>linka.tsm PO</h4><pre>dopravnik = 300
+otoc = 95
+pas = 170</pre></div></div></div>
+    <div class="blok" data-k="2"><div class="term male"><pre><span class="p">pc $ git log --graph --all --oneline --decorate</span>
+* b0c61de (HEAD -&gt; navod) Navod: kryt
+* 65b0201 Navod: tlak
+* d3261e4 (main) Pas 170
+* d39577c Pridan navod
+* de8fe94 Prvni verze linky</pre></div></div>
+  </section>
+
+  <section class="slide pohadka" id="r11-interaktivni">
+    <h2>Rentgen: git rebase -i <span class="mute">git rebase -i main</span></h2>
+    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc $ git rebase -i main</span>
+Rebasing (2/2)
+Successfully rebased and updated refs/heads/navod.</pre></div></div>
+    <div class="blok" data-k="1"><div class="rentgen"><div class="rtab"><div class="rh">místo</div><div class="rh">PŘED</div><div class="rh">PO</div><div class="rm">🔖 moje větve (refs/heads)</div><div class="rb"><span class="">main → d3261e4</span><span class="pryc">navod → b0c61de</span></div><div class="rb"><span class="">main → d3261e4</span><span class="nove">navod → 944db4a</span></div><div class="rm">📝 poznámky v .git</div><div class="rb"><span class="pryc">ORIG_HEAD  576e4ae</span></div><div class="rb"><span class="nove">ORIG_HEAD  b0c61de</span></div><div class="rm">🧱 objekty v .git</div><div class="rb"><span class="pryc">volných 19, v balících 0</span></div><div class="rb"><span class="nove">volných 20, v balících 0</span></div></div></div></div>
+    <div class="blok" data-k="2"><div class="pozn">Beze změny: <b>🧑‍🔧 stůl (soubory), 📦 krabice (index), 📍 HEAD</b></div></div>
+  </section>
+
+  <section class="slide pohadka" id="r11-interaktivni-obsah">
+    <h2>Rentgen: git rebase -i: odkud se to vzalo</h2>
+    <div class="blok" data-k="0"><div class="linie"><div class="uzel"><small>📍 HEAD</small><b>navod</b></div><div class="dalsi">➜</div><div class="uzel"><small>📔 commit</small><b>944db4a</b></div><div class="dalsi">➜</div><div class="uzel"><small>🌳 tree (seznam)</small><b>f12243f</b></div><div class="dalsi">➜</div><div class="uzel"><small>🧱 blob (obsah)</small><b>fa4a737</b></div><div class="dalsi">➜</div><div class="uzel"><small>🧑‍🔧 soubor na stole</small><b>poznamky.txt</b></div></div></div>
+    <div class="blok" data-k="1"><div class="sloupy"><div class="obsah"><h4>poznamky.txt PŘED</h4><pre>1. zapni hlavni vypinac
+2. zkontroluj tlak</pre></div><div class="obsah"><h4>poznamky.txt PO</h4><pre>1. zapni hlavni vypinac
+2. zkontroluj tlak</pre></div></div></div>
+    <div class="blok" data-k="2"><div class="term male"><pre><span class="p">pc $ git log --graph --all --oneline --decorate</span>
+* 944db4a (HEAD -&gt; navod) Navod: tlak
+* d3261e4 (main) Pas 170
+* d39577c Pridan navod
+* de8fe94 Prvni verze linky</pre></div></div>
+  </section>
+
+  <section class="slide pohadka" id="r11-todo">
+    <h2>Seznam v rebase -i: co jde na řádek napsat <span class="mute">přehled</span></h2>
+    <div class="blok" data-k="0"><div class="kvar siroka"><code>pick</code><span>commit nechat</span><code>reword</code><span>změnit zprávu</span><code>edit</code><span>zastavit a upravit obsah</span><code>squash</code><span>sloučit s předchozím, zprávy spojit</span></div></div>
+    <div class="blok" data-k="1"><div class="kvar siroka"><code>fixup</code><span>sloučit a zprávu zahodit</span><code>drop</code><span>commit vyhodit</span><code>exec příkaz</code><span>po kroku něco spustit, třeba test</span><code>přehodit řádky</code><span>změnit pořadí commitů</span></div></div>
+  </section>
+
+  <section class="slide pohadka" id="r11-onto">
+    <h2>Rentgen: rebase --onto</h2>
+    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc $ git rebase --onto main filtr filtr-jemny</span>
+Rebasing (1/1)
+Successfully rebased and updated refs/heads/filtr-jemny.</pre></div></div>
+    <div class="blok" data-k="1"><div class="rentgen husty"><div class="rtab"><div class="rh">místo</div><div class="rh">PŘED</div><div class="rh">PO</div><div class="rm">🧑‍🔧 stůl (soubory)</div><div class="rb"><span class="pryc">filtr.txt  6 B  #5d1d91</span><span class="">jemny.txt  6 B  #019609</span><span class="">linka.tsm  36 B  #9f37f3</span><span class="">poznamky.txt  24 B  #f551d9</span></div><div class="rb"><span class="">jemny.txt  6 B  #019609</span><span class="">linka.tsm  36 B  #9f37f3</span><span class="">poznamky.txt  24 B  #f551d9</span></div><div class="rm">📦 krabice (index)</div><div class="rb"><span class="pryc">filtr.txt  blob 55ba6be</span><span class="">jemny.txt  blob d56cd07</span><span class="">linka.tsm  blob c4927b0</span><span class="">poznamky.txt  blob 683c52b</span></div><div class="rb"><span class="">jemny.txt  blob d56cd07</span><span class="">linka.tsm  blob c4927b0</span><span class="">poznamky.txt  blob 683c52b</span></div><div class="rm">🔖 moje větve (refs/heads)</div><div class="rb"><span class="">filtr → 97d900a</span><span class="pryc">filtr-jemny → cecce6a</span><span class="">main → d3261e4</span><span class="">navod → 944db4a</span></div><div class="rb"><span class="">filtr → 97d900a</span><span class="nove">filtr-jemny → dd20e9c</span><span class="">main → d3261e4</span><span class="">navod → 944db4a</span></div><div class="rm">📝 poznámky v .git</div><div class="rb"><span class="pryc">ORIG_HEAD  b0c61de</span></div><div class="rb"><span class="nove">ORIG_HEAD  cecce6a</span></div><div class="rm">🧱 objekty v .git</div><div class="rb"><span class="pryc">volných 26, v balících 0</span></div><div class="rb"><span class="nove">volných 28, v balících 0</span></div></div></div></div>
+    <div class="blok" data-k="2"><div class="pozn">Beze změny: <b>📍 HEAD</b></div></div>
+  </section>
+
+  <section class="slide pohadka" id="r11-onto-obsah">
+    <h2>Rentgen: rebase --onto: odkud se to vzalo</h2>
+    <div class="blok" data-k="0"><div class="linie"><div class="uzel"><small>📍 HEAD</small><b>filtr-jemny</b></div><div class="dalsi">➜</div><div class="uzel"><small>📔 commit</small><b>dd20e9c</b></div><div class="dalsi">➜</div><div class="uzel"><small>🌳 tree (seznam)</small><b>e6c2f37</b></div><div class="dalsi">➜</div><div class="uzel"><small>🧱 blob (obsah)</small><b>d56cd07</b></div><div class="dalsi">➜</div><div class="uzel"><small>🧑‍🔧 soubor na stole</small><b>jemny.txt</b></div></div></div>
+    <div class="blok" data-k="1"><div class="sloupy"><div class="obsah"><h4>jemny.txt PŘED</h4><pre>jemny</pre></div><div class="obsah"><h4>jemny.txt PO</h4><pre>jemny</pre></div></div></div>
+    <div class="blok" data-k="2"><div class="term male"><pre><span class="p">pc $ git log --graph --all --oneline --decorate</span>
+* dd20e9c (HEAD -&gt; filtr-jemny) Filtr: jemny
+| * 97d900a (filtr) Filtr: zaklad
+|/  
+| * 944db4a (navod) Navod: tlak
+|/  
+* d3261e4 (main) Pas 170
+* d39577c Pridan navod
+* de8fe94 Prvni verze linky</pre></div></div>
+  </section>
+
+  <section class="slide pohadka" id="r11-karta">
+    <h2>Karta: rebase <span class="mute">technicky</span></h2>
+    <div class="blok" data-k="0"><div class="kmriz"><div class="kpole"><h4>Co dělá</h4><p>Zkopíruje commity větve na nový základ a větev přesune na kopie.</p></div><div class="kpole"><h4>Co čte</h4><p>Commity od společného předka po špičku.</p></div><div class="kpole"><h4>Co zapisuje</h4><p>Nové commity, větev, <code>ORIG_HEAD</code>, reflog.</p></div><div class="kpole"><h4>Soubory na stole</h4><p>Přepíše je na stav nového základu plus přenesené změny.</p></div><div class="kpole"><h4>Kdy odmítne</h4><p>Rozdělaná práce (pomůže <code>--autostash</code>); při konfliktu se zastaví.</p></div><div class="kpole"><h4>Jak zpět</h4><p><code>git rebase --abort</code>, po dokončení <code>git reset --keep ORIG_HEAD</code>.</p></div></div></div>
+    <div class="blok" data-k="1"><div class="kvar"><code>git rebase --continue / --skip</code><span>po konfliktu dál / commit vynechat</span><code>git rebase -i HEAD~3</code><span>upravit poslední tři</span><code>git rebase --autosquash -i</code><span>zařadit fixup! commity</span><code>git rebase --rebase-merges</code><span>zachovat svatby</span><code>git rebase --update-refs</code><span>posunout i mezivětve</span><code>git commit --fixup SHA</code><span>připravit opravu staršího</span><code>git config rerere.enabled true</code><span>pamatovat řešení konfliktů</span><code>git range-diff main A B</code><span>porovnat sérii před a po</span></div></div>
+  </section>
+
+  <section class="slide pohadka zastav" id="r11-ty1">
+    <h2>⌨️ Teď ty: Přestěhuj branch <span class="mute">(1/2)</span></h2>
+    <div class="blok" data-k="0"><div class="kvar ty husty"><code>cd ~/dilna/pc</code><span>vejdi do svého repa</span><code>git switch -c prestavba</code><span>nová branch</span><code>echo &quot;krok A&quot; &gt; kroky.txt</code><span>první krok</span><code>git add kroky.txt</code><span>do stage</span><code>git commit -m &quot;Krok A&quot;</code><span>commit</span><code>echo &quot;krok B&quot; &gt;&gt; kroky.txt</code><span>druhý krok</span><code>git commit -am &quot;Krok B&quot;</code><span>commit</span><code>git switch main</code><span>zpět</span></div></div>
+    <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> pokračuje na dalším snímku.</div></div>
+  </section>
+
+  <section class="slide pohadka zastav" id="r11-ty1-2">
+    <h2>⌨️ Teď ty: Přestěhuj branch <span class="mute">(2/2)</span></h2>
+    <div class="blok" data-k="0"><div class="kvar ty"><code>echo &quot;jina prace&quot; &gt; jine.txt</code><span>main jde dál</span><code>git add jine.txt</code><span>do stage</span><code>git commit -m &quot;Jina prace&quot;</code><span>commit</span><code>git switch prestavba</code><span>na branch</span><code>git rebase main</code><span>přenést na konec main → <i>Successfully rebased</i></span></div></div>
+    <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Commity A a B mají nová čísla a stojí nad <code>main</code>.</div></div>
+  </section>
+
+  <section class="slide pohadka ukazka" id="r11-ty1-uk">
+    <h2>Takhle to vypadá: Přestěhuj branch <span class="mute">(1/2)</span></h2>
+    <div class="blok" data-k="0"><img class="foto" src="screeny/11-1-1.png" alt=""></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/dilna/pc</h4><ul><li>.git/</li><li>.gitignore</li><li>beh.log</li><li>cache.tmp</li><li>celnik.txt</li><li>denik.txt</li><li>domov.txt</li><li>drt.txt</li><li>franta.txt</li><li>ja.txt</li><li>jine.txt</li><li>kroky.txt</li><li>linka.tsm</li><li>obsluha.txt</li><li>…</li></ul><h4>~/dilna</h4><ul><li>pc/</li><li>satna/</li><li>server.git/</li><li>stroj/</li><li>zbalicku/</li><li>balik.bundle</li><li>verze.zip</li><li>zaloha.bundle</li></ul></div></div>
+  </section>
+
+  <section class="slide pohadka ukazka" id="r11-ty1-uk2">
+    <h2>Takhle to vypadá: Přestěhuj branch <span class="mute">(2/2)</span></h2>
+    <div class="blok" data-k="0"><img class="foto" src="screeny/11-1-2.png" alt=""></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/dilna/pc</h4><ul><li>.git/</li><li>.gitignore</li><li>beh.log</li><li>cache.tmp</li><li>celnik.txt</li><li>denik.txt</li><li>domov.txt</li><li>drt.txt</li><li>franta.txt</li><li>ja.txt</li><li>jine.txt</li><li>kroky.txt</li><li>linka.tsm</li><li>obsluha.txt</li><li>…</li></ul><h4>~/dilna</h4><ul><li>pc/</li><li>satna/</li><li>server.git/</li><li>stroj/</li><li>zbalicku/</li><li>balik.bundle</li><li>verze.zip</li><li>zaloha.bundle</li></ul></div></div>
+  </section>
+
+  <section class="slide pohadka zastav" id="r11-ty2">
+    <h2>⌨️ Teď ty: Slij dva commity <span class="mute">na svém PC</span></h2>
+    <div class="blok" data-k="0"><div class="kvar ty"><code>git -c sequence.editor=notepad rebase -i main</code><span>v Notepadu přepiš u druhého řádku pick na fixup, ulož, zavři → <i>Successfully rebased</i></span><code>git log --oneline -2</code><span>z A a B je jeden → <i>Krok A</i></span></div></div>
+    <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Zůstal commit „Krok A“ s obsahem obou kroků.</div><div class="potreba jinak"><b>Když to dopadne jinak:</b> Chceš to zrušit? Smaž v Notepadu všechny řádky.</div></div>
+  </section>
+
+  <section class="slide pohadka ukazka" id="r11-ty2-uk">
+    <h2>Takhle to vypadá: Slij dva commity <span class="mute">Git Bash</span></h2>
+    <div class="blok" data-k="0"><img class="foto" src="screeny/11-2-1.png" alt=""></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/dilna/pc</h4><ul><li>.git/</li><li>.gitignore</li><li>beh.log</li><li>cache.tmp</li><li>celnik.txt</li><li>denik.txt</li><li>domov.txt</li><li>drt.txt</li><li>franta.txt</li><li>ja.txt</li><li>jine.txt</li><li>kroky.txt</li><li>linka.tsm</li><li>obsluha.txt</li><li>…</li></ul><h4>~/dilna</h4><ul><li>pc/</li><li>satna/</li><li>server.git/</li><li>stroj/</li><li>zbalicku/</li><li>balik.bundle</li><li>verze.zip</li><li>zaloha.bundle</li></ul></div></div>
+  </section>
+
+  <section class="slide pohadka zastav" id="r11-ty3">
+    <h2>⌨️ Teď ty: Vezmi jen kus <span class="mute">(1/2)</span></h2>
+    <div class="blok" data-k="0"><div class="kvar ty husty"><code>git switch -c spodni main</code><span>spodní branch</span><code>echo &quot;spodek&quot; &gt; spodek.txt</code><span>soubor</span><code>git add spodek.txt</code><span>do stage</span><code>git commit -m &quot;Spodek&quot;</code><span>commit</span><code>git switch -c horni</code><span>nad ní další</span><code>echo &quot;vrsek&quot; &gt; vrsek.txt</code><span>soubor</span><code>git add vrsek.txt</code><span>do stage</span><code>git commit -m &quot;Vrsek&quot;</code><span>commit</span></div></div>
+    <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> pokračuje na dalším snímku.</div></div>
+  </section>
+
+  <section class="slide pohadka zastav" id="r11-ty3-2">
+    <h2>⌨️ Teď ty: Vezmi jen kus <span class="mute">(2/2)</span></h2>
+    <div class="blok" data-k="0"><div class="kvar ty"><code>git rebase --onto main spodni horni</code><span>jen horní commit na main → <i>Successfully rebased</i></span><code>ls</code><span>vrsek ano, spodek ne → <i>vrsek.txt</i></span><code>git switch main</code><span>zpět</span><code>git merge horni</code><span>převzít → <i>Fast-forward</i></span><code>git branch -D prestavba spodni horni</code><span>ukliď → <i>Deleted branch</i></span><code>git push</code><span>odeslat → <i>main -&gt; main</i></span></div></div>
+    <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Do <code>main</code> se dostal jen „Vrsek“.</div></div>
+  </section>
+
+  <section class="slide pohadka ukazka" id="r11-ty3-uk">
+    <h2>Takhle to vypadá: Vezmi jen kus <span class="mute">(1/3)</span></h2>
+    <div class="blok" data-k="0"><img class="foto" src="screeny/11-3-1.png" alt=""></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/dilna/pc</h4><ul><li>.git/</li><li>.gitignore</li><li>beh.log</li><li>cache.tmp</li><li>celnik.txt</li><li>denik.txt</li><li>domov.txt</li><li>drt.txt</li><li>franta.txt</li><li>ja.txt</li><li>jine.txt</li><li>linka.tsm</li><li>obsluha.txt</li><li>pas.txt</li><li>…</li></ul><h4>~/dilna</h4><ul><li>pc/</li><li>satna/</li><li>server.git/</li><li>stroj/</li><li>zbalicku/</li><li>balik.bundle</li><li>verze.zip</li><li>zaloha.bundle</li></ul></div></div>
+  </section>
+
+  <section class="slide pohadka ukazka" id="r11-ty3-uk2">
+    <h2>Takhle to vypadá: Vezmi jen kus <span class="mute">(2/3)</span></h2>
+    <div class="blok" data-k="0"><img class="foto" src="screeny/11-3-2.png" alt=""></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/dilna/pc</h4><ul><li>.git/</li><li>.gitignore</li><li>beh.log</li><li>cache.tmp</li><li>celnik.txt</li><li>denik.txt</li><li>domov.txt</li><li>drt.txt</li><li>franta.txt</li><li>ja.txt</li><li>jine.txt</li><li>linka.tsm</li><li>obsluha.txt</li><li>pas.txt</li><li>…</li></ul><h4>~/dilna</h4><ul><li>pc/</li><li>satna/</li><li>server.git/</li><li>stroj/</li><li>zbalicku/</li><li>balik.bundle</li><li>verze.zip</li><li>zaloha.bundle</li></ul></div></div>
+  </section>
+
+  <section class="slide pohadka ukazka" id="r11-ty3-uk3">
+    <h2>Takhle to vypadá: Vezmi jen kus <span class="mute">(3/3)</span></h2>
+    <div class="blok" data-k="0"><img class="foto" src="screeny/11-3-3.png" alt=""></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/dilna/pc</h4><ul><li>.git/</li><li>.gitignore</li><li>beh.log</li><li>cache.tmp</li><li>celnik.txt</li><li>denik.txt</li><li>domov.txt</li><li>drt.txt</li><li>franta.txt</li><li>ja.txt</li><li>jine.txt</li><li>linka.tsm</li><li>obsluha.txt</li><li>pas.txt</li><li>…</li></ul><h4>~/dilna</h4><ul><li>pc/</li><li>satna/</li><li>server.git/</li><li>stroj/</li><li>zbalicku/</li><li>balik.bundle</li><li>verze.zip</li><li>zaloha.bundle</li></ul></div></div>
+  </section>

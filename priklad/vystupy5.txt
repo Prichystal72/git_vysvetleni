@@ -1,0 +1,256 @@
+
+##### KAPITOLA 1 #####
+pc> git init -b main
+Initialized empty Git repository in C:/dilna/pc/.git/
+pc> git add linka.tsm
+pc> git commit -m "Prvni verze linky"
+[main (root-commit) 5beb362] Prvni verze linky
+ 1 file changed, 3 insertions(+)
+ create mode 100644 linka.tsm
+pc> git diff
+diff --git a/linka.tsm b/linka.tsm
+index 3847e22..7a57879 100644
+--- a/linka.tsm
++++ b/linka.tsm
+@@ -1,3 +1,3 @@
+-dopravnik = 300
++dopravnik = 350
+ otoc = 95
+ pas = 160
+pc> git commit --amend -m "Dopravnik 350 a navod"
+[main f73cdaa] Dopravnik 350 a navod
+ Date: Sat Mar 14 09:52:00 2026 +0100
+ 2 files changed, 2 insertions(+), 1 deletion(-)
+ create mode 100644 poznamky.txt
+
+##### KAPITOLA 2 #####
+pc> git remote add origin ../server.git
+pc> git remote -v
+origin	../server.git (fetch)
+origin	../server.git (push)
+pc> git push -u origin main
+branch 'main' set up to track 'origin/main'.
+To ../server.git
+ * [new branch]      main -> main
+pc> git fetch origin
+From ../server
+   d39577c..2bcd735  main       -> origin/main
+pc> git pull --ff-only
+Updating d39577c..2bcd735
+Fast-forward
+ linka.tsm | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+pc> git fetch
+From ../server
+ * [new branch]      pokus      -> origin/pokus
+pc> git switch pokus
+branch 'pokus' set up to track 'origin/pokus'.
+Switched to a new branch 'pokus'
+pc> git fetch --prune
+From ../server
+ - [deleted]         (none)     -> origin/pokus
+pc> git branch -vv
+* main  2bcd735 [origin/main] Franta: dopravnik 350
+  pokus 42c9190 [origin/pokus: gone] Franta: pokus
+
+##### KAPITOLA 3 #####
+pc> git merge rychlost
+Updating d39577c..4914f88
+Fast-forward
+ linka.tsm | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+pc> git merge-base main navod
+4914f88c0e2d08527523174d2e77d3c8d208b099
+pc> git merge --no-edit navod
+Merge made by the 'ort' strategy.
+ poznamky.txt | 1 +
+ 1 file changed, 1 insertion(+)
+pc> git merge rychle
+Auto-merging linka.tsm
+CONFLICT (content): Merge conflict in linka.tsm
+Automatic merge failed; fix conflicts and then commit the result.
+pc> git status --short
+UU linka.tsm
+pc> git merge --abort
+pc> git merge -X theirs --no-edit rychle
+Auto-merging linka.tsm
+Merge made by the 'ort' strategy.
+ linka.tsm | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+##### KAPITOLA 4 #####
+pc> git switch -c pokus
+Switched to a new branch 'pokus'
+pc> git switch main
+Switched to branch 'main'
+pc> git stash push -u -m "rozdelana otoc"
+Saved working directory and index state On main: rozdelana otoc
+pc> git stash apply
+On branch main
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   linka.tsm
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	nove.txt
+
+no changes added to commit (use "git add" and/or "git commit -a")
+pc> git stash drop
+Dropped refs/stash@{0} (dfe99c278ed6870b3adfc8305e6203ac45efa6e4)
+
+##### KAPITOLA 5 #####
+pc> git restore linka.tsm
+pc> git restore --source=HEAD~1 linka.tsm
+pc> git revert --no-edit HEAD
+[main c2acb21] Revert "Chyba: dopravnik 900"
+ Date: Sat Mar 14 09:41:00 2026 +0100
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+pc> git reset --hard HEAD~2
+HEAD is now at d39577c Pridan navod
+pc> git reset --keep ORIG_HEAD
+pc> git clean -n -d
+Would remove log/
+Would remove smeti.tmp
+pc> git clean -f -d
+Removing log/
+Removing smeti.tmp
+
+##### KAPITOLA 6 #####
+pc> git cherry-pick pokus~1
+[main bd95db5] Oprava: navod
+ Date: Sat Mar 14 09:11:00 2026 +0100
+ 1 file changed, 1 insertion(+)
+pc> git tag -a v1.0 -m "Nahrano do stroje"
+pc> git push origin main v1.0
+To ../server.git
+   d39577c..bd95db5  main -> main
+ * [new tag]         v1.0 -> v1.0
+pc> git merge --squash -X theirs pokus
+Squash commit -- not updating HEAD
+Automatic merge went well; stopped before committing as requested
+pc> git commit -m "Pokus hotovy"
+[main 2f9a4b1] Pokus hotovy
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+##### KAPITOLA 7 #####
+pc> git cat-file -p HEAD
+tree 9ed5cd00299dea06818dca366bd6516e1bedff7c
+parent de8fe94b9d9df7b37e382226adfaa78beb600abf
+author Technik <technik@dilna.local> 1773475500 +0100
+committer Technik <technik@dilna.local> 1773475500 +0100
+
+Pridan navod
+pc> git ls-tree HEAD
+100644 blob 3847e22e0b30221c0bad85a05ab89595c0b98d43	linka.tsm
+100644 blob 683c52b52ba5b1c6138104d449cbeef4ade34657	poznamky.txt
+pc> git gc -q
+pc> git fsck --unreachable
+unreachable blob 683c52b52ba5b1c6138104d449cbeef4ade34657
+unreachable commit d39577c09f5d971bd465e5120845c66474287b9a
+unreachable tree 9ed5cd00299dea06818dca366bd6516e1bedff7c
+
+##### KAPITOLA 8 #####
+pc> git status --short
+?? .gitignore
+pc> git check-ignore -v --no-index beh.log
+.gitignore:1:*.log	beh.log
+pc> git rm --cached beh.log
+rm 'beh.log'
+pc> git add .gitignore
+pc> git commit -m "Log uz nesledovat"
+[main b370fce] Log uz nesledovat
+ 2 files changed, 1 insertion(+), 1 deletion(-)
+ create mode 100644 .gitignore
+ delete mode 100644 beh.log
+pc> git mv poznamky.txt obsluha.txt
+pc> git status --short
+R  poznamky.txt -> obsluha.txt
+
+##### KAPITOLA 9 #####
+pc> git blame linka.tsm
+2e0f51a0 (Technik 2026-03-14 09:07:00 +0100 1) dopravnik = 350
+^de8fe94 (Technik 2026-03-14 09:03:00 +0100 2) otoc = 95
+^de8fe94 (Technik 2026-03-14 09:03:00 +0100 3) pas = 160
+pc> git archive -o ../verze.zip HEAD
+pc> git worktree add ../druhy-stul HEAD~1
+HEAD is now at d39577c Pridan navod
+Preparing worktree (detached HEAD d39577c)
+pc> git worktree list
+C:/dilna/pc          2e0f51a [main]
+C:/dilna/druhy-stul  d39577c (detached HEAD)
+
+##### KAPITOLA 10 #####
+pc> git push
+To ../server.git
+ ! [rejected]        main -> main (fetch first)
+error: failed to push some refs to '../server.git'
+hint: Updates were rejected because the remote contains work that you do not
+hint: have locally. This is usually caused by another repository pushing to
+hint: the same ref. If you want to integrate the remote changes, use
+hint: 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+pc> git bundle create ../zaloha.bundle --all
+pc> git bundle verify ../zaloha.bundle
+The bundle contains these 3 refs:
+63bf50f7c1ff080b3a47e7714afe5593fe721815 refs/heads/main
+d39577c09f5d971bd465e5120845c66474287b9a refs/remotes/origin/main
+63bf50f7c1ff080b3a47e7714afe5593fe721815 HEAD
+The bundle records a complete history.
+The bundle uses this hash algorithm: sha1
+../zaloha.bundle is okay
+pc> git fetch
+From ../server
+   d39577c..a870133  main       -> origin/main
+pc> git status -sb
+## main...origin/main [ahead 1, behind 1]
+pc> git merge --no-edit origin/main
+Merge made by the 'ort' strategy.
+ poznamky.txt | 1 +
+ 1 file changed, 1 insertion(+)
+pc> git push
+To ../server.git
+   a870133..8d1cdf9  main -> main
+
+##### KAPITOLA 11 #####
+pc> git rebase main
+Rebasing (1/2)
+Rebasing (2/2)
+Successfully rebased and updated refs/heads/navod.
+pc> git rebase -i main
+Rebasing (2/2)
+Successfully rebased and updated refs/heads/navod.
+pc> git rebase --onto main filtr filtr-jemny
+Rebasing (1/1)
+Successfully rebased and updated refs/heads/filtr-jemny.
+
+##### KAPITOLA 12 #####
+pc> git submodule add ../knihovna lib
+Cloning into 'C:/dilna/pc/lib'...
+done.
+pc> git commit -m "Knihovna jako submodul"
+[main 2b510bd] Knihovna jako submodul
+ 2 files changed, 4 insertions(+)
+ create mode 100644 .gitmodules
+ create mode 160000 lib
+pc> git notes add -m "Overeno na stroji"
+pc> git log -1
+commit 2b510bdbd81e0424c3cea48d96d1ddebbafcaedd
+Author: Technik <technik@dilna.local>
+Date:   Sat Mar 14 09:21:00 2026 +0100
+
+    Knihovna jako submodul
+
+Notes:
+    Overeno na stroji
+pc> git format-patch -1 -o ../posta
+../posta/0001-Oprava-navodu.patch
+pc> git switch main
+Your branch is up to date with 'origin/main'.
+Switched to branch 'main'
+pc> git am ../posta/0001-Oprava-navodu.patch
+Applying: Oprava navodu
+pc> git update-ref refs/heads/zaloha HEAD~1
+pc> git clone --depth 1 file://C:/dilna/server.git ../melky
+Cloning into '../melky'...

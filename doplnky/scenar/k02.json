@@ -1,0 +1,264 @@
+[
+ {
+  "id": "r2-github1",
+  "titul": "Hrad na GitHubu (1/2)",
+  "vety": [
+   "Totéž na GitHubu. Založ si účet a prázdné repo, vytvoř klíč a vypiš jeho veřejnou část."
+  ]
+ },
+ {
+  "id": "r2-github2",
+  "titul": "Hrad na GitHubu (2/2)",
+  "vety": [
+   "Klíč vlož na GitHub, ověř spojení, přidej adresu a odešli. Remote jsme tentokrát nazvali github."
+  ]
+ },
+ {
+  "id": "r2-potize",
+  "titul": "Když to nejde",
+  "vety": [
+   "Nejčastější hlášky: špatný klíč, neprázdné repo a už existující adresa.",
+   "Dál překlep v adrese, chybějící commit a rozdíl mezi ssh a https."
+  ]
+ },
+ {
+  "id": "r2-remote",
+  "titul": "Rentgen: zapsat adresu hradu",
+  "vety": [
+   "Teď se podíváme Gitíkovi pod ruce. Nejdřív zapíšeme adresu hradu.",
+   "V tabulce se nezměnilo vůbec nic, protože adresa se zapsala jen do souboru config.",
+   "Žádná fotka nikam necestovala. Zatím máme jen přezdívku a adresu."
+  ]
+ },
+ {
+  "id": "r2-push",
+  "titul": "Rentgen: git push",
+  "vety": [
+   "Pošťák Bouchal technicky. Push mínus u pošle větev main a zapamatuje si, kam patří.",
+   "Na hradě vznikla větev main. U nás vznikla přihrádka origin lomeno main. Ta říká, kde byl hrad naposledy.",
+   "Stůl, krabice ani moje větve se nezměnily. Push jen odesílá."
+  ]
+ },
+ {
+  "id": "r2-fetch",
+  "titul": "Rentgen: git fetch",
+  "vety": [
+   "Víla Ptalka technicky. Mezitím Franta poslal na hrad novou fotku. My voláme fetch.",
+   "Změnily se jen tři věci: přibyly objekty, posunula se přihrádka origin main a zapsala se poznámka FETCH HEAD.",
+   "A tohle je to nejdůležitější: stůl, krabice i moje větev main zůstaly na místě."
+  ]
+ },
+ {
+  "id": "r2-fetch-obsah",
+  "titul": "Rentgen: git fetch: odkud se to vzalo",
+  "vety": [
+   "Podle čeho se pozná, co leží na stole? HEAD ukazuje na větev, větev na fotku, fotka na seznam a seznam na obsah.",
+   "Soubor linka je před i po stejný. Fetch na něj nesáhl.",
+   "V grafu je vidět, že origin main je o jednu fotku výš než náš main."
+  ]
+ },
+ {
+  "id": "r2-pull",
+  "titul": "Rentgen: git pull",
+  "vety": [
+   "Sekretářka Kopírka technicky. Pull je fetch a hned po něm merge.",
+   "Posunula se moje větev main a s ní se přepsal soubor na stole i záznam v krabici. Přibyla poznámka ORIG HEAD, tam jsem stál předtím.",
+   "Na hradě se nic nezměnilo. Pull jen stahuje."
+  ]
+ },
+ {
+  "id": "r2-pull-obsah",
+  "titul": "Rentgen: git pull: odkud se to vzalo",
+  "vety": [
+   "Odkud se vzal nový text? Větev main teď ukazuje na Frantovu fotku. Git z ní přečetl seznam a z něj obsah.",
+   "Obsah ležel zabalený v dot git. Git ho rozbalil a přepsal jím soubor na stole.",
+   "Graf je rovný. Jmenovka main jen popojela nahoru."
+  ]
+ },
+ {
+  "id": "r2-fetch-vetev",
+  "titul": "Rentgen: na hradě je nová větev",
+  "vety": [
+   "Franta poslal novou větev. Po fetch se na ni přepneme.",
+   "Git sám založil naši větev pokus podle přihrádky a přepsal stůl. Objevil se nový soubor.",
+   "Nastavil i upstream, takže pull a push už budou vědět, kam patří."
+  ]
+ },
+ {
+  "id": "r2-prune",
+  "titul": "Rentgen: větev na hradě zmizela",
+  "vety": [
+   "Franta větev na hradě smazal. Obyčejný fetch by přihrádku nechal, proto přidáme prune.",
+   "Zmizela jen přihrádka origin pokus. Moje větev pokus zůstala.",
+   "Ve výpisu u ní stojí slovo gone, protože její protějšek na hradě už není."
+  ]
+ },
+ {
+  "id": "r2-karta1",
+  "titul": "Karta: fetch a pull",
+  "vety": [
+   "Karta pro fetch. Bere data z hradu, ale na stůl nesahá.",
+   "A pull s jeho variantami. Když si nejsi jistý, začni fetchem."
+  ]
+ },
+ {
+  "id": "r2-karta2",
+  "titul": "Karta: push, remote, clone",
+  "vety": [
+   "Karta pro push. Odesílá fotky a posouvá větve na serveru.",
+   "Ostatní varianty. U force vždy jen s lease, ten nepřepíše cizí práci, o které nevíš."
+  ]
+ },
+ {
+  "id": "r2-ty1",
+  "titul": "⌨️ Teď ty: Založ si repo na GitHubu",
+  "vety": [
+   "Teď ty. Založ si repo na GitHubu. Piš příkazy po jednom a porovnávej, co ti git odpoví.",
+   "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."
+  ]
+ },
+ {
+  "id": "r2-ty1-uk",
+  "titul": "Takhle to vypadá: Založ si repo na GitHubu",
+  "vety": [
+   "Takhle to vypadá v Git Bash. Porovnej si to se svým oknem. Čísla commitů a datum budeš mít jiné.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
+  ]
+ },
+ {
+  "id": "r2-ty2",
+  "titul": "⌨️ Teď ty: Pošli svou práci na hrad",
+  "vety": [
+   "Teď ty. Pošli svou práci na hrad. Piš příkazy po jednom a porovnávej, co ti git odpoví.",
+   "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."
+  ]
+ },
+ {
+  "id": "r2-ty2-uk",
+  "titul": "Takhle to vypadá: Pošli svou práci na hrad",
+  "vety": [
+   "Takhle to vypadá v Git Bash. Porovnej si to se svým oknem. Čísla commitů a datum budeš mít jiné.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
+  ]
+ },
+ {
+  "id": "r2-ty3",
+  "titul": "⌨️ Teď ty: Naklonuj kolegu Frantu",
+  "vety": [
+   "Teď ty. Naklonuj kolegu Frantu. Piš příkazy po jednom a porovnávej, co ti git odpoví.",
+   "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."
+  ]
+ },
+ {
+  "id": "r2-ty3-uk",
+  "titul": "Takhle to vypadá: Naklonuj kolegu Frantu",
+  "vety": [
+   "Takhle to vypadá v Git Bash. Porovnej si to se svým oknem. Čísla commitů a datum budeš mít jiné.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
+  ]
+ },
+ {
+  "id": "r2-ty4",
+  "titul": "⌨️ Teď ty: Franta něco opraví",
+  "vety": [
+   "Teď ty. Franta něco opraví. Piš příkazy po jednom a porovnávej, co ti git odpoví.",
+   "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."
+  ]
+ },
+ {
+  "id": "r2-ty4-uk",
+  "titul": "Takhle to vypadá: Franta něco opraví",
+  "vety": [
+   "Takhle to vypadá v Git Bash. Porovnej si to se svým oknem. Čísla commitů a datum budeš mít jiné.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
+  ]
+ },
+ {
+  "id": "r2-ty5",
+  "titul": "⌨️ Teď ty: Zeptej se na novinky",
+  "vety": [
+   "Teď ty. Zeptej se na novinky. Piš příkazy po jednom a porovnávej, co ti git odpoví.",
+   "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."
+  ]
+ },
+ {
+  "id": "r2-ty5-uk",
+  "titul": "Takhle to vypadá: Zeptej se na novinky",
+  "vety": [
+   "Takhle to vypadá v Git Bash. Porovnej si to se svým oknem. Čísla commitů a datum budeš mít jiné.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
+  ]
+ },
+ {
+  "id": "r2-ty6",
+  "titul": "⌨️ Teď ty: Stáhni novinky i na stůl",
+  "vety": [
+   "Teď ty. Stáhni novinky i na stůl. Piš příkazy po jednom a porovnávej, co ti git odpoví.",
+   "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."
+  ]
+ },
+ {
+  "id": "r2-ty6-uk",
+  "titul": "Takhle to vypadá: Stáhni novinky i na stůl",
+  "vety": [
+   "Takhle to vypadá v Git Bash. Porovnej si to se svým oknem. Čísla commitů a datum budeš mít jiné.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
+  ]
+ },
+ {
+  "id": "r2-ty7",
+  "titul": "⌨️ Teď ty: Nová branch od kolegy",
+  "vety": [
+   "Teď ty. Nová branch od kolegy. Piš příkazy po jednom a porovnávej, co ti git odpoví.",
+   "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."
+  ]
+ },
+ {
+  "id": "r2-ty7-2",
+  "titul": "⌨️ Teď ty: Nová branch od kolegy",
+  "vety": [
+   "Pokračuj dalšími příkazy.",
+   "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."
+  ]
+ },
+ {
+  "id": "r2-ty7-uk",
+  "titul": "Takhle to vypadá: Nová branch od kolegy",
+  "vety": [
+   "Takhle to vypadá v Git Bash. Porovnej si to se svým oknem. Čísla commitů a datum budeš mít jiné.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
+  ]
+ },
+ {
+  "id": "r2-ty7-uk2",
+  "titul": "Takhle to vypadá: Nová branch od kolegy",
+  "vety": [
+   "Pokračování výpisu.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
+  ]
+ },
+ {
+  "id": "r2-ty8",
+  "titul": "⌨️ Teď ty: Kolega branch smaže",
+  "vety": [
+   "Teď ty. Kolega branch smaže. Piš příkazy po jednom a porovnávej, co ti git odpoví.",
+   "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."
+  ]
+ },
+ {
+  "id": "r2-ty8-uk",
+  "titul": "Takhle to vypadá: Kolega branch smaže",
+  "vety": [
+   "Takhle to vypadá v Git Bash. Porovnej si to se svým oknem. Čísla commitů a datum budeš mít jiné.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
+  ]
+ },
+ {
+  "id": "r2-ty8-uk2",
+  "titul": "Takhle to vypadá: Kolega branch smaže",
+  "vety": [
+   "Pokračování výpisu.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
+  ]
+ }
+]

@@ -1,0 +1,157 @@
+[
+ {
+  "id": "r8-ignore",
+  "titul": "Rentgen: .gitignore nestačí",
+  "vety": [
+   "Do gitignore jsme napsali hvězdička tečka log. Soubor beh log už ale v gitu je.",
+   "Nezměnilo se nic. Check ignore potvrdí, které pravidlo sedí.",
+   "Na už sledované soubory gitignore neplatí."
+  ]
+ },
+ {
+  "id": "r8-rm",
+  "titul": "Rentgen: git rm --cached",
+  "vety": [
+   "Rm s přepínačem cached vyřadí soubor ze sledování.",
+   "Z krabice zmizel, na stole zůstal.",
+   "Pozor, ostatním ho příští pull ze stolu smaže."
+  ]
+ },
+ {
+  "id": "r8-mv",
+  "titul": "Rentgen: git mv",
+  "vety": [
+   "Přejmenování přes git mv.",
+   "Na stole i v krabici je nové jméno se stejným číslem obsahu.",
+   "Git přejmenování neukládá, pozná ho podle stejného obsahu."
+  ]
+ },
+ {
+  "id": "r8-karta",
+  "titul": "Karta: pořádek",
+  "vety": [
+   "Karta pro ignorování, atributy a hooky.",
+   "A kam se co zapisuje."
+  ]
+ },
+ {
+  "id": "r8-ty1",
+  "titul": "⌨️ Teď ty: Vyhazovač",
+  "vety": [
+   "Teď ty. Vyhazovač. Piš příkazy po jednom a porovnávej, co ti git odpoví.",
+   "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."
+  ]
+ },
+ {
+  "id": "r8-ty1-uk",
+  "titul": "Takhle to vypadá: Vyhazovač",
+  "vety": [
+   "Takhle to vypadá v Git Bash. Porovnej si to se svým oknem. Čísla commitů a datum budeš mít jiné.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
+  ]
+ },
+ {
+  "id": "r8-ty2",
+  "titul": "⌨️ Teď ty: Proč ho vyhodil",
+  "vety": [
+   "Teď ty. Proč ho vyhodil. Piš příkazy po jednom a porovnávej, co ti git odpoví.",
+   "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."
+  ]
+ },
+ {
+  "id": "r8-ty2-uk",
+  "titul": "Takhle to vypadá: Proč ho vyhodil",
+  "vety": [
+   "Takhle to vypadá v Git Bash. Porovnej si to se svým oknem. Čísla commitů a datum budeš mít jiné.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
+  ]
+ },
+ {
+  "id": "r8-ty3",
+  "titul": "⌨️ Teď ty: Už je uvnitř",
+  "vety": [
+   "Teď ty. Už je uvnitř. Piš příkazy po jednom a porovnávej, co ti git odpoví.",
+   "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."
+  ]
+ },
+ {
+  "id": "r8-ty3-uk",
+  "titul": "Takhle to vypadá: Už je uvnitř",
+  "vety": [
+   "Takhle to vypadá v Git Bash. Porovnej si to se svým oknem. Čísla commitů a datum budeš mít jiné.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
+  ]
+ },
+ {
+  "id": "r8-ty3-uk2",
+  "titul": "Takhle to vypadá: Už je uvnitř",
+  "vety": [
+   "Pokračování výpisu.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
+  ]
+ },
+ {
+  "id": "r8-ty4",
+  "titul": "⌨️ Teď ty: Přejmenuj a smaž",
+  "vety": [
+   "Teď ty. Přejmenuj a smaž. Piš příkazy po jednom a porovnávej, co ti git odpoví.",
+   "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."
+  ]
+ },
+ {
+  "id": "r8-ty4-uk",
+  "titul": "Takhle to vypadá: Přejmenuj a smaž",
+  "vety": [
+   "Takhle to vypadá v Git Bash. Porovnej si to se svým oknem. Čísla commitů a datum budeš mít jiné.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
+  ]
+ },
+ {
+  "id": "r8-ty5",
+  "titul": "⌨️ Teď ty: Postav celníka",
+  "vety": [
+   "Teď ty. Postav celníka. Piš příkazy po jednom a porovnávej, co ti git odpoví.",
+   "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."
+  ]
+ },
+ {
+  "id": "r8-ty5-uk",
+  "titul": "Takhle to vypadá: Postav celníka",
+  "vety": [
+   "Takhle to vypadá v Git Bash. Porovnej si to se svým oknem. Čísla commitů a datum budeš mít jiné.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
+  ]
+ },
+ {
+  "id": "r8-ty6",
+  "titul": "⌨️ Teď ty: Šatna na velké kufry",
+  "vety": [
+   "Teď ty. Šatna na velké kufry. Piš příkazy po jednom a porovnávej, co ti git odpoví.",
+   "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."
+  ]
+ },
+ {
+  "id": "r8-ty6-2",
+  "titul": "⌨️ Teď ty: Šatna na velké kufry",
+  "vety": [
+   "Pokračuj dalšími příkazy.",
+   "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."
+  ]
+ },
+ {
+  "id": "r8-ty6-uk",
+  "titul": "Takhle to vypadá: Šatna na velké kufry",
+  "vety": [
+   "Takhle to vypadá v Git Bash. Porovnej si to se svým oknem. Čísla commitů a datum budeš mít jiné.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
+  ]
+ },
+ {
+  "id": "r8-ty6-uk2",
+  "titul": "Takhle to vypadá: Šatna na velké kufry",
+  "vety": [
+   "Pokračování výpisu.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
+  ]
+ }
+]

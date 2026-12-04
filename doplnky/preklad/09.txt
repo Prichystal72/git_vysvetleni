@@ -1,0 +1,224 @@
+e5e665|Ukáže remote-tracking branche.
+d4cb9a|Ukáže lokální i remote-tracking branche.
+f81f04|Zahrne i aktuální branch.
+ffdb9a|Topologické pořadí místo časového.
+a99ecb|Pořadí podle data commitu, rodiče až po potomcích.
+720f82|Ukáže i skryté merge commity.
+299c03|Pokračuje <n> commitů za společného předka.
+61e072|Totéž co --more=-1.
+00367d|Místo seznamu vypíše možné merge base.
+018648|Jen refs nedosažitelné z ostatních.
+c24868|Bez jmen commitů.
+963415|Commity označí zkráceným ID.
+2ac943|Jen commity, které nejsou na první zadané branchi.
+341cd3|Ukáže poslední záznamy reflogu.
+07fff3|Barevné značky stavu.
+8aca03|Vypne barvy.
+8ece20|Hash algoritmus index souboru.
+146391|Ukáže i HEAD.
+b1a3d3|Jen lokální branche, nebo jen tagy.
+33d0a3|U tagů vypíše i cílový objekt.
+763ea1|Jen ID bez jména ref.
+ef4dec|Vyžaduje přesnou cestu ref.
+b94cd7|Jen ověří, že ref existuje (návratový kód).
+9f0cf5|Zkrácené ID.
+d59f8d|Nic nevypisuje.
+46f0a6|Ze stdin ponechá jen refs, které lokálně neexistují.
+70d433|Uloží i untracked a ignorované soubory (push, save).
+bf5db0|Uloží i untracked soubory a odstraní je (push, save).
+04118f|Ukáže jen untracked část (show).
+0a58ac|Obnoví i stav indexu (pop, apply).
+435b25|Cesty ze souboru (push).
+7f0b09|Tichý režim.
+f0bfdb|Ukáže počet položek ve stash.
+4cab29|Dlouhý výpis (výchozí).
+403d60|Ukáže i textové změny ve stage.
+718348|Které změny v submodules ignorovat.
+a128ad|Položky ukončí znakem NUL.
+1bc4d0|Untracked soubory ve sloupcích.
+f3b82a|Zda počítat ahead/behind proti upstream.
+d42ebc|Zapne nebo vypne detekci přejmenování.
+1e9ff0|Detekce přejmenování s prahem podobnosti.
+c3ddbc|Odstraní řádky s komentářem.
+18ac40|Před každý řádek přidá znak komentáře.
+3791d8|Jen chyby.
+7bee09|Ukazuje průběh (add, update).
+87ff71|Odregistruje všechny submodules (deinit).
+e4909b|Která branch submodulu se sleduje.
+eb4d99|Vynutí operaci (add, deinit, update).
+d01c54|Použije commit z indexu místo HEAD submodulu.
+ba7d2b|Porovná index s HEAD submodulu (summary).
+0a43c7|Omezí počet commitů ve shrnutí.
+9a5a4e|Aktualizuje podle remote-tracking branche místo zaznamenaného commitu.
+4f08a9|Nestahuje nové objekty.
+2e0a41|Checkout zaznamenaného commitu v detached HEAD (výchozí).
+624e76|Zaznamenaný commit merguje do branche submodulu.
+380632|Branch submodulu přenese na zaznamenaný commit.
+f13e74|Před aktualizací submodules inicializuje.
+ddeb4a|Jméno submodulu (add).
+33b486|Referenční repozitář pro klonování.
+0f33a9|Prochází i vnořené submodules.
+3a0774|Shallow clone submodulu.
+5b4d23|Zda použít doporučení shallow z .gitmodules.
+8c723c|Počet souběžných klonování.
+d378f8|Klonuje jen jednu branch.
+1d154d|Méně hlášení.
+eeff22|Ladicí hlášení.
+d8e815|Cesta k subtree (povinné).
+853924|Cizí historii sloučí do jediného commitu.
+7f2763|Zpráva merge commitu.
+d65c68|Předpona zpráv vytvářených commitů.
+0c59bb|Vytvořenou historii uloží do nové branche.
+f0f3e6|Ignoruje dřívější spojení a historii sestaví celou.
+34dc2b|Určí, na co navázat, když byl subtree importován jinak.
+956c07|Po split sloučí vytvořenou historii zpět.
+67990f|Ukazuje průběh.
+ee09df|Všechny refs.
+868104|Přidá lokální branche.
+184612|Přidá tagy.
+4c8668|Přidá vzdálené branche.
+1c1dbb|Přidá HEAD.
+9b0b60|Přidá notes a stash.
+65bbea|Umístění trunk, branches a tags v SVN.
+a821aa|Nastaví noMetadata (nedoporučuje se).
+d3adc1|Nastaví useSvmProps.
+38b449|Nastaví useSvnsyncProps.
+dea8fb|Nastaví rewriteRoot.
+475035|Nastaví rewriteUUID.
+9194ed|Uživatelské jméno pro SVN.
+be2b4a|Předpona jmen remote refs.
+b7724e|Regulární výraz ignorovaných refs.
+f972f8|Regulární výraz ignorovaných cest.
+a5cc71|Regulární výraz zahrnutých cest.
+288d36|Nepřipojuje se k co nejvyšší úrovni SVN repozitáře.
+91f9c1|Časy commitů v místní zóně.
+c7b7a5|Fetch jen z SVN předka aktuálního HEAD.
+4af949|Počet záznamů na jeden dotaz (výchozí 100).
+0d5f9e|Pro prázdné složky vytvoří zástupný soubor.
+4531ba|Jméno zástupného souboru.
+32220e|Nestahuje, jen rebase na poslední stažený commit.
+6855a2|Po commitu neprovede rebase ani reset.
+fd99f4|Commituje na zadanou SVN adresu.
+b1fd2f|Přidá mergeinfo při dcommit.
+353866|Před odesláním do SVN se na každý patch zeptá.
+0c6ea7|Zpráva commitu.
+b36a0e|Vytvoří tag ve složce tagů.
+005663|Cílová cesta pro novou branch nebo tag.
+6b6fed|Uživatel, pod kterým se commituje.
+ba7dd7|Adresa cílového SVN repozitáře.
+b926e4|Vytvoří nadřazené složky.
+957b6e|Rozsah revizí (jen čísla).
+fb760f|Podrobný výpis podobný svn log.
+08cbdd|Omezí počet revizí.
+2a5e9b|Podporováno.
+8cef1d|Ukáže i SHA-1 git commitu.
+d3d99e|Varianta --pretty=oneline.
+794753|Výstup jako git blame s čísly revizí SVN.
+0903a1|Najde commit odpovídající stavu SVN před revizí.
+4a355c|Najde nejbližší revizi směrem dopředu.
+fb0433|Zpráva commitu.
+5197d8|Zpráva commitu ze souboru.
+4c1271|Poslední revize, která se ponechá.
+ede3a1|Zahodí i zadanou revizi.
+acbe0d|Předá se do git init.
+a5883d|Rozsah revizí pro fetch.
+2f1fa3|Jen u set-tree: čte commity ze stdin.
+5ad349|Smaže prázdné složky v SVN.
+4acae4|Soubor s převodem autorů.
+a8c70b|Program, který doplní neznámého autora.
+ac6061|Tišší režim.
+09cf85|Při dcommit a rebase řeší merge pomocí strategií.
+8adf81|Zkušební běh bez změn.
+6a0552|Autora vezme z From: nebo Signed-off-by.
+ea97e4|Do zprávy doplní From: s autorem.
+e78845|Nastaví GIT_SVN_ID.
+bbce63|Která sekce svn-remote.
+96fa39|Sleduje i odkud branch v SVN vznikla.
+f79133|Přepne i na branch používanou jiným worktree.
+716772|Aktualizuje i submodules.
+926bd5|Smaže symbolickou ref.
+444ffd|U detached HEAD mlčky skončí chybovým kódem.
+5a94c9|Zkrácené jméno.
+07ca56|Následuje řetěz symbolických refs.
+3e3157|Důvod zapsaný do reflogu.
+57e8da|Přebije nastavení tag.gpgSign (nepodepisuje).
+d5a6f6|Podepíše daným klíčem.
+e22600|Počet řádků zprávy tagu ve výpisu.
+a8344e|Řazení podle klíče.
+9d38ff|Bez ohledu na velikost písmen.
+7ba6f8|Výpis tagů ve sloupcích.
+08eaa5|Jen tagy obsahující commit.
+d071ef|Jen tagy, které commit neobsahují.
+122b79|Jen tagy dosažitelné z commitu.
+5eaedd|Jen tagy nedosažitelné z commitu.
+acc43d|Jen tagy daného objektu.
+4c507f|Zpráva tagu ze souboru.
+a40644|Přidá trailer do zprávy.
+d1f643|Dovolí zprávu ještě upravit.
+e1fe34|Jak vyčistit zprávu tagu.
+185018|Vytvoří reflog tagu.
+9f8dde|Vlastní formát výpisu.
+cae458|Jen zkontroluje pack, nerozbalí ho.
+771704|Bez procent průběhu.
+0b1c4e|Po chybě pokračuje a zachrání, co jde.
+080dc0|Nezapíše poškozené objekty.
+f77f5d|Přidá i soubory, které v indexu nejsou.
+72282e|Odstraní soubory, které chybí.
+b62eef|Obnoví stat informace v indexu.
+4fb427|Pokračuje, i když index potřebuje aktualizaci.
+5c4744|Submodules neaktualizuje.
+4b7747|Pokračuje i přes nesloučené položky.
+fe5aad|Chybějící soubory při --refresh ignoruje.
+c62531|Přímo vloží záznam do indexu.
+d0b5b3|Údaje indexu čte ze stdin.
+0fa4fa|Nastaví nebo zruší spustitelnost.
+39953a|Nastaví příznak assume-unchanged.
+b32a01|Jako --refresh, ignoruje assume-unchanged.
+d06a28|Nastaví příznak skip-worktree.
+6bfca5|Položky skip-worktree neodstraňuje.
+cc8f8e|Nastaví příznak fsmonitor-valid.
+99900f|Aktualizuje položky lišící se od HEAD.
+96f355|Obnoví omylem zrušený stav konfliktu.
+c35c81|Objekty nevytváří, jen zapíše ID do indexu.
+2919c6|Odstraní z indexu, i když soubor existuje.
+010946|Nahradí kolidující soubor a složku.
+7cbd53|Cesty čte ze stdin.
+71ca53|Hlásí přidávané a odebírané.
+a1a1ab|Verze formátu indexu.
+6e8498|Vypíše verzi formátu indexu.
+7a0df2|Cesty oddělené NUL.
+3cc92f|Zapne nebo vypne split index.
+06e963|Zapne nebo vypne cache untracked souborů.
+d3c3eb|Jen otestuje, zda cache untracked jde použít.
+8132ab|Totéž co --untracked-cache (kvůli starým verzím).
+27097a|Zapne nebo vypne sledování souborového systému.
+8f3d27|Soubory vytvoří znovu od začátku.
+952723|Nezkouší podsložku .git/.
+c4847f|Přeruší po <n> sekundách nečinnosti.
+567ab6|Jeden cyklus čtení a zápisu (pro HTTP).
+d0003c|Interní pro HTTP server.
+c9a349|Vypíše logické proměnné i konfiguraci.
+a639de|Surový stavový výstup gpg.
+a77cbd|Před ověřením vypíše obsah commitu.
+767428|Vypíše objekty v packu a délky delta řetězců.
+4d7143|Jen histogram delta řetězců.
+31d513|Před ověřením vypíše obsah tagu.
+2f6757|Údaje o sestavení gitu.
+cf2b7a|Vytvoří worktree i přes ochrany (obsazená branch či cesta).
+82a514|Založí novou branch a udělá checkout v novém worktree.
+4d8534|Nový worktree s detached HEAD.
+3a74f5|Zda udělat checkout.
+8cf7b2|Branch založí podle remote-tracking branche stejného jména.
+5200ab|Relativní nebo absolutní cesty propojení.
+7c2794|Zda nastavit upstream.
+982a19|Worktree rovnou zamkne.
+d36262|Jen ukáže, co by prune smazal.
+dc45eb|Prázdný worktree s branchí bez historie.
+e0fd39|Strojově čitelný výpis.
+88aa14|Řádky ukončí znakem NUL.
+d3dedf|Tichý režim.
+f1dc9b|Hlásí odstraněné.
+d5ee8b|S prune: ruší jen nepoužívané worktrees starší než čas.
+cf933f|Důvod, proč je worktree zamčený.
+0d2be0|Neověřuje, že odkazované objekty existují.
+38ad63|Vytvoří tree objekt jen pro danou podsložku.
