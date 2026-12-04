@@ -27,6 +27,31 @@ window.SCENAR = [
   ]
  },
  {
+  "id": "r4-vetev",
+  "titul": "Rentgen: založit ponk",
+  "vety": [
+   "Technicky: switch mínus c založí větev a přepne na ni.",
+   "Přibyla jen jedna jmenovka a HEAD ukazuje na ni.",
+   "Nezkopíroval se ani jeden soubor. Větev je jen malý soubor s číslem commitu."
+  ]
+ },
+ {
+  "id": "r4-ty1",
+  "titul": "⌨️ Teď ty: Nový ponk",
+  "vety": [
+   "Teď ty. Nový ponk. Piš příkazy po jednom a porovnávej, co ti git odpoví.",
+   "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."
+  ]
+ },
+ {
+  "id": "r4-ty1-uk",
+  "titul": "Takhle to vypadá: Nový ponk",
+  "vety": [
+   "Takhle to vypadá v Git Bash. Porovnej si to se svým oknem. Čísla commitů a datum budeš mít jiné.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
+  ]
+ },
+ {
   "id": "k4-zpatky",
   "titul": "Zpátky k main",
   "vety": [
@@ -34,6 +59,40 @@ window.SCENAR = [
    "Přeloženo: main je srovnaný s hradem. Hvězdička znamená, tady teď stojíš. A druhý ponk má svou vlastní fotku.",
    "Na stole je zase rychlost z main. Zkouška nezmizela, jen leží na svém ponku.",
    "Switch mínus je tlačítko zpět."
+  ]
+ },
+ {
+  "id": "r4-zpet",
+  "titul": "Rentgen: přepnout na jinou větev",
+  "vety": [
+   "Vracíme se na main. Teď se bude hýbat se stolem.",
+   "Soubor linka se přepsal starší verzí a soubor filtr ze stolu zmizel.",
+   "Větev pokus se nezměnila. Filtr je pořád uložený v ní."
+  ]
+ },
+ {
+  "id": "r4-zpet-obsah",
+  "titul": "Odkud se to vzalo",
+  "vety": [
+   "HEAD teď ukazuje na main, a ten na jiný commit.",
+   "Git rozbalil obsah z toho commitu a přepsal jím soubor na stole.",
+   "V grafu stojíme o commit níž."
+  ]
+ },
+ {
+  "id": "r4-ty2",
+  "titul": "⌨️ Teď ty: Sleduj, jak se mění složka",
+  "vety": [
+   "Teď ty. Sleduj, jak se mění složka. Piš příkazy po jednom a porovnávej, co ti git odpoví.",
+   "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."
+  ]
+ },
+ {
+  "id": "r4-ty2-uk",
+  "titul": "Takhle to vypadá: Sleduj, jak se mění složka",
+  "vety": [
+   "Takhle to vypadá v Git Bash. Porovnej si to se svým oknem. Čísla commitů a datum budeš mít jiné.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
   ]
  },
  {
@@ -56,12 +115,44 @@ window.SCENAR = [
   ]
  },
  {
+  "id": "r4-ty3",
+  "titul": "⌨️ Teď ty: Ukliď ponky",
+  "vety": [
+   "Teď ty. Ukliď ponky. Piš příkazy po jednom a porovnávej, co ti git odpoví.",
+   "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."
+  ]
+ },
+ {
+  "id": "r4-ty3-uk",
+  "titul": "Takhle to vypadá: Ukliď ponky",
+  "vety": [
+   "Takhle to vypadá v Git Bash. Porovnej si to se svým oknem. Čísla commitů a datum budeš mít jiné.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
+  ]
+ },
+ {
   "id": "k4-minus",
   "titul": "switch -",
   "vety": [
    "Switch s pomlčkou skočí na ponk, kde jsi byl naposledy.",
    "Tady z pokusu zpátky na main.",
    "Jako tlačítko předchozí program na ovladači od televize."
+  ]
+ },
+ {
+  "id": "r4-ty4",
+  "titul": "⌨️ Teď ty: Tlačítko zpět",
+  "vety": [
+   "Teď ty. Tlačítko zpět. Piš příkazy po jednom a porovnávej, co ti git odpoví.",
+   "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."
+  ]
+ },
+ {
+  "id": "r4-ty4-uk",
+  "titul": "Takhle to vypadá: Tlačítko zpět",
+  "vety": [
+   "Takhle to vypadá v Git Bash. Porovnej si to se svým oknem. Čísla commitů a datum budeš mít jiné.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
   ]
  },
  {
@@ -94,6 +185,22 @@ window.SCENAR = [
   ]
  },
  {
+  "id": "r4-ty5",
+  "titul": "⌨️ Teď ty: Cesta do minulosti",
+  "vety": [
+   "Teď ty. Cesta do minulosti. Piš příkazy po jednom a porovnávej, co ti git odpoví.",
+   "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."
+  ]
+ },
+ {
+  "id": "r4-ty5-uk",
+  "titul": "Takhle to vypadá: Cesta do minulosti",
+  "vety": [
+   "Takhle to vypadá v Git Bash. Porovnej si to se svým oknem. Čísla commitů a datum budeš mít jiné.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
+  ]
+ },
+ {
   "id": "k4-nepustim",
   "titul": "Nepustím tě",
   "vety": [
@@ -112,6 +219,40 @@ window.SCENAR = [
   ]
  },
  {
+  "id": "r4-stash",
+  "titul": "Rentgen: git stash -u",
+  "vety": [
+   "Máme rozdělanou práci a potřebujeme čistý stůl. Přidáme mínus u, aby šel do šuplíku i nový soubor.",
+   "V šuplíku přibyla položka. Stůl se vrátil k poslednímu commitu a nový soubor zmizel.",
+   "Moje větve se nezměnily."
+  ]
+ },
+ {
+  "id": "r4-stash-obsah",
+  "titul": "Rentgen: git stash -u: odkud se to vzalo",
+  "vety": [
+   "Šuplík je ve skutečnosti také commit, jen stranou od větví.",
+   "Na stole je zase čistá verze.",
+   "V grafu je vidět jako refs stash."
+  ]
+ },
+ {
+  "id": "r4-ty6",
+  "titul": "⌨️ Teď ty: Schovej rozdělanou práci",
+  "vety": [
+   "Teď ty. Schovej rozdělanou práci. Piš příkazy po jednom a porovnávej, co ti git odpoví.",
+   "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."
+  ]
+ },
+ {
+  "id": "r4-ty6-uk",
+  "titul": "Takhle to vypadá: Schovej rozdělanou práci",
+  "vety": [
+   "Takhle to vypadá v Git Bash. Porovnej si to se svým oknem. Čísla commitů a datum budeš mít jiné.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
+  ]
+ },
+ {
   "id": "k4-pop",
   "titul": "stash pop",
   "vety": [
@@ -119,6 +260,40 @@ window.SCENAR = [
    "Přeloženo: úprava linka.pro je zpět. A dropped znamená, že šuplík nula je prázdný.",
    "Ale pozor, šuplík má háček. Nové, nesledované soubory do něj nepadnou.",
    "Bez přepínače u zůstanou poznámky ležet na stole."
+  ]
+ },
+ {
+  "id": "r4-apply",
+  "titul": "Rentgen: git stash apply",
+  "vety": [
+   "Apply obsah šuplíku vrátí na stůl, ale v šuplíku ho nechá.",
+   "Soubory jsou zpátky a položka v šuplíku zůstala.",
+   "Teprve drop ji vyhodí. Pop udělá obojí najednou."
+  ]
+ },
+ {
+  "id": "r4-drop",
+  "titul": "Rentgen: git stash drop",
+  "vety": [
+   "Teď šuplík vyprázdníme.",
+   "Zmizela jen položka v šuplíku. Soubory na stole zůstaly.",
+   "Zahozený šuplík se zachraňuje těžko, proto nejdřív zkontroluj stůl."
+  ]
+ },
+ {
+  "id": "r4-ty7",
+  "titul": "⌨️ Teď ty: Vytáhni ji zpátky",
+  "vety": [
+   "Teď ty. Vytáhni ji zpátky. Piš příkazy po jednom a porovnávej, co ti git odpoví.",
+   "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."
+  ]
+ },
+ {
+  "id": "r4-ty7-uk",
+  "titul": "Takhle to vypadá: Vytáhni ji zpátky",
+  "vety": [
+   "Takhle to vypadá v Git Bash. Porovnej si to se svým oknem. Čísla commitů a datum budeš mít jiné.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
   ]
  },
  {
@@ -138,6 +313,14 @@ window.SCENAR = [
    "Než se do něčeho pustíš, mrkni na status. Ušetří to spoustu slz."
   ],
   "titul": "Shrnutí: kde jsem a co mám schované"
+ },
+ {
+  "id": "r4-karta",
+  "titul": "Karta: větve a šuplík",
+  "vety": [
+   "Karta pro switch, branch a stash.",
+   "A nejužitečnější varianty."
+  ]
  },
  {
   "id": "k4-konec",

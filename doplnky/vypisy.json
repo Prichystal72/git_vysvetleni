@@ -5,7 +5,7 @@
     "slozka": "~",
     "vetev": "",
     "prikaz": "git --version",
-    "vystup": "git version 2.48.1.windows.1"
+    "vystup": "git version 2.45.2.windows.1"
    }
   ],
   "kde": "~",
@@ -71,7 +71,7 @@
     "slozka": "~/dilna/pc",
     "vetev": "main",
     "prikaz": "git config --list --local",
-    "vystup": "core.repositoryformatversion=0\ncore.filemode=false\ncore.bare=false\ncore.logallrefupdates=true\ncore.ignorecase=true\ncore.autocrlf=false\nuser.name=Tvoje Jmeno\nuser.email=ty@example.com"
+    "vystup": "core.repositoryformatversion=0\ncore.filemode=false\ncore.bare=false\ncore.logallrefupdates=true\ncore.symlinks=false\ncore.ignorecase=true\ncore.autocrlf=false\nuser.name=Tvoje Jmeno\nuser.email=ty@example.com"
    }
   ],
   "kde": "~/dilna/pc",
@@ -136,13 +136,13 @@
     "slozka": "~/dilna/pc",
     "vetev": "main",
     "prikaz": "git commit -m \"Prvni verze linky\"",
-    "vystup": "[main (root-commit) 76f92c8] Prvni verze linky\n 1 file changed, 1 insertion(+)\n create mode 100644 linka.tsm"
+    "vystup": "[main (root-commit) e216adc] Prvni verze linky\n 1 file changed, 1 insertion(+)\n create mode 100644 linka.tsm"
    },
    {
     "slozka": "~/dilna/pc",
     "vetev": "main",
     "prikaz": "git log --oneline",
-    "vystup": "76f92c8 Prvni verze linky"
+    "vystup": "e216adc Prvni verze linky"
    },
    {
     "slozka": "~/dilna/pc",
@@ -190,7 +190,7 @@
     "slozka": "~/dilna/pc",
     "vetev": "main",
     "prikaz": "git commit -m \"Dopravnik 350\"",
-    "vystup": "[main 0623fe2] Dopravnik 350\n 1 file changed, 1 insertion(+), 1 deletion(-)"
+    "vystup": "[main e149178] Dopravnik 350\n 1 file changed, 1 insertion(+), 1 deletion(-)"
    }
   ],
   "kde": "~/dilna/pc",
@@ -220,13 +220,13 @@
     "slozka": "~/dilna/pc",
     "vetev": "main",
     "prikaz": "git commit --amend -m \"Dopravnik 350 a navod\"",
-    "vystup": "[main 8cc29d0] Dopravnik 350 a navod\n Date: Fri Dec 4 14:18:56 2026 +0100\n 2 files changed, 2 insertions(+), 1 deletion(-)\n create mode 100644 poznamky.txt"
+    "vystup": "[main 870cdfb] Dopravnik 350 a navod\n Date: Fri Dec 4 16:07:37 2026 +0100\n 2 files changed, 2 insertions(+), 1 deletion(-)\n create mode 100644 poznamky.txt"
    },
    {
     "slozka": "~/dilna/pc",
     "vetev": "main",
     "prikaz": "git log --oneline",
-    "vystup": "8cc29d0 Dopravnik 350 a navod\n76f92c8 Prvni verze linky"
+    "vystup": "870cdfb Dopravnik 350 a navod\ne216adc Prvni verze linky"
    }
   ],
   "kde": "~/dilna/pc",
@@ -354,13 +354,13 @@
     "slozka": "~/dilna/stroj",
     "vetev": "main",
     "prikaz": "git commit -am \"Franta: dopravnik 400\"",
-    "vystup": "[main e2675eb] Franta: dopravnik 400\n 1 file changed, 1 insertion(+), 1 deletion(-)"
+    "vystup": "[main f2c93be] Franta: dopravnik 400\n 1 file changed, 1 insertion(+), 1 deletion(-)"
    },
    {
     "slozka": "~/dilna/stroj",
     "vetev": "main",
     "prikaz": "git push",
-    "vystup": "To ~/dilna/server.git\n   8cc29d0..e2675eb  main -> main"
+    "vystup": "To ~/dilna/server.git\n   870cdfb..f2c93be  main -> main"
    },
    {
     "slozka": "~/dilna/stroj",
@@ -387,7 +387,7 @@
     "slozka": "~/dilna/pc",
     "vetev": "main",
     "prikaz": "git fetch",
-    "vystup": "From ../server\n   8cc29d0..e2675eb  main       -> origin/main"
+    "vystup": "From ../server\n   870cdfb..f2c93be  main       -> origin/main"
    },
    {
     "slozka": "~/dilna/pc",
@@ -405,7 +405,7 @@
     "slozka": "~/dilna/pc",
     "vetev": "main",
     "prikaz": "git log --oneline origin/main",
-    "vystup": "e2675eb Franta: dopravnik 400\n8cc29d0 Dopravnik 350 a navod\n76f92c8 Prvni verze linky"
+    "vystup": "f2c93be Franta: dopravnik 400\n870cdfb Dopravnik 350 a navod\ne216adc Prvni verze linky"
    }
   ],
   "kde": "~/dilna/pc",
@@ -426,7 +426,7 @@
     "slozka": "~/dilna/pc",
     "vetev": "main",
     "prikaz": "git pull --ff-only",
-    "vystup": "Updating 8cc29d0..e2675eb\nFast-forward\n linka.tsm | 2 +-\n 1 file changed, 1 insertion(+), 1 deletion(-)"
+    "vystup": "Updating 870cdfb..f2c93be\nFast-forward\n linka.tsm | 2 +-\n 1 file changed, 1 insertion(+), 1 deletion(-)"
    },
    {
     "slozka": "~/dilna/pc",
@@ -477,7 +477,7 @@
     "slozka": "~/dilna/stroj",
     "vetev": "pokus",
     "prikaz": "git commit -m \"Pokus\"",
-    "vystup": "[pokus 04e9c6a] Pokus\n 1 file changed, 1 insertion(+)\n create mode 100644 pokus.txt"
+    "vystup": "[pokus b96612a] Pokus\n 1 file changed, 1 insertion(+)\n create mode 100644 pokus.txt"
    },
    {
     "slozka": "~/dilna/stroj",
@@ -540,7 +540,7 @@
     "slozka": "~/dilna/stroj",
     "vetev": "main",
     "prikaz": "git branch -D pokus",
-    "vystup": "Deleted branch pokus (was 04e9c6a)."
+    "vystup": "Deleted branch pokus (was b96612a)."
    },
    {
     "slozka": "~/dilna/stroj",
@@ -564,13 +564,13 @@
     "slozka": "~/dilna/pc",
     "vetev": "main",
     "prikaz": "git branch -vv",
-    "vystup": "* main  e2675eb [origin/main] Franta: dopravnik 400\n  pokus 04e9c6a [origin/pokus: gone] Pokus"
+    "vystup": "* main  f2c93be [origin/main] Franta: dopravnik 400\n  pokus b96612a [origin/pokus: gone] Pokus"
    },
    {
     "slozka": "~/dilna/pc",
     "vetev": "main",
     "prikaz": "git branch -D pokus",
-    "vystup": "Deleted branch pokus (was 04e9c6a)."
+    "vystup": "Deleted branch pokus (was b96612a)."
    }
   ],
   "kde": "~/dilna/pc",
@@ -609,7 +609,7 @@
     "slozka": "~/dilna/pc",
     "vetev": "rychlost",
     "prikaz": "git commit -am \"Rychlost 450\"",
-    "vystup": "[rychlost 79b46be] Rychlost 450\n 1 file changed, 1 insertion(+), 1 deletion(-)"
+    "vystup": "[rychlost dee0073] Rychlost 450\n 1 file changed, 1 insertion(+), 1 deletion(-)"
    },
    {
     "slozka": "~/dilna/pc",
@@ -621,7 +621,7 @@
     "slozka": "~/dilna/pc",
     "vetev": "main",
     "prikaz": "git merge rychlost",
-    "vystup": "Updating e2675eb..79b46be\nFast-forward\n linka.tsm | 2 +-\n 1 file changed, 1 insertion(+), 1 deletion(-)"
+    "vystup": "Updating f2c93be..dee0073\nFast-forward\n linka.tsm | 2 +-\n 1 file changed, 1 insertion(+), 1 deletion(-)"
    }
   ],
   "kde": "~/dilna/pc",
@@ -654,7 +654,7 @@
     "slozka": "~/dilna/pc",
     "vetev": "navod",
     "prikaz": "git commit -am \"Navod: tlak\"",
-    "vystup": "[navod 7e010dc] Navod: tlak\n 1 file changed, 1 insertion(+)"
+    "vystup": "[navod e596149] Navod: tlak\n 1 file changed, 1 insertion(+)"
    },
    {
     "slozka": "~/dilna/pc",
@@ -678,7 +678,7 @@
     "slozka": "~/dilna/pc",
     "vetev": "main",
     "prikaz": "git commit -m \"Pas\"",
-    "vystup": "[main b8abc68] Pas\n 1 file changed, 1 insertion(+)\n create mode 100644 pas.txt"
+    "vystup": "[main cb673a1] Pas\n 1 file changed, 1 insertion(+)\n create mode 100644 pas.txt"
    },
    {
     "slozka": "~/dilna/pc",
@@ -690,7 +690,7 @@
     "slozka": "~/dilna/pc",
     "vetev": "main",
     "prikaz": "git log --oneline --graph -5",
-    "vystup": "*   0c89658 Merge branch 'navod'\n|\\  \n| * 7e010dc Navod: tlak\n* | b8abc68 Pas\n|/  \n* 79b46be Rychlost 450\n* e2675eb Franta: dopravnik 400"
+    "vystup": "*   9040f98 Merge branch 'navod'\n|\\  \n| * e596149 Navod: tlak\n* | cb673a1 Pas\n|/  \n* dee0073 Rychlost 450\n* f2c93be Franta: dopravnik 400"
    }
   ],
   "kde": "~/dilna/pc",
@@ -724,7 +724,7 @@
     "slozka": "~/dilna/pc",
     "vetev": "rychle",
     "prikaz": "git commit -am \"Rychle 500\"",
-    "vystup": "[rychle 640e9d8] Rychle 500\n 1 file changed, 1 insertion(+), 1 deletion(-)"
+    "vystup": "[rychle 6afec29] Rychle 500\n 1 file changed, 1 insertion(+), 1 deletion(-)"
    },
    {
     "slozka": "~/dilna/pc",
@@ -742,7 +742,7 @@
     "slozka": "~/dilna/pc",
     "vetev": "main",
     "prikaz": "git commit -am \"Opatrne 200\"",
-    "vystup": "[main 34460a8] Opatrne 200\n 1 file changed, 1 insertion(+), 1 deletion(-)"
+    "vystup": "[main 1b9e025] Opatrne 200\n 1 file changed, 1 insertion(+), 1 deletion(-)"
    },
    {
     "slozka": "~/dilna/pc",
@@ -794,7 +794,7 @@
     "slozka": "~/dilna/pc",
     "vetev": "main",
     "prikaz": "git commit --no-edit",
-    "vystup": "[main e19c716] Merge branch 'rychle'"
+    "vystup": "[main 70495d6] Merge branch 'rychle'"
    },
    {
     "slozka": "~/dilna/pc",
@@ -834,7 +834,7 @@
     "slozka": "~/dilna/pc",
     "vetev": "rychle2",
     "prikaz": "git commit -am \"Rychle 600\"",
-    "vystup": "[rychle2 19728e0] Rychle 600\n 1 file changed, 1 insertion(+), 1 deletion(-)"
+    "vystup": "[rychle2 2615e2b] Rychle 600\n 1 file changed, 1 insertion(+), 1 deletion(-)"
    },
    {
     "slozka": "~/dilna/pc",
@@ -852,7 +852,7 @@
     "slozka": "~/dilna/pc",
     "vetev": "main",
     "prikaz": "git commit -am \"Opatrne 150\"",
-    "vystup": "[main 5ed8f15] Opatrne 150\n 1 file changed, 1 insertion(+), 1 deletion(-)"
+    "vystup": "[main ab18b1f] Opatrne 150\n 1 file changed, 1 insertion(+), 1 deletion(-)"
    },
    {
     "slozka": "~/dilna/pc",
@@ -904,7 +904,7 @@
     "slozka": "~/dilna/pc",
     "vetev": "main",
     "prikaz": "git push",
-    "vystup": "To ../server.git\n   e2675eb..b77d019  main -> main"
+    "vystup": "To ../server.git\n   f2c93be..36a721c  main -> main"
    }
   ],
   "kde": "~/dilna/pc",
@@ -950,7 +950,7 @@
     "slozka": "~/dilna/pc",
     "vetev": "zkouska-rychlost",
     "prikaz": "git commit -m \"Filtr\"",
-    "vystup": "[zkouska-rychlost b28b5ae] Filtr\n 1 file changed, 1 insertion(+)\n create mode 100644 filtr.txt"
+    "vystup": "[zkouska-rychlost 53e14a1] Filtr\n 1 file changed, 1 insertion(+)\n create mode 100644 filtr.txt"
    }
   ],
   "kde": "~/dilna/pc",
@@ -1031,7 +1031,7 @@
     "slozka": "~/dilna/pc",
     "vetev": "main",
     "prikaz": "git branch -d rychlost navod rychle rychle2",
-    "vystup": "Deleted branch rychlost (was 79b46be).\nDeleted branch navod (was 7e010dc).\nDeleted branch rychle (was 640e9d8).\nDeleted branch rychle2 (was 19728e0)."
+    "vystup": "Deleted branch rychlost (was dee0073).\nDeleted branch navod (was e596149).\nDeleted branch rychle (was 6afec29).\nDeleted branch rychle2 (was 2615e2b)."
    }
   ],
   "kde": "~/dilna/pc",
@@ -1081,13 +1081,13 @@
     "slozka": "~/dilna/pc",
     "vetev": "main",
     "prikaz": "git switch --detach HEAD~2",
-    "vystup": "HEAD is now at e19c716 Merge branch 'rychle'"
+    "vystup": "HEAD is now at 70495d6 Merge branch 'rychle'"
    },
    {
     "slozka": "~/dilna/pc",
     "vetev": "",
     "prikaz": "git status",
-    "vystup": "HEAD detached at e19c716\nnothing to commit, working tree clean"
+    "vystup": "HEAD detached at 70495d6\nnothing to commit, working tree clean"
    },
    {
     "slozka": "~/dilna/pc",
@@ -1099,7 +1099,7 @@
     "slozka": "~/dilna/pc",
     "vetev": "",
     "prikaz": "git switch main",
-    "vystup": "Your branch is up to date with 'origin/main'.\nPrevious HEAD position was e19c716 Merge branch 'rychle'\nSwitched to branch 'main'"
+    "vystup": "Your branch is up to date with 'origin/main'.\nPrevious HEAD position was 70495d6 Merge branch 'rychle'\nSwitched to branch 'main'"
    }
   ],
   "kde": "~/dilna/pc",
@@ -1133,7 +1133,7 @@
     "slozka": "~/dilna/pc",
     "vetev": "main",
     "prikaz": "git stash -u",
-    "vystup": "Saved working directory and index state WIP on main: b77d019 Merge branch 'rychle2'"
+    "vystup": "Saved working directory and index state WIP on main: 36a721c Merge branch 'rychle2'"
    },
    {
     "slozka": "~/dilna/pc",
@@ -1145,7 +1145,7 @@
     "slozka": "~/dilna/pc",
     "vetev": "main",
     "prikaz": "git stash list",
-    "vystup": "stash@{0}: WIP on main: b77d019 Merge branch 'rychle2'"
+    "vystup": "stash@{0}: WIP on main: 36a721c Merge branch 'rychle2'"
    }
   ],
   "kde": "~/dilna/pc",
@@ -1167,7 +1167,7 @@
     "slozka": "~/dilna/pc",
     "vetev": "main",
     "prikaz": "git stash pop",
-    "vystup": "On branch main\nYour branch is up to date with 'origin/main'.\n\nChanges not staged for commit:\n  (use \"git add <file>...\" to update what will be committed)\n  (use \"git restore <file>...\" to discard changes in working directory)\n\tmodified:   linka.tsm\n\nUntracked files:\n  (use \"git add <file>...\" to include in what will be committed)\n\tnove.txt\n\nno changes added to commit (use \"git add\" and/or \"git commit -a\")\nDropped refs/stash@{0} (66870d1adeae97045d508808cffa9ad83d6f202a)"
+    "vystup": "On branch main\nYour branch is up to date with 'origin/main'.\n\nChanges not staged for commit:\n  (use \"git add <file>...\" to update what will be committed)\n  (use \"git restore <file>...\" to discard changes in working directory)\n\tmodified:   linka.tsm\n\nUntracked files:\n  (use \"git add <file>...\" to include in what will be committed)\n\tnove.txt\n\nno changes added to commit (use \"git add\" and/or \"git commit -a\")\nDropped refs/stash@{0} (56af6379c8572007bdeaf362798cc9828d8967bc)"
    },
    {
     "slozka": "~/dilna/pc",
@@ -1299,19 +1299,19 @@
     "slozka": "~/dilna/pc",
     "vetev": "main",
     "prikaz": "git commit -am \"Chyba 900\"",
-    "vystup": "[main 6bf8588] Chyba 900\n 1 file changed, 1 insertion(+), 1 deletion(-)"
+    "vystup": "[main fa79b85] Chyba 900\n 1 file changed, 1 insertion(+), 1 deletion(-)"
    },
    {
     "slozka": "~/dilna/pc",
     "vetev": "main",
     "prikaz": "git revert --no-edit HEAD",
-    "vystup": "[main 69b0e8e] Revert \"Chyba 900\"\n Date: Fri Dec 4 14:19:33 2026 +0100\n 1 file changed, 1 insertion(+), 1 deletion(-)"
+    "vystup": "[main fcbf0ba] Revert \"Chyba 900\"\n Date: Fri Dec 4 16:07:51 2026 +0100\n 1 file changed, 1 insertion(+), 1 deletion(-)"
    },
    {
     "slozka": "~/dilna/pc",
     "vetev": "main",
     "prikaz": "git log --oneline -3",
-    "vystup": "69b0e8e Revert \"Chyba 900\"\n6bf8588 Chyba 900\nb77d019 Merge branch 'rychle2'"
+    "vystup": "fcbf0ba Revert \"Chyba 900\"\nfa79b85 Chyba 900\n36a721c Merge branch 'rychle2'"
    }
   ],
   "kde": "~/dilna/pc",
@@ -1345,7 +1345,7 @@
     "slozka": "~/dilna/pc",
     "vetev": "main",
     "prikaz": "git commit -m \"Reset pokus\"",
-    "vystup": "[main 9b39ad4] Reset pokus\n 1 file changed, 1 insertion(+)\n create mode 100644 reset.txt"
+    "vystup": "[main 54ba83e] Reset pokus\n 1 file changed, 1 insertion(+)\n create mode 100644 reset.txt"
    },
    {
     "slozka": "~/dilna/pc",
@@ -1363,7 +1363,7 @@
     "slozka": "~/dilna/pc",
     "vetev": "main",
     "prikaz": "git commit -m \"Reset pokus\"",
-    "vystup": "[main 5752e16] Reset pokus\n 1 file changed, 1 insertion(+)\n create mode 100644 reset.txt"
+    "vystup": "[main 54ba83e] Reset pokus\n 1 file changed, 1 insertion(+)\n create mode 100644 reset.txt"
    },
    {
     "slozka": "~/dilna/pc",
@@ -1404,13 +1404,13 @@
     "slozka": "~/dilna/pc",
     "vetev": "main",
     "prikaz": "git commit -m \"Reset pokus\"",
-    "vystup": "[main 582ab6b] Reset pokus\n 1 file changed, 1 insertion(+)\n create mode 100644 reset.txt"
+    "vystup": "[main 0f9203a] Reset pokus\n 1 file changed, 1 insertion(+)\n create mode 100644 reset.txt"
    },
    {
     "slozka": "~/dilna/pc",
     "vetev": "main",
     "prikaz": "git reset --hard HEAD~1",
-    "vystup": "HEAD is now at 69b0e8e Revert \"Chyba 900\""
+    "vystup": "HEAD is now at fcbf0ba Revert \"Chyba 900\""
    },
    {
     "slozka": "~/dilna/pc",
@@ -1422,13 +1422,13 @@
     "slozka": "~/dilna/pc",
     "vetev": "main",
     "prikaz": "git reflog -3",
-    "vystup": "69b0e8e HEAD@{0}: reset: moving to HEAD~1\n582ab6b HEAD@{1}: commit: Reset pokus\n69b0e8e HEAD@{2}: reset: moving to HEAD~1"
+    "vystup": "fcbf0ba HEAD@{0}: reset: moving to HEAD~1\n0f9203a HEAD@{1}: commit: Reset pokus\nfcbf0ba HEAD@{2}: reset: moving to HEAD~1"
    },
    {
     "slozka": "~/dilna/pc",
     "vetev": "main",
     "prikaz": "git reset --hard ORIG_HEAD",
-    "vystup": "HEAD is now at 582ab6b Reset pokus"
+    "vystup": "HEAD is now at 0f9203a Reset pokus"
    },
    {
     "slozka": "~/dilna/pc",
@@ -1475,7 +1475,7 @@
     "slozka": "~/dilna/pc",
     "vetev": "main",
     "prikaz": "git push",
-    "vystup": "To ../server.git\n   b77d019..582ab6b  main -> main"
+    "vystup": "To ../server.git\n   36a721c..0f9203a  main -> main"
    }
   ],
   "kde": "~/dilna/pc",
@@ -1522,7 +1522,7 @@
     "slozka": "~/dilna/pc",
     "vetev": "zkouska-rychlost",
     "prikaz": "git commit -m \"Teplota\"",
-    "vystup": "[zkouska-rychlost 5b2a799] Teplota\n 1 file changed, 1 insertion(+)\n create mode 100644 teplota.txt"
+    "vystup": "[zkouska-rychlost d2c2084] Teplota\n 1 file changed, 1 insertion(+)\n create mode 100644 teplota.txt"
    },
    {
     "slozka": "~/dilna/pc",
@@ -1534,7 +1534,7 @@
     "slozka": "~/dilna/pc",
     "vetev": "main",
     "prikaz": "git cherry-pick zkouska-rychlost",
-    "vystup": "[main d6dd5f7] Teplota\n Date: Fri Dec 4 14:19:39 2026 +0100\n 1 file changed, 1 insertion(+)\n create mode 100644 teplota.txt"
+    "vystup": "[main 35a527e] Teplota\n Date: Fri Dec 4 16:07:54 2026 +0100\n 1 file changed, 1 insertion(+)\n create mode 100644 teplota.txt"
    },
    {
     "slozka": "~/dilna/pc",
@@ -1570,7 +1570,7 @@
     "slozka": "~/dilna/stroj",
     "vetev": "main",
     "prikaz": "git pull",
-    "vystup": "From ~/dilna/server\n   e2675eb..582ab6b  main       -> origin/main\nUpdating e2675eb..582ab6b\nFast-forward\n linka.tsm    | 2 +-\n pas.txt      | 1 +\n poznamky.txt | 1 +\n reset.txt    | 1 +\n 4 files changed, 4 insertions(+), 1 deletion(-)\n create mode 100644 pas.txt\n create mode 100644 reset.txt"
+    "vystup": "From ~/dilna/server\n   f2c93be..0f9203a  main       -> origin/main\nUpdating f2c93be..0f9203a\nFast-forward\n linka.tsm    | 2 +-\n pas.txt      | 1 +\n poznamky.txt | 1 +\n reset.txt    | 1 +\n 4 files changed, 4 insertions(+), 1 deletion(-)\n create mode 100644 pas.txt\n create mode 100644 reset.txt"
    },
    {
     "slozka": "~/dilna/stroj",
@@ -1588,13 +1588,13 @@
     "slozka": "~/dilna/stroj",
     "vetev": "main",
     "prikaz": "git commit -m \"Franta: poznamka\"",
-    "vystup": "[main 1205f6e] Franta: poznamka\n 1 file changed, 1 insertion(+)\n create mode 100644 franta.txt"
+    "vystup": "[main 3788860] Franta: poznamka\n 1 file changed, 1 insertion(+)\n create mode 100644 franta.txt"
    },
    {
     "slozka": "~/dilna/stroj",
     "vetev": "main",
     "prikaz": "git push",
-    "vystup": "To ~/dilna/server.git\n   582ab6b..1205f6e  main -> main"
+    "vystup": "To ~/dilna/server.git\n   0f9203a..3788860  main -> main"
    },
    {
     "slozka": "~/dilna/stroj",
@@ -1618,25 +1618,25 @@
     "slozka": "~/dilna/pc",
     "vetev": "main",
     "prikaz": "git commit -m \"Moje poznamka\"",
-    "vystup": "[main 6401228] Moje poznamka\n 1 file changed, 1 insertion(+)\n create mode 100644 ja.txt"
+    "vystup": "[main 60d66b4] Moje poznamka\n 1 file changed, 1 insertion(+)\n create mode 100644 ja.txt"
    },
    {
     "slozka": "~/dilna/pc",
     "vetev": "main",
     "prikaz": "git pull --rebase",
-    "vystup": "From ../server\n   582ab6b..1205f6e  main       -> origin/main\nRebasing (1/2)\nRebasing (2/2)\nSuccessfully rebased and updated refs/heads/main."
+    "vystup": "From ../server\n   0f9203a..3788860  main       -> origin/main\nRebasing (1/2)\nRebasing (2/2)\n\n\u001b[KSuccessfully rebased and updated refs/heads/main."
    },
    {
     "slozka": "~/dilna/pc",
     "vetev": "main",
     "prikaz": "git log --oneline --graph -3",
-    "vystup": "* 2efba6f Moje poznamka\n* a5953c2 Teplota\n* 1205f6e Franta: poznamka"
+    "vystup": "* 09bf206 Moje poznamka\n* a24c2a4 Teplota\n* 3788860 Franta: poznamka"
    },
    {
     "slozka": "~/dilna/pc",
     "vetev": "main",
     "prikaz": "git push",
-    "vystup": "To ../server.git\n   1205f6e..2efba6f  main -> main"
+    "vystup": "To ../server.git\n   3788860..09bf206  main -> main"
    }
   ],
   "kde": "~/dilna/pc",
@@ -1680,7 +1680,7 @@
     "slozka": "~/dilna/pc",
     "vetev": "drtic",
     "prikaz": "git commit -m \"Drt prvni\"",
-    "vystup": "[drtic 8d1d42d] Drt prvni\n 1 file changed, 1 insertion(+)\n create mode 100644 drt.txt"
+    "vystup": "[drtic 412b44d] Drt prvni\n 1 file changed, 1 insertion(+)\n create mode 100644 drt.txt"
    },
    {
     "slozka": "~/dilna/pc",
@@ -1692,7 +1692,7 @@
     "slozka": "~/dilna/pc",
     "vetev": "drtic",
     "prikaz": "git commit -am \"Drt druhy\"",
-    "vystup": "[drtic 08a1bfa] Drt druhy\n 1 file changed, 1 insertion(+)"
+    "vystup": "[drtic 2b07a90] Drt druhy\n 1 file changed, 1 insertion(+)"
    },
    {
     "slozka": "~/dilna/pc",
@@ -1704,19 +1704,19 @@
     "slozka": "~/dilna/pc",
     "vetev": "main",
     "prikaz": "git merge --squash drtic",
-    "vystup": "Updating 2efba6f..08a1bfa\nFast-forward\nSquash commit -- not updating HEAD\n drt.txt | 2 ++\n 1 file changed, 2 insertions(+)\n create mode 100644 drt.txt"
+    "vystup": "Updating 09bf206..2b07a90\nFast-forward\nSquash commit -- not updating HEAD\n drt.txt | 2 ++\n 1 file changed, 2 insertions(+)\n create mode 100644 drt.txt"
    },
    {
     "slozka": "~/dilna/pc",
     "vetev": "main",
     "prikaz": "git commit -m \"Drtic hotovo\"",
-    "vystup": "[main 3908acb] Drtic hotovo\n 1 file changed, 2 insertions(+)\n create mode 100644 drt.txt"
+    "vystup": "[main f76cc08] Drtic hotovo\n 1 file changed, 2 insertions(+)\n create mode 100644 drt.txt"
    },
    {
     "slozka": "~/dilna/pc",
     "vetev": "main",
     "prikaz": "git branch -D drtic",
-    "vystup": "Deleted branch drtic (was 08a1bfa)."
+    "vystup": "Deleted branch drtic (was 2b07a90)."
    }
   ],
   "kde": "~/dilna/pc",
@@ -1794,7 +1794,7 @@
     "slozka": "~/dilna/pc",
     "vetev": "main",
     "prikaz": "git commit -m \"Denik dobry\"",
-    "vystup": "[main a4e9ba0] Denik dobry\n 1 file changed, 1 insertion(+)\n create mode 100644 denik.txt"
+    "vystup": "[main a8c0d6f] Denik dobry\n 1 file changed, 1 insertion(+)\n create mode 100644 denik.txt"
    },
    {
     "slozka": "~/dilna/pc",
@@ -1806,7 +1806,7 @@
     "slozka": "~/dilna/pc",
     "vetev": "main",
     "prikaz": "git commit -am \"Denik vadny\"",
-    "vystup": "[main 596175b] Denik vadny\n 1 file changed, 1 insertion(+)"
+    "vystup": "[main ab36bae] Denik vadny\n 1 file changed, 1 insertion(+)"
    },
    {
     "slozka": "~/dilna/pc",
@@ -1818,13 +1818,13 @@
     "slozka": "~/dilna/pc",
     "vetev": "main",
     "prikaz": "git commit -am \"Denik dalsi\"",
-    "vystup": "[main 65a6ec8] Denik dalsi\n 1 file changed, 1 insertion(+)"
+    "vystup": "[main 38265ac] Denik dalsi\n 1 file changed, 1 insertion(+)"
    },
    {
     "slozka": "~/dilna/pc",
     "vetev": "main",
     "prikaz": "git bisect start HEAD HEAD~2",
-    "vystup": "Bisecting: 0 revisions left to test after this (roughly 0 steps)\n[596175b94e047d51e7b247d51fd1642854d4e26a] Denik vadny"
+    "vystup": "Bisecting: 0 revisions left to test after this (roughly 0 steps)\n[ab36bae8028f33683baa4de21f15bf4a50ebfee1] Denik vadny"
    },
    {
     "slozka": "~/dilna/pc",
@@ -1836,13 +1836,13 @@
     "slozka": "~/dilna/pc",
     "vetev": "",
     "prikaz": "git bisect bad",
-    "vystup": "596175b94e047d51e7b247d51fd1642854d4e26a is the first bad commit\ncommit 596175b94e047d51e7b247d51fd1642854d4e26a\nAuthor: Tvoje Jmeno <ty@example.com>\nDate:   Fri Dec 4 14:19:50 2026 +0100\n\n    Denik vadny\n\n denik.txt | 1 +\n 1 file changed, 1 insertion(+)"
+    "vystup": "ab36bae8028f33683baa4de21f15bf4a50ebfee1 is the first bad commit\ncommit ab36bae8028f33683baa4de21f15bf4a50ebfee1\nAuthor: Tvoje Jmeno <ty@example.com>\nDate:   Fri Dec 4 16:07:59 2026 +0100\n\n    Denik vadny\n\n denik.txt | 1 +\n 1 file changed, 1 insertion(+)"
    },
    {
     "slozka": "~/dilna/pc",
     "vetev": "",
     "prikaz": "git bisect reset",
-    "vystup": "Your branch is ahead of 'origin/main' by 4 commits.\n  (use \"git push\" to publish your local commits)\nPrevious HEAD position was 596175b Denik vadny\nSwitched to branch 'main'"
+    "vystup": "Your branch is ahead of 'origin/main' by 4 commits.\n  (use \"git push\" to publish your local commits)\nPrevious HEAD position was ab36bae Denik vadny\nSwitched to branch 'main'"
    }
   ],
   "kde": "~/dilna/pc",
@@ -1870,7 +1870,7 @@
     "slozka": "~/dilna/pc",
     "vetev": "main",
     "prikaz": "git log --oneline -3",
-    "vystup": "65a6ec8 Denik dalsi\n596175b Denik vadny\na4e9ba0 Denik dobry"
+    "vystup": "38265ac Denik dalsi\nab36bae Denik vadny\na8c0d6f Denik dobry"
    },
    {
     "slozka": "~/dilna/pc",
@@ -1900,7 +1900,7 @@
     "slozka": "~/dilna/pc",
     "vetev": "main",
     "prikaz": "git push",
-    "vystup": "To ../server.git\n   2efba6f..65a6ec8  main -> main"
+    "vystup": "To ../server.git\n   09bf206..38265ac  main -> main"
    }
   ],
   "kde": "~/dilna/pc",
@@ -1940,7 +1940,7 @@
     "slozka": "~/dilna/pc",
     "vetev": "main",
     "prikaz": "git cat-file -p HEAD",
-    "vystup": "tree 01bc5bdd6d00a6a8dce0d87cdcb6ccc7624c45b3\nparent 596175b94e047d51e7b247d51fd1642854d4e26a\nauthor Tvoje Jmeno <ty@example.com> 1796390390 +0100\ncommitter Tvoje Jmeno <ty@example.com> 1796390390 +0100\n\nDenik dalsi"
+    "vystup": "tree 01bc5bdd6d00a6a8dce0d87cdcb6ccc7624c45b3\nparent ab36bae8028f33683baa4de21f15bf4a50ebfee1\nauthor Tvoje Jmeno <ty@example.com> 1796396879 +0100\ncommitter Tvoje Jmeno <ty@example.com> 1796396879 +0100\n\nDenik dalsi"
    },
    {
     "slozka": "~/dilna/pc",
@@ -2008,7 +2008,7 @@
     "slozka": "~/dilna/pc",
     "vetev": "main",
     "prikaz": "git count-objects -v",
-    "vystup": "count: 98\nsize: 11\nin-pack: 0\npacks: 0\nsize-pack: 0\nprune-packable: 0\ngarbage: 0\nsize-garbage: 0"
+    "vystup": "count: 97\nsize: 11\nin-pack: 0\npacks: 0\nsize-pack: 0\nprune-packable: 0\ngarbage: 0\nsize-garbage: 0"
    },
    {
     "slozka": "~/dilna/pc",
@@ -2020,7 +2020,7 @@
     "slozka": "~/dilna/pc",
     "vetev": "main",
     "prikaz": "git count-objects -v",
-    "vystup": "count: 0\nsize: 0\nin-pack: 98\npacks: 2\nsize-pack: 12\nprune-packable: 0\ngarbage: 0\nsize-garbage: 0"
+    "vystup": "count: 0\nsize: 0\nin-pack: 97\npacks: 2\nsize-pack: 12\nprune-packable: 0\ngarbage: 0\nsize-garbage: 0"
    }
   ],
   "kde": "~/dilna/pc",
@@ -2048,7 +2048,7 @@
     "slozka": "~/dilna/pc",
     "vetev": "main",
     "prikaz": "git fsck",
-    "vystup": "dangling blob 3a646681f8d44b20a21cc8ff0353fb24f9110d7e\ndangling tree 616f7b9be9b00e6783cea1d2c5c39fed3f20ab90\ndangling commit 66870d1adeae97045d508808cffa9ad83d6f202a\ndangling tree eeaaa41dc744951919200a1ebe686c6b1d44e816"
+    "vystup": "dangling blob 3a646681f8d44b20a21cc8ff0353fb24f9110d7e\ndangling commit 56af6379c8572007bdeaf362798cc9828d8967bc\ndangling tree 616f7b9be9b00e6783cea1d2c5c39fed3f20ab90\ndangling tree eeaaa41dc744951919200a1ebe686c6b1d44e816"
    }
   ],
   "kde": "~/dilna/pc",
@@ -2082,7 +2082,7 @@
     "slozka": "~/dilna/pc",
     "vetev": "main",
     "prikaz": "git switch --detach v1.0",
-    "vystup": "HEAD is now at 3908acb Drtic hotovo"
+    "vystup": "HEAD is now at f76cc08 Drtic hotovo"
    },
    {
     "slozka": "~/dilna/pc",
@@ -2094,7 +2094,7 @@
     "slozka": "~/dilna/pc",
     "vetev": "",
     "prikaz": "git switch main",
-    "vystup": "Your branch is up to date with 'origin/main'.\nPrevious HEAD position was 3908acb Drtic hotovo\nSwitched to branch 'main'"
+    "vystup": "Your branch is up to date with 'origin/main'.\nPrevious HEAD position was f76cc08 Drtic hotovo\nSwitched to branch 'main'"
    },
    {
     "slozka": "~/dilna/pc",
@@ -2158,7 +2158,7 @@
     "slozka": "~/dilna/pc",
     "vetev": "main",
     "prikaz": "git commit -m \"Ignorovat logy\"",
-    "vystup": "[main 31f5e33] Ignorovat logy\n 1 file changed, 1 insertion(+)\n create mode 100644 .gitignore"
+    "vystup": "[main f84c9b4] Ignorovat logy\n 1 file changed, 1 insertion(+)\n create mode 100644 .gitignore"
    }
   ],
   "kde": "~/dilna/pc",
@@ -2230,7 +2230,7 @@
     "slozka": "~/dilna/pc",
     "vetev": "main",
     "prikaz": "git commit -m \"Omylem cache\"",
-    "vystup": "[main 0b1a98e] Omylem cache\n 1 file changed, 1 insertion(+)\n create mode 100644 cache.tmp"
+    "vystup": "[main bbb314c] Omylem cache\n 1 file changed, 1 insertion(+)\n create mode 100644 cache.tmp"
    },
    {
     "slozka": "~/dilna/pc",
@@ -2254,7 +2254,7 @@
     "slozka": "~/dilna/pc",
     "vetev": "main",
     "prikaz": "git commit -m \"Cache ven\"",
-    "vystup": "[main 95c8e03] Cache ven\n 2 files changed, 1 insertion(+), 1 deletion(-)\n delete mode 100644 cache.tmp"
+    "vystup": "[main ef8bdb7] Cache ven\n 2 files changed, 1 insertion(+), 1 deletion(-)\n delete mode 100644 cache.tmp"
    },
    {
     "slozka": "~/dilna/pc",
@@ -2303,7 +2303,7 @@
     "slozka": "~/dilna/pc",
     "vetev": "main",
     "prikaz": "git commit -m \"Prejmenovani\"",
-    "vystup": "[main 2e0e1e7] Prejmenovani\n 1 file changed, 0 insertions(+), 0 deletions(-)\n rename poznamky.txt => obsluha.txt (100%)"
+    "vystup": "[main c532b54] Prejmenovani\n 1 file changed, 0 insertions(+), 0 deletions(-)\n rename poznamky.txt => obsluha.txt (100%)"
    },
    {
     "slozka": "~/dilna/pc",
@@ -2315,7 +2315,7 @@
     "slozka": "~/dilna/pc",
     "vetev": "main",
     "prikaz": "git commit -m \"Bez teploty\"",
-    "vystup": "[main 231c3a9] Bez teploty\n 1 file changed, 1 deletion(-)\n delete mode 100644 teplota.txt"
+    "vystup": "[main 1cc4776] Bez teploty\n 1 file changed, 1 deletion(-)\n delete mode 100644 teplota.txt"
    }
   ],
   "kde": "~/dilna/pc",
@@ -2381,7 +2381,7 @@
     "slozka": "~/dilna/pc",
     "vetev": "main",
     "prikaz": "git commit -m \"Povoleno\"",
-    "vystup": "[main 767dc5a] Povoleno\n 1 file changed, 1 insertion(+)\n create mode 100644 celnik.txt"
+    "vystup": "[main b0fef00] Povoleno\n 1 file changed, 1 insertion(+)\n create mode 100644 celnik.txt"
    }
   ],
   "kde": "~/dilna/pc",
@@ -2466,7 +2466,7 @@
     "slozka": "~/dilna/satna",
     "vetev": "main",
     "prikaz": "git commit -m \"Kufr\"",
-    "vystup": "[main (root-commit) f49f00c] Kufr\n 2 files changed, 4 insertions(+)\n create mode 100644 .gitattributes\n create mode 100644 kufr.bin"
+    "vystup": "[main (root-commit) 6dc9079] Kufr\n 2 files changed, 4 insertions(+)\n create mode 100644 .gitattributes\n create mode 100644 kufr.bin"
    },
    {
     "slozka": "~/dilna/satna",
@@ -2484,7 +2484,7 @@
     "slozka": "~/dilna/pc",
     "vetev": "main",
     "prikaz": "git push",
-    "vystup": "To ../server.git\n   65a6ec8..767dc5a  main -> main"
+    "vystup": "To ../server.git\n   38265ac..b0fef00  main -> main"
    }
   ],
   "kde": "~/dilna/pc",
@@ -2522,7 +2522,7 @@
     "slozka": "~/dilna/pc",
     "vetev": "main",
     "prikaz": "git log --oneline v1.0..HEAD",
-    "vystup": "767dc5a Povoleno\n231c3a9 Bez teploty\n2e0e1e7 Prejmenovani\n95c8e03 Cache ven\n0b1a98e Omylem cache\n31f5e33 Ignorovat logy\n65a6ec8 Denik dalsi\n596175b Denik vadny\na4e9ba0 Denik dobry"
+    "vystup": "b0fef00 Povoleno\n1cc4776 Bez teploty\nc532b54 Prejmenovani\nef8bdb7 Cache ven\nbbb314c Omylem cache\nf84c9b4 Ignorovat logy\n38265ac Denik dalsi\nab36bae Denik vadny\na8c0d6f Denik dobry"
    },
    {
     "slozka": "~/dilna/pc",
@@ -2652,13 +2652,13 @@
     "slozka": "~/dilna/pc",
     "vetev": "main",
     "prikaz": "git blame linka.tsm",
-    "vystup": "69b0e8e9 (Tvoje Jmeno 2026-12-04 14:19:33 +0100 1) dopravnik = 600"
+    "vystup": "fcbf0baf (Tvoje Jmeno 2026-12-04 16:07:51 +0100 1) dopravnik = 600"
    },
    {
     "slozka": "~/dilna/pc",
     "vetev": "main",
     "prikaz": "git log -S \"dopravnik = 900\" --oneline",
-    "vystup": "69b0e8e Revert \"Chyba 900\"\n6bf8588 Chyba 900"
+    "vystup": "fcbf0ba Revert \"Chyba 900\"\nfa79b85 Chyba 900"
    }
   ],
   "kde": "~/dilna/pc",
@@ -2693,7 +2693,7 @@
     "slozka": "~/dilna/pc",
     "vetev": "main",
     "prikaz": "git log --diff-filter=D --oneline -- teplota.txt",
-    "vystup": "231c3a9 Bez teploty"
+    "vystup": "1cc4776 Bez teploty"
    },
    {
     "slozka": "~/dilna/pc",
@@ -2711,7 +2711,7 @@
     "slozka": "~/dilna/pc",
     "vetev": "main",
     "prikaz": "git commit -m \"Teplota zpet\"",
-    "vystup": "[main 008028c] Teplota zpet\n 1 file changed, 1 insertion(+)\n create mode 100644 teplota.txt"
+    "vystup": "[main 9794056] Teplota zpet\n 1 file changed, 1 insertion(+)\n create mode 100644 teplota.txt"
    }
   ],
   "kde": "~/dilna/pc",
@@ -2759,7 +2759,7 @@
     "slozka": "~/dilna/pc",
     "vetev": "main",
     "prikaz": "git graf -5",
-    "vystup": "* 008028c Teplota zpet\n* 767dc5a Povoleno\n* 231c3a9 Bez teploty\n* 2e0e1e7 Prejmenovani\n* 95c8e03 Cache ven"
+    "vystup": "* 9794056 Teplota zpet\n* b0fef00 Povoleno\n* 1cc4776 Bez teploty\n* c532b54 Prejmenovani\n* ef8bdb7 Cache ven"
    }
   ],
   "kde": "~/dilna/pc",
@@ -2795,7 +2795,7 @@
     "slozka": "~/dilna/pc",
     "vetev": "main",
     "prikaz": "git worktree add ../druhy-stul v1.0",
-    "vystup": "Preparing worktree (detached HEAD 3908acb)\nHEAD is now at 3908acb Drtic hotovo"
+    "vystup": "Preparing worktree (detached HEAD f76cc08)\nHEAD is now at f76cc08 Drtic hotovo"
    },
    {
     "slozka": "~/dilna/pc",
@@ -2807,7 +2807,7 @@
     "slozka": "~/dilna/pc",
     "vetev": "main",
     "prikaz": "git worktree list",
-    "vystup": "~/dilna/pc          008028c [main]\n~/dilna/druhy-stul  3908acb (detached HEAD)"
+    "vystup": "~/dilna/pc          9794056 [main]\n~/dilna/druhy-stul  f76cc08 (detached HEAD)"
    },
    {
     "slozka": "~/dilna/pc",
@@ -2819,7 +2819,7 @@
     "slozka": "~/dilna/pc",
     "vetev": "main",
     "prikaz": "git push",
-    "vystup": "To ../server.git\n   767dc5a..008028c  main -> main"
+    "vystup": "To ../server.git\n   b0fef00..9794056  main -> main"
    }
   ],
   "kde": "~/dilna/pc",
@@ -2867,7 +2867,7 @@
     "slozka": "~/dilna/stroj",
     "vetev": "main",
     "prikaz": "git pull",
-    "vystup": "From ~/dilna/server\n   1205f6e..008028c  main       -> origin/main\n * [new tag]         v1.0       -> v1.0\nUpdating 1205f6e..008028c\nFast-forward\n .gitignore                  | 2 ++\n celnik.txt                  | 1 +\n denik.txt                   | 3 +++\n drt.txt                     | 2 ++\n ja.txt                      | 1 +\n poznamky.txt => obsluha.txt | 0\n teplota.txt                 | 1 +\n 7 files changed, 10 insertions(+)\n create mode 100644 .gitignore\n create mode 100644 celnik.txt\n create mode 100644 denik.txt\n create mode 100644 drt.txt\n create mode 100644 ja.txt\n rename poznamky.txt => obsluha.txt (100%)\n create mode 100644 teplota.txt"
+    "vystup": "From ~/dilna/server\n   3788860..9794056  main       -> origin/main\n * [new tag]         v1.0       -> v1.0\nUpdating 3788860..9794056\nFast-forward\n .gitignore                  | 2 ++\n celnik.txt                  | 1 +\n denik.txt                   | 3 +++\n drt.txt                     | 2 ++\n ja.txt                      | 1 +\n poznamky.txt => obsluha.txt | 0\n teplota.txt                 | 1 +\n 7 files changed, 10 insertions(+)\n create mode 100644 .gitignore\n create mode 100644 celnik.txt\n create mode 100644 denik.txt\n create mode 100644 drt.txt\n create mode 100644 ja.txt\n rename poznamky.txt => obsluha.txt (100%)\n create mode 100644 teplota.txt"
    },
    {
     "slozka": "~/dilna/stroj",
@@ -2885,13 +2885,13 @@
     "slozka": "~/dilna/stroj",
     "vetev": "main",
     "prikaz": "git commit -m \"Z prace\"",
-    "vystup": "[main 314ae32] Z prace\n 1 file changed, 1 insertion(+)\n create mode 100644 prace.txt"
+    "vystup": "[main 82e13c5] Z prace\n 1 file changed, 1 insertion(+)\n create mode 100644 prace.txt"
    },
    {
     "slozka": "~/dilna/stroj",
     "vetev": "main",
     "prikaz": "git push",
-    "vystup": "To ~/dilna/server.git\n   008028c..314ae32  main -> main"
+    "vystup": "To ~/dilna/server.git\n   9794056..82e13c5  main -> main"
    },
    {
     "slozka": "~/dilna/stroj",
@@ -2915,7 +2915,7 @@
     "slozka": "~/dilna/pc",
     "vetev": "main",
     "prikaz": "git commit -m \"Z domova\"",
-    "vystup": "[main fba934a] Z domova\n 1 file changed, 1 insertion(+)\n create mode 100644 domov.txt"
+    "vystup": "[main 8ee7b74] Z domova\n 1 file changed, 1 insertion(+)\n create mode 100644 domov.txt"
    },
    {
     "slozka": "~/dilna/pc",
@@ -2964,7 +2964,7 @@
     "slozka": "~/dilna/pc",
     "vetev": "main",
     "prikaz": "git bundle verify ../zaloha.bundle",
-    "vystup": "The bundle contains these 6 refs:\nfba934a9f03522ab0de4f079a2ec656502cd8cc3 refs/heads/main\n5b2a7999054e14785b67050c2325afabb6463fb0 refs/heads/zkouska-rychlost\n008028cc75c92826308ed3c61b54dc1c04936158 refs/remotes/origin/HEAD\n008028cc75c92826308ed3c61b54dc1c04936158 refs/remotes/origin/main\n066ce70f105e674925023e80969c7cfd82371d98 refs/tags/v1.0\nfba934a9f03522ab0de4f079a2ec656502cd8cc3 HEAD\nThe bundle records a complete history.\nThe bundle uses this hash algorithm: sha1\n../zaloha.bundle is okay"
+    "vystup": "The bundle contains these 5 refs:\n8ee7b74efbc071b3def72b535861af2b62bc59dd refs/heads/main\nd2c208420bb1ea67d4210f27aa9b81434d8b8e6e refs/heads/zkouska-rychlost\n9794056659eeaa61b75bcf246f49e5d0c5162b5a refs/remotes/origin/main\n410a709c4d80b9fd7b1c49810ce544bfe3f3df0c refs/tags/v1.0\n8ee7b74efbc071b3def72b535861af2b62bc59dd HEAD\nThe bundle records a complete history.\nThe bundle uses this hash algorithm: sha1\n../zaloha.bundle is okay"
    }
   ],
   "kde": "~/dilna/pc",
@@ -3002,7 +3002,7 @@
     "slozka": "~/dilna/pc",
     "vetev": "main",
     "prikaz": "git fetch",
-    "vystup": "From ../server\n   008028c..314ae32  main       -> origin/main"
+    "vystup": "From ../server\n   9794056..82e13c5  main       -> origin/main"
    },
    {
     "slozka": "~/dilna/pc",
@@ -3052,7 +3052,7 @@
     "slozka": "~/dilna/pc",
     "vetev": "main",
     "prikaz": "git push",
-    "vystup": "To ../server.git\n   314ae32..9f5100e  main -> main"
+    "vystup": "To ../server.git\n   82e13c5..b38677c  main -> main"
    },
    {
     "slozka": "~/dilna/pc",
@@ -3121,7 +3121,7 @@
     "slozka": "~/dilna/pc",
     "vetev": "prestavba",
     "prikaz": "git commit -m \"Krok A\"",
-    "vystup": "[prestavba 9ca70e8] Krok A\n 1 file changed, 1 insertion(+)\n create mode 100644 kroky.txt"
+    "vystup": "[prestavba a0ee080] Krok A\n 1 file changed, 1 insertion(+)\n create mode 100644 kroky.txt"
    },
    {
     "slozka": "~/dilna/pc",
@@ -3133,7 +3133,7 @@
     "slozka": "~/dilna/pc",
     "vetev": "prestavba",
     "prikaz": "git commit -am \"Krok B\"",
-    "vystup": "[prestavba 2699eeb] Krok B\n 1 file changed, 1 insertion(+)"
+    "vystup": "[prestavba 23cffca] Krok B\n 1 file changed, 1 insertion(+)"
    },
    {
     "slozka": "~/dilna/pc",
@@ -3157,7 +3157,7 @@
     "slozka": "~/dilna/pc",
     "vetev": "main",
     "prikaz": "git commit -m \"Jina prace\"",
-    "vystup": "[main 3ec06e6] Jina prace\n 1 file changed, 1 insertion(+)\n create mode 100644 jine.txt"
+    "vystup": "[main f4403c0] Jina prace\n 1 file changed, 1 insertion(+)\n create mode 100644 jine.txt"
    },
    {
     "slozka": "~/dilna/pc",
@@ -3169,7 +3169,7 @@
     "slozka": "~/dilna/pc",
     "vetev": "prestavba",
     "prikaz": "git rebase main",
-    "vystup": "Rebasing (1/2)\nRebasing (2/2)\nSuccessfully rebased and updated refs/heads/prestavba."
+    "vystup": "Rebasing (1/2)\nRebasing (2/2)\n\n\u001b[KSuccessfully rebased and updated refs/heads/prestavba."
    }
   ],
   "kde": "~/dilna/pc",
@@ -3210,13 +3210,13 @@
     "slozka": "~/dilna/pc",
     "vetev": "prestavba",
     "prikaz": "git -c sequence.editor=notepad rebase -i main",
-    "vystup": "Rebasing (2/2)\nSuccessfully rebased and updated refs/heads/prestavba."
+    "vystup": "Rebasing (2/2)\n\n\u001b[KSuccessfully rebased and updated refs/heads/prestavba."
    },
    {
     "slozka": "~/dilna/pc",
     "vetev": "prestavba",
     "prikaz": "git log --oneline -2",
-    "vystup": "1c01653 Krok A\n3ec06e6 Jina prace"
+    "vystup": "a26766d Krok A\nf4403c0 Jina prace"
    }
   ],
   "kde": "~/dilna/pc",
@@ -3275,7 +3275,7 @@
     "slozka": "~/dilna/pc",
     "vetev": "spodni",
     "prikaz": "git commit -m \"Spodek\"",
-    "vystup": "[spodni df3fc62] Spodek\n 1 file changed, 1 insertion(+)\n create mode 100644 spodek.txt"
+    "vystup": "[spodni be944bb] Spodek\n 1 file changed, 1 insertion(+)\n create mode 100644 spodek.txt"
    },
    {
     "slozka": "~/dilna/pc",
@@ -3299,13 +3299,13 @@
     "slozka": "~/dilna/pc",
     "vetev": "horni",
     "prikaz": "git commit -m \"Vrsek\"",
-    "vystup": "[horni 61c71ae] Vrsek\n 1 file changed, 1 insertion(+)\n create mode 100644 vrsek.txt"
+    "vystup": "[horni 3c62b5a] Vrsek\n 1 file changed, 1 insertion(+)\n create mode 100644 vrsek.txt"
    },
    {
     "slozka": "~/dilna/pc",
     "vetev": "horni",
     "prikaz": "git rebase --onto main spodni horni",
-    "vystup": "Rebasing (1/1)\nSuccessfully rebased and updated refs/heads/horni."
+    "vystup": "Rebasing (1/1)\n\n\u001b[KSuccessfully rebased and updated refs/heads/horni."
    },
    {
     "slozka": "~/dilna/pc",
@@ -3323,19 +3323,19 @@
     "slozka": "~/dilna/pc",
     "vetev": "main",
     "prikaz": "git merge horni",
-    "vystup": "Updating 3ec06e6..5bb21bd\nFast-forward\n vrsek.txt | 1 +\n 1 file changed, 1 insertion(+)\n create mode 100644 vrsek.txt"
+    "vystup": "Updating f4403c0..a356267\nFast-forward\n vrsek.txt | 1 +\n 1 file changed, 1 insertion(+)\n create mode 100644 vrsek.txt"
    },
    {
     "slozka": "~/dilna/pc",
     "vetev": "main",
     "prikaz": "git branch -D prestavba spodni horni",
-    "vystup": "Deleted branch prestavba (was 1c01653).\nDeleted branch spodni (was df3fc62).\nDeleted branch horni (was 5bb21bd)."
+    "vystup": "Deleted branch prestavba (was a26766d).\nDeleted branch spodni (was be944bb).\nDeleted branch horni (was a356267)."
    },
    {
     "slozka": "~/dilna/pc",
     "vetev": "main",
     "prikaz": "git push",
-    "vystup": "To ../server.git\n   9f5100e..5bb21bd  main -> main"
+    "vystup": "To ../server.git\n   b38677c..a356267  main -> main"
    }
   ],
   "kde": "~/dilna/pc",
@@ -3418,7 +3418,7 @@
     "slozka": "~/dilna/knihovna",
     "vetev": "main",
     "prikaz": "git commit -m \"Knihovna\"",
-    "vystup": "[main (root-commit) 4181937] Knihovna\n 1 file changed, 1 insertion(+)\n create mode 100644 ventil.txt"
+    "vystup": "[main (root-commit) 419a267] Knihovna\n 1 file changed, 1 insertion(+)\n create mode 100644 ventil.txt"
    },
    {
     "slozka": "~/dilna/knihovna",
@@ -3460,13 +3460,13 @@
     "slozka": "~/dilna/pokusy",
     "vetev": "main",
     "prikaz": "git commit -m \"Pridana knihovna\"",
-    "vystup": "[main b87e260] Pridana knihovna\n 2 files changed, 4 insertions(+)\n create mode 100644 .gitmodules\n create mode 160000 lib"
+    "vystup": "[main 773c238] Pridana knihovna\n 2 files changed, 4 insertions(+)\n create mode 100644 .gitmodules\n create mode 160000 lib"
    },
    {
     "slozka": "~/dilna/pokusy",
     "vetev": "main",
     "prikaz": "git submodule status",
-    "vystup": " 4181937f84e42b62015d66435a7b5cbb5253d418 lib (heads/main)"
+    "vystup": " 419a26707173f8ba848d2ab711f3dd93bb236cea lib (heads/main)"
    }
   ],
   "kde": "~/dilna/pokusy",
@@ -3521,7 +3521,7 @@
     "slozka": "~/dilna/pc",
     "vetev": "main",
     "prikaz": "git log -1",
-    "vystup": "commit 5bb21bd8e02afa3ba32d47d06f15a4653c3f62e0\nAuthor: Tvoje Jmeno <ty@example.com>\nDate:   Fri Dec 4 14:20:29 2026 +0100\n\n    Vrsek\n\nNotes:\n    Overeno na stroji"
+    "vystup": "commit a356267545ef227edc7de6249792c2ddf92bc47f\nAuthor: Tvoje Jmeno <ty@example.com>\nDate:   Fri Dec 4 16:08:17 2026 +0100\n\n    Vrsek\n\nNotes:\n    Overeno na stroji"
    }
   ],
   "kde": "~/dilna/pc",
@@ -3582,7 +3582,7 @@
     "slozka": "~/dilna/pc",
     "vetev": "oprava",
     "prikaz": "git commit -m \"Oprava\"",
-    "vystup": "[oprava c940afb] Oprava\n 1 file changed, 1 insertion(+)\n create mode 100644 oprava.txt"
+    "vystup": "[oprava 638c5ea] Oprava\n 1 file changed, 1 insertion(+)\n create mode 100644 oprava.txt"
    },
    {
     "slozka": "~/dilna/pc",
@@ -3657,7 +3657,7 @@
     "slozka": "~/dilna/pc",
     "vetev": "main",
     "prikaz": "git branch -D zalozni oprava",
-    "vystup": "Deleted branch zalozni (was 5bb21bd).\nDeleted branch oprava (was c940afb)."
+    "vystup": "Deleted branch zalozni (was a356267).\nDeleted branch oprava (was 638c5ea)."
    }
   ],
   "kde": "~/dilna/pc",
@@ -3714,7 +3714,7 @@
     "slozka": "~/dilna",
     "vetev": "",
     "prikaz": "git -C melky log --oneline",
-    "vystup": "be7fab3 Oprava"
+    "vystup": "638c5ea Oprava"
    },
    {
     "slozka": "~/dilna",
@@ -3726,7 +3726,7 @@
     "slozka": "~/dilna/pc",
     "vetev": "main",
     "prikaz": "git push",
-    "vystup": "To ../server.git\n   5bb21bd..be7fab3  main -> main"
+    "vystup": "To ../server.git\n   a356267..638c5ea  main -> main"
    }
   ],
   "kde": "~/dilna/pc",

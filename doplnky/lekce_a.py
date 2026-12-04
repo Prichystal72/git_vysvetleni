@@ -264,7 +264,7 @@ def kap5(k):
 def kap10(k):
     k.zaklad(franta=True)
     k.snimek("r10-uvod", "O dvou kronikách", "když push doma neprošel", [
-        '<div class="mala">KAPITOLA DESÁTÁ</div><h1>Dvě kroniky <span class="grad">jednoho hradu</span></h1>',
+        '<div class="mala">KAPITOLA DESÁTÁ</div><h1>Dvě kroniky <span class="grad">jednoho hradu</span></h1><img class="obr vyskoc" src="obrazky/kroniky.png" alt="" style="height: 300px;">',
         '<div class="prirovnani">Pepa psal doma, pošťák se vrátil s nepořízenou. Franta mezitím psal v práci. <b>Která kronika platí?</b></div>'],
         ["Kapitola desátá. O dvou kronikách.", "Obě. Jen je potřeba je správně spojit."], trida="uvod pohadka")
     k.commit("pc", "Doma: dopravnik 360", linka__tsm=linka(dopravnik=360))

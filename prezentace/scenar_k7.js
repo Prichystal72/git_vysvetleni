@@ -28,6 +28,39 @@ window.SCENAR = [
   "titul": "Co nosí Gitík v kabele"
  },
  {
+  "id": "r7-catfile",
+  "titul": "Rentgen: nahlédnout do objektů",
+  "vety": [
+   "Cat file mínus p ukáže commit, ls tree ukáže jeho seznam souborů.",
+   "Oba příkazy jen čtou.",
+   "Takhle si řetěz commit, seznam, obsah projdeš vlastníma rukama."
+  ]
+ },
+ {
+  "id": "r7-ty1",
+  "titul": "⌨️ Teď ty: Podívej se do kabely",
+  "vety": [
+   "Teď ty. Podívej se do kabely. Piš příkazy po jednom a porovnávej, co ti git odpoví.",
+   "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."
+  ]
+ },
+ {
+  "id": "r7-ty1-uk",
+  "titul": "Takhle to vypadá: Podívej se do kabely",
+  "vety": [
+   "Takhle to vypadá v Git Bash. Porovnej si to se svým oknem. Čísla commitů a datum budeš mít jiné.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
+  ]
+ },
+ {
+  "id": "r7-ty1-uk2",
+  "titul": "Takhle to vypadá: Podívej se do kabely",
+  "vety": [
+   "Pokračování výpisu.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
+  ]
+ },
+ {
   "id": "k7-blob",
   "vety": [
    "Podívejme se do kabely lupou, až na bajty.",
@@ -47,6 +80,22 @@ window.SCENAR = [
   "titul": "Celé soubory, ne rozdíly"
  },
  {
+  "id": "r7-ty2",
+  "titul": "⌨️ Teď ty: Obsah přímo z objektu",
+  "vety": [
+   "Teď ty. Obsah přímo z objektu. Piš příkazy po jednom a porovnávej, co ti git odpoví.",
+   "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."
+  ]
+ },
+ {
+  "id": "r7-ty2-uk",
+  "titul": "Takhle to vypadá: Obsah přímo z objektu",
+  "vety": [
+   "Takhle to vypadá v Git Bash. Porovnej si to se svým oknem. Čísla commitů a datum budeš mít jiné.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
+  ]
+ },
+ {
   "id": "k7-gc",
   "vety": [
    "Když kabela přetéká, git gc ji zabalí. Starší verze uloží jen jako rozdíl. Gc znamená garbage collect, úklid. Volné fotky nacpe do jednoho balíku, takzvaného packu.",
@@ -54,6 +103,31 @@ window.SCENAR = [
    "Uvnitř balí, ven vydává celé."
   ],
   "titul": "Když kabela přetéká"
+ },
+ {
+  "id": "r7-gc",
+  "titul": "Rentgen: git gc",
+  "vety": [
+   "Úklid kabely. Gc zabalí volné objekty do balíku.",
+   "Změnil se jen způsob uložení objektů.",
+   "Čísla commitů, větve ani soubory se nezměnily."
+  ]
+ },
+ {
+  "id": "r7-ty3",
+  "titul": "⌨️ Teď ty: Ukliď kabelu",
+  "vety": [
+   "Teď ty. Ukliď kabelu. Piš příkazy po jednom a porovnávej, co ti git odpoví.",
+   "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."
+  ]
+ },
+ {
+  "id": "r7-ty3-uk",
+  "titul": "Takhle to vypadá: Ukliď kabelu",
+  "vety": [
+   "Takhle to vypadá v Git Bash. Porovnej si to se svým oknem. Čísla commitů a datum budeš mít jiné.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
+  ]
  },
  {
   "id": "k7-noc",
@@ -75,6 +149,22 @@ window.SCENAR = [
   "titul": "Stroj času v reálu"
  },
  {
+  "id": "r7-ty5",
+  "titul": "⌨️ Teď ty: Stroj času a důkaz",
+  "vety": [
+   "Teď ty. Stroj času a důkaz. Piš příkazy po jednom a porovnávej, co ti git odpoví.",
+   "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."
+  ]
+ },
+ {
+  "id": "r7-ty5-uk",
+  "titul": "Takhle to vypadá: Stroj času a důkaz",
+  "vety": [
+   "Takhle to vypadá v Git Bash. Porovnej si to se svým oknem. Čísla commitů a datum budeš mít jiné.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
+  ]
+ },
+ {
   "id": "k7-dukaz",
   "vety": [
    "Je stará verze opravdu přesně taková, jako tehdy?",
@@ -92,6 +182,31 @@ window.SCENAR = [
    "Kontrolní součet nesedí. Pokažená fotka tiše neprojde."
   ],
   "titul": "Pokažená fotka se prozradí"
+ },
+ {
+  "id": "r7-fsck",
+  "titul": "Rentgen: git fsck",
+  "vety": [
+   "Smazali jsme commit a i reflog. Fsck najde objekty, na které nic neukazuje.",
+   "Fsck nic nemění.",
+   "Dokud je gc neuklidí, jdou ještě zachránit."
+  ]
+ },
+ {
+  "id": "r7-ty4",
+  "titul": "⌨️ Teď ty: Zkontroluj zdraví",
+  "vety": [
+   "Teď ty. Zkontroluj zdraví. Piš příkazy po jednom a porovnávej, co ti git odpoví.",
+   "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."
+  ]
+ },
+ {
+  "id": "r7-ty4-uk",
+  "titul": "Takhle to vypadá: Zkontroluj zdraví",
+  "vety": [
+   "Takhle to vypadá v Git Bash. Porovnej si to se svým oknem. Čísla commitů a datum budeš mít jiné.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
+  ]
  },
  {
   "id": "k7-crlf",
@@ -123,6 +238,14 @@ window.SCENAR = [
    "Flashka nese soubor, git nese příběh."
   ],
   "titul": "Pravidla dílny"
+ },
+ {
+  "id": "r7-karta",
+  "titul": "Karta: pod kapotou",
+  "vety": [
+   "Karta vnitřních příkazů.",
+   "A jejich varianty."
+  ]
  },
  {
   "id": "k7-konec",

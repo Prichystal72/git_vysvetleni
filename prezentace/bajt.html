@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="styl.css">
 <link rel="stylesheet" href="git.css">
 <link rel="stylesheet" href="scena.css">
+<link rel="stylesheet" href="doplnky.css">
 </head>
 <body>
 <!-- GENEROVANO skriptem sestav.py ze sablona.html a snimky/*.html - neupravovat rucne -->
@@ -14,7 +15,7 @@
   <div class="bg"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <div class="logo"><b>EPT</b><span>tým programátorů</span></div>
   <section class="slide uvod" id="uvod">
-    <div class="mala" data-k="0">git · TwinCAT 2 · Gitea · stroj</div>
+    <div class="mala" data-k="0">git · TwinCAT 2 · GitHub · stroj</div>
     <h1 data-k="0">Git do <span class="grad">posledního bajtu</span></h1>
     <div class="rada" data-k="1">
       <div class="nod tyr"><span class="em">💻</span><b>tvoje PC</b><small>tady se pracuje</small></div><div class="sip"><i></i></div>
@@ -65,7 +66,7 @@
       <div class="misto slozka" data-k="0"><h4>📂 pracovní složka</h4><div class="pozn">stůl: soubory, které vidíš a otevíráš v TwinCATu</div></div>
       <div class="misto index" data-k="1"><h4>📦 index</h4><div class="pozn">krabice: co půjde do příští fotky</div></div>
       <div class="misto repo" data-k="2"><h4>🗃️ lokální repo</h4><div class="pozn">album fotek ve skryté složce <b>.git</b> na tvém disku</div></div>
-      <div class="misto server" data-k="3"><h4>🗄️ vzdálené repo</h4><div class="pozn">společné album na serveru (u nás Gitea)</div></div>
+      <div class="misto server" data-k="3"><h4>🗄️ vzdálené repo</h4><div class="pozn">společné album na serveru (u nás GitHub)</div></div>
       <div class="misto stash" data-k="4"><h4>🧳 stash</h4><div class="pozn">odkládací šuplík na rozdělanou práci</div></div>
     </div>
     <div class="rada" data-k="5">
@@ -448,7 +449,7 @@ size-garbage: 0</pre></div>
       <div class="th" data-k="0">Místo</div><div class="th" data-k="0">Co tam je</div><div class="th" data-k="0">Co tam není</div>
       <div class="td" data-k="0">📂 pracovní složka</div><div class="td ano" data-k="0">jedna vybraná verze, rozbalená</div><div class="td ne" data-k="0">starší verze</div>
       <div class="td" data-k="1">🗃️ složka .git na PC</div><div class="td ano" data-k="1">všechny commity, které jsi vytvořil nebo stáhl, zabalené</div><div class="td ne" data-k="1">neuložené změny, nesledované a ignorované soubory</div>
-      <div class="td" data-k="2">🗄️ server (Gitea)</div><div class="td ano" data-k="2">všechno, co kdokoli poslal přes push</div><div class="td ne" data-k="2">neodeslané commity, stash, tvůj reflog</div>
+      <div class="td" data-k="2">🗄️ server (GitHub)</div><div class="td ano" data-k="2">všechno, co kdokoli poslal přes push</div><div class="td ne" data-k="2">neodeslané commity, stash, tvůj reflog</div>
       <div class="td" data-k="3">🏭 stroj (po clone / pull)</div><div class="td ano" data-k="3">celá historie ze serveru k poslednímu stažení</div><div class="td ne" data-k="3">novější commity, dokud je nestáhne</div>
     </div>
     <div class="pozn" data-k="4">Každá kopie nese celou historii. I tak <b>server zálohujeme</b>, git sám není záloha disku.</div>
@@ -680,7 +681,7 @@ To ../server_pokus.git
     <div class="term" data-k="2"><pre><span class="p">server_pokus.git&gt; git log --oneline -3 main</span><span class="c">
 bef2b33 …  ← commit 447f6a1 „nouzový stop“ ze serveru ZMIZEL</span></pre></div>
     <div class="potreba cervena" data-k="3">Totéž dělá odeslání po <b>rebase</b> nebo <b>reset</b> už sdílené historie: přepíše linii ostatním.</div>
-    <div class="potreba" data-k="4">Na serveru (Gitea → chráněné větve) force push na <b>main</b> zakázat.</div>
+    <div class="potreba" data-k="4">Na serveru (GitHub → chráněné větve) force push na <b>main</b> zakázat.</div>
   </section>
 
   <section class="slide" id="vetev">

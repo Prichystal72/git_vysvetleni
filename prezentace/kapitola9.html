@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="styl.css">
 <link rel="stylesheet" href="git.css">
 <link rel="stylesheet" href="scena.css">
+<link rel="stylesheet" href="doplnky.css">
 </head>
 <body>
 <!-- GENEROVANO skriptem sestav.py ze sablona.html a snimky/*.html - neupravovat rucne -->
@@ -36,6 +37,18 @@ stroj-2026-11-20-4-gd6ec6bd</pre></div>
     <div class="preklad" data-k="1"><code>stroj-2026-11-20..HEAD</code><span>co přibylo od hvězdy „nahráno do stroje“</span><code>3 files changed</code><span>kterých souborů se to týká</span><code>stroj-2026-11-20-4-gd6ec6bd</code><span>4 fotky za hvězdou, poslední je d6ec6bd</span></div>
     <div class="hlaska" data-k="2">Hvězda při každém nahrání = vždycky víš, co ve stroji běží.</div>
   </section>
+<!--doplnek-start-->
+  <section class="slide pohadka zastav" id="r9-ty1">
+    <h2>⌨️ Teď ty: Co se změnilo od vydání <span class="mute">na svém PC</span></h2>
+    <div class="blok" data-k="0"><div class="kvar ty"><code>cd ~/dilna/pc</code><span>vejdi do svého repa</span><code>git log --oneline v1.0..HEAD</code><span>commity po v1.0 → <i>Povoleno</i></span><code>git diff --stat v1.0..HEAD</code><span>dotčené soubory → <i>changed</i></span></div></div>
+    <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Jen čteš.</div></div>
+  </section>
+  <section class="slide pohadka ukazka" id="r9-ty1-uk">
+    <h2>Takhle to vypadá: Co se změnilo od vydání <span class="mute">Git Bash</span></h2>
+    <div class="blok" data-k="0"><img class="foto" src="screeny/9-1-1.png" alt=""></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/dilna/pc</h4><ul><li>.git/</li><li>.gitignore</li><li>beh.log</li><li>cache.tmp</li><li>celnik.txt</li><li>denik.txt</li><li>drt.txt</li><li>franta.txt</li><li>ja.txt</li><li>linka.tsm</li><li>obsluha.txt</li><li>pas.txt</li><li>reset.txt</li></ul><h4>~/dilna</h4><ul><li>pc/</li><li>satna/</li><li>server.git/</li><li>stroj/</li></ul></div></div>
+  </section>
+<!--doplnek-end-->
 
   <section class="slide pohadka" id="k9-zip">
     <h2>Jen soubory, bez alba <span class="mute">git archive</span></h2>
@@ -46,6 +59,24 @@ stroj-2026-11-20-4-gd6ec6bd</pre></div>
     <div class="preklad" data-k="1"><code>--format=zip … stroj-2026-11-20</code><span>zip přesně té verze, bez .git a bez nepořádku</span></div>
     <div class="hlaska" data-k="2">Pro zákazníka zip, pro dílnu album.</div>
   </section>
+<!--doplnek-start-->
+  <section class="slide pohadka" id="r9-archive">
+    <h2>Rentgen: git archive</h2>
+    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc $ git archive -o ../verze.zip HEAD</span></pre></div></div>
+    <div class="blok" data-k="1"><div class="rentgen"><div class="potreba"><b>V repozitáři se nezměnilo nic.</b></div></div></div>
+    <div class="blok" data-k="2"><div class="pozn">Beze změny: <b>🧑‍🔧 stůl (soubory), 📦 krabice (index), 📍 HEAD, 🔖 moje větve (refs/heads), 🧱 objekty v .git</b></div></div>
+  </section>
+  <section class="slide pohadka zastav" id="r9-ty2">
+    <h2>⌨️ Teď ty: Zabal verzi <span class="mute">na svém PC</span></h2>
+    <div class="blok" data-k="0"><div class="kvar ty"><code>git archive -o ../verze.zip v1.0</code><span>zip bez historie</span><code>ls ..</code><span>je vedle repa → <i>verze.zip</i></span></div></div>
+    <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Zip obsahuje jen soubory verze v1.0.</div></div>
+  </section>
+  <section class="slide pohadka ukazka" id="r9-ty2-uk">
+    <h2>Takhle to vypadá: Zabal verzi <span class="mute">Git Bash</span></h2>
+    <div class="blok" data-k="0"><img class="foto" src="screeny/9-2-1.png" alt=""></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/dilna/pc</h4><ul><li>.git/</li><li>.gitignore</li><li>beh.log</li><li>cache.tmp</li><li>celnik.txt</li><li>denik.txt</li><li>drt.txt</li><li>franta.txt</li><li>ja.txt</li><li>linka.tsm</li><li>obsluha.txt</li><li>pas.txt</li><li>reset.txt</li></ul><h4>~/dilna</h4><ul><li>pc/</li><li>satna/</li><li>server.git/</li><li>stroj/</li><li>verze.zip</li></ul></div></div>
+  </section>
+<!--doplnek-end-->
 
   <section class="slide pohadka" id="k9-holubice">
     <h2>Stroj bez sítě <span class="mute">git bundle</span></h2>
@@ -79,6 +110,18 @@ From ../flashka/novinky.bundle
     <div class="preklad" data-k="1"><code>main~1..main</code><span>jen fotky, které stroj ještě nemá</span><code>Fast-forward</code><span>stroj se posunul, linie zůstala celá</span></div>
     <div class="hlaska" data-k="2">Holubice nemusí nosit celé album pokaždé.</div>
   </section>
+<!--doplnek-start-->
+  <section class="slide pohadka zastav" id="r9-ty3">
+    <h2>⌨️ Teď ty: Holubice <span class="mute">na svém PC</span></h2>
+    <div class="blok" data-k="0"><div class="kvar ty"><code>git bundle create ../balik.bundle --all</code><span>celé repo do souboru</span><code>cd ..</code><span>o složku výš</span><code>git clone balik.bundle zbalicku</code><span>obnovit ze souboru → <i>Cloning into &#x27;zbalicku&#x27;</i></span><code>cd pc</code><span>zpět</span></div></div>
+    <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Takhle se repo přenese na stroj bez sítě.</div></div>
+  </section>
+  <section class="slide pohadka ukazka" id="r9-ty3-uk">
+    <h2>Takhle to vypadá: Holubice <span class="mute">Git Bash</span></h2>
+    <div class="blok" data-k="0"><img class="foto" src="screeny/9-3-1.png" alt=""></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/dilna/pc</h4><ul><li>.git/</li><li>.gitignore</li><li>beh.log</li><li>cache.tmp</li><li>celnik.txt</li><li>denik.txt</li><li>drt.txt</li><li>franta.txt</li><li>ja.txt</li><li>linka.tsm</li><li>obsluha.txt</li><li>pas.txt</li><li>reset.txt</li></ul><h4>~/dilna</h4><ul><li>pc/</li><li>satna/</li><li>server.git/</li><li>stroj/</li><li>zbalicku/</li><li>balik.bundle</li><li>verze.zip</li></ul></div></div>
+  </section>
+<!--doplnek-end-->
 
   <section class="slide pohadka" id="k9-stopar">
     <h2>Stopař <span class="mute">kdo, kdy a proč</span></h2>
@@ -102,6 +145,27 @@ d014aec Stroj: dopravnik 260</pre></div>
     </div>
     <div class="preklad" data-k="4"><code>%h %an %s</code><span>otisk, autor, zpráva</span><code>blame -L 3,5</code><span>kdo naposled změnil řádky 3 až 5</span><code>log -S &lt;Velo&gt;260</code><span>kdy se tenhle text objevil nebo zmizel</span></div>
   </section>
+<!--doplnek-start-->
+  <section class="slide pohadka" id="r9-blame">
+    <h2>Rentgen: kdo a kdy <span class="mute">git blame linka.tsm</span></h2>
+    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc $ git blame linka.tsm</span>
+2e0f51a0 (Technik 2026-03-14 09:07:00 +0100 1) dopravnik = 350
+^de8fe94 (Technik 2026-03-14 09:03:00 +0100 2) otoc = 95
+^de8fe94 (Technik 2026-03-14 09:03:00 +0100 3) pas = 160</pre></div></div>
+    <div class="blok" data-k="1"><div class="rentgen"><div class="potreba"><b>V repozitáři se nezměnilo nic.</b></div></div></div>
+    <div class="blok" data-k="2"><div class="pozn">Beze změny: <b>🧑‍🔧 stůl (soubory), 📦 krabice (index), 📍 HEAD, 🔖 moje větve (refs/heads), 🧱 objekty v .git</b></div></div>
+  </section>
+  <section class="slide pohadka zastav" id="r9-ty4">
+    <h2>⌨️ Teď ty: Stopař <span class="mute">na svém PC</span></h2>
+    <div class="blok" data-k="0"><div class="kvar ty"><code>git blame linka.tsm</code><span>kdo změnil řádek → <i>dopravnik</i></span><code>git log -S &quot;dopravnik = 900&quot; --oneline</code><span>kde se hodnota objevila a zmizela → <i>Chyba 900</i></span></div></div>
+    <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Jen čteš.</div></div>
+  </section>
+  <section class="slide pohadka ukazka" id="r9-ty4-uk">
+    <h2>Takhle to vypadá: Stopař <span class="mute">Git Bash</span></h2>
+    <div class="blok" data-k="0"><img class="foto" src="screeny/9-4-1.png" alt=""></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/dilna/pc</h4><ul><li>.git/</li><li>.gitignore</li><li>beh.log</li><li>cache.tmp</li><li>celnik.txt</li><li>denik.txt</li><li>drt.txt</li><li>franta.txt</li><li>ja.txt</li><li>linka.tsm</li><li>obsluha.txt</li><li>pas.txt</li><li>reset.txt</li></ul><h4>~/dilna</h4><ul><li>pc/</li><li>satna/</li><li>server.git/</li><li>stroj/</li><li>zbalicku/</li><li>balik.bundle</li><li>verze.zip</li></ul></div></div>
+  </section>
+<!--doplnek-end-->
 
   <section class="slide pohadka" id="k9-obnovit">
     <h2>Smazaný soubor zpátky <span class="mute">--diff-filter=D</span></h2>
@@ -113,6 +177,18 @@ A  knihovny/Stara.lib</pre></div>
     <div class="preklad" data-k="1"><code>--diff-filter=D</code><span>jen fotky, kde soubor zmizel (D = deleted)</span><code>--source=HEAD~1</code><span>vezmi ho z fotky před smazáním</span><code>A  knihovny/Stara.lib</code><span>je zpátky a čeká v krabici</span></div>
     <div class="hlaska" data-k="2">Smazané v gitu neznamená ztracené.</div>
   </section>
+<!--doplnek-start-->
+  <section class="slide pohadka zastav" id="r9-ty5">
+    <h2>⌨️ Teď ty: Vrať smazaný soubor <span class="mute">na svém PC</span></h2>
+    <div class="blok" data-k="0"><div class="kvar ty"><code>git log --diff-filter=D --oneline -- teplota.txt</code><span>kdy zmizel → <i>Bez teploty</i></span><code>git restore --source=v1.0 teplota.txt</code><span>vzít z v1.0</span><code>git add teplota.txt</code><span>do stage</span><code>git commit -m &quot;Teplota zpet&quot;</code><span>commit</span></div></div>
+    <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Smazaný soubor je zpátky jako nový commit.</div></div>
+  </section>
+  <section class="slide pohadka ukazka" id="r9-ty5-uk">
+    <h2>Takhle to vypadá: Vrať smazaný soubor <span class="mute">Git Bash</span></h2>
+    <div class="blok" data-k="0"><img class="foto" src="screeny/9-5-1.png" alt=""></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/dilna/pc</h4><ul><li>.git/</li><li>.gitignore</li><li>beh.log</li><li>cache.tmp</li><li>celnik.txt</li><li>denik.txt</li><li>drt.txt</li><li>franta.txt</li><li>ja.txt</li><li>linka.tsm</li><li>obsluha.txt</li><li>pas.txt</li><li>reset.txt</li><li>teplota.txt</li></ul><h4>~/dilna</h4><ul><li>pc/</li><li>satna/</li><li>server.git/</li><li>stroj/</li><li>zbalicku/</li><li>balik.bundle</li><li>verze.zip</li></ul></div></div>
+  </section>
+<!--doplnek-end-->
 
   <section class="slide pohadka" id="k9-hledat">
     <h2>Hledání a zkratky <span class="mute">grep, alias</span></h2>
@@ -136,6 +212,18 @@ stroj-2026-11-20:linka.tsm:4</pre></div>
     <div class="preklad" data-k="2"><code>grep -c &lt;Velo&gt; stroj-2026-11-20</code><span>hledá i ve staré verzi, bez přepínání</span><code>alias.graf</code><span>vlastní zkratka: git graf = celý dlouhý log</span></div>
     <div class="hlaska" data-k="3">git graf: jedno slovo místo řádku přepínačů.</div>
   </section>
+<!--doplnek-start-->
+  <section class="slide pohadka zastav" id="r9-ty6">
+    <h2>⌨️ Teď ty: Hledání a zkratky <span class="mute">na svém PC</span></h2>
+    <div class="blok" data-k="0"><div class="kvar ty"><code>git grep -n dopravnik</code><span>hledat v souborech → <i>linka.tsm</i></span><code>git config alias.graf &quot;log --oneline --graph --all&quot;</code><span>vlastní zkratka</span><code>git graf -5</code><span>a použít ji → <i>Teplota zpet</i></span></div></div>
+    <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Zkratka je v <code>.git/config</code>.</div></div>
+  </section>
+  <section class="slide pohadka ukazka" id="r9-ty6-uk">
+    <h2>Takhle to vypadá: Hledání a zkratky <span class="mute">Git Bash</span></h2>
+    <div class="blok" data-k="0"><img class="foto" src="screeny/9-6-1.png" alt=""></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/dilna/pc</h4><ul><li>.git/</li><li>.gitignore</li><li>beh.log</li><li>cache.tmp</li><li>celnik.txt</li><li>denik.txt</li><li>drt.txt</li><li>franta.txt</li><li>ja.txt</li><li>linka.tsm</li><li>obsluha.txt</li><li>pas.txt</li><li>reset.txt</li><li>teplota.txt</li></ul><h4>~/dilna</h4><ul><li>pc/</li><li>satna/</li><li>server.git/</li><li>stroj/</li><li>zbalicku/</li><li>balik.bundle</li><li>verze.zip</li></ul></div></div>
+  </section>
+<!--doplnek-end-->
 
   <section class="slide pohadka" id="k9-stoly">
     <h2>Dva stoly naráz <span class="mute">git worktree</span></h2>
@@ -151,6 +239,29 @@ C:/dilna/linka_stara  8aaee5f (detached HEAD)</pre></div>
     <div class="preklad" data-k="2"><code>worktree add ../linka_stara</code><span>druhý stůl se starou verzí, aktuální zůstane</span><code>worktree list</code><span>[main] tady, (detached HEAD) tam</span></div>
     <div class="hlaska" data-k="3">Dva stoly, jedno album. Žádné kopírování složek.</div>
   </section>
+<!--doplnek-start-->
+  <section class="slide pohadka" id="r9-worktree">
+    <h2>Rentgen: git worktree</h2>
+    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc $ git worktree add ../druhy-stul HEAD~1</span>
+HEAD is now at d39577c Pridan navod
+Preparing worktree (detached HEAD d39577c)
+<span class="p">pc $ git worktree list</span>
+~/dilna/pc          2e0f51a [main]
+~/dilna/druhy-stul  d39577c (detached HEAD)</pre></div></div>
+    <div class="blok" data-k="1"><div class="rentgen"><div class="potreba"><b>V repozitáři se nezměnilo nic.</b></div></div></div>
+    <div class="blok" data-k="2"><div class="pozn">Beze změny: <b>🧑‍🔧 stůl (soubory), 📦 krabice (index), 📍 HEAD, 🔖 moje větve (refs/heads), 🧱 objekty v .git</b></div></div>
+  </section>
+  <section class="slide pohadka zastav" id="r9-ty7">
+    <h2>⌨️ Teď ty: Dva stoly naráz <span class="mute">na svém PC</span></h2>
+    <div class="blok" data-k="0"><div class="kvar ty"><code>git worktree add ../druhy-stul v1.0</code><span>druhá složka → <i>HEAD is now at</i></span><code>ls ../druhy-stul</code><span>stará verze vedle → <i>linka.tsm</i></span><code>git worktree list</code><span>obě složky → <i>druhy-stul</i></span><code>git worktree remove ../druhy-stul</code><span>ukliď</span><code>git push</code><span>odeslat → <i>main -&gt; main</i></span></div></div>
+    <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Hlavní složka se po celou dobu nezměnila.</div></div>
+  </section>
+  <section class="slide pohadka ukazka" id="r9-ty7-uk">
+    <h2>Takhle to vypadá: Dva stoly naráz <span class="mute">Git Bash</span></h2>
+    <div class="blok" data-k="0"><img class="foto" src="screeny/9-7-1.png" alt=""></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/dilna/pc</h4><ul><li>.git/</li><li>.gitignore</li><li>beh.log</li><li>cache.tmp</li><li>celnik.txt</li><li>denik.txt</li><li>drt.txt</li><li>franta.txt</li><li>ja.txt</li><li>linka.tsm</li><li>obsluha.txt</li><li>pas.txt</li><li>reset.txt</li><li>teplota.txt</li></ul><h4>~/dilna</h4><ul><li>pc/</li><li>satna/</li><li>server.git/</li><li>stroj/</li><li>zbalicku/</li><li>balik.bundle</li><li>verze.zip</li></ul></div></div>
+  </section>
+<!--doplnek-end-->
 
   <section class="slide pohadka" id="k9-shrnuti">
     <h2>Shrnutí <span class="mute">finty do práce</span></h2>
@@ -164,13 +275,21 @@ C:/dilna/linka_stara  8aaee5f (detached HEAD)</pre></div>
     </div>
   </section>
 
+<!--doplnek-start-->
+  <section class="slide pohadka" id="r9-karta">
+    <h2>Karta: finty do práce <span class="mute">technicky</span></h2>
+    <div class="blok" data-k="0"><div class="kmriz"><div class="kpole"><h4>Co dělá</h4><p>Hledají v historii a přenášejí repo nebo soubory.</p></div><div class="kpole"><h4>Co čte</h4><p>Historii a soubory.</p></div><div class="kpole"><h4>Co zapisuje</h4><p>Soubory mimo repo (zip, bundle, patch) nebo další pracovní složku.</p></div><div class="kpole"><h4>Soubory na stole</h4><p>Na tvém stole nic.</p></div><div class="kpole"><h4>Kdy odmítne</h4><p><code>worktree add</code> větve, která už je jinde rozbalená.</p></div><div class="kpole"><h4>Jak zpět</h4><p><code>git worktree remove</code>, soubory smazat.</p></div></div></div>
+    <div class="blok" data-k="1"><div class="kvar"><code>git log -p -- soubor</code><span>historie souboru se změnami</span><code>git log -S text</code><span>kdy se text objevil nebo zmizel</span><code>git log --follow soubor</code><span>i přes přejmenování</span><code>git log --since=&quot;2 weeks&quot;</code><span>za poslední dobu</span><code>git shortlog -sn</code><span>kdo kolik commitů</span><code>git grep -n text v1.0</code><span>hledat ve staré verzi</span><code>git bundle create x.bundle --all</code><span>repo do jednoho souboru</span><code>git clone x.bundle slozka</code><span>obnovit z balíku</span></div></div>
+  </section>
+<!--doplnek-end-->
   <section class="slide uvod pohadka" id="k9-konec">
-    <h1 data-k="0">Zazvonil zvonec <span class="grad">a pohádky je konec</span></h1>
+    <h1 data-k="0">Kapitola končí, <span class="grad">pohádka pokračuje</span></h1>
     <img class="obr vyskoc" data-k="1" src="obrazky/konec.png" alt="" style="height: 300px;">
     <div class="rada" data-k="1">
       <a class="odznak" href="index.html">◀ Od začátku</a>
       <button id="znovu" class="odznak" style="cursor: pointer;">↺ Přehrát znovu</button>
       <a class="odznak" href="bajt.html">Příloha: do posledního bajtu ▶</a>
+      <a class="odznak" href="kapitola10.html">Kapitola 10 ▶</a>
     </div>
   </section>
 

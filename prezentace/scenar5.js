@@ -67,7 +67,7 @@ window.SCENAR = [
   "vety": [
    "LFS umí i zámky. Pamatujete na binární konflikt? Zámek mu předejde.",
    "Zamknout jde jen na skutečném serveru. Náš cvičný server ve složce to neumí a git to poctivě napíše.",
-   "Gitea zámky podporuje, ale na našem serveru to ještě nikdo nezkoušel. Nejdřív ověřit.",
+   "GitHub zámky podporuje, ale u nás to ještě nikdo nezkoušel. Nejdřív ověřit.",
    "Zámek je cedulka teď dělám linku já, kterou nejde přehlédnout."
   ]
  },

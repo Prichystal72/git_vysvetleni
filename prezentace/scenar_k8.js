@@ -18,6 +18,22 @@ window.SCENAR = [
   "titul": "Seznam nezvaných hostů"
  },
  {
+  "id": "r8-ty1",
+  "titul": "⌨️ Teď ty: Vyhazovač",
+  "vety": [
+   "Teď ty. Vyhazovač. Piš příkazy po jednom a porovnávej, co ti git odpoví.",
+   "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."
+  ]
+ },
+ {
+  "id": "r8-ty1-uk",
+  "titul": "Takhle to vypadá: Vyhazovač",
+  "vety": [
+   "Takhle to vypadá v Git Bash. Porovnej si to se svým oknem. Čísla commitů a datum budeš mít jiné.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
+  ]
+ },
+ {
   "id": "k8-proc",
   "vety": [
    "A proč někoho vyhodil? Zeptej se ho: git check ignór mínus vé.",
@@ -25,6 +41,31 @@ window.SCENAR = [
    "Nevíš, proč git soubor nevidí? Zeptej se vyhazovače."
   ],
   "titul": "Proč tě vyhodil?"
+ },
+ {
+  "id": "r8-ignore",
+  "titul": "Rentgen: .gitignore nestačí",
+  "vety": [
+   "Do gitignore jsme napsali hvězdička tečka log. Soubor beh log už ale v gitu je.",
+   "Nezměnilo se nic. Check ignore potvrdí, které pravidlo sedí.",
+   "Na už sledované soubory gitignore neplatí."
+  ]
+ },
+ {
+  "id": "r8-ty2",
+  "titul": "⌨️ Teď ty: Proč ho vyhodil",
+  "vety": [
+   "Teď ty. Proč ho vyhodil. Piš příkazy po jednom a porovnávej, co ti git odpoví.",
+   "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."
+  ]
+ },
+ {
+  "id": "r8-ty2-uk",
+  "titul": "Takhle to vypadá: Proč ho vyhodil",
+  "vety": [
+   "Takhle to vypadá v Git Bash. Porovnej si to se svým oknem. Čísla commitů a datum budeš mít jiné.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
+  ]
  },
  {
   "id": "k8-vykopnout",
@@ -38,6 +79,39 @@ window.SCENAR = [
   "titul": "Už je uvnitř"
  },
  {
+  "id": "r8-rm",
+  "titul": "Rentgen: git rm --cached",
+  "vety": [
+   "Rm s přepínačem cached vyřadí soubor ze sledování.",
+   "Z krabice zmizel, na stole zůstal.",
+   "Pozor, ostatním ho příští pull ze stolu smaže."
+  ]
+ },
+ {
+  "id": "r8-ty3",
+  "titul": "⌨️ Teď ty: Už je uvnitř",
+  "vety": [
+   "Teď ty. Už je uvnitř. Piš příkazy po jednom a porovnávej, co ti git odpoví.",
+   "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."
+  ]
+ },
+ {
+  "id": "r8-ty3-uk",
+  "titul": "Takhle to vypadá: Už je uvnitř",
+  "vety": [
+   "Takhle to vypadá v Git Bash. Porovnej si to se svým oknem. Čísla commitů a datum budeš mít jiné.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
+  ]
+ },
+ {
+  "id": "r8-ty3-uk2",
+  "titul": "Takhle to vypadá: Už je uvnitř",
+  "vety": [
+   "Pokračování výpisu.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
+  ]
+ },
+ {
   "id": "k8-smazat",
   "vety": [
    "Git rm bez cached smaže soubor ze stolu i z krabice.",
@@ -45,6 +119,31 @@ window.SCENAR = [
    "Heslo, které jednou vyfotíš, je v albu navždy. Vyměň heslo, ne fotku."
   ],
   "titul": "Smazat úplně"
+ },
+ {
+  "id": "r8-mv",
+  "titul": "Rentgen: git mv",
+  "vety": [
+   "Přejmenování přes git mv.",
+   "Na stole i v krabici je nové jméno se stejným číslem obsahu.",
+   "Git přejmenování neukládá, pozná ho podle stejného obsahu."
+  ]
+ },
+ {
+  "id": "r8-ty4",
+  "titul": "⌨️ Teď ty: Přejmenuj a smaž",
+  "vety": [
+   "Teď ty. Přejmenuj a smaž. Piš příkazy po jednom a porovnávej, co ti git odpoví.",
+   "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."
+  ]
+ },
+ {
+  "id": "r8-ty4-uk",
+  "titul": "Takhle to vypadá: Přejmenuj a smaž",
+  "vety": [
+   "Takhle to vypadá v Git Bash. Porovnej si to se svým oknem. Čísla commitů a datum budeš mít jiné.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
+  ]
  },
  {
   "id": "k8-celnik",
@@ -55,6 +154,22 @@ window.SCENAR = [
    "Celník nepustí fotku s neuklizeným konfliktem."
   ],
   "titul": "Celník u alba"
+ },
+ {
+  "id": "r8-ty5",
+  "titul": "⌨️ Teď ty: Postav celníka",
+  "vety": [
+   "Teď ty. Postav celníka. Piš příkazy po jednom a porovnávej, co ti git odpoví.",
+   "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."
+  ]
+ },
+ {
+  "id": "r8-ty5-uk",
+  "titul": "Takhle to vypadá: Postav celníka",
+  "vety": [
+   "Takhle to vypadá v Git Bash. Porovnej si to se svým oknem. Čísla commitů a datum budeš mít jiné.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
+  ]
  },
  {
   "id": "k8-zprava",
@@ -94,6 +209,38 @@ window.SCENAR = [
   "titul": "V albu je jen lísteček"
  },
  {
+  "id": "r8-ty6",
+  "titul": "⌨️ Teď ty: Šatna na velké kufry",
+  "vety": [
+   "Teď ty. Šatna na velké kufry. Piš příkazy po jednom a porovnávej, co ti git odpoví.",
+   "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."
+  ]
+ },
+ {
+  "id": "r8-ty6-2",
+  "titul": "⌨️ Teď ty: Šatna na velké kufry",
+  "vety": [
+   "Pokračuj dalšími příkazy.",
+   "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."
+  ]
+ },
+ {
+  "id": "r8-ty6-uk",
+  "titul": "Takhle to vypadá: Šatna na velké kufry",
+  "vety": [
+   "Takhle to vypadá v Git Bash. Porovnej si to se svým oknem. Čísla commitů a datum budeš mít jiné.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
+  ]
+ },
+ {
+  "id": "r8-ty6-uk2",
+  "titul": "Takhle to vypadá: Šatna na velké kufry",
+  "vety": [
+   "Pokračování výpisu.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
+  ]
+ },
+ {
   "id": "k8-bez-lfs",
   "vety": [
    "Teď pozor! Stroj s git LFS dostane pravý projekt. Stroj bez git LFS dostane jen lísteček.",
@@ -106,7 +253,7 @@ window.SCENAR = [
   "id": "k8-zamek",
   "vety": [
    "Šatna umí i zámek: kdo si kufr zamkne, ten ho jediný mění. Binárky totiž spojit nejde.",
-   "Cvičný server zamykat neumí. Na naší gitýa je to zatím neověřené.",
+   "Cvičný server zamykat neumí. Na našem GitHubu je to zatím neověřené.",
    "Dva lidi a jeden projekt bez zámku? Ráno se pohádají, kdo přepsal koho."
   ],
   "titul": "Zámek na šatnu"
@@ -120,6 +267,14 @@ window.SCENAR = [
    "A šatna je LFS. Ověř LFS ls files a velikost souboru."
   ],
   "titul": "Shrnutí"
+ },
+ {
+  "id": "r8-karta",
+  "titul": "Karta: pořádek",
+  "vety": [
+   "Karta pro ignorování, atributy a hooky.",
+   "A kam se co zapisuje."
+  ]
  },
  {
   "id": "k8-konec",

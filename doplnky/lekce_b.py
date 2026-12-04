@@ -96,7 +96,7 @@ def kap6(k):
 def kap11(k):
     k.zaklad(server=False)
     k.snimek("r11-uvod", "O přestěhované svatbě", "git rebase", [
-        '<div class="mala">KAPITOLA JEDENÁCTÁ</div><h1>Přestěhovaná <span class="grad">svatba</span></h1>',
+        '<div class="mala">KAPITOLA JEDENÁCTÁ</div><h1>Přestěhovaná <span class="grad">svatba</span></h1><img class="obr vyskoc" src="obrazky/stehovani.png" alt="" style="height: 300px;">',
         '<div class="prirovnani">Gitík fotky <b>nepřesouvá</b>. Vyfotí je znovu na novém místě a staré nechá ležet.</div>'],
         ["Kapitola jedenáctá. O přestěhované svatbě.", "Rebase je kopírování commitů na nový základ."],
         trida="uvod pohadka")

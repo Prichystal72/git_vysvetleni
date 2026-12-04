@@ -8,6 +8,30 @@
   ]
  },
  {
+  "id": "r1-instalace",
+  "titul": "Co nainstalovat, než začneme",
+  "vety": [
+   "Nejdřív nainstaluj Git for Windows z webu git scm. V instalátoru stačí potvrzovat výchozí volby.",
+   "Pak otevři Git Bash a ověř verzi. Vlnka znamená tvoji domovskou složku."
+  ]
+ },
+ {
+  "id": "r1-ty1",
+  "titul": "⌨️ Teď ty: Zkontroluj instalaci",
+  "vety": [
+   "Teď ty. Zkontroluj instalaci. Piš příkazy po jednom a porovnávej, co ti git odpoví.",
+   "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."
+  ]
+ },
+ {
+  "id": "r1-ty1-uk",
+  "titul": "Takhle to vypadá: Zkontroluj instalaci",
+  "vety": [
+   "Takhle to vypadá v Git Bash. Porovnej si to se svým oknem. Čísla commitů a datum budeš mít jiné.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
+  ]
+ },
+ {
   "id": "p-pepa",
   "titul": "Bylo nebylo",
   "vety": [
@@ -51,6 +75,47 @@
   ]
  },
  {
+  "id": "r1-init",
+  "titul": "Rentgen: git init",
+  "vety": [
+   "Teď se podíváme Gitíkovi pod ruce. Začínáme prázdnou složkou a příkazem init.",
+   "Vznikla složka dot git. HEAD ukazuje na větev main, ta ale ještě nemá žádný commit.",
+   "Na stole se nic neobjevilo ani nezmizelo."
+  ]
+ },
+ {
+  "id": "r1-ty2",
+  "titul": "⌨️ Teď ty: Založ si vlastní repo",
+  "vety": [
+   "Teď ty. Založ si vlastní repo. Piš příkazy po jednom a porovnávej, co ti git odpoví.",
+   "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."
+  ]
+ },
+ {
+  "id": "r1-ty2-uk",
+  "titul": "Takhle to vypadá: Založ si vlastní repo",
+  "vety": [
+   "Takhle to vypadá v Git Bash. Porovnej si to se svým oknem. Čísla commitů a datum budeš mít jiné.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
+  ]
+ },
+ {
+  "id": "r1-ty3",
+  "titul": "⌨️ Teď ty: Řekni Gitíkovi, kdo jsi",
+  "vety": [
+   "Teď ty. Řekni Gitíkovi, kdo jsi. Piš příkazy po jednom a porovnávej, co ti git odpoví.",
+   "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."
+  ]
+ },
+ {
+  "id": "r1-ty3-uk",
+  "titul": "Takhle to vypadá: Řekni Gitíkovi, kdo jsi",
+  "vety": [
+   "Takhle to vypadá v Git Bash. Porovnej si to se svým oknem. Čísla commitů a datum budeš mít jiné.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
+  ]
+ },
+ {
   "id": "p-mista",
   "titul": "Pět kouzelných míst",
   "vety": [
@@ -70,6 +135,22 @@
    "Untracked znamená, že Gitík soubor vidí na stole, ale nehlídá ho. Kdyby zmizel, nikdo ho nevrátí.",
    "Ignored jsou soubory, které má schválně přehlížet, třeba log.",
    "A no commits yet: album je prázdné. Zatím nic není v bezpečí."
+  ]
+ },
+ {
+  "id": "r1-ty4",
+  "titul": "⌨️ Teď ty: Zeptej se na stav",
+  "vety": [
+   "Teď ty. Zeptej se na stav. Piš příkazy po jednom a porovnávej, co ti git odpoví.",
+   "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."
+  ]
+ },
+ {
+  "id": "r1-ty4-uk",
+  "titul": "Takhle to vypadá: Zeptej se na stav",
+  "vety": [
+   "Takhle to vypadá v Git Bash. Porovnej si to se svým oknem. Čísla commitů a datum budeš mít jiné.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
   ]
  },
  {
@@ -94,6 +175,31 @@
   ]
  },
  {
+  "id": "r1-add",
+  "titul": "Rentgen: git add",
+  "vety": [
+   "Add dá soubor do krabice.",
+   "V krabici je záznam se jménem a číslem obsahu a v dot git přibyl jeden objekt. Obsah je uložený už teď.",
+   "Commit zatím žádný."
+  ]
+ },
+ {
+  "id": "r1-ty5",
+  "titul": "⌨️ Teď ty: Přidej soubor do stage",
+  "vety": [
+   "Teď ty. Přidej soubor do stage. Piš příkazy po jednom a porovnávej, co ti git odpoví.",
+   "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."
+  ]
+ },
+ {
+  "id": "r1-ty5-uk",
+  "titul": "Takhle to vypadá: Přidej soubor do stage",
+  "vety": [
+   "Takhle to vypadá v Git Bash. Porovnej si to se svým oknem. Čísla commitů a datum budeš mít jiné.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
+  ]
+ },
+ {
   "id": "p-cvakos",
   "titul": "Foťák Cvakoš",
   "vety": [
@@ -114,6 +220,40 @@
   ]
  },
  {
+  "id": "r1-commit",
+  "titul": "Rentgen: git commit",
+  "vety": [
+   "Commit udělá z krabice fotku.",
+   "Vznikla větev main s prvním commitem a přibyly dva objekty: seznam a commit.",
+   "Soubor na stole se nezměnil."
+  ]
+ },
+ {
+  "id": "r1-commit-obsah",
+  "titul": "Rentgen: git commit: odkud se to vzalo",
+  "vety": [
+   "Tohle je řetěz, který platí vždycky: větev, commit, seznam, obsah.",
+   "Obsah souboru je uložený celý.",
+   "A v grafu je první fotka."
+  ]
+ },
+ {
+  "id": "r1-ty6",
+  "titul": "⌨️ Teď ty: Udělej první commit",
+  "vety": [
+   "Teď ty. Udělej první commit. Piš příkazy po jednom a porovnávej, co ti git odpoví.",
+   "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."
+  ]
+ },
+ {
+  "id": "r1-ty6-uk",
+  "titul": "Takhle to vypadá: Udělej první commit",
+  "vety": [
+   "Takhle to vypadá v Git Bash. Porovnej si to se svým oknem. Čísla commitů a datum budeš mít jiné.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
+  ]
+ },
+ {
   "id": "p-otisk",
   "titul": "Otisk prstu",
   "vety": [
@@ -123,10 +263,77 @@
   ]
  },
  {
+  "id": "r1-diff",
+  "titul": "Rentgen: git diff",
+  "vety": [
+   "Diff ukáže rozdíl mezi stolem a krabicí.",
+   "Nezměnilo se nic. Diff jen čte.",
+   "Co už je v krabici, ukáže diff s přepínačem staged."
+  ]
+ },
+ {
+  "id": "r1-ty7",
+  "titul": "⌨️ Teď ty: Uprav soubor a porovnej",
+  "vety": [
+   "Teď ty. Uprav soubor a porovnej. Piš příkazy po jednom a porovnávej, co ti git odpoví.",
+   "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."
+  ]
+ },
+ {
+  "id": "r1-ty7-uk",
+  "titul": "Takhle to vypadá: Uprav soubor a porovnej",
+  "vety": [
+   "Takhle to vypadá v Git Bash. Porovnej si to se svým oknem. Čísla commitů a datum budeš mít jiné.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
+  ]
+ },
+ {
+  "id": "r1-amend",
+  "titul": "Rentgen: git commit --amend",
+  "vety": [
+   "Zapomněli jsme přibalit návod. Amend poslední fotku vyfotí znovu.",
+   "Větev main teď ukazuje na jiný commit. Starý se nesmazal, jen ho nahradil nový.",
+   "Amend dělej jen u commitu, který jsi ještě neodeslal."
+  ]
+ },
+ {
+  "id": "r1-amend-obsah",
+  "titul": "Rentgen: git commit --amend: odkud se to vzalo",
+  "vety": [
+   "Nový commit má jiné číslo.",
+   "Návod je v něm.",
+   "V grafu je jen nová verze."
+  ]
+ },
+ {
+  "id": "r1-ty8",
+  "titul": "⌨️ Teď ty: Oprav poslední commit",
+  "vety": [
+   "Teď ty. Oprav poslední commit. Piš příkazy po jednom a porovnávej, co ti git odpoví.",
+   "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."
+  ]
+ },
+ {
+  "id": "r1-ty8-uk",
+  "titul": "Takhle to vypadá: Oprav poslední commit",
+  "vety": [
+   "Takhle to vypadá v Git Bash. Porovnej si to se svým oknem. Čísla commitů a datum budeš mít jiné.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
+  ]
+ },
+ {
   "id": "p-shrnuti",
   "vety": [
    "Shrnutí. Jak si ověřit, co se děje? Status s přepínači es bé a log s grafem.",
    "Otazníky znamenají neznámý soubor, A je v krabici, a závorka HEAD šipka main říká: tady stojíš."
+  ]
+ },
+ {
+  "id": "r1-karta",
+  "titul": "Karta: init, add, commit",
+  "vety": [
+   "Karta základních příkazů.",
+   "A varianty, které se hodí každý den."
   ]
  },
  {

@@ -17,6 +17,22 @@ window.SCENAR = [
   "titul": "Co je nového od nahrání do stroje?"
  },
  {
+  "id": "r9-ty1",
+  "titul": "⌨️ Teď ty: Co se změnilo od vydání",
+  "vety": [
+   "Teď ty. Co se změnilo od vydání. Piš příkazy po jednom a porovnávej, co ti git odpoví.",
+   "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."
+  ]
+ },
+ {
+  "id": "r9-ty1-uk",
+  "titul": "Takhle to vypadá: Co se změnilo od vydání",
+  "vety": [
+   "Takhle to vypadá v Git Bash. Porovnej si to se svým oknem. Čísla commitů a datum budeš mít jiné.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
+  ]
+ },
+ {
   "id": "k9-zip",
   "vety": [
    "Potřebuješ jen soubory bez alba? Git archive udělá zip přesně té verze.",
@@ -24,6 +40,31 @@ window.SCENAR = [
    "Pro zákazníka zip, pro dílnu album."
   ],
   "titul": "Jen soubory, bez alba"
+ },
+ {
+  "id": "r9-archive",
+  "titul": "Rentgen: git archive",
+  "vety": [
+   "Archive zabalí soubory jedné verze bez historie.",
+   "V repozitáři se nic nezměnilo.",
+   "Zip vznikl mimo repo."
+  ]
+ },
+ {
+  "id": "r9-ty2",
+  "titul": "⌨️ Teď ty: Zabal verzi",
+  "vety": [
+   "Teď ty. Zabal verzi. Piš příkazy po jednom a porovnávej, co ti git odpoví.",
+   "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."
+  ]
+ },
+ {
+  "id": "r9-ty2-uk",
+  "titul": "Takhle to vypadá: Zabal verzi",
+  "vety": [
+   "Takhle to vypadá v Git Bash. Porovnej si to se svým oknem. Čísla commitů a datum budeš mít jiné.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
+  ]
  },
  {
   "id": "k9-holubice",
@@ -45,6 +86,22 @@ window.SCENAR = [
   "titul": "Jen novinky"
  },
  {
+  "id": "r9-ty3",
+  "titul": "⌨️ Teď ty: Holubice",
+  "vety": [
+   "Teď ty. Holubice. Piš příkazy po jednom a porovnávej, co ti git odpoví.",
+   "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."
+  ]
+ },
+ {
+  "id": "r9-ty3-uk",
+  "titul": "Takhle to vypadá: Holubice",
+  "vety": [
+   "Takhle to vypadá v Git Bash. Porovnej si to se svým oknem. Čísla commitů a datum budeš mít jiné.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
+  ]
+ },
+ {
   "id": "k9-stopar",
   "vety": [
    "Stopař hledá, kdo, kdy a proč.",
@@ -56,6 +113,31 @@ window.SCENAR = [
   "titul": "Stopař"
  },
  {
+  "id": "r9-blame",
+  "titul": "Rentgen: kdo a kdy",
+  "vety": [
+   "Blame u každého řádku ukáže commit, který ho naposledy změnil.",
+   "Jen čte.",
+   "Hledání konkrétní hodnoty umí log mínus velké S."
+  ]
+ },
+ {
+  "id": "r9-ty4",
+  "titul": "⌨️ Teď ty: Stopař",
+  "vety": [
+   "Teď ty. Stopař. Piš příkazy po jednom a porovnávej, co ti git odpoví.",
+   "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."
+  ]
+ },
+ {
+  "id": "r9-ty4-uk",
+  "titul": "Takhle to vypadá: Stopař",
+  "vety": [
+   "Takhle to vypadá v Git Bash. Porovnej si to se svým oknem. Čísla commitů a datum budeš mít jiné.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
+  ]
+ },
+ {
   "id": "k9-obnovit",
   "vety": [
    "Smazaný soubor zpátky. Log s filtrem dé najde fotku, kde soubor zmizel. Ristór se source ho vezme z fotky před ní.",
@@ -63,6 +145,22 @@ window.SCENAR = [
    "V gitu smazané neznamená ztracené."
   ],
   "titul": "Smazaný soubor zpátky"
+ },
+ {
+  "id": "r9-ty5",
+  "titul": "⌨️ Teď ty: Vrať smazaný soubor",
+  "vety": [
+   "Teď ty. Vrať smazaný soubor. Piš příkazy po jednom a porovnávej, co ti git odpoví.",
+   "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."
+  ]
+ },
+ {
+  "id": "r9-ty5-uk",
+  "titul": "Takhle to vypadá: Vrať smazaný soubor",
+  "vety": [
+   "Takhle to vypadá v Git Bash. Porovnej si to se svým oknem. Čísla commitů a datum budeš mít jiné.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
+  ]
  },
  {
   "id": "k9-hledat",
@@ -75,6 +173,22 @@ window.SCENAR = [
   "titul": "Hledání a zkratky"
  },
  {
+  "id": "r9-ty6",
+  "titul": "⌨️ Teď ty: Hledání a zkratky",
+  "vety": [
+   "Teď ty. Hledání a zkratky. Piš příkazy po jednom a porovnávej, co ti git odpoví.",
+   "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."
+  ]
+ },
+ {
+  "id": "r9-ty6-uk",
+  "titul": "Takhle to vypadá: Hledání a zkratky",
+  "vety": [
+   "Takhle to vypadá v Git Bash. Porovnej si to se svým oknem. Čísla commitů a datum budeš mít jiné.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
+  ]
+ },
+ {
   "id": "k9-stoly",
   "vety": [
    "Dva stoly naráz. Potřebuješ starou verzi vedle aktuální?",
@@ -83,6 +197,31 @@ window.SCENAR = [
    "Dva stoly, jedno album. Žádné kopírování složek."
   ],
   "titul": "Dva stoly naráz"
+ },
+ {
+  "id": "r9-worktree",
+  "titul": "Rentgen: git worktree",
+  "vety": [
+   "Druhý stůl ke stejné kabele.",
+   "Tady se nic nezměnilo. Soubory starší verze jsou ve vedlejší složce.",
+   "Hodí se, když potřebuješ nahlédnout do staré verze a nechceš uklízet."
+  ]
+ },
+ {
+  "id": "r9-ty7",
+  "titul": "⌨️ Teď ty: Dva stoly naráz",
+  "vety": [
+   "Teď ty. Dva stoly naráz. Piš příkazy po jednom a porovnávej, co ti git odpoví.",
+   "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."
+  ]
+ },
+ {
+  "id": "r9-ty7-uk",
+  "titul": "Takhle to vypadá: Dva stoly naráz",
+  "vety": [
+   "Takhle to vypadá v Git Bash. Porovnej si to se svým oknem. Čísla commitů a datum budeš mít jiné.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
+  ]
  },
  {
   "id": "k9-shrnuti",
@@ -95,11 +234,19 @@ window.SCENAR = [
   "titul": "Shrnutí"
  },
  {
+  "id": "r9-karta",
+  "titul": "Karta: finty do práce",
+  "vety": [
+   "Karta hledacích a přenášecích příkazů.",
+   "A užitečné varianty."
+  ]
+ },
+ {
   "id": "k9-konec",
   "vety": [
-   "Zazvonil zvonec a pohádky je konec.",
+   "Devátá kapitola končí, ale pohádka pokračuje.",
    "Gitík s kabelou ti přeje, ať se ti v dílně nic neztratí."
   ],
-  "titul": "Zazvonil zvonec a pohádky je konec"
+  "titul": "Kapitola končí, pohádka pokračuje"
  }
 ];

@@ -82,7 +82,7 @@ def kap9(k):
 def kap12(k):
     k.zaklad()
     k.snimek("r12-uvod", "O pokročilých kouzlech", "z tlusté knihy", [
-        '<div class="mala">KAPITOLA DVANÁCTÁ</div><h1>Tlustá kniha <span class="grad">kouzel</span></h1>',
+        '<div class="mala">KAPITOLA DVANÁCTÁ</div><h1>Tlustá kniha <span class="grad">kouzel</span></h1><img class="obr vyskoc" src="obrazky/kouzelnik.png" alt="" style="height: 300px;">',
         '<div class="prirovnani">Tahle kouzla nepotřebuješ každý den. <b>Je ale dobré vědět, že existují.</b></div>'],
         ["Kapitola dvanáctá. O pokročilých kouzlech.", "Nemusíš je umět z hlavy. Stačí vědět, kde hledat."],
         trida="uvod pohadka")

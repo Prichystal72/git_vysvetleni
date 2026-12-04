@@ -105,13 +105,16 @@ function zastav() {
   tlHraj.textContent = '▶ Přehrát';
 }
 
+let stalNa = -1;
 async function prehraj() {
+  if (stalNa === s && k === SC[s].vety.length - 1) { stalNa = -1; posun(1); }
   const my = ++token;
   hraje = true;
   tlHraj.textContent = '⏸ Pauza';
   while (my === token) {
     await hrajVetu();
     if (my !== token) return;
+    if (slides[s].classList.contains('zastav') && k === SC[s].vety.length - 1) { stalNa = s; zastav(); return; }
     await pauza(1000);
     if (my !== token) return;
     const konecSnimku = k === SC[s].vety.length - 1;

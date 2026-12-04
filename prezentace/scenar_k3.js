@@ -18,6 +18,40 @@ window.SCENAR = [
   ]
  },
  {
+  "id": "r3-ff",
+  "titul": "Rentgen: merge bez svatby (fast-forward)",
+  "vety": [
+   "Technicky: merge větve rychlost, když main mezitím nic nového nemá.",
+   "Posunula se jen větev main a s ní soubor na stole a v krabici. Žádný nový commit nevznikl.",
+   "ORIG HEAD si pamatuje místo před spojením."
+  ]
+ },
+ {
+  "id": "r3-ff-obsah",
+  "titul": "Odkud se to vzalo",
+  "vety": [
+   "Main teď ukazuje na stejný commit jako rychlost.",
+   "Soubor na stole je rozbalený z toho commitu.",
+   "V grafu jsou obě jmenovky u sebe."
+  ]
+ },
+ {
+  "id": "r3-ty1",
+  "titul": "⌨️ Teď ty: Merge bez svatby",
+  "vety": [
+   "Teď ty. Merge bez svatby. Piš příkazy po jednom a porovnávej, co ti git odpoví.",
+   "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."
+  ]
+ },
+ {
+  "id": "r3-ty1-uk",
+  "titul": "Takhle to vypadá: Merge bez svatby",
+  "vety": [
+   "Takhle to vypadá v Git Bash. Porovnej si to se svým oknem. Čísla commitů a datum budeš mít jiné.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
+  ]
+ },
+ {
   "id": "k3-rozjeti1",
   "titul": "Rozjetá linie 1",
   "vety": [
@@ -73,6 +107,56 @@ window.SCENAR = [
   ]
  },
  {
+  "id": "r3-svatba",
+  "titul": "Rentgen: opravdová svatba",
+  "vety": [
+   "Teď se obě větve rozjely. Merge base ukáže poslední společnou fotku.",
+   "Vznikl nový commit se dvěma rodiči. Posunul se main, na stůl přibyl text z větve navod.",
+   "Větev navod se nepohnula."
+  ]
+ },
+ {
+  "id": "r3-svatba-obsah",
+  "titul": "Rentgen: opravdová svatba: odkud se to vzalo",
+  "vety": [
+   "Git porovnal tři verze: společného předka, naši a cizí.",
+   "Návod se změnil jen na jedné straně, takže se prostě vzala nová verze.",
+   "V grafu je vidět uzel, ve kterém se cesty sbíhají."
+  ]
+ },
+ {
+  "id": "r3-ty2",
+  "titul": "⌨️ Teď ty: Opravdová svatba",
+  "vety": [
+   "Teď ty. Opravdová svatba. Piš příkazy po jednom a porovnávej, co ti git odpoví.",
+   "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."
+  ]
+ },
+ {
+  "id": "r3-ty2-2",
+  "titul": "⌨️ Teď ty: Opravdová svatba",
+  "vety": [
+   "Pokračuj dalšími příkazy.",
+   "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."
+  ]
+ },
+ {
+  "id": "r3-ty2-uk",
+  "titul": "Takhle to vypadá: Opravdová svatba",
+  "vety": [
+   "Takhle to vypadá v Git Bash. Porovnej si to se svým oknem. Čísla commitů a datum budeš mít jiné.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
+  ]
+ },
+ {
+  "id": "r3-ty2-uk2",
+  "titul": "Takhle to vypadá: Opravdová svatba",
+  "vety": [
+   "Pokračování výpisu.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
+  ]
+ },
+ {
   "id": "k3-moznosti",
   "titul": "Možnosti merge",
   "vety": [
@@ -120,6 +204,56 @@ window.SCENAR = [
   ]
  },
  {
+  "id": "r3-konflikt",
+  "titul": "Rentgen: konflikt",
+  "vety": [
+   "Obě větve změnily stejný řádek. Merge se zastaví v půlce.",
+   "V krabici leží soubor třikrát: stupeň jedna je předek, dvě je naše, tři cizí. Přibyl soubor MERGE HEAD.",
+   "Větev main se nepohnula. Commit ještě nevznikl."
+  ]
+ },
+ {
+  "id": "r3-konflikt-obsah",
+  "titul": "Rentgen: konflikt: odkud se to vzalo",
+  "vety": [
+   "Pořád stojíme na svém commitu.",
+   "Do souboru na stole git zapsal obě verze a mezi ně značky.",
+   "Dokud konflikt nevyřešíme, graf se nezmění."
+  ]
+ },
+ {
+  "id": "r3-ty3",
+  "titul": "⌨️ Teď ty: Vyvolej konflikt",
+  "vety": [
+   "Teď ty. Vyvolej konflikt. Piš příkazy po jednom a porovnávej, co ti git odpoví.",
+   "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."
+  ]
+ },
+ {
+  "id": "r3-ty3-2",
+  "titul": "⌨️ Teď ty: Vyvolej konflikt",
+  "vety": [
+   "Pokračuj dalšími příkazy.",
+   "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."
+  ]
+ },
+ {
+  "id": "r3-ty3-uk",
+  "titul": "Takhle to vypadá: Vyvolej konflikt",
+  "vety": [
+   "Takhle to vypadá v Git Bash. Porovnej si to se svým oknem. Čísla commitů a datum budeš mít jiné.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
+  ]
+ },
+ {
+  "id": "r3-ty3-uk2",
+  "titul": "Takhle to vypadá: Vyvolej konflikt",
+  "vety": [
+   "Pokračování výpisu.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
+  ]
+ },
+ {
   "id": "k3-tri",
   "titul": "Tři talíře",
   "vety": [
@@ -137,6 +271,22 @@ window.SCENAR = [
    "Smaže značky, nechá dvě stě šedesát, a příkazem add řekne: rozsouzeno. Tři talíře v krabici se slijí v jeden.",
    "Commit dokončí svatbu. Graf ukazuje rozdělení i spojení.",
    "Při konfliktu add neznamená přidat. Znamená rozsouzeno."
+  ]
+ },
+ {
+  "id": "r3-ty4",
+  "titul": "⌨️ Teď ty: Rozhodni konflikt",
+  "vety": [
+   "Teď ty. Rozhodni konflikt. Piš příkazy po jednom a porovnávej, co ti git odpoví.",
+   "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."
+  ]
+ },
+ {
+  "id": "r3-ty4-uk",
+  "titul": "Takhle to vypadá: Rozhodni konflikt",
+  "vety": [
+   "Takhle to vypadá v Git Bash. Porovnej si to se svým oknem. Čísla commitů a datum budeš mít jiné.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
   ]
  },
  {
@@ -158,12 +308,87 @@ window.SCENAR = [
   ]
  },
  {
+  "id": "r3-abort",
+  "titul": "Rentgen: útěk od oltáře",
+  "vety": [
+   "Merge abort vrátí všechno před spojení.",
+   "Tři stupně z krabice zmizely, soubor je zase náš a MERGE HEAD je pryč.",
+   "Nic se neztratilo, obě větve jsou celé."
+  ]
+ },
+ {
+  "id": "r3-ty5",
+  "titul": "⌨️ Teď ty: Uteč z konfliktu",
+  "vety": [
+   "Teď ty. Uteč z konfliktu. Piš příkazy po jednom a porovnávej, co ti git odpoví.",
+   "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."
+  ]
+ },
+ {
+  "id": "r3-ty5-2",
+  "titul": "⌨️ Teď ty: Uteč z konfliktu",
+  "vety": [
+   "Pokračuj dalšími příkazy.",
+   "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."
+  ]
+ },
+ {
+  "id": "r3-ty5-uk",
+  "titul": "Takhle to vypadá: Uteč z konfliktu",
+  "vety": [
+   "Takhle to vypadá v Git Bash. Porovnej si to se svým oknem. Čísla commitů a datum budeš mít jiné.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
+  ]
+ },
+ {
+  "id": "r3-ty5-uk2",
+  "titul": "Takhle to vypadá: Uteč z konfliktu",
+  "vety": [
+   "Pokračování výpisu.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
+  ]
+ },
+ {
   "id": "k3-theirs",
   "titul": "ours a theirs",
   "vety": [
    "Řešení u binárky: vyber jeden celý dort. Checkout theirs vezme Frantův. Otisk to potvrdí.",
    "Ours je náš, ten co byl na stole. Theirs je jejich, z hradu.",
    "Pepovu ozdobu pak musíš na Frantův dort dát ručně v PLC Control. Binární konflikt se platí časem."
+  ]
+ },
+ {
+  "id": "r3-theirs",
+  "titul": "Rentgen: strategie -X theirs",
+  "vety": [
+   "Totéž spojení, ale ve sporných místech předem vyhraje cizí strana.",
+   "Vznikl svatební commit bez ptaní. Nesporné změny se pořád spojují z obou stran.",
+   "Pozor, nikdo to nezkontroloval. U stroje si výsledek vždy přečti."
+  ]
+ },
+ {
+  "id": "r3-theirs-obsah",
+  "titul": "Rentgen: strategie -X theirs: odkud se to vzalo",
+  "vety": [
+   "Main ukazuje na nový svatební commit.",
+   "Sporný řádek má hodnotu z větve rychle.",
+   "Graf ukazuje obě svatby."
+  ]
+ },
+ {
+  "id": "r3-ty6",
+  "titul": "⌨️ Teď ty: Nech vyhrát druhou stranu",
+  "vety": [
+   "Teď ty. Nech vyhrát druhou stranu. Piš příkazy po jednom a porovnávej, co ti git odpoví.",
+   "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."
+  ]
+ },
+ {
+  "id": "r3-ty6-uk",
+  "titul": "Takhle to vypadá: Nech vyhrát druhou stranu",
+  "vety": [
+   "Takhle to vypadá v Git Bash. Porovnej si to se svým oknem. Čísla commitů a datum budeš mít jiné.",
+   "Vpravo je, co po tomhle kroku leží ve složce."
   ]
  },
  {
@@ -174,6 +399,14 @@ window.SCENAR = [
    "Přepínač decorate je důležitý: bez něj log jména větví nevypíše."
   ],
   "titul": "Shrnutí: graf před a po svatbě"
+ },
+ {
+  "id": "r3-karta",
+  "titul": "Karta: merge",
+  "vety": [
+   "Karta pro merge. Spojuje cizí větev do té, na které stojíš.",
+   "Varianty. Pozor, mínus velké X theirs řeší jen sporná místa, mínus s ours zahodí celou cizí práci."
+  ]
  },
  {
   "id": "k3-konec",

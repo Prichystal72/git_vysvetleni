@@ -217,13 +217,16 @@ To ../server.git
 pc> git rebase main
 Rebasing (1/2)
 Rebasing (2/2)
-Successfully rebased and updated refs/heads/navod.
+
+[KSuccessfully rebased and updated refs/heads/navod.
 pc> git rebase -i main
 Rebasing (2/2)
-Successfully rebased and updated refs/heads/navod.
+
+[KSuccessfully rebased and updated refs/heads/navod.
 pc> git rebase --onto main filtr filtr-jemny
 Rebasing (1/1)
-Successfully rebased and updated refs/heads/filtr-jemny.
+
+[KSuccessfully rebased and updated refs/heads/filtr-jemny.
 
 ##### KAPITOLA 12 #####
 pc> git submodule add ../knihovna lib

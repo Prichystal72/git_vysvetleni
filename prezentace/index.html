@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="styl.css">
 <link rel="stylesheet" href="git.css">
 <link rel="stylesheet" href="scena.css">
+<link rel="stylesheet" href="doplnky.css">
 </head>
 <body>
 <!-- GENEROVANO skriptem sestav.py ze sablona.html a snimky/*.html - neupravovat rucne -->
@@ -18,6 +19,23 @@
     <h1 data-k="0">O Pepovi <span class="grad">a kouzelném albu</span></h1>
     <img class="obr velky vyskoc" data-k="1" src="obrazky/kniha.png" alt="">
   </section>
+<!--doplnek-start-->
+  <section class="slide pohadka" id="r1-instalace">
+    <h2>Co nainstalovat, než začneme <span class="mute">přehled</span></h2>
+    <div class="blok" data-k="0"><div class="kvar siroka"><code>git-scm.com/download/win</code><span>stáhni Git for Windows a spusť instalátor</span><code>výchozí volby instalátoru</code><span>stačí potvrzovat, nic se nemusí měnit</span><code>nabídka Start → Git Bash</code><span>okno, do kterého se píšou všechny příkazy kurzu</span></div></div>
+    <div class="blok" data-k="1"><div class="kvar siroka"><code>git --version</code><span>ověření: vypíše číslo verze (aspoň 2.28)</span><code>~ (vlnka)</code><span>tvoje domovská složka, třeba C:/Users/jmeno</span><code>Shift+Insert</code><span>vložení textu do Git Bash</span></div></div>
+  </section>
+  <section class="slide pohadka zastav" id="r1-ty1">
+    <h2>⌨️ Teď ty: Zkontroluj instalaci <span class="mute">na svém PC</span></h2>
+    <div class="blok" data-k="0"><div class="kvar ty"><code>git --version</code><span>verze gitu → <i>git version</i></span></div></div>
+    <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Nic se nemění, jen čteš.</div><div class="potreba jinak"><b>Když to dopadne jinak:</b> <code>command not found</code>: Git for Windows není nainstalovaný.</div></div>
+  </section>
+  <section class="slide pohadka ukazka" id="r1-ty1-uk">
+    <h2>Takhle to vypadá: Zkontroluj instalaci <span class="mute">Git Bash</span></h2>
+    <div class="blok" data-k="0"><img class="foto" src="screeny/1-1-1.png" alt=""></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>složka kurzu</h4><ul><li>ještě neexistuje</li></ul></div></div>
+  </section>
+<!--doplnek-end-->
 
   <section class="slide pohadka" id="p-pepa">
     <h2>Bylo nebylo…</h2>
@@ -73,6 +91,35 @@ Initialized empty Git repository in C:/dilna/pc/.git/</pre></div>
     </div>
     <div class="hlaska" data-k="3">init jen probudí Gitíka. Nic neuloží, nic nepošle, nic nesmaže.</div>
   </section>
+<!--doplnek-start-->
+  <section class="slide pohadka" id="r1-init">
+    <h2>Rentgen: git init <span class="mute">git init -b main</span></h2>
+    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc $ git init -b main</span>
+Initialized empty Git repository in ~/dilna/pc/.git/</pre></div></div>
+    <div class="blok" data-k="1"><div class="rentgen"><div class="rtab"><div class="rh">místo</div><div class="rh">PŘED</div><div class="rh">PO</div><div class="rm">📍 HEAD</div><div class="rb prazdne">nic</div><div class="rb"><span class="nove">ref: refs/heads/main</span></div><div class="rm">🧱 objekty v .git</div><div class="rb prazdne">nic</div><div class="rb"><span class="nove">volných 0, v balících 0</span></div></div></div></div>
+    <div class="blok" data-k="2"><div class="pozn">Beze změny: <b>—</b></div></div>
+  </section>
+  <section class="slide pohadka zastav" id="r1-ty2">
+    <h2>⌨️ Teď ty: Založ si vlastní repo <span class="mute">na svém PC</span></h2>
+    <div class="blok" data-k="0"><div class="kvar ty"><code>mkdir ~/dilna</code><span>složka na celý kurz</span><code>cd ~/dilna</code><span>vejdi do ní</span><code>git init -b main pc</code><span>tvoje repo → <i>Initialized empty Git repository</i></span><code>cd pc</code><span>vejdi do repa</span></div></div>
+    <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Vznikla složka <code>pc</code> a v ní skrytá složka <code>.git</code>.</div><div class="potreba jinak"><b>Když to dopadne jinak:</b> <code>mkdir</code> hlásí, že složka existuje: kurz už jsi začal. Starou složku přejmenuj.</div></div>
+  </section>
+  <section class="slide pohadka ukazka" id="r1-ty2-uk">
+    <h2>Takhle to vypadá: Založ si vlastní repo <span class="mute">Git Bash</span></h2>
+    <div class="blok" data-k="0"><img class="foto" src="screeny/1-2-1.png" alt=""></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/dilna/pc</h4><ul><li>.git/</li></ul><h4>~/dilna</h4><ul><li>pc/</li></ul></div></div>
+  </section>
+  <section class="slide pohadka zastav" id="r1-ty3">
+    <h2>⌨️ Teď ty: Řekni Gitíkovi, kdo jsi <span class="mute">na svém PC</span></h2>
+    <div class="blok" data-k="0"><div class="kvar ty"><code>git config user.name &quot;Tvoje Jmeno&quot;</code><span>svoje jméno</span><code>git config user.email &quot;ty@example.com&quot;</code><span>svůj e-mail</span><code>git config core.autocrlf false</code><span>git nebude měnit konce řádků</span><code>git config --list --local</code><span>kontrola → <i>user.name=Tvoje Jmeno</i></span></div></div>
+    <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Zapsalo se do <code>.git/config</code>, jen pro tohle repo.</div></div>
+  </section>
+  <section class="slide pohadka ukazka" id="r1-ty3-uk">
+    <h2>Takhle to vypadá: Řekni Gitíkovi, kdo jsi <span class="mute">Git Bash</span></h2>
+    <div class="blok" data-k="0"><img class="foto" src="screeny/1-3-1.png" alt=""></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/dilna/pc</h4><ul><li>.git/</li></ul><h4>~/dilna</h4><ul><li>pc/</li></ul></div></div>
+  </section>
+<!--doplnek-end-->
 
 
   <section class="slide pohadka" id="p-mista">
@@ -117,6 +164,18 @@ nothing added to commit but untracked files present (use &quot;git add&quot; to 
       </div>
     </div>
   </section>
+<!--doplnek-start-->
+  <section class="slide pohadka zastav" id="r1-ty4">
+    <h2>⌨️ Teď ty: Zeptej se na stav <span class="mute">na svém PC</span></h2>
+    <div class="blok" data-k="0"><div class="kvar ty"><code>echo &quot;dopravnik = 300&quot; &gt; linka.tsm</code><span>první soubor</span><code>git status</code><span>zeptej se → <i>Untracked files</i></span></div></div>
+    <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Soubor leží ve working tree. Git ho vidí, ale nesleduje.</div></div>
+  </section>
+  <section class="slide pohadka ukazka" id="r1-ty4-uk">
+    <h2>Takhle to vypadá: Zeptej se na stav <span class="mute">Git Bash</span></h2>
+    <div class="blok" data-k="0"><img class="foto" src="screeny/1-4-1.png" alt=""></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/dilna/pc</h4><ul><li>.git/</li><li>linka.tsm</li></ul><h4>~/dilna</h4><ul><li>pc/</li></ul></div></div>
+  </section>
+<!--doplnek-end-->
 
 
   <section class="slide pohadka" id="p-krabice">
@@ -159,6 +218,24 @@ Changes to be committed:
       </div>
     </div>
   </section>
+<!--doplnek-start-->
+  <section class="slide pohadka" id="r1-add">
+    <h2>Rentgen: git add <span class="mute">git add linka.tsm</span></h2>
+    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc $ git add linka.tsm</span></pre></div></div>
+    <div class="blok" data-k="1"><div class="rentgen"><div class="rtab"><div class="rh">místo</div><div class="rh">PŘED</div><div class="rh">PO</div><div class="rm">📦 krabice (index)</div><div class="rb prazdne">nic</div><div class="rb"><span class="nove">linka.tsm  blob 3847e22</span></div><div class="rm">🧱 objekty v .git</div><div class="rb"><span class="pryc">volných 0, v balících 0</span></div><div class="rb"><span class="nove">volných 1, v balících 0</span></div></div></div></div>
+    <div class="blok" data-k="2"><div class="pozn">Beze změny: <b>🧑‍🔧 stůl (soubory), 📍 HEAD</b></div></div>
+  </section>
+  <section class="slide pohadka zastav" id="r1-ty5">
+    <h2>⌨️ Teď ty: Přidej soubor do stage <span class="mute">na svém PC</span></h2>
+    <div class="blok" data-k="0"><div class="kvar ty"><code>git add linka.tsm</code><span>do stage</span><code>git status</code><span>znovu se zeptej → <i>Changes to be committed</i></span></div></div>
+    <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Obsah je uložený v <code>.git</code> a zapsaný v indexu.</div><div class="potreba jinak"><b>Když to dopadne jinak:</b> Chceš ho vyndat? <code>git rm --cached linka.tsm</code> a pak znovu <code>git add</code>.</div></div>
+  </section>
+  <section class="slide pohadka ukazka" id="r1-ty5-uk">
+    <h2>Takhle to vypadá: Přidej soubor do stage <span class="mute">Git Bash</span></h2>
+    <div class="blok" data-k="0"><img class="foto" src="screeny/1-5-1.png" alt=""></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/dilna/pc</h4><ul><li>.git/</li><li>linka.tsm</li></ul><h4>~/dilna</h4><ul><li>pc/</li></ul></div></div>
+  </section>
+<!--doplnek-end-->
 
 
   <section class="slide pohadka" id="p-cvakos">
@@ -193,6 +270,38 @@ Changes to be committed:
     </div>
     <div class="hlaska" data-k="3">Bez <code>-m</code> se otevře editor a ty v něm uvízneš. Ptej se, jak se ukončuje vim.</div>
   </section>
+<!--doplnek-start-->
+  <section class="slide pohadka" id="r1-commit">
+    <h2>Rentgen: git commit <span class="mute">git commit -m Prvni verze linky</span></h2>
+    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc $ git commit -m &quot;Prvni verze linky&quot;</span>
+[main (root-commit) 5beb362] Prvni verze linky
+ 1 file changed, 3 insertions(+)
+ create mode 100644 linka.tsm</pre></div></div>
+    <div class="blok" data-k="1"><div class="rentgen"><div class="rtab"><div class="rh">místo</div><div class="rh">PŘED</div><div class="rh">PO</div><div class="rm">🔖 moje větve (refs/heads)</div><div class="rb prazdne">nic</div><div class="rb"><span class="nove">main → 5beb362</span></div><div class="rm">🧱 objekty v .git</div><div class="rb"><span class="pryc">volných 1, v balících 0</span></div><div class="rb"><span class="nove">volných 3, v balících 0</span></div></div></div></div>
+    <div class="blok" data-k="2"><div class="pozn">Beze změny: <b>🧑‍🔧 stůl (soubory), 📦 krabice (index), 📍 HEAD</b></div></div>
+  </section>
+  <section class="slide pohadka" id="r1-commit-obsah">
+    <h2>Rentgen: git commit: odkud se to vzalo</h2>
+    <div class="blok" data-k="0"><div class="linie"><div class="uzel"><small>📍 HEAD</small><b>main</b></div><div class="dalsi">➜</div><div class="uzel"><small>📔 commit</small><b>5beb362</b></div><div class="dalsi">➜</div><div class="uzel"><small>🌳 tree (seznam)</small><b>a3298e3</b></div><div class="dalsi">➜</div><div class="uzel"><small>🧱 blob (obsah)</small><b>3847e22</b></div><div class="dalsi">➜</div><div class="uzel"><small>🧑‍🔧 soubor na stole</small><b>linka.tsm</b></div></div></div>
+    <div class="blok" data-k="1"><div class="sloupy"><div class="obsah"><h4>linka.tsm PŘED</h4><pre>dopravnik = 300
+otoc = 95
+pas = 160</pre></div><div class="obsah"><h4>linka.tsm PO</h4><pre>dopravnik = 300
+otoc = 95
+pas = 160</pre></div></div></div>
+    <div class="blok" data-k="2"><div class="term male"><pre><span class="p">pc $ git log --graph --all --oneline --decorate</span>
+* 5beb362 (HEAD -&gt; main) Prvni verze linky</pre></div></div>
+  </section>
+  <section class="slide pohadka zastav" id="r1-ty6">
+    <h2>⌨️ Teď ty: Udělej první commit <span class="mute">na svém PC</span></h2>
+    <div class="blok" data-k="0"><div class="kvar ty"><code>git commit -m &quot;Prvni verze linky&quot;</code><span>cvak → <i>root-commit</i></span><code>git log --oneline</code><span>historie → <i>Prvni verze linky</i></span><code>git status</code><span>čisto → <i>working tree clean</i></span></div></div>
+    <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Vznikla branch <code>main</code> s prvním commitem. Tvoje číslo commitu bude jiné než na snímcích.</div><div class="potreba jinak"><b>Když to dopadne jinak:</b> <code>Author identity unknown</code>: vrať se ke jménu a e-mailu.</div></div>
+  </section>
+  <section class="slide pohadka ukazka" id="r1-ty6-uk">
+    <h2>Takhle to vypadá: Udělej první commit <span class="mute">Git Bash</span></h2>
+    <div class="blok" data-k="0"><img class="foto" src="screeny/1-6-1.png" alt=""></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/dilna/pc</h4><ul><li>.git/</li><li>linka.tsm</li></ul><h4>~/dilna</h4><ul><li>pc/</li></ul></div></div>
+  </section>
+<!--doplnek-end-->
 
 
   <section class="slide pohadka" id="p-otisk">
@@ -206,6 +315,60 @@ Changes to be committed:
     </div>
     <div class="hlaska" data-k="2">Jedna číslice jinak, úplně jiný otisk. Gitíka neošálíš.</div>
   </section>
+<!--doplnek-start-->
+  <section class="slide pohadka" id="r1-diff">
+    <h2>Rentgen: git diff <span class="mute">git diff</span></h2>
+    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc $ git diff</span>
+diff --git a/linka.tsm b/linka.tsm
+index 3847e22..7a57879 100644
+--- a/linka.tsm
++++ b/linka.tsm
+@@ -1,3 +1,3 @@
+-dopravnik = 300
++dopravnik = 350
+…</pre></div></div>
+    <div class="blok" data-k="1"><div class="rentgen"><div class="potreba"><b>V repozitáři se nezměnilo nic.</b></div></div></div>
+    <div class="blok" data-k="2"><div class="pozn">Beze změny: <b>🧑‍🔧 stůl (soubory), 📦 krabice (index), 📍 HEAD, 🔖 moje větve (refs/heads), 🧱 objekty v .git</b></div></div>
+  </section>
+  <section class="slide pohadka zastav" id="r1-ty7">
+    <h2>⌨️ Teď ty: Uprav soubor a porovnej <span class="mute">na svém PC</span></h2>
+    <div class="blok" data-k="0"><div class="kvar ty"><code>echo &quot;dopravnik = 350&quot; &gt; linka.tsm</code><span>změna</span><code>git diff</code><span>working tree proti stage → <i>+dopravnik = 350</i></span><code>git add linka.tsm</code><span>do stage</span><code>git diff --staged</code><span>stage proti commitu → <i>+dopravnik = 350</i></span><code>git commit -m &quot;Dopravnik 350&quot;</code><span>druhý commit</span></div></div>
+    <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> V historii jsou dva commity.</div><div class="potreba jinak"><b>Když to dopadne jinak:</b> Prázdný <code>git diff</code> po <code>add</code> je správně.</div></div>
+  </section>
+  <section class="slide pohadka ukazka" id="r1-ty7-uk">
+    <h2>Takhle to vypadá: Uprav soubor a porovnej <span class="mute">Git Bash</span></h2>
+    <div class="blok" data-k="0"><img class="foto" src="screeny/1-7-1.png" alt=""></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/dilna/pc</h4><ul><li>.git/</li><li>linka.tsm</li></ul><h4>~/dilna</h4><ul><li>pc/</li></ul></div></div>
+  </section>
+  <section class="slide pohadka" id="r1-amend">
+    <h2>Rentgen: git commit --amend</h2>
+    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc $ git commit --amend -m &quot;Dopravnik 350 a navod&quot;</span>
+[main f73cdaa] Dopravnik 350 a navod
+ Date: Sat Mar 14 09:52:00 2026 +0100
+ 2 files changed, 2 insertions(+), 1 deletion(-)
+ create mode 100644 poznamky.txt</pre></div></div>
+    <div class="blok" data-k="1"><div class="rentgen"><div class="rtab"><div class="rh">místo</div><div class="rh">PŘED</div><div class="rh">PO</div><div class="rm">🔖 moje větve (refs/heads)</div><div class="rb"><span class="pryc">main → a4b17af</span></div><div class="rb"><span class="nove">main → f73cdaa</span></div><div class="rm">🧱 objekty v .git</div><div class="rb"><span class="pryc">volných 7, v balících 0</span></div><div class="rb"><span class="nove">volných 9, v balících 0</span></div></div></div></div>
+    <div class="blok" data-k="2"><div class="pozn">Beze změny: <b>🧑‍🔧 stůl (soubory), 📦 krabice (index), 📍 HEAD</b></div></div>
+  </section>
+  <section class="slide pohadka" id="r1-amend-obsah">
+    <h2>Rentgen: git commit --amend: odkud se to vzalo</h2>
+    <div class="blok" data-k="0"><div class="linie"><div class="uzel"><small>📍 HEAD</small><b>main</b></div><div class="dalsi">➜</div><div class="uzel"><small>📔 commit</small><b>f73cdaa</b></div><div class="dalsi">➜</div><div class="uzel"><small>🌳 tree (seznam)</small><b>1e329b3</b></div><div class="dalsi">➜</div><div class="uzel"><small>🧱 blob (obsah)</small><b>683c52b</b></div><div class="dalsi">➜</div><div class="uzel"><small>🧑‍🔧 soubor na stole</small><b>poznamky.txt</b></div></div></div>
+    <div class="blok" data-k="1"><div class="sloupy"><div class="obsah"><h4>poznamky.txt PŘED</h4><pre>1. zapni hlavni vypinac</pre></div><div class="obsah"><h4>poznamky.txt PO</h4><pre>1. zapni hlavni vypinac</pre></div></div></div>
+    <div class="blok" data-k="2"><div class="term male"><pre><span class="p">pc $ git log --graph --all --oneline --decorate</span>
+* f73cdaa (HEAD -&gt; main) Dopravnik 350 a navod
+* 5beb362 Prvni verze linky</pre></div></div>
+  </section>
+  <section class="slide pohadka zastav" id="r1-ty8">
+    <h2>⌨️ Teď ty: Oprav poslední commit <span class="mute">na svém PC</span></h2>
+    <div class="blok" data-k="0"><div class="kvar ty"><code>echo &quot;zapni vypinac&quot; &gt; poznamky.txt</code><span>zapomenutý soubor</span><code>git add poznamky.txt</code><span>do stage</span><code>git commit --amend -m &quot;Dopravnik 350 a navod&quot;</code><span>nahradí poslední commit</span><code>git log --oneline</code><span>pořád dva commity → <i>Dopravnik 350 a navod</i></span></div></div>
+    <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Poslední commit nahradil nový s jiným číslem.</div></div>
+  </section>
+  <section class="slide pohadka ukazka" id="r1-ty8-uk">
+    <h2>Takhle to vypadá: Oprav poslední commit <span class="mute">Git Bash</span></h2>
+    <div class="blok" data-k="0"><img class="foto" src="screeny/1-8-1.png" alt=""></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/dilna/pc</h4><ul><li>.git/</li><li>linka.tsm</li><li>poznamky.txt</li></ul><h4>~/dilna</h4><ul><li>pc/</li></ul></div></div>
+  </section>
+<!--doplnek-end-->
 
   <section class="slide pohadka" id="p-shrnuti">
     <h2>Shrnutí: jak si to ověřit <span class="mute">status a log</span></h2>
@@ -227,6 +390,13 @@ A  drak.txt
     <div class="preklad" data-k="1"><code>?? drak.txt</code><span>soubor na stole, Gitík ho nezná</span><code>A  drak.txt</code><span>A = přidaný do krabice</span><code>## main</code><span>jsi na větvi main, nic nečeká</span><code>(HEAD -> main)</code><span>tady stojíš: HEAD ukazuje na main</span><code>drak.txt | 2 +-</code><span>1 řádek přibyl, 1 ubyl</span></div>
   </section>
 
+<!--doplnek-start-->
+  <section class="slide pohadka" id="r1-karta">
+    <h2>Karta: init, add, commit <span class="mute">technicky</span></h2>
+    <div class="blok" data-k="0"><div class="kmriz"><div class="kpole"><h4>Co dělá</h4><p><code>init</code> založí repo, <code>add</code> uloží obsah a zapíše do krabice, <code>commit</code> z krabice udělá fotku.</p></div><div class="kpole"><h4>Co čte</h4><p>Soubory na stole, krabici, nastavení jména.</p></div><div class="kpole"><h4>Co zapisuje</h4><p>Objekty, <code>.git/index</code>, větev a reflog.</p></div><div class="kpole"><h4>Soubory na stole</h4><p>Žádný z nich soubory na stole nemění.</p></div><div class="kpole"><h4>Kdy odmítne</h4><p>commit s prázdnou krabicí nebo bez jména a e-mailu.</p></div><div class="kpole"><h4>Jak zpět</h4><p><code>git restore --staged</code>, <code>git reset --soft HEAD~1</code>.</p></div></div></div>
+    <div class="blok" data-k="1"><div class="kvar"><code>git add -A / git add -u</code><span>všechno / jen už sledované</span><code>git add -p</code><span>vybírat po kouskách</span><code>git commit -am &quot;zpráva&quot;</code><span>add sledovaných + commit</span><code>git commit --amend --no-edit</code><span>doplnit poslední commit</span><code>git diff --staged</code><span>co půjde do commitu</span><code>git diff HEAD~1</code><span>rozdíl proti starší verzi</span><code>git config --global user.name</code><span>jméno pro všechna repa</span><code>git config --list --show-origin</code><span>odkud které nastavení je</span></div></div>
+  </section>
+<!--doplnek-end-->
   <section class="slide uvod pohadka" id="p-konec">
     <h1 data-k="0">A jestli nevyhynuli, <span class="grad">commitují dodnes</span></h1>
     <div class="odznak" data-k="1">příště: pošťák Bouchal s paličkou a víla Ptalka s telefonem</div>

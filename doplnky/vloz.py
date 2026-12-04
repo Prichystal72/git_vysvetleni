@@ -49,9 +49,9 @@ def prehravac():
                   "let stalNa = -1;\nasync function prehraj() {\n"
                   "  if (stalNa === s && k === SC[s].vety.length - 1) { stalNa = -1; posun(1); }\n"
                   "  const my = ++token;", "pokračování po cvičení")
-    nahrad_jednou(js, "    await pauza(450);\n",
+    nahrad_jednou(js, "    await pauza(1000);\n",
                   "    if (slides[s].classList.contains('zastav') && k === SC[s].vety.length - 1) "
-                  "{ stalNa = s; zastav(); return; }\n    await pauza(450);\n", "zastavení na cvičení")
+                  "{ stalNa = s; zastav(); return; }\n    await pauza(1000);\n", "zastavení na cvičení")
 
 
 def slozky(n):

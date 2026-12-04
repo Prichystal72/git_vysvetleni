@@ -1,0 +1,147 @@
+  <section class="slide uvod pohadka" id="r12-uvod">
+    <h2>O pokročilých kouzlech <span class="mute">z tlusté knihy</span></h2>
+    <div class="blok" data-k="0"><div class="mala">KAPITOLA DVANÁCTÁ</div><h1>Tlustá kniha <span class="grad">kouzel</span></h1><img class="obr vyskoc" src="obrazky/kouzelnik.png" alt="" style="height: 300px;"></div>
+    <div class="blok" data-k="1"><div class="prirovnani">Tahle kouzla nepotřebuješ každý den. <b>Je ale dobré vědět, že existují.</b></div></div>
+  </section>
+  <section class="slide pohadka" id="r12-submodule">
+    <h2>Rentgen: git submodule</h2>
+    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc $ git submodule add ../knihovna lib</span>
+Cloning into &#x27;~/dilna/pc/lib&#x27;...
+done.
+<span class="p">pc $ git commit -m &quot;Knihovna jako submodul&quot;</span>
+[main 2b510bd] Knihovna jako submodul
+ 2 files changed, 4 insertions(+)
+…</pre></div></div>
+    <div class="blok" data-k="1"><div class="rentgen husty"><div class="rtab"><div class="rh">místo</div><div class="rh">PŘED</div><div class="rh">PO</div><div class="rm">🧑‍🔧 stůl (soubory)</div><div class="rb"><span class="">linka.tsm  36 B  #501cb1</span><span class="">poznamky.txt  24 B  #f551d9</span></div><div class="rb"><span class="nove">.gitmodules  49 B  #a3e345</span><span class="nove">lib/ventil.txt  10 B  #367d6b</span><span class="">linka.tsm  36 B  #501cb1</span><span class="">poznamky.txt  24 B  #f551d9</span></div><div class="rm">📦 krabice (index)</div><div class="rb"><span class="">linka.tsm  blob 3847e22</span><span class="">poznamky.txt  blob 683c52b</span></div><div class="rb"><span class="nove">.gitmodules  blob 4b93fad</span><span class="nove">lib  commit 82fa4c5</span><span class="">linka.tsm  blob 3847e22</span><span class="">poznamky.txt  blob 683c52b</span></div><div class="rm">🔖 moje větve (refs/heads)</div><div class="rb"><span class="pryc">main → d39577c</span></div><div class="rb"><span class="nove">main → 2b510bd</span></div><div class="rm">🧱 objekty v .git</div><div class="rb"><span class="pryc">volných 6, v balících 0</span></div><div class="rb"><span class="nove">volných 9, v balících 0</span></div></div></div></div>
+    <div class="blok" data-k="2"><div class="pozn">Beze změny: <b>📍 HEAD, 📥 přihrádky (refs/remotes), 🏰 hrad (server)</b></div></div>
+  </section>
+  <section class="slide pohadka zastav" id="r12-ty1">
+    <h2>⌨️ Teď ty: Cizí knihovna uvnitř <span class="mute">(1/2)</span></h2>
+    <div class="blok" data-k="0"><div class="kvar ty husty"><code>cd ~/dilna</code><span>do složky kurzu</span><code>git init -b main knihovna</code><span>repo knihovny</span><code>cd knihovna</code><span>vejdi</span><code>git config user.name &quot;Tvoje Jmeno&quot;</code><span>jméno</span><code>git config user.email &quot;ty@example.com&quot;</code><span>e-mail</span><code>echo &quot;ventil&quot; &gt; ventil.txt</code><span>soubor knihovny</span><code>git add ventil.txt</code><span>do stage</span><code>git commit -m &quot;Knihovna&quot;</code><span>commit</span></div></div>
+    <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> pokračuje na dalším snímku.</div></div>
+  </section>
+  <section class="slide pohadka zastav" id="r12-ty1-2">
+    <h2>⌨️ Teď ty: Cizí knihovna uvnitř <span class="mute">(2/2)</span></h2>
+    <div class="blok" data-k="0"><div class="kvar ty husty"><code>cd ..</code><span>zpět</span><code>git clone pc pokusy</code><span>cvičná kopie → <i>Cloning into &#x27;pokusy&#x27;</i></span><code>cd pokusy</code><span>vejdi</span><code>git config user.name &quot;Tvoje Jmeno&quot;</code><span>jméno</span><code>git config user.email &quot;ty@example.com&quot;</code><span>e-mail</span><code>git -c protocol.file.allow=always submodule add ../knihovna lib</code><span>vložit knihovnu → <i>Cloning into</i></span><code>git commit -m &quot;Pridana knihovna&quot;</code><span>commit</span><code>git submodule status</code><span>na jakém je commitu → <i>lib</i></span></div></div>
+    <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> V historii je jen číslo commitu knihovny, ne její soubory.</div></div>
+  </section>
+  <section class="slide pohadka ukazka" id="r12-ty1-uk">
+    <h2>Takhle to vypadá: Cizí knihovna uvnitř <span class="mute">(1/2)</span></h2>
+    <div class="blok" data-k="0"><img class="foto" src="screeny/12-1-1.png" alt=""></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/dilna/pokusy</h4><ul><li>.git/</li><li>lib/</li><li>.gitignore</li><li>.gitmodules</li><li>celnik.txt</li><li>denik.txt</li><li>domov.txt</li><li>drt.txt</li><li>franta.txt</li><li>ja.txt</li><li>jine.txt</li><li>linka.tsm</li><li>obsluha.txt</li><li>pas.txt</li><li>…</li></ul><h4>~/dilna</h4><ul><li>knihovna/</li><li>pc/</li><li>pokusy/</li><li>satna/</li><li>server.git/</li><li>stroj/</li><li>zbalicku/</li><li>balik.bundle</li><li>verze.zip</li><li>zaloha.bundle</li></ul></div></div>
+  </section>
+  <section class="slide pohadka ukazka" id="r12-ty1-uk2">
+    <h2>Takhle to vypadá: Cizí knihovna uvnitř <span class="mute">(2/2)</span></h2>
+    <div class="blok" data-k="0"><img class="foto" src="screeny/12-1-2.png" alt=""></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/dilna/pokusy</h4><ul><li>.git/</li><li>lib/</li><li>.gitignore</li><li>.gitmodules</li><li>celnik.txt</li><li>denik.txt</li><li>domov.txt</li><li>drt.txt</li><li>franta.txt</li><li>ja.txt</li><li>jine.txt</li><li>linka.tsm</li><li>obsluha.txt</li><li>pas.txt</li><li>…</li></ul><h4>~/dilna</h4><ul><li>knihovna/</li><li>pc/</li><li>pokusy/</li><li>satna/</li><li>server.git/</li><li>stroj/</li><li>zbalicku/</li><li>balik.bundle</li><li>verze.zip</li><li>zaloha.bundle</li></ul></div></div>
+  </section>
+  <section class="slide pohadka" id="r12-notes">
+    <h2>Rentgen: git notes</h2>
+    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc $ git notes add -m &quot;Overeno na stroji&quot;</span>
+<span class="p">pc $ git log -1</span>
+commit 2b510bdbd81e0424c3cea48d96d1ddebbafcaedd
+Author: Technik &lt;technik@dilna.local&gt;
+Date:   Sat Mar 14 09:21:00 2026 +0100
+
+    Knihovna jako submodul
+
+Notes:
+    Overeno na stroji</pre></div></div>
+    <div class="blok" data-k="1"><div class="rentgen"><div class="rtab"><div class="rh">místo</div><div class="rh">PŘED</div><div class="rh">PO</div><div class="rm">🧱 objekty v .git</div><div class="rb"><span class="pryc">volných 9, v balících 0</span></div><div class="rb"><span class="nove">volných 12, v balících 0</span></div></div></div></div>
+    <div class="blok" data-k="2"><div class="pozn">Beze změny: <b>🧑‍🔧 stůl (soubory), 📦 krabice (index), 📍 HEAD, 🔖 moje větve (refs/heads), 📥 přihrádky (refs/remotes), 🏰 hrad (server)</b></div></div>
+  </section>
+  <section class="slide pohadka zastav" id="r12-ty2">
+    <h2>⌨️ Teď ty: Lísteček ke commitu <span class="mute">na svém PC</span></h2>
+    <div class="blok" data-k="0"><div class="kvar ty"><code>cd ~/dilna/pc</code><span>zpět do hlavního repa</span><code>git notes add -m &quot;Overeno na stroji&quot;</code><span>poznámka</span><code>git log -1</code><span>je u commitu → <i>Overeno na stroji</i></span></div></div>
+    <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Číslo commitu se nezměnilo.</div></div>
+  </section>
+  <section class="slide pohadka ukazka" id="r12-ty2-uk">
+    <h2>Takhle to vypadá: Lísteček ke commitu <span class="mute">Git Bash</span></h2>
+    <div class="blok" data-k="0"><img class="foto" src="screeny/12-2-1.png" alt=""></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/dilna/pc</h4><ul><li>.git/</li><li>.gitignore</li><li>beh.log</li><li>cache.tmp</li><li>celnik.txt</li><li>denik.txt</li><li>domov.txt</li><li>drt.txt</li><li>franta.txt</li><li>ja.txt</li><li>jine.txt</li><li>linka.tsm</li><li>obsluha.txt</li><li>pas.txt</li><li>…</li></ul><h4>~/dilna</h4><ul><li>knihovna/</li><li>pc/</li><li>pokusy/</li><li>satna/</li><li>server.git/</li><li>stroj/</li><li>zbalicku/</li><li>balik.bundle</li><li>verze.zip</li><li>zaloha.bundle</li></ul></div></div>
+  </section>
+  <section class="slide pohadka" id="r12-patch">
+    <h2>Rentgen: poslat změnu jako soubor</h2>
+    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc $ git format-patch -1 -o ../posta</span>
+../posta/0001-Oprava-navodu.patch
+<span class="p">pc $ git switch main</span>
+Your branch is up to date with &#x27;origin/main&#x27;.
+Switched to branch &#x27;main&#x27;
+<span class="p">pc $ git am ../posta/0001-Oprava-navodu.patch</span>
+Applying: Oprava navodu</pre></div></div>
+    <div class="blok" data-k="1"><div class="rentgen"><div class="rtab"><div class="rh">místo</div><div class="rh">PŘED</div><div class="rh">PO</div><div class="rm">📍 HEAD</div><div class="rb"><span class="pryc">ref: refs/heads/oprava</span></div><div class="rb"><span class="nove">ref: refs/heads/main</span></div><div class="rm">🔖 moje větve (refs/heads)</div><div class="rb"><span class="pryc">main → 2b510bd</span><span class="">oprava → a917a00</span></div><div class="rb"><span class="nove">main → 1592214</span><span class="">oprava → a917a00</span></div><div class="rm">📝 poznámky v .git</div><div class="rb prazdne">nic</div><div class="rb"><span class="nove">ORIG_HEAD  2b510bd</span></div><div class="rm">🧱 objekty v .git</div><div class="rb"><span class="pryc">volných 15, v balících 0</span></div><div class="rb"><span class="nove">volných 16, v balících 0</span></div></div></div></div>
+    <div class="blok" data-k="2"><div class="pozn">Beze změny: <b>🧑‍🔧 stůl (soubory), 📦 krabice (index), 📥 přihrádky (refs/remotes), 🏰 hrad (server)</b></div></div>
+  </section>
+  <section class="slide pohadka" id="r12-patch-obsah">
+    <h2>Odkud se to vzalo</h2>
+    <div class="blok" data-k="0"><div class="linie"><div class="uzel"><small>📍 HEAD</small><b>main</b></div><div class="dalsi">➜</div><div class="uzel"><small>📔 commit</small><b>1592214</b></div><div class="dalsi">➜</div><div class="uzel"><small>🌳 tree (seznam)</small><b>26c341d</b></div><div class="dalsi">➜</div><div class="uzel"><small>🧱 blob (obsah)</small><b>fa4a737</b></div><div class="dalsi">➜</div><div class="uzel"><small>🧑‍🔧 soubor na stole</small><b>poznamky.txt</b></div></div></div>
+    <div class="blok" data-k="1"><div class="sloupy"><div class="obsah"><h4>poznamky.txt PŘED</h4><pre>1. zapni hlavni vypinac
+2. zkontroluj tlak</pre></div><div class="obsah"><h4>poznamky.txt PO</h4><pre>1. zapni hlavni vypinac
+2. zkontroluj tlak</pre></div></div></div>
+    <div class="blok" data-k="2"><div class="term male"><pre><span class="p">pc $ git log --graph --all --oneline --decorate</span>
+* 1592214 (HEAD -&gt; main) Oprava navodu
+| * a917a00 (oprava) Oprava navodu
+|/  
+* 2b510bd (origin/main) Knihovna jako submodul
+* d39577c Pridan navod
+* de8fe94 Prvni verze linky
+* d77302a Notes added by &#x27;git notes add&#x27;</pre></div></div>
+  </section>
+  <section class="slide pohadka zastav" id="r12-ty3">
+    <h2>⌨️ Teď ty: Změna na flashce <span class="mute">na svém PC</span></h2>
+    <div class="blok" data-k="0"><div class="kvar ty"><code>git switch -c oprava</code><span>nová branch</span><code>echo &quot;oprava&quot; &gt; oprava.txt</code><span>soubor</span><code>git add oprava.txt</code><span>do stage</span><code>git commit -m &quot;Oprava&quot;</code><span>commit</span><code>git format-patch -1 -o ../posta</code><span>commit do souboru → <i>0001-Oprava.patch</i></span><code>git switch main</code><span>na main</span><code>git am --keep-cr ../posta/0001-Oprava.patch</code><span>ze souboru commit → <i>Applying: Oprava</i></span></div></div>
+    <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Commit se přenesl jako soubor.</div><div class="potreba jinak"><b>Když to dopadne jinak:</b> <code>patch does not apply</code>: <code>git am --abort</code>.</div></div>
+  </section>
+  <section class="slide pohadka ukazka" id="r12-ty3-uk">
+    <h2>Takhle to vypadá: Změna na flashce <span class="mute">Git Bash</span></h2>
+    <div class="blok" data-k="0"><img class="foto" src="screeny/12-3-1.png" alt=""></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/dilna/pc</h4><ul><li>.git/</li><li>.gitignore</li><li>beh.log</li><li>cache.tmp</li><li>celnik.txt</li><li>denik.txt</li><li>domov.txt</li><li>drt.txt</li><li>franta.txt</li><li>ja.txt</li><li>jine.txt</li><li>linka.tsm</li><li>obsluha.txt</li><li>oprava.txt</li><li>…</li></ul><h4>~/dilna</h4><ul><li>knihovna/</li><li>pc/</li><li>pokusy/</li><li>posta/</li><li>satna/</li><li>server.git/</li><li>stroj/</li><li>zbalicku/</li><li>balik.bundle</li><li>verze.zip</li><li>zaloha.bundle</li></ul></div></div>
+  </section>
+  <section class="slide pohadka" id="r12-updateref">
+    <h2>Rentgen: git update-ref</h2>
+    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc $ git update-ref refs/heads/zaloha HEAD~1</span></pre></div></div>
+    <div class="blok" data-k="1"><div class="rentgen"><div class="rtab"><div class="rh">místo</div><div class="rh">PŘED</div><div class="rh">PO</div><div class="rm">🔖 moje větve (refs/heads)</div><div class="rb"><span class="">main → 1592214</span><span class="">oprava → a917a00</span></div><div class="rb"><span class="">main → 1592214</span><span class="">oprava → a917a00</span><span class="nove">zaloha → 2b510bd</span></div></div></div></div>
+    <div class="blok" data-k="2"><div class="pozn">Beze změny: <b>🧑‍🔧 stůl (soubory), 📦 krabice (index), 📍 HEAD, 📥 přihrádky (refs/remotes), 📝 poznámky v .git, 🧱 objekty v .git, 🏰 hrad (server)</b></div></div>
+  </section>
+  <section class="slide pohadka zastav" id="r12-ty4">
+    <h2>⌨️ Teď ty: Jmenovka ručně <span class="mute">na svém PC</span></h2>
+    <div class="blok" data-k="0"><div class="kvar ty"><code>git update-ref refs/heads/zalozni HEAD~1</code><span>zapsat ref</span><code>git branch</code><span>je tam → <i>zalozni</i></span><code>git branch -D zalozni oprava</code><span>ukliď → <i>Deleted branch</i></span></div></div>
+    <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Branch je jen soubor s číslem commitu.</div></div>
+  </section>
+  <section class="slide pohadka ukazka" id="r12-ty4-uk">
+    <h2>Takhle to vypadá: Jmenovka ručně <span class="mute">Git Bash</span></h2>
+    <div class="blok" data-k="0"><img class="foto" src="screeny/12-4-1.png" alt=""></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/dilna/pc</h4><ul><li>.git/</li><li>.gitignore</li><li>beh.log</li><li>cache.tmp</li><li>celnik.txt</li><li>denik.txt</li><li>domov.txt</li><li>drt.txt</li><li>franta.txt</li><li>ja.txt</li><li>jine.txt</li><li>linka.tsm</li><li>obsluha.txt</li><li>oprava.txt</li><li>…</li></ul><h4>~/dilna</h4><ul><li>knihovna/</li><li>pc/</li><li>pokusy/</li><li>posta/</li><li>satna/</li><li>server.git/</li><li>stroj/</li><li>zbalicku/</li><li>balik.bundle</li><li>verze.zip</li><li>zaloha.bundle</li></ul></div></div>
+  </section>
+  <section class="slide pohadka" id="r12-shallow">
+    <h2>Rentgen: mělký klon</h2>
+    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc $ git clone --depth 1 file://~/dilna/server.git ../melky</span>
+Cloning into &#x27;../melky&#x27;...</pre></div></div>
+    <div class="blok" data-k="1"><div class="rentgen"><div class="potreba"><b>V repozitáři se nezměnilo nic.</b></div></div></div>
+    <div class="blok" data-k="2"><div class="pozn">Beze změny: <b>🧑‍🔧 stůl (soubory), 📦 krabice (index), 📍 HEAD, 🔖 moje větve (refs/heads), 📥 přihrádky (refs/remotes), 📝 poznámky v .git, 🧱 objekty v .git, 🏰 hrad (server)</b></div></div>
+  </section>
+  <section class="slide pohadka zastav" id="r12-ty5">
+    <h2>⌨️ Teď ty: Mělký klon <span class="mute">na svém PC</span></h2>
+    <div class="blok" data-k="0"><div class="kvar ty"><code>cd ..</code><span>o složku výš</span><code>git clone --depth 1 --no-local pc melky</code><span>jen poslední commit → <i>Cloning into &#x27;melky&#x27;</i></span><code>git -C melky log --oneline</code><span>jeden řádek → <i>Oprava</i></span><code>cd pc</code><span>zpět</span><code>git push</code><span>a naposledy odeslat → <i>main -&gt; main</i></span></div></div>
+    <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Máš za sebou celý kurz na vlastním repu.</div></div>
+  </section>
+  <section class="slide pohadka ukazka" id="r12-ty5-uk">
+    <h2>Takhle to vypadá: Mělký klon <span class="mute">Git Bash</span></h2>
+    <div class="blok" data-k="0"><img class="foto" src="screeny/12-5-1.png" alt=""></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/dilna/pc</h4><ul><li>.git/</li><li>.gitignore</li><li>beh.log</li><li>cache.tmp</li><li>celnik.txt</li><li>denik.txt</li><li>domov.txt</li><li>drt.txt</li><li>franta.txt</li><li>ja.txt</li><li>jine.txt</li><li>linka.tsm</li><li>obsluha.txt</li><li>oprava.txt</li><li>…</li></ul><h4>~/dilna</h4><ul><li>knihovna/</li><li>melky/</li><li>pc/</li><li>pokusy/</li><li>posta/</li><li>satna/</li><li>server.git/</li><li>stroj/</li><li>zbalicku/</li><li>balik.bundle</li><li>verze.zip</li><li>zaloha.bundle</li></ul></div></div>
+  </section>
+  <section class="slide pohadka" id="r12-dalsi">
+    <h2>Další kouzla z tlusté knihy <span class="mute">přehled</span></h2>
+    <div class="blok" data-k="0"><div class="kvar siroka"><code>git sparse-checkout set slozka</code><span>rozbalit jen část repa</span><code>git clone --filter=blob:none</code><span>obsahy stahovat až při potřebě</span><code>git subtree add --prefix=lib ...</code><span>cizí repo vložit i se soubory</span><code>git filter-repo</code><span>přepsat celou historii (doplněk)</span></div></div>
+    <div class="blok" data-k="1"><div class="kvar siroka"><code>git commit -S / git tag -s</code><span>podepsat klíčem</span><code>git replace A B</code><span>tvářit se, že je commit jiný</span><code>git bisect run test.cmd</code><span>hledat viníka automaticky</span><code>git instaweb / git daemon</code><span>prohlížet nebo sdílet přes síť</span></div></div>
+  </section>
+  <section class="slide pohadka" id="r12-karta">
+    <h2>Karta: submodul, patch, mělký klon <span class="mute">technicky</span></h2>
+    <div class="blok" data-k="0"><div class="kmriz"><div class="kpole"><h4>Co dělá</h4><p>Skládání rep, přenos změn soubory, úsporné klony.</p></div><div class="kpole"><h4>Co čte</h4><p>Cizí repo, commity.</p></div><div class="kpole"><h4>Co zapisuje</h4><p><code>.gitmodules</code>, odkaz na commit, soubory patchů.</p></div><div class="kpole"><h4>Soubory na stole</h4><p>submodul vytvoří podsložku, <code>am</code> přepíše dotčené soubory.</p></div><div class="kpole"><h4>Kdy odmítne</h4><p><code>am</code> když patch nesedí; submodul do obsazené složky.</p></div><div class="kpole"><h4>Jak zpět</h4><p><code>git am --abort</code>, <code>git submodule deinit</code> a <code>git rm</code>.</p></div></div></div>
+    <div class="blok" data-k="1"><div class="kvar"><code>git clone --recurse-submodules</code><span>klon i se submoduly</span><code>git submodule update --init</code><span>dorozbalit submoduly</span><code>git submodule update --remote</code><span>posunout na novější</span><code>git apply zmena.patch</code><span>použít bez commitu</span><code>git am --keep-cr</code><span>Windows: zachovat konce řádků CRLF</span><code>git fetch --unshallow</code><span>doplnit historii</span><code>git push origin refs/notes/*</code><span>odeslat poznámky</span><code>git sparse-checkout disable</code><span>zase všechno</span></div></div>
+  </section>
+
+  <section class="slide uvod pohadka" id="r12-konec">
+    <h1 data-k="0">Zazvonil zvonec <span class="grad">a pohádky je konec</span></h1>
+    <div class="rada" data-k="0"><a class="odznak" href="kapitola11.html">◀ Kapitola 11</a><button id="znovu" class="odznak" style="cursor: pointer;">↺ Přehrát znovu</button></div>
+  </section>
