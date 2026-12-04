@@ -1,0 +1,5 @@
+<?xml version="1.0"?>
+<TcSmProject>
+  <Axis Name="Dopravnik" Velo="250"/>
+  <Box Name="Snimac" Type="EL1008"/>
+</TcSmProject>

@@ -59,3 +59,4 @@ Vysvetlit git totalne do podrobnosti, pochopitelne i pro male dite. Vystup: prez
 - Na zacatku "dil 0": instalace Gitu, spusteni Git Bash, GitHub (ucet, SSH). Pruvodce instalaci zatim chybi.
 - Vse ma navazovat (nit) a jit exportovat po dilech na YouTube (bez monetizace, autorstvi AI nevadi).
 - `python priklad/otisky.py` = otisky ve snimcich/komentari, ktere v dilne nejsou; po zmene dilny `prepis SLOZKA_se_starymi_vystupy`. Hlaskovane otisky v komentari prepsat rucne.
+- `cviceni/priprav.sh 1|2|3` da ucastnikovi soubory linky bajt po bajtu jako v pohadce (zdroj cviceni/soubory, generuje `python priklad/soubory_kurzu.py`, overeni `... test`). Zatim neni zapojen do kurz.py.

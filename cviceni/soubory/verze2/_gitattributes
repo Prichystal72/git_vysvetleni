@@ -1,0 +1,6 @@
+# zadne prevody koncu radku: co se ulozi, to se bajt po bajtu vrati
+* -text
+*.pro binary
+*.lib binary
+*.ri binary
+*.ci binary
