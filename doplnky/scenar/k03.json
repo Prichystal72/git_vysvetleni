@@ -1,0 +1,108 @@
+[
+ {
+  "id": "r3-ff",
+  "titul": "Rentgen: merge bez svatby (fast-forward)",
+  "vety": [
+   "Technicky: merge větve rychlost, když main mezitím nic nového nemá.",
+   "Posunula se jen větev main a s ní soubor na stole a v krabici. Žádný nový commit nevznikl.",
+   "ORIG HEAD si pamatuje místo před spojením."
+  ]
+ },
+ {
+  "id": "r3-ff-obsah",
+  "titul": "Rentgen: merge bez svatby (fast-forward): odkud se to vzalo",
+  "vety": [
+   "Main teď ukazuje na stejný commit jako rychlost.",
+   "Soubor na stole je rozbalený z toho commitu.",
+   "V grafu jsou obě jmenovky u sebe."
+  ]
+ },
+ {
+  "id": "r3-svatba",
+  "titul": "Rentgen: opravdová svatba",
+  "vety": [
+   "Teď se obě větve rozjely. Merge base ukáže poslední společnou fotku.",
+   "Vznikl nový commit se dvěma rodiči. Posunul se main, na stůl přibyl text z větve navod.",
+   "Větev navod se nepohnula."
+  ]
+ },
+ {
+  "id": "r3-svatba-obsah",
+  "titul": "Rentgen: opravdová svatba: odkud se to vzalo",
+  "vety": [
+   "Git porovnal tři verze: společného předka, naši a cizí.",
+   "Návod se změnil jen na jedné straně, takže se prostě vzala nová verze.",
+   "V grafu je vidět uzel, ve kterém se cesty sbíhají."
+  ]
+ },
+ {
+  "id": "r3-konflikt",
+  "titul": "Rentgen: konflikt",
+  "vety": [
+   "Obě větve změnily stejný řádek. Merge se zastaví v půlce.",
+   "V krabici leží soubor třikrát: stupeň jedna je předek, dvě je naše, tři cizí. Přibyl soubor MERGE HEAD.",
+   "Větev main se nepohnula. Commit ještě nevznikl."
+  ]
+ },
+ {
+  "id": "r3-konflikt-obsah",
+  "titul": "Rentgen: konflikt: odkud se to vzalo",
+  "vety": [
+   "Pořád stojíme na svém commitu.",
+   "Do souboru na stole git zapsal obě verze a mezi ně značky.",
+   "Dokud konflikt nevyřešíme, graf se nezmění."
+  ]
+ },
+ {
+  "id": "r3-abort",
+  "titul": "Rentgen: útěk od oltáře",
+  "vety": [
+   "Merge abort vrátí všechno před spojení.",
+   "Tři stupně z krabice zmizely, soubor je zase náš a MERGE HEAD je pryč.",
+   "Nic se neztratilo, obě větve jsou celé."
+  ]
+ },
+ {
+  "id": "r3-theirs",
+  "titul": "Rentgen: strategie -X theirs",
+  "vety": [
+   "Totéž spojení, ale ve sporných místech předem vyhraje cizí strana.",
+   "Vznikl svatební commit bez ptaní. Nesporné změny se pořád spojují z obou stran.",
+   "Pozor, nikdo to nezkontroloval. U stroje si výsledek vždy přečti."
+  ]
+ },
+ {
+  "id": "r3-theirs-obsah",
+  "titul": "Rentgen: strategie -X theirs: odkud se to vzalo",
+  "vety": [
+   "Main ukazuje na nový svatební commit.",
+   "Sporný řádek má hodnotu z větve rychle.",
+   "Graf ukazuje obě svatby."
+  ]
+ },
+ {
+  "id": "r3-karta",
+  "titul": "Karta: merge",
+  "vety": [
+   "Karta pro merge. Spojuje cizí větev do té, na které stojíš.",
+   "Varianty. Pozor, mínus velké X theirs řeší jen sporná místa, mínus s ours zahodí celou cizí práci."
+  ]
+ },
+ {
+  "id": "r3-ukol",
+  "titul": "⏸️ Zastav a vyzkoušej",
+  "vety": [
+   "Teď ty. Na svém počítači spusť přípravu cvičení číslo 3.",
+   "Splň tyhle úkoly. Nic nepokazíš, cvičné repo je jen na hraní.",
+   "Zastav si video. Až to zkusíš, pokračuj na řešení."
+  ]
+ },
+ {
+  "id": "r3-reseni",
+  "titul": "Řešení a kontrola",
+  "vety": [
+   "Tady je řešení krok za krokem. Porovnej si, co ti git napsal.",
+   "A nakonec kontrola. Pokud ti to sedí, máš splněno."
+  ]
+ }
+]

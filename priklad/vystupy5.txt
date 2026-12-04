@@ -1,0 +1,126 @@
+
+##### KAPITOLA 2 #####
+pc> git remote add origin ../hrad.git
+pc> git remote -v
+origin	../hrad.git (fetch)
+origin	../hrad.git (push)
+pc> git push -u origin main
+branch 'main' set up to track 'origin/main'.
+To ../hrad.git
+ * [new branch]      main -> main
+pc> git fetch origin
+From ../hrad
+   824f000..f0f0cf4  main       -> origin/main
+pc> git pull --ff-only
+Updating 824f000..f0f0cf4
+Fast-forward
+ linka.txt | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+pc> git fetch
+From ../hrad
+ * [new branch]      pokus      -> origin/pokus
+pc> git switch pokus
+branch 'pokus' set up to track 'origin/pokus'.
+Switched to a new branch 'pokus'
+pc> git fetch --prune
+From ../hrad
+ - [deleted]         (none)     -> origin/pokus
+pc> git branch -vv
+* main  f0f0cf4 [origin/main] Franta: dopravnik 350
+  pokus 592490a [origin/pokus: gone] Franta: pokus
+
+##### KAPITOLA 3 #####
+pc> git merge rychlost
+Updating 824f000..d265111
+Fast-forward
+ linka.txt | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+pc> git merge-base main navod
+d26511185fe9d17bc221722e497773cb6e77728b
+pc> git merge --no-edit navod
+Merge made by the 'ort' strategy.
+ navod.txt | 1 +
+ 1 file changed, 1 insertion(+)
+pc> git merge rychle
+Auto-merging linka.txt
+CONFLICT (content): Merge conflict in linka.txt
+Automatic merge failed; fix conflicts and then commit the result.
+pc> git status --short
+UU linka.txt
+pc> git merge --abort
+pc> git merge -X theirs --no-edit rychle
+Auto-merging linka.txt
+Merge made by the 'ort' strategy.
+ linka.txt | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+##### KAPITOLA 4 #####
+pc> git switch -c pokus
+Switched to a new branch 'pokus'
+pc> git switch main
+Switched to branch 'main'
+pc> git stash push -u -m "rozdelana otoc"
+Saved working directory and index state On main: rozdelana otoc
+pc> git stash apply
+On branch main
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   linka.txt
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	nove.txt
+
+no changes added to commit (use "git add" and/or "git commit -a")
+pc> git stash drop
+Dropped refs/stash@{0} (216bac45a72f7d9a4bcd9d09681440342ffc67d2)
+
+##### KAPITOLA 5 #####
+pc> git restore linka.txt
+pc> git restore --source=HEAD~1 linka.txt
+pc> git revert --no-edit HEAD
+[main d7ed996] Revert "Chyba: dopravnik 900"
+ Date: Sat Mar 14 09:41:00 2026 +0100
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+pc> git reset --hard HEAD~2
+HEAD is now at 824f000 Pridan navod
+pc> git reset --keep ORIG_HEAD
+pc> git clean -n -d
+Would remove log/
+Would remove smeti.tmp
+pc> git clean -f -d
+Removing log/
+Removing smeti.tmp
+
+##### KAPITOLA 10 #####
+pc> git push
+To ../hrad.git
+ ! [rejected]        main -> main (fetch first)
+error: failed to push some refs to '../hrad.git'
+hint: Updates were rejected because the remote contains work that you do not
+hint: have locally. This is usually caused by another repository pushing to
+hint: the same ref. If you want to integrate the remote changes, use
+hint: 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+pc> git bundle create ../zaloha.bundle --all
+pc> git bundle verify ../zaloha.bundle
+The bundle contains these 3 refs:
+0946232dd54f942524cdd369a9bf7813ded216f1 refs/heads/main
+824f000f696a9df95c9edc2d7f431f731583c440 refs/remotes/origin/main
+0946232dd54f942524cdd369a9bf7813ded216f1 HEAD
+The bundle records a complete history.
+The bundle uses this hash algorithm: sha1
+../zaloha.bundle is okay
+pc> git fetch
+From ../hrad
+   824f000..9d50c32  main       -> origin/main
+pc> git status -sb
+## main...origin/main [ahead 1, behind 1]
+pc> git merge --no-edit origin/main
+Merge made by the 'ort' strategy.
+ navod.txt | 1 +
+ 1 file changed, 1 insertion(+)
+pc> git push
+To ../hrad.git
+   9d50c32..fb217f8  main -> main

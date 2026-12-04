@@ -1,0 +1,107 @@
+[
+ {
+  "id": "r2-remote",
+  "titul": "Rentgen: zapsat adresu hradu",
+  "vety": [
+   "Teď se podíváme Gitíkovi pod ruce. Nejdřív zapíšeme adresu hradu.",
+   "V tabulce se nezměnilo vůbec nic, protože adresa se zapsala jen do souboru config.",
+   "Žádná fotka nikam necestovala. Zatím máme jen přezdívku a adresu."
+  ]
+ },
+ {
+  "id": "r2-push",
+  "titul": "Rentgen: git push",
+  "vety": [
+   "Pošťák Bouchal technicky. Push mínus u pošle větev main a zapamatuje si, kam patří.",
+   "Na hradě vznikla větev main. U nás vznikla přihrádka origin lomeno main. Ta říká, kde byl hrad naposledy.",
+   "Stůl, krabice ani moje větve se nezměnily. Push jen odesílá."
+  ]
+ },
+ {
+  "id": "r2-fetch",
+  "titul": "Rentgen: git fetch",
+  "vety": [
+   "Víla Ptalka technicky. Mezitím Franta poslal na hrad novou fotku. My voláme fetch.",
+   "Změnily se jen tři věci: přibyly objekty, posunula se přihrádka origin main a zapsala se poznámka FETCH HEAD.",
+   "A tohle je to nejdůležitější: stůl, krabice i moje větev main zůstaly na místě."
+  ]
+ },
+ {
+  "id": "r2-fetch-obsah",
+  "titul": "Rentgen: git fetch: odkud se to vzalo",
+  "vety": [
+   "Podle čeho se pozná, co leží na stole? HEAD ukazuje na větev, větev na fotku, fotka na seznam a seznam na obsah.",
+   "Soubor linka je před i po stejný. Fetch na něj nesáhl.",
+   "V grafu je vidět, že origin main je o jednu fotku výš než náš main."
+  ]
+ },
+ {
+  "id": "r2-pull",
+  "titul": "Rentgen: git pull",
+  "vety": [
+   "Sekretářka Kopírka technicky. Pull je fetch a hned po něm merge.",
+   "Posunula se moje větev main a s ní se přepsal soubor na stole i záznam v krabici. Přibyla poznámka ORIG HEAD, tam jsem stál předtím.",
+   "Na hradě se nic nezměnilo. Pull jen stahuje."
+  ]
+ },
+ {
+  "id": "r2-pull-obsah",
+  "titul": "Rentgen: git pull: odkud se to vzalo",
+  "vety": [
+   "Odkud se vzal nový text? Větev main teď ukazuje na Frantovu fotku. Git z ní přečetl seznam a z něj obsah.",
+   "Obsah ležel zabalený v dot git. Git ho rozbalil a přepsal jím soubor na stole.",
+   "Graf je rovný. Jmenovka main jen popojela nahoru."
+  ]
+ },
+ {
+  "id": "r2-fetch-vetev",
+  "titul": "Rentgen: na hradě je nová větev",
+  "vety": [
+   "Franta poslal novou větev. Po fetch se na ni přepneme.",
+   "Git sám založil naši větev pokus podle přihrádky a přepsal stůl. Objevil se nový soubor.",
+   "Nastavil i upstream, takže pull a push už budou vědět, kam patří."
+  ]
+ },
+ {
+  "id": "r2-prune",
+  "titul": "Rentgen: větev na hradě zmizela",
+  "vety": [
+   "Franta větev na hradě smazal. Obyčejný fetch by přihrádku nechal, proto přidáme prune.",
+   "Zmizela jen přihrádka origin pokus. Moje větev pokus zůstala.",
+   "Ve výpisu u ní stojí slovo gone, protože její protějšek na hradě už není."
+  ]
+ },
+ {
+  "id": "r2-karta1",
+  "titul": "Karta: fetch a pull",
+  "vety": [
+   "Karta pro fetch. Bere data z hradu, ale na stůl nesahá.",
+   "A pull s jeho variantami. Když si nejsi jistý, začni fetchem."
+  ]
+ },
+ {
+  "id": "r2-karta2",
+  "titul": "Karta: push, remote, clone",
+  "vety": [
+   "Karta pro push. Odesílá fotky a posouvá větve na serveru.",
+   "Ostatní varianty. U force vždy jen s lease, ten nepřepíše cizí práci, o které nevíš."
+  ]
+ },
+ {
+  "id": "r2-ukol",
+  "titul": "⏸️ Zastav a vyzkoušej",
+  "vety": [
+   "Teď ty. Na svém počítači spusť přípravu cvičení číslo 2.",
+   "Splň tyhle úkoly. Nic nepokazíš, cvičné repo je jen na hraní.",
+   "Zastav si video. Až to zkusíš, pokračuj na řešení."
+  ]
+ },
+ {
+  "id": "r2-reseni",
+  "titul": "Řešení a kontrola",
+  "vety": [
+   "Tady je řešení krok za krokem. Porovnej si, co ti git napsal.",
+   "A nakonec kontrola. Pokud ti to sedí, máš splněno."
+  ]
+ }
+]

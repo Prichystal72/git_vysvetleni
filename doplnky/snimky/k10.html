@@ -1,0 +1,111 @@
+  <section class="slide uvod pohadka" id="r10-uvod">
+    <h2>O dvou kronikách <span class="mute">když push doma neprošel</span></h2>
+    <div class="blok" data-k="0"><div class="mala">KAPITOLA DESÁTÁ</div><h1>Dvě kroniky <span class="grad">jednoho hradu</span></h1></div>
+    <div class="blok" data-k="1"><div class="prirovnani">Pepa psal doma, pošťák se vrátil s nepořízenou. Franta mezitím psal v práci. <b>Která kronika platí?</b></div></div>
+  </section>
+
+  <section class="slide pohadka" id="r10-odmitnut">
+    <h2>Rentgen: odmítnutý push <span class="mute">rentgen: git push</span></h2>
+    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc&gt; git push</span>
+To ../hrad.git
+<span class="c"> ! [rejected]        main -&gt; main (fetch first)</span>
+<span class="c">error: failed to push some refs to &#x27;../hrad.git&#x27;</span>
+<span class="c">hint: Updates were rejected because the remote contains work that you do not</span>
+hint: have locally. This is usually caused by another repository pushing to
+…</pre></div></div>
+    <div class="blok" data-k="1"><div class="rentgen"><div class="potreba"><b>V repozitáři se nezměnilo nic.</b></div></div></div>
+    <div class="blok" data-k="2"><div class="pozn">Beze změny: <b>🧑‍🔧 stůl (soubory), 📦 krabice (index), 📍 HEAD, 🔖 moje větve (refs/heads), 📥 přihrádky (refs/remotes), 🧱 objekty v .git, 🏰 hrad (server)</b></div></div>
+  </section>
+
+  <section class="slide pohadka" id="r10-zaloha">
+    <h2>Rentgen: nejdřív záloha <span class="mute">rentgen: git bundle create ../zaloha.bundle --all ; git bundle verify</span></h2>
+    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc&gt; git bundle create ../zaloha.bundle --all</span>
+<span class="p">pc&gt; git bundle verify ../zaloha.bundle</span>
+The bundle contains these 3 refs:
+0946232dd54f942524cdd369a9bf7813ded216f1 refs/heads/main
+824f000f696a9df95c9edc2d7f431f731583c440 refs/remotes/origin/main
+0946232dd54f942524cdd369a9bf7813ded216f1 HEAD
+…</pre></div></div>
+    <div class="blok" data-k="1"><div class="rentgen"><div class="potreba"><b>V repozitáři se nezměnilo nic.</b></div></div></div>
+    <div class="blok" data-k="2"><div class="pozn">Beze změny: <b>🧑‍🔧 stůl (soubory), 📦 krabice (index), 📍 HEAD, 🔖 moje větve (refs/heads), 📥 přihrádky (refs/remotes), 🧱 objekty v .git, 🏰 hrad (server)</b></div></div>
+  </section>
+
+  <section class="slide pohadka" id="r10-fetch">
+    <h2>Rentgen: podívat se, co je nového <span class="mute">rentgen: git fetch ; git status -sb</span></h2>
+    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc&gt; git fetch</span>
+From ../hrad
+   824f000..9d50c32  main       -&gt; origin/main
+<span class="p">pc&gt; git status -sb</span>
+## main...origin/main [ahead 1, behind 1]</pre></div></div>
+    <div class="blok" data-k="1"><div class="rentgen"><div class="rtab"><div class="rh">místo</div><div class="rh">PŘED</div><div class="rh">PO</div><div class="rm">📥 přihrádky (refs/remotes)</div><div class="rb"><span class="pryc">origin/main → 824f000</span></div><div class="rb"><span class="nove">origin/main → 9d50c32</span></div><div class="rm">📝 poznámky v .git</div><div class="rb prazdne">nic</div><div class="rb"><span class="nove">FETCH_HEAD  9d50c32</span></div><div class="rm">🧱 objekty v .git</div><div class="rb"><span class="pryc">volných 9, v balících 0</span></div><div class="rb"><span class="nove">volných 12, v balících 0</span></div></div></div></div>
+    <div class="blok" data-k="2"><div class="pozn">Beze změny: <b>🧑‍🔧 stůl (soubory), 📦 krabice (index), 📍 HEAD, 🔖 moje větve (refs/heads), 🏰 hrad (server)</b></div></div>
+  </section>
+
+  <section class="slide pohadka" id="r10-fetch-obsah">
+    <h2>Rentgen: podívat se, co je nového: odkud se to vzalo</h2>
+    <div class="blok" data-k="0"><div class="linie"><div class="uzel"><small>📍 HEAD</small><b>main</b></div><div class="dalsi">➜</div><div class="uzel"><small>📔 commit</small><b>0946232</b></div><div class="dalsi">➜</div><div class="uzel"><small>🌳 tree (seznam)</small><b>b36e408</b></div><div class="dalsi">➜</div><div class="uzel"><small>🧱 blob (obsah)</small><b>84e99a8</b></div><div class="dalsi">➜</div><div class="uzel"><small>🧑‍🔧 soubor na stole</small><b>linka.txt</b></div></div></div>
+    <div class="blok" data-k="1"><div class="sloupy"><div class="obsah"><h4>linka.txt PŘED</h4><pre>dopravnik = 360
+otoc = 95
+pas = 160</pre></div><div class="obsah"><h4>linka.txt PO</h4><pre>dopravnik = 360
+otoc = 95
+pas = 160</pre></div></div></div>
+    <div class="blok" data-k="2"><div class="term male"><pre><span class="p">pc&gt; git log --graph --all --oneline --decorate</span>
+* 9d50c32 (origin/main, origin/HEAD) Prace: navod doplnen
+| * 0946232 (HEAD -&gt; main) Doma: dopravnik 360
+|/  
+* 824f000 Pridan navod
+* 1c135e7 Prvni verze linky</pre></div></div>
+  </section>
+
+  <section class="slide pohadka" id="r10-merge">
+    <h2>Rentgen: spojit obě kroniky <span class="mute">rentgen: git merge --no-edit origin/main</span></h2>
+    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc&gt; git merge --no-edit origin/main</span>
+Merge made by the &#x27;ort&#x27; strategy.
+ navod.txt | 1 +
+ 1 file changed, 1 insertion(+)</pre></div></div>
+    <div class="blok" data-k="1"><div class="rentgen"><div class="rtab"><div class="rh">místo</div><div class="rh">PŘED</div><div class="rh">PO</div><div class="rm">🧑‍🔧 stůl (soubory)</div><div class="rb"><span class="">linka.txt  36 B  #3bf35e</span><span class="pryc">navod.txt  24 B  #f551d9</span></div><div class="rb"><span class="">linka.txt  36 B  #3bf35e</span><span class="nove">navod.txt  43 B  #0ba919</span></div><div class="rm">📦 krabice (index)</div><div class="rb"><span class="">linka.txt  blob 84e99a8</span><span class="pryc">navod.txt  blob 683c52b</span></div><div class="rb"><span class="">linka.txt  blob 84e99a8</span><span class="nove">navod.txt  blob fa4a737</span></div><div class="rm">🔖 moje větve (refs/heads)</div><div class="rb"><span class="pryc">main → 0946232</span></div><div class="rb"><span class="nove">main → fb217f8</span></div><div class="rm">📝 poznámky v .git</div><div class="rb"><span class="">FETCH_HEAD  9d50c32</span></div><div class="rb"><span class="">FETCH_HEAD  9d50c32</span><span class="nove">ORIG_HEAD  0946232</span></div><div class="rm">🧱 objekty v .git</div><div class="rb"><span class="pryc">volných 12, v balících 0</span></div><div class="rb"><span class="nove">volných 14, v balících 0</span></div></div></div></div>
+    <div class="blok" data-k="2"><div class="pozn">Beze změny: <b>📍 HEAD, 📥 přihrádky (refs/remotes), 🏰 hrad (server)</b></div></div>
+  </section>
+
+  <section class="slide pohadka" id="r10-merge-obsah">
+    <h2>Rentgen: spojit obě kroniky: odkud se to vzalo</h2>
+    <div class="blok" data-k="0"><div class="linie"><div class="uzel"><small>📍 HEAD</small><b>main</b></div><div class="dalsi">➜</div><div class="uzel"><small>📔 commit</small><b>fb217f8</b></div><div class="dalsi">➜</div><div class="uzel"><small>🌳 tree (seznam)</small><b>860dc2f</b></div><div class="dalsi">➜</div><div class="uzel"><small>🧱 blob (obsah)</small><b>fa4a737</b></div><div class="dalsi">➜</div><div class="uzel"><small>🧑‍🔧 soubor na stole</small><b>navod.txt</b></div></div></div>
+    <div class="blok" data-k="1"><div class="sloupy"><div class="obsah"><h4>navod.txt PŘED</h4><pre>1. zapni hlavni vypinac</pre></div><div class="obsah"><h4>navod.txt PO</h4><pre>1. zapni hlavni vypinac
+2. zkontroluj tlak</pre></div></div></div>
+    <div class="blok" data-k="2"><div class="term male"><pre><span class="p">pc&gt; git log --graph --all --oneline --decorate</span>
+*   fb217f8 (HEAD -&gt; main) Merge remote-tracking branch &#x27;origin/main&#x27;
+|\  
+| * 9d50c32 (origin/main, origin/HEAD) Prace: navod doplnen
+* | 0946232 Doma: dopravnik 360
+|/  
+* 824f000 Pridan navod
+* 1c135e7 Prvni verze linky</pre></div></div>
+  </section>
+
+  <section class="slide pohadka" id="r10-push">
+    <h2>Rentgen: a teď už pošťák projde <span class="mute">rentgen: git push</span></h2>
+    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc&gt; git push</span>
+To ../hrad.git
+   9d50c32..fb217f8  main -&gt; main</pre></div></div>
+    <div class="blok" data-k="1"><div class="rentgen"><div class="rtab"><div class="rh">místo</div><div class="rh">PŘED</div><div class="rh">PO</div><div class="rm">📥 přihrádky (refs/remotes)</div><div class="rb"><span class="pryc">origin/main → 9d50c32</span></div><div class="rb"><span class="nove">origin/main → fb217f8</span></div><div class="rm">🏰 hrad (server)</div><div class="rb"><span class="pryc">main → 9d50c32</span></div><div class="rb"><span class="nove">main → fb217f8</span></div></div></div></div>
+    <div class="blok" data-k="2"><div class="pozn">Beze změny: <b>🧑‍🔧 stůl (soubory), 📦 krabice (index), 📍 HEAD, 🔖 moje větve (refs/heads), 📝 poznámky v .git, 🧱 objekty v .git</b></div></div>
+  </section>
+
+  <section class="slide pohadka" id="r10-recept">
+    <h2>Recept: dvě kroniky po krocích <span class="mute">přehled</span></h2>
+    <div class="blok" data-k="0"><div class="kvar siroka"><code>git status -sb</code><span>jsem napřed, nebo pozadu?</span><code>git bundle create ../zaloha.bundle --all</code><span>záloha všeho</span><code>git push origin main</code><span>zkusit; chybu si celou uložit</span><code>git fetch origin</code><span>stáhnout, nic nepřepíše</span></div></div>
+    <div class="blok" data-k="1"><div class="kvar siroka"><code>git log --oneline --graph --all</code><span>podívat se na rozcestí</span><code>git merge origin/main</code><span>spojit (nebo rebase)</span><code>git push origin main</code><span>odeslat spojené</span><code>git merge --abort</code><span>únik, když se spojení nepovede</span></div></div>
+  </section>
+
+  <section class="slide pohadka zastav" id="r10-ukol">
+    <h2>⏸️ Zastav a vyzkoušej <span class="mute">Spoj dvě kroniky</span></h2>
+    <div class="blok" data-k="0"><div class="term velke"><pre><span class="p">cviceni\priprav.cmd 10</span></pre></div></div>
+    <div class="blok" data-k="1"><ol class="seznam ukoly"><li>Ve složce <code>pc</code> zkus push a přečti si, proč neprošel.</li><li>Zjisti, o kolik jsi napřed a pozadu.</li><li>Spoj obě práce a odešli.</li></ol></div>
+    <div class="blok" data-k="2"><div class="hlaska">Zastav si prezentaci. Mezerníkem pokračuješ na řešení.</div></div>
+  </section>
+
+  <section class="slide pohadka" id="r10-reseni">
+    <h2>Řešení a kontrola <span class="mute">Spoj dvě kroniky</span></h2>
+    <div class="blok" data-k="0"><div class="kvar siroka"><code>cd pc</code><span>vejdi do repa</span><code>git push</code><span>rejected (fetch first)</span><code>git fetch</code><span>stáhne cizí commit</span><code>git status -sb</code><span>[ahead 1, behind 1]</span><code>git merge --no-edit origin/main</code><span>spojovací commit</span><code>git push</code><span>projde</span></div></div>
+    <div class="blok" data-k="1"><div class="potreba"><b>Kontrola:</b> <code>git status -sb</code> je bez čísel a <code>git log --oneline --graph</code> ukazuje obě práce.</div></div>
+  </section>

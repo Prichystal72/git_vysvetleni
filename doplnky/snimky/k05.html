@@ -1,0 +1,84 @@
+  <section class="slide pohadka" id="r5-restore">
+    <h2>Rentgen: git restore <span class="mute">rentgen: git restore linka.txt</span></h2>
+    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc&gt; git restore linka.txt</span></pre></div></div>
+    <div class="blok" data-k="1"><div class="rentgen"><div class="rtab"><div class="rh">místo</div><div class="rh">PŘED</div><div class="rh">PO</div><div class="rm">🧑‍🔧 stůl (soubory)</div><div class="rb"><span class="pryc">linka.txt  34 B  #44df49</span><span class="">navod.txt  24 B  #f551d9</span></div><div class="rb"><span class="nove">linka.txt  36 B  #1ec6a7</span><span class="">navod.txt  24 B  #f551d9</span></div></div></div></div>
+    <div class="blok" data-k="2"><div class="pozn">Beze změny: <b>📦 krabice (index), 📍 HEAD, 🔖 moje větve (refs/heads), 🧱 objekty v .git</b></div></div>
+  </section>
+
+  <section class="slide pohadka" id="r5-restore-source">
+    <h2>Rentgen: soubor ze starší fotky <span class="mute">rentgen: git restore --source=HEAD~1 linka.txt</span></h2>
+    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc&gt; git restore --source=HEAD~1 linka.txt</span></pre></div></div>
+    <div class="blok" data-k="1"><div class="rentgen"><div class="rtab"><div class="rh">místo</div><div class="rh">PŘED</div><div class="rh">PO</div><div class="rm">🧑‍🔧 stůl (soubory)</div><div class="rb"><span class="pryc">linka.txt  36 B  #1ec6a7</span><span class="">navod.txt  24 B  #f551d9</span></div><div class="rb"><span class="nove">linka.txt  36 B  #501cb1</span><span class="">navod.txt  24 B  #f551d9</span></div></div></div></div>
+    <div class="blok" data-k="2"><div class="pozn">Beze změny: <b>📦 krabice (index), 📍 HEAD, 🔖 moje větve (refs/heads), 🧱 objekty v .git</b></div></div>
+  </section>
+
+  <section class="slide pohadka" id="r5-revert">
+    <h2>Rentgen: git revert <span class="mute">rentgen: git revert --no-edit HEAD</span></h2>
+    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc&gt; git revert --no-edit HEAD</span>
+[main d7ed996] Revert &quot;Chyba: dopravnik 900&quot;
+ Date: Sat Mar 14 09:41:00 2026 +0100
+ 1 file changed, 1 insertion(+), 1 deletion(-)</pre></div></div>
+    <div class="blok" data-k="1"><div class="rentgen"><div class="rtab"><div class="rh">místo</div><div class="rh">PŘED</div><div class="rh">PO</div><div class="rm">🧑‍🔧 stůl (soubory)</div><div class="rb"><span class="pryc">linka.txt  36 B  #1ec6a7</span><span class="">navod.txt  24 B  #f551d9</span></div><div class="rb"><span class="nove">linka.txt  36 B  #501cb1</span><span class="">navod.txt  24 B  #f551d9</span></div><div class="rm">📦 krabice (index)</div><div class="rb"><span class="pryc">linka.txt  blob 1b21424</span><span class="">navod.txt  blob 683c52b</span></div><div class="rb"><span class="nove">linka.txt  blob 3847e22</span><span class="">navod.txt  blob 683c52b</span></div><div class="rm">🔖 moje větve (refs/heads)</div><div class="rb"><span class="pryc">main → b31ab04</span></div><div class="rb"><span class="nove">main → d7ed996</span></div><div class="rm">🧱 objekty v .git</div><div class="rb"><span class="pryc">volných 9, v balících 0</span></div><div class="rb"><span class="nove">volných 10, v balících 0</span></div></div></div></div>
+    <div class="blok" data-k="2"><div class="pozn">Beze změny: <b>📍 HEAD</b></div></div>
+  </section>
+
+  <section class="slide pohadka" id="r5-revert-obsah">
+    <h2>Rentgen: git revert: odkud se to vzalo</h2>
+    <div class="blok" data-k="0"><div class="linie"><div class="uzel"><small>📍 HEAD</small><b>main</b></div><div class="dalsi">➜</div><div class="uzel"><small>📔 commit</small><b>d7ed996</b></div><div class="dalsi">➜</div><div class="uzel"><small>🌳 tree (seznam)</small><b>4904842</b></div><div class="dalsi">➜</div><div class="uzel"><small>🧱 blob (obsah)</small><b>3847e22</b></div><div class="dalsi">➜</div><div class="uzel"><small>🧑‍🔧 soubor na stole</small><b>linka.txt</b></div></div></div>
+    <div class="blok" data-k="1"><div class="sloupy"><div class="obsah"><h4>linka.txt PŘED</h4><pre>dopravnik = 900
+otoc = 95
+pas = 160</pre></div><div class="obsah"><h4>linka.txt PO</h4><pre>dopravnik = 300
+otoc = 95
+pas = 160</pre></div></div></div>
+    <div class="blok" data-k="2"><div class="term male"><pre><span class="p">pc&gt; git log --graph --all --oneline --decorate</span>
+* d7ed996 (HEAD -&gt; main) Revert &quot;Chyba: dopravnik 900&quot;
+* b31ab04 Chyba: dopravnik 900
+* 824f000 Pridan navod
+* 1c135e7 Prvni verze linky</pre></div></div>
+  </section>
+
+  <section class="slide pohadka" id="r5-reset">
+    <h2>Rentgen: git reset --hard <span class="mute">rentgen: git reset --hard HEAD~2</span></h2>
+    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc&gt; git reset --hard HEAD~2</span>
+HEAD is now at 824f000 Pridan navod</pre></div></div>
+    <div class="blok" data-k="1"><div class="rentgen"><div class="rtab"><div class="rh">místo</div><div class="rh">PŘED</div><div class="rh">PO</div><div class="rm">🔖 moje větve (refs/heads)</div><div class="rb"><span class="pryc">main → d7ed996</span></div><div class="rb"><span class="nove">main → 824f000</span></div><div class="rm">📝 poznámky v .git</div><div class="rb prazdne">nic</div><div class="rb"><span class="nove">ORIG_HEAD  d7ed996</span></div></div></div></div>
+    <div class="blok" data-k="2"><div class="pozn">Beze změny: <b>🧑‍🔧 stůl (soubory), 📦 krabice (index), 📍 HEAD, 🧱 objekty v .git</b></div></div>
+  </section>
+
+  <section class="slide pohadka" id="r5-zachrana">
+    <h2>Rentgen: záchrana přes ORIG_HEAD <span class="mute">rentgen: git reset --keep ORIG_HEAD</span></h2>
+    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc&gt; git reset --keep ORIG_HEAD</span></pre></div></div>
+    <div class="blok" data-k="1"><div class="rentgen"><div class="rtab"><div class="rh">místo</div><div class="rh">PŘED</div><div class="rh">PO</div><div class="rm">🔖 moje větve (refs/heads)</div><div class="rb"><span class="pryc">main → 824f000</span></div><div class="rb"><span class="nove">main → d7ed996</span></div><div class="rm">📝 poznámky v .git</div><div class="rb"><span class="pryc">ORIG_HEAD  d7ed996</span></div><div class="rb"><span class="nove">ORIG_HEAD  824f000</span></div></div></div></div>
+    <div class="blok" data-k="2"><div class="pozn">Beze změny: <b>🧑‍🔧 stůl (soubory), 📦 krabice (index), 📍 HEAD, 🧱 objekty v .git</b></div></div>
+  </section>
+
+  <section class="slide pohadka" id="r5-clean">
+    <h2>Rentgen: git clean <span class="mute">rentgen: git clean -n -d ; git clean -f -d</span></h2>
+    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc&gt; git clean -n -d</span>
+Would remove log/
+Would remove smeti.tmp
+<span class="p">pc&gt; git clean -f -d</span>
+Removing log/
+Removing smeti.tmp</pre></div></div>
+    <div class="blok" data-k="1"><div class="rentgen"><div class="rtab"><div class="rh">místo</div><div class="rh">PŘED</div><div class="rh">PO</div><div class="rm">🧑‍🔧 stůl (soubory)</div><div class="rb"><span class="">linka.txt  36 B  #501cb1</span><span class="pryc">log/beh.log  2 B  #6fcf9d</span><span class="">navod.txt  24 B  #f551d9</span><span class="pryc">smeti.tmp  2 B  #6fcf9d</span></div><div class="rb"><span class="">linka.txt  36 B  #501cb1</span><span class="">navod.txt  24 B  #f551d9</span></div></div></div></div>
+    <div class="blok" data-k="2"><div class="pozn">Beze změny: <b>📦 krabice (index), 📍 HEAD, 🔖 moje větve (refs/heads), 📝 poznámky v .git, 🧱 objekty v .git</b></div></div>
+  </section>
+
+  <section class="slide pohadka" id="r5-karta">
+    <h2>Karta: pět návratů <span class="mute">technicky</span></h2>
+    <div class="blok" data-k="0"><div class="kmriz"><div class="kpole"><h4>Co dělá</h4><p><code>restore</code> soubory, <code>revert</code> nový opačný commit, <code>reset</code> posune větev, <code>clean</code> smaže nesledované.</p></div><div class="kpole"><h4>Co čte</h4><p>Krabici, zadaný commit, reflog.</p></div><div class="kpole"><h4>Co zapisuje</h4><p>revert commit; reset větev, <code>ORIG_HEAD</code>, reflog; restore jen stůl nebo krabici.</p></div><div class="kpole"><h4>Soubory na stole</h4><p>restore, <code>reset --hard</code> a clean přepisují nebo mažou.</p></div><div class="kpole"><h4>Kdy odmítne</h4><p>revert s rozdělanou prací; <code>clean</code> bez <code>-f</code>.</p></div><div class="kpole"><h4>Jak zpět</h4><p>Commity přes <code>git reflog</code>. Necommitnutou práci ne.</p></div></div></div>
+    <div class="blok" data-k="1"><div class="kvar"><code>git restore --staged soubor</code><span>vyndat z krabice</span><code>git restore -p</code><span>vracet po kouskách</span><code>git reset --soft HEAD~1</code><span>zrušit commit, změny nechat v krabici</span><code>git reset --mixed HEAD~1</code><span>změny nechat jen na stole</span><code>git reset --keep SHA</code><span>zpět bez ztráty rozdělaného</span><code>git revert -m 1 SHA</code><span>vrátit svatební commit</span><code>git clean -n -d -x</code><span>ukázat i ignorované soubory</span><code>git reflog show main</code><span>kde všude větev byla</span></div></div>
+  </section>
+
+  <section class="slide pohadka zastav" id="r5-ukol">
+    <h2>⏸️ Zastav a vyzkoušej <span class="mute">Ztrať a najdi</span></h2>
+    <div class="blok" data-k="0"><div class="term velke"><pre><span class="p">cviceni\priprav.cmd 5</span></pre></div></div>
+    <div class="blok" data-k="1"><ol class="seznam ukoly"><li>Smaž poslední commit tvrdým resetem.</li><li>Ověř, že <code>linka.txt</code> je stará.</li><li>Zachraň commit zpátky.</li></ol></div>
+    <div class="blok" data-k="2"><div class="hlaska">Zastav si prezentaci. Mezerníkem pokračuješ na řešení.</div></div>
+  </section>
+
+  <section class="slide pohadka" id="r5-reseni">
+    <h2>Řešení a kontrola <span class="mute">Ztrať a najdi</span></h2>
+    <div class="blok" data-k="0"><div class="kvar siroka"><code>cd pc</code><span>vejdi do repa</span><code>git log --oneline</code><span>dva commity</span><code>git reset --hard HEAD~1</code><span>jeden zmizel</span><code>type linka.txt</code><span>300</span><code>git reflog</code><span>zmizelý commit je tu pořád</span><code>git reset --hard ORIG_HEAD</code><span>zpátky</span></div></div>
+    <div class="blok" data-k="1"><div class="potreba"><b>Kontrola:</b> <code>git log --oneline</code> ukazuje zase dva commity a v souboru je 350.</div></div>
+  </section>

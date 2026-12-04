@@ -1,0 +1,90 @@
+[
+ {
+  "id": "r4-vetev",
+  "titul": "Rentgen: založit ponk",
+  "vety": [
+   "Technicky: switch mínus c založí větev a přepne na ni.",
+   "Přibyla jen jedna jmenovka a HEAD ukazuje na ni.",
+   "Nezkopíroval se ani jeden soubor. Větev je jen malý soubor s číslem commitu."
+  ]
+ },
+ {
+  "id": "r4-zpet",
+  "titul": "Rentgen: přepnout na jinou větev",
+  "vety": [
+   "Vracíme se na main. Teď se bude hýbat se stolem.",
+   "Soubor linka se přepsal starší verzí a soubor filtr ze stolu zmizel.",
+   "Větev pokus se nezměnila. Filtr je pořád uložený v ní."
+  ]
+ },
+ {
+  "id": "r4-zpet-obsah",
+  "titul": "Rentgen: přepnout na jinou větev: odkud se to vzalo",
+  "vety": [
+   "HEAD teď ukazuje na main, a ten na jiný commit.",
+   "Git rozbalil obsah z toho commitu a přepsal jím soubor na stole.",
+   "V grafu stojíme o commit níž."
+  ]
+ },
+ {
+  "id": "r4-stash",
+  "titul": "Rentgen: git stash -u",
+  "vety": [
+   "Máme rozdělanou práci a potřebujeme čistý stůl. Přidáme mínus u, aby šel do šuplíku i nový soubor.",
+   "V šuplíku přibyla položka. Stůl se vrátil k poslednímu commitu a nový soubor zmizel.",
+   "Moje větve se nezměnily."
+  ]
+ },
+ {
+  "id": "r4-stash-obsah",
+  "titul": "Rentgen: git stash -u: odkud se to vzalo",
+  "vety": [
+   "Šuplík je ve skutečnosti také commit, jen stranou od větví.",
+   "Na stole je zase čistá verze.",
+   "V grafu je vidět jako refs stash."
+  ]
+ },
+ {
+  "id": "r4-apply",
+  "titul": "Rentgen: git stash apply",
+  "vety": [
+   "Apply obsah šuplíku vrátí na stůl, ale v šuplíku ho nechá.",
+   "Soubory jsou zpátky a položka v šuplíku zůstala.",
+   "Teprve drop ji vyhodí. Pop udělá obojí najednou."
+  ]
+ },
+ {
+  "id": "r4-drop",
+  "titul": "Rentgen: git stash drop",
+  "vety": [
+   "Teď šuplík vyprázdníme.",
+   "Zmizela jen položka v šuplíku. Soubory na stole zůstaly.",
+   "Zahozený šuplík se zachraňuje těžko, proto nejdřív zkontroluj stůl."
+  ]
+ },
+ {
+  "id": "r4-karta",
+  "titul": "Karta: větve a šuplík",
+  "vety": [
+   "Karta pro switch, branch a stash.",
+   "A nejužitečnější varianty."
+  ]
+ },
+ {
+  "id": "r4-ukol",
+  "titul": "⏸️ Zastav a vyzkoušej",
+  "vety": [
+   "Teď ty. Na svém počítači spusť přípravu cvičení číslo 4.",
+   "Splň tyhle úkoly. Nic nepokazíš, cvičné repo je jen na hraní.",
+   "Zastav si video. Až to zkusíš, pokračuj na řešení."
+  ]
+ },
+ {
+  "id": "r4-reseni",
+  "titul": "Řešení a kontrola",
+  "vety": [
+   "Tady je řešení krok za krokem. Porovnej si, co ti git napsal.",
+   "A nakonec kontrola. Pokud ti to sedí, máš splněno."
+  ]
+ }
+]

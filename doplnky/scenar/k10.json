@@ -1,0 +1,98 @@
+[
+ {
+  "id": "r10-uvod",
+  "titul": "O dvou kronikách",
+  "vety": [
+   "Kapitola desátá. O dvou kronikách.",
+   "Obě. Jen je potřeba je správně spojit."
+  ]
+ },
+ {
+  "id": "r10-odmitnut",
+  "titul": "Rentgen: odmítnutý push",
+  "vety": [
+   "Doma zkusíme push, ale na hradě je mezitím práce z jiného počítače.",
+   "Nezměnilo se nic, ani u nás, ani na hradě.",
+   "Odmítnutý push nic nepokazí. Jen říká: nejdřív si stáhni, co ti chybí."
+  ]
+ },
+ {
+  "id": "r10-zaloha",
+  "titul": "Rentgen: nejdřív záloha",
+  "vety": [
+   "Před spojováním si zabalíme celé repo do jednoho souboru.",
+   "V repozitáři se nic nezměnilo.",
+   "Z toho souboru jde kdykoli naklonovat přesně dnešní stav."
+  ]
+ },
+ {
+  "id": "r10-fetch",
+  "titul": "Rentgen: podívat se, co je nového",
+  "vety": [
+   "Fetch a status. Ahead jedna, behind jedna: každá kronika má jednu stránku navíc.",
+   "Posunula se jen přihrádka. Naše práce je netknutá.",
+   "Teď víme, s čím spojujeme."
+  ]
+ },
+ {
+  "id": "r10-fetch-obsah",
+  "titul": "Rentgen: podívat se, co je nového: odkud se to vzalo",
+  "vety": [
+   "Naše HEAD je pořád na domácím commitu.",
+   "Soubor na stole je náš.",
+   "Graf ukazuje rozcestí."
+  ]
+ },
+ {
+  "id": "r10-merge",
+  "titul": "Rentgen: spojit obě kroniky",
+  "vety": [
+   "Spojíme přihrádku origin main do naší větve.",
+   "Vznikl spojovací commit. Na stole je naše linka i cizí návod.",
+   "Měnily se různé soubory, proto bez konfliktu."
+  ]
+ },
+ {
+  "id": "r10-merge-obsah",
+  "titul": "Rentgen: spojit obě kroniky: odkud se to vzalo",
+  "vety": [
+   "Main ukazuje na spojovací commit se dvěma rodiči.",
+   "Návod přišel z druhé kroniky.",
+   "Cesty se sešly."
+  ]
+ },
+ {
+  "id": "r10-push",
+  "titul": "Rentgen: a teď už pošťák projde",
+  "vety": [
+   "Znovu push.",
+   "Hrad se posunul na spojovací commit a přihrádka s ním.",
+   "Na druhém počítači stačí pull a oba mají stejnou kroniku."
+  ]
+ },
+ {
+  "id": "r10-recept",
+  "titul": "Recept: dvě kroniky po krocích",
+  "vety": [
+   "Recept na první čtyři kroky: podívat se, zálohovat, zkusit odeslat a stáhnout.",
+   "Druhá polovina: prohlédnout, spojit, odeslat. A únikový východ."
+  ]
+ },
+ {
+  "id": "r10-ukol",
+  "titul": "⏸️ Zastav a vyzkoušej",
+  "vety": [
+   "Teď ty. Na svém počítači spusť přípravu cvičení číslo 10.",
+   "Splň tyhle úkoly. Nic nepokazíš, cvičné repo je jen na hraní.",
+   "Zastav si video. Až to zkusíš, pokračuj na řešení."
+  ]
+ },
+ {
+  "id": "r10-reseni",
+  "titul": "Řešení a kontrola",
+  "vety": [
+   "Tady je řešení krok za krokem. Porovnej si, co ti git napsal.",
+   "A nakonec kontrola. Pokud ti to sedí, máš splněno."
+  ]
+ }
+]
