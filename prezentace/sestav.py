@@ -19,6 +19,7 @@ SLOZKA = Path(__file__).parent
 PRIKLAD = SLOZKA.parent / "priklad"
 # dil: (slozka snimku, slozka scenare, stranka, skript scenare, vystupy prikazu, titulek)
 DILY = [
+    ("snimky_k0", "scenar_k0", "kapitola0.html", "scenar_k0.js", "vystupy0.txt", "Git – díl 0: Než začneme"),
     ("snimky1", "scenar1", "index.html", "scenar1.js", "vystupy.txt", "Git – kapitola 1: O Pepovi a kouzelném albu"),
     ("snimky_k2", "scenar_k2", "kapitola2.html", "scenar_k2.js", "vystupy.txt", "Git – kapitola 2: O hradu na kopci"),
     ("snimky_k3", "scenar_k3", "kapitola3.html", "scenar_k3.js", "vystupy2.txt", "Git – kapitola 3: O svatbě a dvou kuchařích"),
@@ -78,7 +79,7 @@ def sekce_vystupu(vystupy):
 
 def obarvi(radek):
     text = html.escape(radek.expandtabs(4))
-    if re.match(r"[\w./-]+ \$ ", radek):
+    if re.match(r"[\w.~/-]+ \$ ", radek):
         return f'<span class="p">{text}</span>'
     if re.search(r"CONFLICT|rejected|error|Aborting|forced|ROZDIL|missing|corrupt", radek):
         return f'<span class="c">{text}</span>'
@@ -100,7 +101,7 @@ def vloz_vystupy(text, sekce):
         if od is None:
             raise SystemExit(f"V sekci '{jmeno}' chybí řádek začínající '{zacatek}'.")
         # jedna vyzva v celem kurzu (Git Bash): "pc> prikaz" -> "pc $ prikaz"
-        return "\n".join(obarvi(re.sub(r"^([\w./-]+)> ", r"\1 $ ", r)) for r in radky[od:od + int(pocet)])
+        return "\n".join(obarvi(re.sub(r"^([\w.~/-]+)> ", r"\1 $ ", r)) for r in radky[od:od + int(pocet)])
 
     return re.sub(r"<!--vystup (.+?)-->", nahrad, text)
 

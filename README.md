@@ -7,6 +7,7 @@ gitu, českým překladem toho, co git píše, shrnutím „jak si to ověřit�
 
 | Kapitola | Soubor | Obsah |
 |---|---|---|
+| 0 | `prezentace/kapitola0.html` | instalace, Git Bash, GitHub, SSH klíč, stažení kurzu |
 | 1 | `prezentace/index.html` | init, status, add, commit |
 | 2 | `prezentace/kapitola2.html` | remote, push, clone, fetch, pull, odmítnutý push |
 | 3 | `prezentace/kapitola3.html` | merge a jeho možnosti, rozjetá linie (ahead/behind), konflikty textu i binárek |

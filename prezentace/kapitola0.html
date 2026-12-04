@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Git – díl 0: Než začneme</title>
+<link rel="stylesheet" href="styl.css">
+<link rel="stylesheet" href="git.css">
+<link rel="stylesheet" href="scena.css">
+<link rel="stylesheet" href="doplnky.css">
+</head>
+<body>
+<!-- GENEROVANO skriptem sestav.py ze sablona.html a snimky/*.html - neupravovat rucne -->
+<div id="stage">
+  <div class="bg"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="logo"><b>EPT</b><span>tým programátorů</span></div>
+  <section class="slide uvod pohadka" id="n-uvod">
+    <div class="blok" data-k="0"><div class="mala">DÍL NULA</div><h1>Než se otevře <span class="grad">pohádka</span></h1></div>
+    <div class="blok" data-k="1"><img class="obr vyskoc" src="obrazky/ted_ty.png" alt="" style="height: 320px;"></div>
+  </section>
+
+  <section class="slide pohadka" id="n-stahni">
+    <h2>Instalace Gitu <span class="mute">Windows</span></h2>
+    <div class="blok" data-k="0"><div class="preklad"><code>git-scm.com/download/win</code><span>oficiální stránka Git for Windows</span><code>64-bit Git for Windows Setup</code><span>stáhni a spusť</span><code>winget install --id Git.Git -e</code><span>totéž jedním příkazem v PowerShellu, když máš winget</span></div></div>
+    <div class="blok" data-k="1"><div class="hlaska">Stahuj jen z oficiální stránky. Skřítci z jiných webů nosí v ranci nevítané hosty.</div></div>
+  </section>
+
+  <section class="slide pohadka" id="n-volby">
+    <h2>Co se instalátor ptá <span class="mute">stačí potvrzovat</span></h2>
+    <div class="blok" data-k="0"><div class="preklad"><code>Select Components</code><span>nech výchozí, Git Bash i Git LFS tam jsou</span><code>default editor</code><span>klidně změň na Notepad, jestli neznáš Vim</span><code>initial branch</code><span>vyber „Override“ a jméno main</span><code>line ending conversions</code><span>nech výchozí, v kurzu si to u svého repa vypneme</span><code>ostatní obrazovky</code><span>Next, Next, Install</span></div></div>
+    <div class="blok" data-k="1"><div class="hlaska">Texty obrazovek se mezi verzemi trochu liší. Když si nejsi jistý, nech výchozí volbu.</div></div>
+  </section>
+
+  <section class="slide pohadka" id="n-bash">
+    <h2>Otevři Git Bash <span class="mute">tady budeme celý kurz</span></h2>
+    <div class="blok" data-k="0"><div class="preklad"><code>Start → Git Bash</code><span>černé okno s barevnou výzvou</span><code>pravé tlačítko ve složce → Open Git Bash here</code><span>okno rovnou v té složce</span><code>Shift+Insert</code><span>vložit text</span><code>Enter</code><span>spustit řádek</span><code>šipka nahoru</code><span>předchozí příkaz</span></div></div>
+    <div class="blok" data-k="1"><div class="term male"><pre><span class="p">~ $ git --version</span>
+git version 2.45.2.windows.1</pre></div></div>
+    <div class="blok" data-k="2"><div class="hlaska">Kurz potřebuje aspoň verzi 2.28. Příkazy switch a restore umí git od verze 2.23, starší zná jen checkout.</div></div>
+  </section>
+
+  <section class="slide pohadka" id="n-okno">
+    <h2>Pět slov, kterými se v Bashi chodí <span class="mute">pwd, ls, cd, mkdir, cat</span></h2>
+    <div class="sloupy"><div class="blok" data-k="0"><div class="term male"><pre><span class="p">~ $ pwd</span>
+/c/Users/pepa
+<span class="p">~ $ mkdir pokus</span>
+<span class="p">~ $ cd pokus</span>
+<span class="p">~/pokus $ pwd</span>
+/c/Users/pepa/pokus</pre></div></div><div class="blok" data-k="1"><div class="term male"><pre><span class="p">~/pokus $ echo &#x27;ahoj&#x27; &gt; prvni.txt</span>
+<span class="p">~/pokus $ ls</span>
+prvni.txt
+<span class="p">~/pokus $ cat prvni.txt</span>
+ahoj
+<span class="p">~/pokus $ cd ..</span>
+<span class="p">~ $ ls</span>
+pokus
+</pre></div></div></div>
+    <div class="blok" data-k="2"><div class="preklad"><code>pwd</code><span>kde stojím</span><code>ls</code><span>co tu leží</span><code>mkdir pokus</code><span>nová složka</span><code>cd pokus / cd ..</code><span>dovnitř / o patro výš</span><code>echo 'text' &gt; soubor</code><span>zapsat do souboru (přepíše ho)</span><code>cat soubor</code><span>ukázat obsah</span><code>~</code><span>tvoje domovská složka</span></div></div>
+  </section>
+
+  <section class="slide pohadka" id="n-jmeno">
+    <h2>Představ se Gitíkovi <span class="mute">jednou na každém počítači</span></h2>
+    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">~ $ git config --global user.name &quot;Pepa&quot;</span>
+<span class="p">~ $ git config --global user.email &quot;pepa@example.com&quot;</span>
+<span class="p">~ $ git config --global init.defaultBranch main</span>
+<span class="p">~ $ git config --global --list</span>
+user.name=Pepa
+user.email=pepa@example.com
+init.defaultbranch=main</pre></div></div>
+    <div class="blok" data-k="1"><div class="preklad"><code>--global</code><span>platí pro všechna tvoje repa na tomto PC</span><code>user.name, user.email</code><span>podpis na každém commitu; ve veřejném repu je vidět</span><code>init.defaultBranch main</code><span>nové repo začne větví main</span></div></div>
+  </section>
+
+  <section class="slide pohadka" id="n-github">
+    <h2>Účet na GitHubu <span class="mute">hrad na kopci</span></h2>
+    <div class="blok" data-k="0"><div class="preklad"><code>github.com → Sign up</code><span>e-mail, heslo, uživatelské jméno</span><code>potvrď e-mail</code><span>přijde ti kód</span><code>Settings → Password and authentication</code><span>zapni dvoufázové ověření</span><code>Settings → Emails</code><span>Keep my email addresses private = náhradní adresa</span></div></div>
+    <div class="blok" data-k="1"><div class="hlaska">Git je program na tvém PC. GitHub je web, kde bydlí kopie. Nepleť si je.</div></div>
+  </section>
+
+  <section class="slide pohadka" id="n-klic">
+    <h2>SSH klíč <span class="mute">klíč od hradní brány</span></h2>
+    <div class="blok" data-k="0"><div class="preklad"><code>ssh-keygen -t ed25519 -C "pepa@example.com"</code><span>vyrobí dvojici klíčů; na dotaz na soubor jen Enter, heslo zvol</span><code>cat ~/.ssh/id_ed25519.pub</code><span>vypíše veřejnou část, tu zkopíruj</span><code>GitHub → Settings → SSH and GPG keys → New SSH key</code><span>vlož a ulož</span><code>ssh -T git@github.com</code><span>zkouška brány; poprvé potvrď yes</span><code>Hi pepa! You've successfully authenticated…</code><span>brána tě poznala</span></div></div>
+    <div class="blok" data-k="1"><div class="hlaska">Soubor s .pub smíš ukázat komukoli. Ten bez .pub nikomu a nikdy.</div></div>
+  </section>
+
+  <section class="slide pohadka" id="n-kurz">
+    <h2>Stáhni si soubory kurzu <span class="mute">ať máš totéž co na obrazovce</span></h2>
+    <div class="blok" data-k="0"><div class="preklad"><code>git clone https://github.com/Prichystal72/git_vysvetleni.git ~/kurz</code><span>stáhne kurz do složky kurz (bez klíče, repo je veřejné)</span><code>mkdir -p ~/dilna/zkouska &amp;&amp; cd ~/dilna/zkouska</code><span>vlastní složka na zkoušení</span><code>bash ~/kurz/cviceni/priprav.sh 1</code><span>položí soubory linky jako v pohádce</span><code>ls</code><span>linka.pro, linka.tsm a další</span></div></div>
+    <div class="blok" data-k="1"><div class="hlaska">Do složky kurz nepiš. Je to knihovna, dílna je vedle.</div></div>
+  </section>
+
+  <section class="slide uvod pohadka" id="n-konec">
+    <h1 data-k="0">Nářadí leží na stole. <span class="grad">Bylo nebylo…</span></h1>
+    <div class="rada" data-k="0"><a class="odznak" href="index.html">Kapitola 1 ▶</a><button id="znovu" class="odznak" style="cursor: pointer;">↺ Přehrát znovu</button></div>
+  </section>
+
+  <div id="titulek"></div>
+  <div id="ovl">
+    <button id="zpet" title="Krok zpět (←)">◀</button>
+    <button id="hraj" title="Přehrát / pauza (mezerník)">▶ Přehrát</button>
+    <button id="dal" title="Další krok (→)">▶</button>
+    <select id="kapitola" title="Skok na snímek"></select>
+  </div>
+  <div id="start">
+    <button id="spust">▶ Spustit prezentaci se zvukem</button>
+    <small>Mezerník = pauza · šipky = ručně · nabídka dole = skok na snímek</small>
+  </div>
+</div>
+<script src="scenar_k0.js"></script>
+<script src="prezentace.js"></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+
+===== VERZE =====
+~> git --version
+git version 2.45.2.windows.1
+
+===== OKNO =====
+~> pwd
+/c/Users/pepa
+~> mkdir pokus
+~> cd pokus
+~/pokus> pwd
+/c/Users/pepa/pokus
+~/pokus> echo 'ahoj' > prvni.txt
+~/pokus> ls
+prvni.txt
+~/pokus> cat prvni.txt
+ahoj
+~/pokus> cd ..
+~> ls
+pokus
+
+===== JMENO =====
+~> git config --global user.name "Pepa"
+~> git config --global user.email "pepa@example.com"
+~> git config --global init.defaultBranch main
+~> git config --global --list
+user.name=Pepa
+user.email=pepa@example.com
+init.defaultbranch=main
