@@ -1,88 +1,88 @@
 #!/bin/sh
-# Dohnani kurzu: sh dohnat.sh <cislo kapitoly>. Existujici ~/git_kurz neprepisuje ani nemaze.
+# Dohnani kurzu: sh dohnat.sh <cislo kapitoly>. Existujici ~/dilna neprepisuje ani nemaze.
 [ -n "$1" ] || { echo "Pouziti: sh dohnat.sh cislo_kapitoly"; exit 1; }
-[ -e ~/git_kurz ] && { echo "Slozka ~/git_kurz uz existuje. Prejmenuj ji a spust znovu."; exit 1; }
+[ -e ~/dilna ] && { echo "Slozka ~/dilna uz existuje. Prejmenuj ji a spust znovu."; exit 1; }
 export GIT_EDITOR=true GIT_PAGER=cat
 export GIT_SEQUENCE_EDITOR="sed -i -e '2,\$s/^pick/fixup/'"
-hotovo() { echo; echo "Hotovo. Remote je lokalni slozka ~/git_kurz/hrad.git. Pokracuj: cd ~/git_kurz/projekt"; exit 0; }
+hotovo() { echo; echo "Hotovo. Remote je lokalni slozka ~/dilna/server.git. Pokracuj: cd ~/dilna/pc"; exit 0; }
 [ "$1" -le 1 ] && hotovo
 echo "=== kapitola 1 ==="
 git --version
-mkdir ~/git_kurz
-cd ~/git_kurz
-git init -b main projekt
-cd projekt
+mkdir ~/dilna
+cd ~/dilna
+git init -b main pc
+cd pc
 git config user.name "Tvoje Jmeno"
 git config user.email "ty@example.com"
 git config core.autocrlf false
 git config --list --local
-echo "dopravnik = 300" > linka.txt
+echo "dopravnik = 300" > linka.tsm
 git status
-git add linka.txt
+git add linka.tsm
 git status
-git commit -m "Prvni verze"
+git commit -m "Prvni verze linky"
 git log --oneline
 git status
-echo "dopravnik = 350" > linka.txt
+echo "dopravnik = 350" > linka.tsm
 git diff
-git add linka.txt
+git add linka.tsm
 git diff --staged
 git commit -m "Dopravnik 350"
-echo "zapni vypinac" > navod.txt
-git add navod.txt
+echo "zapni vypinac" > poznamky.txt
+git add poznamky.txt
 git commit --amend -m "Dopravnik 350 a navod"
 git log --oneline
 [ "$1" -le 2 ] && hotovo
 echo "=== kapitola 2 ==="
-cd ~/git_kurz/projekt
-git init -q --bare -b main ~/git_kurz/hrad.git
-git remote add origin ../hrad.git
+cd ~/dilna/pc
+git init -q --bare -b main ~/dilna/server.git
+git remote add origin ../server.git
 git remote -v
 git push -u origin main
 git status
 cd ..
-git clone -c core.autocrlf=false hrad.git kolega
-cd kolega
+git clone -c core.autocrlf=false server.git stroj
+cd stroj
 git config user.name "Franta"
 git config user.email "franta@example.com"
-echo "dopravnik = 400" > linka.txt
+echo "dopravnik = 400" > linka.tsm
 git commit -am "Franta: dopravnik 400"
 git push
-cd ../projekt
+cd ../pc
 git fetch
 git status
-cat linka.txt
+cat linka.tsm
 git log --oneline origin/main
 git pull --ff-only
-cat linka.txt
-cd ../kolega
+cat linka.tsm
+cd ../stroj
 git switch -c pokus
 echo "zkouska" > pokus.txt
 git add pokus.txt
 git commit -m "Pokus"
 git push -u origin pokus
-cd ../projekt
+cd ../pc
 git fetch
 git switch pokus
 git switch main
-cd ../kolega
+cd ../stroj
 git switch main
 git branch -D pokus
 git push origin --delete pokus
-cd ../projekt
+cd ../pc
 git fetch --prune
 git branch -vv
 git branch -D pokus
 [ "$1" -le 3 ] && hotovo
 echo "=== kapitola 3 ==="
-cd ~/git_kurz/projekt
+cd ~/dilna/pc
 git switch -c rychlost
-echo "dopravnik = 450" > linka.txt
+echo "dopravnik = 450" > linka.tsm
 git commit -am "Rychlost 450"
 git switch main
 git merge rychlost
 git switch -c navod
-echo "zkontroluj tlak" >> navod.txt
+echo "zkontroluj tlak" >> poznamky.txt
 git commit -am "Navod: tlak"
 git switch main
 echo "pas = 170" > pas.txt
@@ -91,40 +91,40 @@ git commit -m "Pas"
 git merge --no-edit navod
 git log --oneline --graph -5
 git switch -c rychle
-echo "dopravnik = 500" > linka.txt
+echo "dopravnik = 500" > linka.tsm
 git commit -am "Rychle 500"
 git switch main
-echo "dopravnik = 200" > linka.txt
+echo "dopravnik = 200" > linka.tsm
 git commit -am "Opatrne 200"
 git merge rychle
-cat linka.txt
+cat linka.tsm
 git status
-echo "dopravnik = 480" > linka.txt
-git add linka.txt
+echo "dopravnik = 480" > linka.tsm
+git add linka.tsm
 git commit --no-edit
 git status
 git switch -c rychle2
-echo "dopravnik = 600" > linka.txt
+echo "dopravnik = 600" > linka.tsm
 git commit -am "Rychle 600"
 git switch main
-echo "dopravnik = 150" > linka.txt
+echo "dopravnik = 150" > linka.tsm
 git commit -am "Opatrne 150"
 git merge rychle2
 git merge --abort
 git status
 git merge -X theirs --no-edit rychle2
-cat linka.txt
+cat linka.tsm
 git push
 [ "$1" -le 4 ] && hotovo
 echo "=== kapitola 4 ==="
-cd ~/git_kurz/projekt
-git switch -c experiment
+cd ~/dilna/pc
+git switch -c zkouska-rychlost
 echo "filtr" > filtr.txt
 git add filtr.txt
 git commit -m "Filtr"
 git switch main
 ls
-git switch experiment
+git switch zkouska-rychlost
 ls
 git switch main
 git branch
@@ -134,29 +134,29 @@ git switch -
 git switch -
 git switch --detach HEAD~2
 git status
-cat linka.txt
+cat linka.tsm
 git switch main
-echo "dopravnik = 999" > linka.txt
+echo "dopravnik = 999" > linka.tsm
 echo "nove" > nove.txt
 git stash -u
 git status
 git stash list
 git stash pop
 git status --short
-git restore linka.txt
+git restore linka.tsm
 rm nove.txt
 [ "$1" -le 5 ] && hotovo
 echo "=== kapitola 5 ==="
-cd ~/git_kurz/projekt
-echo "omyl" > linka.txt
-git restore linka.txt
-cat linka.txt
+cd ~/dilna/pc
+echo "omyl" > linka.tsm
+git restore linka.tsm
+cat linka.tsm
 echo "tajne" > heslo.txt
 git add heslo.txt
 git restore --staged heslo.txt
 git status
 rm heslo.txt
-echo "dopravnik = 900" > linka.txt
+echo "dopravnik = 900" > linka.tsm
 git commit -am "Chyba 900"
 git revert --no-edit HEAD
 git log --oneline -3
@@ -181,21 +181,21 @@ git clean -f
 git push
 [ "$1" -le 6 ] && hotovo
 echo "=== kapitola 6 ==="
-cd ~/git_kurz/projekt
-git switch experiment
+cd ~/dilna/pc
+git switch zkouska-rychlost
 echo "hlidat teplotu" > teplota.txt
 git add teplota.txt
 git commit -m "Teplota"
 git switch main
-git cherry-pick experiment
+git cherry-pick zkouska-rychlost
 ls
-cd ../kolega
+cd ../stroj
 git pull
 echo "od Franty" > franta.txt
 git add franta.txt
 git commit -m "Franta: poznamka"
 git push
-cd ../projekt
+cd ../pc
 echo "ode mne" > ja.txt
 git add ja.txt
 git commit -m "Moje poznamka"
@@ -234,24 +234,24 @@ git status
 git push
 [ "$1" -le 7 ] && hotovo
 echo "=== kapitola 7 ==="
-cd ~/git_kurz/projekt
+cd ~/dilna/pc
 ls .git
 git cat-file -p HEAD
 git ls-tree HEAD
-git rev-parse HEAD:linka.txt
-git cat-file -p HEAD:linka.txt
+git rev-parse HEAD:linka.tsm
+git cat-file -p HEAD:linka.tsm
 git count-objects -v
 git gc
 git count-objects -v
 git fsck
-sha256sum linka.txt
+sha256sum linka.tsm
 git switch --detach v1.0
 ls
 git switch main
-sha256sum linka.txt
+sha256sum linka.tsm
 [ "$1" -le 8 ] && hotovo
 echo "=== kapitola 8 ==="
-cd ~/git_kurz/projekt
+cd ~/dilna/pc
 echo "*.log" > .gitignore
 echo "zaznam" > beh.log
 git status
@@ -266,7 +266,7 @@ git rm --cached cache.tmp
 git add .gitignore
 git commit -m "Cache ven"
 ls
-git mv navod.txt obsluha.txt
+git mv poznamky.txt obsluha.txt
 git status --short
 git commit -m "Prejmenovani"
 git rm teplota.txt
@@ -289,11 +289,11 @@ echo "velka data" > kufr.bin
 git add .gitattributes kufr.bin
 git commit -m "Kufr"
 git cat-file -p HEAD:kufr.bin
-cd ../projekt
+cd ../pc
 git push
 [ "$1" -le 9 ] && hotovo
 echo "=== kapitola 9 ==="
-cd ~/git_kurz/projekt
+cd ~/dilna/pc
 git log --oneline v1.0..HEAD
 git diff --stat v1.0..HEAD
 git archive -o ../verze.zip v1.0
@@ -301,8 +301,8 @@ ls ..
 git bundle create ../balik.bundle --all
 cd ..
 git clone balik.bundle zbalicku
-cd projekt
-git blame linka.txt
+cd pc
+git blame linka.tsm
 git log -S "dopravnik = 900" --oneline
 git log --diff-filter=D --oneline -- teplota.txt
 git restore --source=v1.0 teplota.txt
@@ -318,14 +318,14 @@ git worktree remove ../druhy-stul
 git push
 [ "$1" -le 10 ] && hotovo
 echo "=== kapitola 10 ==="
-cd ~/git_kurz/projekt
-cd ../kolega
+cd ~/dilna/pc
+cd ../stroj
 git pull
 echo "z prace" > prace.txt
 git add prace.txt
 git commit -m "Z prace"
 git push
-cd ../projekt
+cd ../pc
 echo "z domova" > domov.txt
 git add domov.txt
 git commit -m "Z domova"
@@ -339,7 +339,7 @@ git push
 git status -sb
 [ "$1" -le 11 ] && hotovo
 echo "=== kapitola 11 ==="
-cd ~/git_kurz/projekt
+cd ~/dilna/pc
 git switch -c prestavba
 echo "krok A" > kroky.txt
 git add kroky.txt
@@ -370,7 +370,7 @@ git branch -D prestavba spodni horni
 git push
 [ "$1" -le 12 ] && hotovo
 echo "=== kapitola 12 ==="
-cd ~/git_kurz
+cd ~/dilna
 git init -b main knihovna
 cd knihovna
 git config user.name "Tvoje Jmeno"
@@ -379,14 +379,14 @@ echo "ventil" > ventil.txt
 git add ventil.txt
 git commit -m "Knihovna"
 cd ..
-git clone projekt dilna
-cd dilna
+git clone pc pokusy
+cd pokusy
 git config user.name "Tvoje Jmeno"
 git config user.email "ty@example.com"
 git -c protocol.file.allow=always submodule add ../knihovna lib
 git commit -m "Pridana knihovna"
 git submodule status
-cd ~/git_kurz/projekt
+cd ~/dilna/pc
 git notes add -m "Overeno na stroji"
 git log -1
 git switch -c oprava
@@ -400,8 +400,8 @@ git update-ref refs/heads/zalozni HEAD~1
 git branch
 git branch -D zalozni oprava
 cd ..
-git clone --depth 1 --no-local projekt melky
+git clone --depth 1 --no-local pc melky
 git -C melky log --oneline
-cd projekt
+cd pc
 git push
 hotovo

@@ -11,8 +11,8 @@ def kap7(k):
     k.rentgen("r7-gc", "Rentgen: git gc", [["gc", "-q"]], [
         "Úklid kabely. Gc zabalí volné objekty do balíku.", "Změnil se jen způsob uložení objektů.",
         "Čísla commitů, větve ani soubory se nezměnily."])
-    k.g("projekt", "reset", "-q", "--hard", "HEAD~1")
-    k.g("projekt", "reflog", "expire", "--expire=now", "--all")
+    k.g("pc", "reset", "-q", "--hard", "HEAD~1")
+    k.g("pc", "reflog", "expire", "--expire=now", "--all")
     k.rentgen("r7-fsck", "Rentgen: git fsck", [["fsck", "--unreachable"]], [
         "Smazali jsme commit a i reflog. Fsck najde objekty, na které nic neukazuje.", "Fsck nic nemění.",
         "Dokud je gc neuklidí, jdou ještě zachránit."])
@@ -30,8 +30,8 @@ def kap7(k):
 # ---------------------------------------------------------------- kapitola 8: poradek
 def kap8(k):
     k.zaklad(server=False)
-    k.commit("projekt", "Omylem i vystup", beh__log="stary log\n")
-    k.zapis("projekt/.gitignore", "*.log\n")
+    k.commit("pc", "Omylem i vystup", beh__log="stary log\n")
+    k.zapis("pc/.gitignore", "*.log\n")
     k.rentgen("r8-ignore", "Rentgen: .gitignore nestačí", [["status", "--short"], ["check-ignore", "-v", "--no-index", "beh.log"]], [
         "Do gitignore jsme napsali hvězdička tečka log. Soubor beh log už ale v gitu je.",
         "Nezměnilo se nic. Check ignore potvrdí, které pravidlo sedí.",
@@ -40,7 +40,7 @@ def kap8(k):
                                                     ["commit", "-m", "Log uz nesledovat"]], [
         "Rm s přepínačem cached vyřadí soubor ze sledování.", "Z krabice zmizel, na stole zůstal.",
         "Pozor, ostatním ho příští pull ze stolu smaže."])
-    k.rentgen("r8-mv", "Rentgen: git mv", [["mv", "navod.txt", "obsluha.txt"], ["status", "--short"]], [
+    k.rentgen("r8-mv", "Rentgen: git mv", [["mv", "poznamky.txt", "obsluha.txt"], ["status", "--short"]], [
         "Přejmenování přes git mv.", "Na stole i v krabici je nové jméno se stejným číslem obsahu.",
         "Git přejmenování neukládá, pozná ho podle stejného obsahu."])
     k.karta("r8-karta", "Karta: pořádek", "technicky", [
@@ -58,8 +58,8 @@ def kap8(k):
 # ---------------------------------------------------------------- kapitola 9: finty
 def kap9(k):
     k.zaklad(server=False)
-    k.commit("projekt", "Dopravnik 350", linka__txt=linka(dopravnik=350))
-    k.rentgen("r9-blame", "Rentgen: kdo a kdy", [["blame", "linka.txt"]], [
+    k.commit("pc", "Dopravnik 350", linka__tsm=linka(dopravnik=350))
+    k.rentgen("r9-blame", "Rentgen: kdo a kdy", [["blame", "linka.tsm"]], [
         "Blame u každého řádku ukáže commit, který ho naposledy změnil.", "Jen čte.", "Hledání konkrétní hodnoty umí log mínus velké S."])
     k.rentgen("r9-archive", "Rentgen: git archive", [["archive", "-o", "../verze.zip", "HEAD"]], [
         "Archive zabalí soubory jedné verze bez historie.", "V repozitáři se nic nezměnilo.", "Zip vznikl mimo repo."])
@@ -93,21 +93,21 @@ def kap12(k):
         "Submodul vloží cizí repo do podsložky.",
         "Do krabice se nezapsaly soubory knihovny, jen číslo jejího commitu. Přibyl soubor gitmodules.",
         "Po klonu je potřeba submodule update s přepínačem init."])
-    k.g("projekt", "push", "-q")
+    k.g("pc", "push", "-q")
     k.rentgen("r12-notes", "Rentgen: git notes", [["notes", "add", "-m", "Overeno na stroji"], ["log", "-1"]], [
         "Poznámka ke commitu, která nezmění jeho číslo.", "Přibyly objekty a skrytá reference pro poznámky. Commit zůstal stejný.",
         "Poznámky se samy neposílají."], limit=11)
-    k.g("projekt", "switch", "-q", "-c", "oprava")
-    k.commit("projekt", "Oprava navodu", navod__txt="1. zapni hlavni vypinac\n2. zkontroluj tlak\n")
+    k.g("pc", "switch", "-q", "-c", "oprava")
+    k.commit("pc", "Oprava navodu", poznamky__txt="1. zapni hlavni vypinac\n2. zkontroluj tlak\n")
     k.rentgen("r12-patch", "Rentgen: poslat změnu jako soubor", [["format-patch", "-1", "-o", "../posta"],
                                                                  ["switch", "main"], ["am", "../posta/0001-Oprava-navodu.patch"]], [
         "Format patch udělá z commitu soubor. Am ho jinde zase promění v commit.",
         "Na main vznikl commit se stejnou zprávou a autorem.", "Takhle se přenáší změny e-mailem nebo na flashce."],
-        soubor="navod.txt", vety2=["Main ukazuje na nový commit.", "Návod je opravený.", "Graf ukazuje obě kopie."])
+        soubor="poznamky.txt", vety2=["Main ukazuje na nový commit.", "Návod je opravený.", "Graf ukazuje obě kopie."])
     k.rentgen("r12-updateref", "Rentgen: git update-ref", [["update-ref", "refs/heads/zaloha", "HEAD~1"]], [
         "Nejnižší úroveň: jmenovku zapíšeme ručně.", "Přibyla jen reference.",
         "V běžné práci použij git branch, ten hlídá chyby."])
-    k.rentgen("r12-shallow", "Rentgen: mělký klon", [["clone", "--depth", "1", "file://" + (k.d.koren / "hrad.git").as_posix(), "../melky"]], [
+    k.rentgen("r12-shallow", "Rentgen: mělký klon", [["clone", "--depth", "1", "file://" + (k.d.koren / "server.git").as_posix(), "../melky"]], [
         "Mělký klon stáhne jen poslední commit.", "V našem repu se nic nezměnilo.",
         "Hodí se u velkých rep. Celou historii doplní fetch s přepínačem unshallow."])
     k.prepinace("r12-dalsi", "Další kouzla z tlusté knihy", [

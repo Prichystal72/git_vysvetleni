@@ -1,242 +1,242 @@
 
 ##### KAPITOLA 1 #####
-projekt> git init -b main
-Initialized empty Git repository in C:/dilna/projekt/.git/
-projekt> git add linka.txt
-projekt> git commit -m "Prvni verze linky"
-[main (root-commit) 5e177a3] Prvni verze linky
+pc> git init -b main
+Initialized empty Git repository in C:/dilna/pc/.git/
+pc> git add linka.tsm
+pc> git commit -m "Prvni verze linky"
+[main (root-commit) 5beb362] Prvni verze linky
  1 file changed, 3 insertions(+)
- create mode 100644 linka.txt
-projekt> git diff
-diff --git a/linka.txt b/linka.txt
+ create mode 100644 linka.tsm
+pc> git diff
+diff --git a/linka.tsm b/linka.tsm
 index 3847e22..7a57879 100644
---- a/linka.txt
-+++ b/linka.txt
+--- a/linka.tsm
++++ b/linka.tsm
 @@ -1,3 +1,3 @@
 -dopravnik = 300
 +dopravnik = 350
  otoc = 95
  pas = 160
-projekt> git commit --amend -m "Dopravnik 350 a navod"
-[main d1729e3] Dopravnik 350 a navod
+pc> git commit --amend -m "Dopravnik 350 a navod"
+[main f73cdaa] Dopravnik 350 a navod
  Date: Sat Mar 14 09:52:00 2026 +0100
  2 files changed, 2 insertions(+), 1 deletion(-)
- create mode 100644 navod.txt
+ create mode 100644 poznamky.txt
 
 ##### KAPITOLA 2 #####
-projekt> git remote add origin ../hrad.git
-projekt> git remote -v
-origin	../hrad.git (fetch)
-origin	../hrad.git (push)
-projekt> git push -u origin main
+pc> git remote add origin ../server.git
+pc> git remote -v
+origin	../server.git (fetch)
+origin	../server.git (push)
+pc> git push -u origin main
 branch 'main' set up to track 'origin/main'.
-To ../hrad.git
+To ../server.git
  * [new branch]      main -> main
-projekt> git fetch origin
-From ../hrad
-   824f000..f0f0cf4  main       -> origin/main
-projekt> git pull --ff-only
-Updating 824f000..f0f0cf4
+pc> git fetch origin
+From ../server
+   d39577c..2bcd735  main       -> origin/main
+pc> git pull --ff-only
+Updating d39577c..2bcd735
 Fast-forward
- linka.txt | 2 +-
+ linka.tsm | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
-projekt> git fetch
-From ../hrad
+pc> git fetch
+From ../server
  * [new branch]      pokus      -> origin/pokus
-projekt> git switch pokus
+pc> git switch pokus
 branch 'pokus' set up to track 'origin/pokus'.
 Switched to a new branch 'pokus'
-projekt> git fetch --prune
-From ../hrad
+pc> git fetch --prune
+From ../server
  - [deleted]         (none)     -> origin/pokus
-projekt> git branch -vv
-* main  f0f0cf4 [origin/main] Franta: dopravnik 350
-  pokus 592490a [origin/pokus: gone] Franta: pokus
+pc> git branch -vv
+* main  2bcd735 [origin/main] Franta: dopravnik 350
+  pokus 42c9190 [origin/pokus: gone] Franta: pokus
 
 ##### KAPITOLA 3 #####
-projekt> git merge rychlost
-Updating 824f000..d265111
+pc> git merge rychlost
+Updating d39577c..4914f88
 Fast-forward
- linka.txt | 2 +-
+ linka.tsm | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
-projekt> git merge-base main navod
-d26511185fe9d17bc221722e497773cb6e77728b
-projekt> git merge --no-edit navod
+pc> git merge-base main navod
+4914f88c0e2d08527523174d2e77d3c8d208b099
+pc> git merge --no-edit navod
 Merge made by the 'ort' strategy.
- navod.txt | 1 +
+ poznamky.txt | 1 +
  1 file changed, 1 insertion(+)
-projekt> git merge rychle
-Auto-merging linka.txt
-CONFLICT (content): Merge conflict in linka.txt
+pc> git merge rychle
+Auto-merging linka.tsm
+CONFLICT (content): Merge conflict in linka.tsm
 Automatic merge failed; fix conflicts and then commit the result.
-projekt> git status --short
-UU linka.txt
-projekt> git merge --abort
-projekt> git merge -X theirs --no-edit rychle
-Auto-merging linka.txt
+pc> git status --short
+UU linka.tsm
+pc> git merge --abort
+pc> git merge -X theirs --no-edit rychle
+Auto-merging linka.tsm
 Merge made by the 'ort' strategy.
- linka.txt | 2 +-
+ linka.tsm | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 ##### KAPITOLA 4 #####
-projekt> git switch -c pokus
+pc> git switch -c pokus
 Switched to a new branch 'pokus'
-projekt> git switch main
+pc> git switch main
 Switched to branch 'main'
-projekt> git stash push -u -m "rozdelana otoc"
+pc> git stash push -u -m "rozdelana otoc"
 Saved working directory and index state On main: rozdelana otoc
-projekt> git stash apply
+pc> git stash apply
 On branch main
 Changes not staged for commit:
   (use "git add <file>..." to update what will be committed)
   (use "git restore <file>..." to discard changes in working directory)
-	modified:   linka.txt
+	modified:   linka.tsm
 
 Untracked files:
   (use "git add <file>..." to include in what will be committed)
 	nove.txt
 
 no changes added to commit (use "git add" and/or "git commit -a")
-projekt> git stash drop
-Dropped refs/stash@{0} (216bac45a72f7d9a4bcd9d09681440342ffc67d2)
+pc> git stash drop
+Dropped refs/stash@{0} (dfe99c278ed6870b3adfc8305e6203ac45efa6e4)
 
 ##### KAPITOLA 5 #####
-projekt> git restore linka.txt
-projekt> git restore --source=HEAD~1 linka.txt
-projekt> git revert --no-edit HEAD
-[main d7ed996] Revert "Chyba: dopravnik 900"
+pc> git restore linka.tsm
+pc> git restore --source=HEAD~1 linka.tsm
+pc> git revert --no-edit HEAD
+[main c2acb21] Revert "Chyba: dopravnik 900"
  Date: Sat Mar 14 09:41:00 2026 +0100
  1 file changed, 1 insertion(+), 1 deletion(-)
-projekt> git reset --hard HEAD~2
-HEAD is now at 824f000 Pridan navod
-projekt> git reset --keep ORIG_HEAD
-projekt> git clean -n -d
+pc> git reset --hard HEAD~2
+HEAD is now at d39577c Pridan navod
+pc> git reset --keep ORIG_HEAD
+pc> git clean -n -d
 Would remove log/
 Would remove smeti.tmp
-projekt> git clean -f -d
+pc> git clean -f -d
 Removing log/
 Removing smeti.tmp
 
 ##### KAPITOLA 6 #####
-projekt> git cherry-pick pokus~1
-[main b76e134] Oprava: navod
+pc> git cherry-pick pokus~1
+[main bd95db5] Oprava: navod
  Date: Sat Mar 14 09:11:00 2026 +0100
  1 file changed, 1 insertion(+)
-projekt> git tag -a v1.0 -m "Nahrano do stroje"
-projekt> git push origin main v1.0
-To ../hrad.git
-   824f000..b76e134  main -> main
+pc> git tag -a v1.0 -m "Nahrano do stroje"
+pc> git push origin main v1.0
+To ../server.git
+   d39577c..bd95db5  main -> main
  * [new tag]         v1.0 -> v1.0
-projekt> git merge --squash -X theirs pokus
+pc> git merge --squash -X theirs pokus
 Squash commit -- not updating HEAD
 Automatic merge went well; stopped before committing as requested
-projekt> git commit -m "Pokus hotovy"
-[main 46a2052] Pokus hotovy
+pc> git commit -m "Pokus hotovy"
+[main 2f9a4b1] Pokus hotovy
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 ##### KAPITOLA 7 #####
-projekt> git cat-file -p HEAD
-tree 49048429412d17e347cc9979d89303d6bdef3fd7
-parent 1c135e77b2243545bb60083071ee0b900730a921
+pc> git cat-file -p HEAD
+tree 9ed5cd00299dea06818dca366bd6516e1bedff7c
+parent de8fe94b9d9df7b37e382226adfaa78beb600abf
 author Technik <technik@dilna.local> 1773475500 +0100
 committer Technik <technik@dilna.local> 1773475500 +0100
 
 Pridan navod
-projekt> git ls-tree HEAD
-100644 blob 3847e22e0b30221c0bad85a05ab89595c0b98d43	linka.txt
-100644 blob 683c52b52ba5b1c6138104d449cbeef4ade34657	navod.txt
-projekt> git gc -q
-projekt> git fsck --unreachable
-unreachable commit 824f000f696a9df95c9edc2d7f431f731583c440
+pc> git ls-tree HEAD
+100644 blob 3847e22e0b30221c0bad85a05ab89595c0b98d43	linka.tsm
+100644 blob 683c52b52ba5b1c6138104d449cbeef4ade34657	poznamky.txt
+pc> git gc -q
+pc> git fsck --unreachable
 unreachable blob 683c52b52ba5b1c6138104d449cbeef4ade34657
-unreachable tree 49048429412d17e347cc9979d89303d6bdef3fd7
+unreachable commit d39577c09f5d971bd465e5120845c66474287b9a
+unreachable tree 9ed5cd00299dea06818dca366bd6516e1bedff7c
 
 ##### KAPITOLA 8 #####
-projekt> git status --short
+pc> git status --short
 ?? .gitignore
-projekt> git check-ignore -v --no-index beh.log
+pc> git check-ignore -v --no-index beh.log
 .gitignore:1:*.log	beh.log
-projekt> git rm --cached beh.log
+pc> git rm --cached beh.log
 rm 'beh.log'
-projekt> git add .gitignore
-projekt> git commit -m "Log uz nesledovat"
-[main b5289dc] Log uz nesledovat
+pc> git add .gitignore
+pc> git commit -m "Log uz nesledovat"
+[main b370fce] Log uz nesledovat
  2 files changed, 1 insertion(+), 1 deletion(-)
  create mode 100644 .gitignore
  delete mode 100644 beh.log
-projekt> git mv navod.txt obsluha.txt
-projekt> git status --short
-R  navod.txt -> obsluha.txt
+pc> git mv poznamky.txt obsluha.txt
+pc> git status --short
+R  poznamky.txt -> obsluha.txt
 
 ##### KAPITOLA 9 #####
-projekt> git blame linka.txt
-06bd023d (Technik 2026-03-14 09:07:00 +0100 1) dopravnik = 350
-^1c135e7 (Technik 2026-03-14 09:03:00 +0100 2) otoc = 95
-^1c135e7 (Technik 2026-03-14 09:03:00 +0100 3) pas = 160
-projekt> git archive -o ../verze.zip HEAD
-projekt> git worktree add ../druhy-stul HEAD~1
-HEAD is now at 824f000 Pridan navod
-Preparing worktree (detached HEAD 824f000)
-projekt> git worktree list
-C:/dilna/projekt     06bd023 [main]
-C:/dilna/druhy-stul  824f000 (detached HEAD)
+pc> git blame linka.tsm
+2e0f51a0 (Technik 2026-03-14 09:07:00 +0100 1) dopravnik = 350
+^de8fe94 (Technik 2026-03-14 09:03:00 +0100 2) otoc = 95
+^de8fe94 (Technik 2026-03-14 09:03:00 +0100 3) pas = 160
+pc> git archive -o ../verze.zip HEAD
+pc> git worktree add ../druhy-stul HEAD~1
+HEAD is now at d39577c Pridan navod
+Preparing worktree (detached HEAD d39577c)
+pc> git worktree list
+C:/dilna/pc          2e0f51a [main]
+C:/dilna/druhy-stul  d39577c (detached HEAD)
 
 ##### KAPITOLA 10 #####
-projekt> git push
-To ../hrad.git
+pc> git push
+To ../server.git
  ! [rejected]        main -> main (fetch first)
-error: failed to push some refs to '../hrad.git'
+error: failed to push some refs to '../server.git'
 hint: Updates were rejected because the remote contains work that you do not
 hint: have locally. This is usually caused by another repository pushing to
 hint: the same ref. If you want to integrate the remote changes, use
 hint: 'git pull' before pushing again.
 hint: See the 'Note about fast-forwards' in 'git push --help' for details.
-projekt> git bundle create ../zaloha.bundle --all
-projekt> git bundle verify ../zaloha.bundle
+pc> git bundle create ../zaloha.bundle --all
+pc> git bundle verify ../zaloha.bundle
 The bundle contains these 3 refs:
-0946232dd54f942524cdd369a9bf7813ded216f1 refs/heads/main
-824f000f696a9df95c9edc2d7f431f731583c440 refs/remotes/origin/main
-0946232dd54f942524cdd369a9bf7813ded216f1 HEAD
+63bf50f7c1ff080b3a47e7714afe5593fe721815 refs/heads/main
+d39577c09f5d971bd465e5120845c66474287b9a refs/remotes/origin/main
+63bf50f7c1ff080b3a47e7714afe5593fe721815 HEAD
 The bundle records a complete history.
 The bundle uses this hash algorithm: sha1
 ../zaloha.bundle is okay
-projekt> git fetch
-From ../hrad
-   824f000..9d50c32  main       -> origin/main
-projekt> git status -sb
+pc> git fetch
+From ../server
+   d39577c..a870133  main       -> origin/main
+pc> git status -sb
 ## main...origin/main [ahead 1, behind 1]
-projekt> git merge --no-edit origin/main
+pc> git merge --no-edit origin/main
 Merge made by the 'ort' strategy.
- navod.txt | 1 +
+ poznamky.txt | 1 +
  1 file changed, 1 insertion(+)
-projekt> git push
-To ../hrad.git
-   9d50c32..fb217f8  main -> main
+pc> git push
+To ../server.git
+   a870133..8d1cdf9  main -> main
 
 ##### KAPITOLA 11 #####
-projekt> git rebase main
+pc> git rebase main
 Rebasing (1/2)
 Rebasing (2/2)
 Successfully rebased and updated refs/heads/navod.
-projekt> git rebase -i main
+pc> git rebase -i main
 Rebasing (2/2)
 Successfully rebased and updated refs/heads/navod.
-projekt> git rebase --onto main filtr filtr-jemny
+pc> git rebase --onto main filtr filtr-jemny
 Rebasing (1/1)
 Successfully rebased and updated refs/heads/filtr-jemny.
 
 ##### KAPITOLA 12 #####
-projekt> git submodule add ../knihovna lib
-Cloning into 'C:/dilna/projekt/lib'...
+pc> git submodule add ../knihovna lib
+Cloning into 'C:/dilna/pc/lib'...
 done.
-projekt> git commit -m "Knihovna jako submodul"
-[main e85f420] Knihovna jako submodul
+pc> git commit -m "Knihovna jako submodul"
+[main 2b510bd] Knihovna jako submodul
  2 files changed, 4 insertions(+)
  create mode 100644 .gitmodules
  create mode 160000 lib
-projekt> git notes add -m "Overeno na stroji"
-projekt> git log -1
-commit e85f420f3a6b6970b95651fde047d4ce1ac11f9b
+pc> git notes add -m "Overeno na stroji"
+pc> git log -1
+commit 2b510bdbd81e0424c3cea48d96d1ddebbafcaedd
 Author: Technik <technik@dilna.local>
 Date:   Sat Mar 14 09:21:00 2026 +0100
 
@@ -244,13 +244,13 @@ Date:   Sat Mar 14 09:21:00 2026 +0100
 
 Notes:
     Overeno na stroji
-projekt> git format-patch -1 -o ../posta
+pc> git format-patch -1 -o ../posta
 ../posta/0001-Oprava-navodu.patch
-projekt> git switch main
+pc> git switch main
 Your branch is up to date with 'origin/main'.
 Switched to branch 'main'
-projekt> git am ../posta/0001-Oprava-navodu.patch
+pc> git am ../posta/0001-Oprava-navodu.patch
 Applying: Oprava navodu
-projekt> git update-ref refs/heads/zaloha HEAD~1
-projekt> git clone --depth 1 file://C:/dilna/hrad.git ../melky
+pc> git update-ref refs/heads/zaloha HEAD~1
+pc> git clone --depth 1 file://C:/dilna/server.git ../melky
 Cloning into '../melky'...

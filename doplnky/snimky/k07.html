@@ -1,32 +1,32 @@
   <section class="slide pohadka" id="r7-catfile">
     <h2>Rentgen: nahlédnout do objektů <span class="mute">git cat-file -p HEAD</span></h2>
-    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">projekt $ git cat-file -p HEAD</span>
-tree 49048429412d17e347cc9979d89303d6bdef3fd7
-parent 1c135e77b2243545bb60083071ee0b900730a921
+    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc $ git cat-file -p HEAD</span>
+tree 9ed5cd00299dea06818dca366bd6516e1bedff7c
+parent de8fe94b9d9df7b37e382226adfaa78beb600abf
 author Technik &lt;technik@dilna.local&gt; 1773475500 +0100
 committer Technik &lt;technik@dilna.local&gt; 1773475500 +0100
 
 Pridan navod
-<span class="p">projekt $ git ls-tree HEAD</span>
-100644 blob 3847e22e0b30221c0bad85a05ab89595c0b98d43    linka.txt
-100644 blob 683c52b52ba5b1c6138104d449cbeef4ade34657    navod.txt</pre></div></div>
+<span class="p">pc $ git ls-tree HEAD</span>
+100644 blob 3847e22e0b30221c0bad85a05ab89595c0b98d43    linka.tsm
+100644 blob 683c52b52ba5b1c6138104d449cbeef4ade34657    poznamky.txt</pre></div></div>
     <div class="blok" data-k="1"><div class="rentgen"><div class="potreba"><b>V repozitáři se nezměnilo nic.</b></div></div></div>
     <div class="blok" data-k="2"><div class="pozn">Beze změny: <b>🧑‍🔧 stůl (soubory), 📦 krabice (index), 📍 HEAD, 🔖 moje větve (refs/heads), 🧱 objekty v .git</b></div></div>
   </section>
 
   <section class="slide pohadka" id="r7-gc">
     <h2>Rentgen: git gc <span class="mute">git gc -q</span></h2>
-    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">projekt $ git gc -q</span></pre></div></div>
+    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc $ git gc -q</span></pre></div></div>
     <div class="blok" data-k="1"><div class="rentgen"><div class="rtab"><div class="rh">místo</div><div class="rh">PŘED</div><div class="rh">PO</div><div class="rm">🧱 objekty v .git</div><div class="rb"><span class="pryc">volných 6, v balících 0</span></div><div class="rb"><span class="nove">volných 0, v balících 6</span></div></div></div></div>
     <div class="blok" data-k="2"><div class="pozn">Beze změny: <b>🧑‍🔧 stůl (soubory), 📦 krabice (index), 📍 HEAD, 🔖 moje větve (refs/heads)</b></div></div>
   </section>
 
   <section class="slide pohadka" id="r7-fsck">
     <h2>Rentgen: git fsck <span class="mute">git fsck --unreachable</span></h2>
-    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">projekt $ git fsck --unreachable</span>
-unreachable commit 824f000f696a9df95c9edc2d7f431f731583c440
+    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc $ git fsck --unreachable</span>
 unreachable blob 683c52b52ba5b1c6138104d449cbeef4ade34657
-unreachable tree 49048429412d17e347cc9979d89303d6bdef3fd7</pre></div></div>
+unreachable commit d39577c09f5d971bd465e5120845c66474287b9a
+unreachable tree 9ed5cd00299dea06818dca366bd6516e1bedff7c</pre></div></div>
     <div class="blok" data-k="1"><div class="rentgen"><div class="potreba"><b>V repozitáři se nezměnilo nic.</b></div></div></div>
     <div class="blok" data-k="2"><div class="pozn">Beze změny: <b>🧑‍🔧 stůl (soubory), 📦 krabice (index), 📍 HEAD, 🔖 moje větve (refs/heads), 📝 poznámky v .git, 🧱 objekty v .git</b></div></div>
   </section>
@@ -39,69 +39,32 @@ unreachable tree 49048429412d17e347cc9979d89303d6bdef3fd7</pre></div></div>
 
   <section class="slide pohadka zastav" id="r7-ty1">
     <h2>⌨️ Teď ty: Podívej se do kabely <span class="mute">na svém PC</span></h2>
-    <div class="blok" data-k="0"><div class="kvar ty"><code>cd ~/git_kurz/projekt</code><span>vejdi do svého repa</span><code>ls .git</code><span>co Gitík nosí → <i>objects</i></span><code>git cat-file -p HEAD</code><span>commit zevnitř → <i>tree</i></span><code>git ls-tree HEAD</code><span>seznam souborů → <i>blob</i></span></div></div>
+    <div class="blok" data-k="0"><div class="kvar ty"><code>cd ~/dilna/pc</code><span>vejdi do svého repa</span><code>ls .git</code><span>co Gitík nosí → <i>objects</i></span><code>git cat-file -p HEAD</code><span>commit zevnitř → <i>tree</i></span><code>git ls-tree HEAD</code><span>seznam souborů → <i>blob</i></span></div></div>
     <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Jen čteš, nic se nemění.</div></div>
   </section>
 
   <section class="slide pohadka ukazka" id="r7-ty1-uk">
     <h2>Takhle to vypadá: Podívej se do kabely <span class="mute">(1/2)</span></h2>
-    <div class="blok" data-k="0"><div class="term bash"><pre><span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
-<span class="p">$ cd ~/git_kurz/projekt</span>
-<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
-<span class="p">$ ls .git</span>
-COMMIT_EDITMSG
-FETCH_HEAD
-HEAD
-ORIG_HEAD
-config
-description
-hooks
-index
-info
-logs
-objects
-refs
-<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
-<span class="p">$ git cat-file -p HEAD</span>
-tree b4357ae492d35614a3406a23135ebc02cae20e96
-parent f6690e0414c976370823dc96333fe79e93d55887
-author Tvoje Jmeno &lt;ty@example.com&gt; 1796388646 +0100
-committer Tvoje Jmeno &lt;ty@example.com&gt; 1796388646 +0100
-Denik dalsi</pre></div></div>
-    <div class="blok" data-k="1"><div class="slozky"><h4>~/git_kurz/projekt</h4><ul><li>.git/</li><li>denik.txt</li><li>drt.txt</li><li>franta.txt</li><li>ja.txt</li><li>linka.txt</li><li>navod.txt</li><li>pas.txt</li><li>reset.txt</li><li>teplota.txt</li></ul><h4>~/git_kurz</h4><ul><li>hrad.git/</li><li>kolega/</li><li>projekt/</li></ul></div></div>
+    <div class="blok" data-k="0"><img class="foto" src="screeny/7-1-1.png" alt=""></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/dilna/pc</h4><ul><li>.git/</li><li>denik.txt</li><li>drt.txt</li><li>franta.txt</li><li>ja.txt</li><li>linka.tsm</li><li>pas.txt</li><li>poznamky.txt</li><li>reset.txt</li><li>teplota.txt</li></ul><h4>~/dilna</h4><ul><li>pc/</li><li>server.git/</li><li>stroj/</li></ul></div></div>
   </section>
 
   <section class="slide pohadka ukazka" id="r7-ty1-uk2">
     <h2>Takhle to vypadá: Podívej se do kabely <span class="mute">(2/2)</span></h2>
-    <div class="blok" data-k="0"><div class="term bash"><pre><span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
-<span class="p">$ git ls-tree HEAD</span>
-100644 blob e7cafd7c3adaa7dd51177322c92e2a345bd9ac99    denik.txt
-100644 blob fdec879cfff362d8f1db2adbd0873a0ffea4eb7f    drt.txt
-100644 blob a1744ac12769ebe41b3f209faee1f235ec1dc30a    franta.txt
-100644 blob 1decfb3be26301d7aa8e9b629fe568af5429ba35    ja.txt
-100644 blob 3679574ef8d78d89b7aafdebf1a1d387ba4736c6    linka.txt
-100644 blob 7f481f82bf5dce44c5711e6c34d1a2e1a982bf43    navod.txt
-100644 blob 42df2419e444aa691558a4b6ddbdceed4cecf27c    pas.txt
-100644 blob a469209d66ebcd3191555137fca93186e356f76e    reset.txt
-100644 blob 7a65af9319015e4c3790b55930f518bec5b3cf69    teplota.txt</pre></div></div>
-    <div class="blok" data-k="1"><div class="slozky"><h4>~/git_kurz/projekt</h4><ul><li>.git/</li><li>denik.txt</li><li>drt.txt</li><li>franta.txt</li><li>ja.txt</li><li>linka.txt</li><li>navod.txt</li><li>pas.txt</li><li>reset.txt</li><li>teplota.txt</li></ul><h4>~/git_kurz</h4><ul><li>hrad.git/</li><li>kolega/</li><li>projekt/</li></ul></div></div>
+    <div class="blok" data-k="0"><img class="foto" src="screeny/7-1-2.png" alt=""></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/dilna/pc</h4><ul><li>.git/</li><li>denik.txt</li><li>drt.txt</li><li>franta.txt</li><li>ja.txt</li><li>linka.tsm</li><li>pas.txt</li><li>poznamky.txt</li><li>reset.txt</li><li>teplota.txt</li></ul><h4>~/dilna</h4><ul><li>pc/</li><li>server.git/</li><li>stroj/</li></ul></div></div>
   </section>
 
   <section class="slide pohadka zastav" id="r7-ty2">
     <h2>⌨️ Teď ty: Obsah přímo z objektu <span class="mute">na svém PC</span></h2>
-    <div class="blok" data-k="0"><div class="kvar ty"><code>git rev-parse HEAD:linka.txt</code><span>číslo obsahu</span><code>git cat-file -p HEAD:linka.txt</code><span>celý soubor → <i>dopravnik</i></span></div></div>
+    <div class="blok" data-k="0"><div class="kvar ty"><code>git rev-parse HEAD:linka.tsm</code><span>číslo obsahu</span><code>git cat-file -p HEAD:linka.tsm</code><span>celý soubor → <i>dopravnik</i></span></div></div>
     <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> V <code>.git</code> je uložený celý soubor, ne rozdíl.</div></div>
   </section>
 
   <section class="slide pohadka ukazka" id="r7-ty2-uk">
     <h2>Takhle to vypadá: Obsah přímo z objektu <span class="mute">Git Bash</span></h2>
-    <div class="blok" data-k="0"><div class="term bash"><pre><span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
-<span class="p">$ git rev-parse HEAD:linka.txt</span>
-3679574ef8d78d89b7aafdebf1a1d387ba4736c6
-<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
-<span class="p">$ git cat-file -p HEAD:linka.txt</span>
-dopravnik = 600</pre></div></div>
-    <div class="blok" data-k="1"><div class="slozky"><h4>~/git_kurz/projekt</h4><ul><li>.git/</li><li>denik.txt</li><li>drt.txt</li><li>franta.txt</li><li>ja.txt</li><li>linka.txt</li><li>navod.txt</li><li>pas.txt</li><li>reset.txt</li><li>teplota.txt</li></ul><h4>~/git_kurz</h4><ul><li>hrad.git/</li><li>kolega/</li><li>projekt/</li></ul></div></div>
+    <div class="blok" data-k="0"><img class="foto" src="screeny/7-2-1.png" alt=""></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/dilna/pc</h4><ul><li>.git/</li><li>denik.txt</li><li>drt.txt</li><li>franta.txt</li><li>ja.txt</li><li>linka.tsm</li><li>pas.txt</li><li>poznamky.txt</li><li>reset.txt</li><li>teplota.txt</li></ul><h4>~/dilna</h4><ul><li>pc/</li><li>server.git/</li><li>stroj/</li></ul></div></div>
   </section>
 
   <section class="slide pohadka zastav" id="r7-ty3">
@@ -112,29 +75,8 @@ dopravnik = 600</pre></div></div>
 
   <section class="slide pohadka ukazka" id="r7-ty3-uk">
     <h2>Takhle to vypadá: Ukliď kabelu <span class="mute">Git Bash</span></h2>
-    <div class="blok" data-k="0"><div class="term bash"><pre><span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
-<span class="p">$ git count-objects -v</span>
-count: 97
-size: 11
-in-pack: 0
-packs: 0
-size-pack: 0
-prune-packable: 0
-garbage: 0
-size-garbage: 0
-<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
-<span class="p">$ git gc</span>
-<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
-<span class="p">$ git count-objects -v</span>
-count: 0
-size: 0
-in-pack: 97
-packs: 2
-size-pack: 12
-prune-packable: 0
-garbage: 0
-size-garbage: 0</pre></div></div>
-    <div class="blok" data-k="1"><div class="slozky"><h4>~/git_kurz/projekt</h4><ul><li>.git/</li><li>denik.txt</li><li>drt.txt</li><li>franta.txt</li><li>ja.txt</li><li>linka.txt</li><li>navod.txt</li><li>pas.txt</li><li>reset.txt</li><li>teplota.txt</li></ul><h4>~/git_kurz</h4><ul><li>hrad.git/</li><li>kolega/</li><li>projekt/</li></ul></div></div>
+    <div class="blok" data-k="0"><img class="foto" src="screeny/7-3-1.png" alt=""></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/dilna/pc</h4><ul><li>.git/</li><li>denik.txt</li><li>drt.txt</li><li>franta.txt</li><li>ja.txt</li><li>linka.tsm</li><li>pas.txt</li><li>poznamky.txt</li><li>reset.txt</li><li>teplota.txt</li></ul><h4>~/dilna</h4><ul><li>pc/</li><li>server.git/</li><li>stroj/</li></ul></div></div>
   </section>
 
   <section class="slide pohadka zastav" id="r7-ty4">
@@ -145,46 +87,18 @@ size-garbage: 0</pre></div></div>
 
   <section class="slide pohadka ukazka" id="r7-ty4-uk">
     <h2>Takhle to vypadá: Zkontroluj zdraví <span class="mute">Git Bash</span></h2>
-    <div class="blok" data-k="0"><div class="term bash"><pre><span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
-<span class="p">$ git fsck</span>
-dangling tree 025cbbfb5c32a76e6e8dbe298f0ce48f4e2f2b2f
-dangling commit 0b857f3010129743e439b3ed44c0f6b8ecdb3257
-dangling blob 3a646681f8d44b20a21cc8ff0353fb24f9110d7e
-dangling tree e917510a6ff7429bc1f943ec70c38dd02bfc149d</pre></div></div>
-    <div class="blok" data-k="1"><div class="slozky"><h4>~/git_kurz/projekt</h4><ul><li>.git/</li><li>denik.txt</li><li>drt.txt</li><li>franta.txt</li><li>ja.txt</li><li>linka.txt</li><li>navod.txt</li><li>pas.txt</li><li>reset.txt</li><li>teplota.txt</li></ul><h4>~/git_kurz</h4><ul><li>hrad.git/</li><li>kolega/</li><li>projekt/</li></ul></div></div>
+    <div class="blok" data-k="0"><img class="foto" src="screeny/7-4-1.png" alt=""></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/dilna/pc</h4><ul><li>.git/</li><li>denik.txt</li><li>drt.txt</li><li>franta.txt</li><li>ja.txt</li><li>linka.tsm</li><li>pas.txt</li><li>poznamky.txt</li><li>reset.txt</li><li>teplota.txt</li></ul><h4>~/dilna</h4><ul><li>pc/</li><li>server.git/</li><li>stroj/</li></ul></div></div>
   </section>
 
   <section class="slide pohadka zastav" id="r7-ty5">
     <h2>⌨️ Teď ty: Stroj času a důkaz <span class="mute">na svém PC</span></h2>
-    <div class="blok" data-k="0"><div class="kvar ty"><code>sha256sum linka.txt</code><span>otisk teď, opiš si začátek → <i>linka.txt</i></span><code>git switch --detach v1.0</code><span>do minulosti → <i>HEAD is now at</i></span><code>ls</code><span>tehdejší soubory</span><code>git switch main</code><span>zpátky</span><code>sha256sum linka.txt</code><span>stejný otisk jako na začátku → <i>linka.txt</i></span></div></div>
+    <div class="blok" data-k="0"><div class="kvar ty"><code>sha256sum linka.tsm</code><span>otisk teď, opiš si začátek → <i>linka.tsm</i></span><code>git switch --detach v1.0</code><span>do minulosti → <i>HEAD is now at</i></span><code>ls</code><span>tehdejší soubory</span><code>git switch main</code><span>zpátky</span><code>sha256sum linka.tsm</code><span>stejný otisk jako na začátku → <i>linka.tsm</i></span></div></div>
     <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Po návratu jsou soubory bajt po bajtu stejné.</div></div>
   </section>
 
   <section class="slide pohadka ukazka" id="r7-ty5-uk">
     <h2>Takhle to vypadá: Stroj času a důkaz <span class="mute">Git Bash</span></h2>
-    <div class="blok" data-k="0"><div class="term bash"><pre><span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
-<span class="p">$ sha256sum linka.txt</span>
-7a85512b7c798ffcce0062b54330562309fc162c59acaa1cfb3c94c370e0bf34 *linka.txt
-<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
-<span class="p">$ git switch --detach v1.0</span>
-HEAD is now at f39ffd0 Drtic hotovo
-<span class="cesta">~/git_kurz/projekt</span>
-<span class="p">$ ls</span>
-drt.txt
-franta.txt
-ja.txt
-linka.txt
-navod.txt
-pas.txt
-reset.txt
-teplota.txt
-<span class="cesta">~/git_kurz/projekt</span>
-<span class="p">$ git switch main</span>
-Your branch is up to date with &#x27;origin/main&#x27;.
-Previous HEAD position was f39ffd0 Drtic hotovo
-Switched to branch &#x27;main&#x27;
-<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
-<span class="p">$ sha256sum linka.txt</span>
-7a85512b7c798ffcce0062b54330562309fc162c59acaa1cfb3c94c370e0bf34 *linka.txt</pre></div></div>
-    <div class="blok" data-k="1"><div class="slozky"><h4>~/git_kurz/projekt</h4><ul><li>.git/</li><li>denik.txt</li><li>drt.txt</li><li>franta.txt</li><li>ja.txt</li><li>linka.txt</li><li>navod.txt</li><li>pas.txt</li><li>reset.txt</li><li>teplota.txt</li></ul><h4>~/git_kurz</h4><ul><li>hrad.git/</li><li>kolega/</li><li>projekt/</li></ul></div></div>
+    <div class="blok" data-k="0"><img class="foto" src="screeny/7-5-1.png" alt=""></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/dilna/pc</h4><ul><li>.git/</li><li>denik.txt</li><li>drt.txt</li><li>franta.txt</li><li>ja.txt</li><li>linka.tsm</li><li>pas.txt</li><li>poznamky.txt</li><li>reset.txt</li><li>teplota.txt</li></ul><h4>~/dilna</h4><ul><li>pc/</li><li>server.git/</li><li>stroj/</li></ul></div></div>
   </section>

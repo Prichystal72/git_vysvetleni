@@ -1,8 +1,8 @@
   <section class="slide pohadka" id="r8-ignore">
     <h2>Rentgen: .gitignore nestačí <span class="mute">git status --short</span></h2>
-    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">projekt $ git status --short</span>
+    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc $ git status --short</span>
 ?? .gitignore
-<span class="p">projekt $ git check-ignore -v --no-index beh.log</span>
+<span class="p">pc $ git check-ignore -v --no-index beh.log</span>
 .gitignore:1:*.log  beh.log</pre></div></div>
     <div class="blok" data-k="1"><div class="rentgen"><div class="potreba"><b>V repozitáři se nezměnilo nic.</b></div></div></div>
     <div class="blok" data-k="2"><div class="pozn">Beze změny: <b>🧑‍🔧 stůl (soubory), 📦 krabice (index), 📍 HEAD, 🔖 moje větve (refs/heads), 🧱 objekty v .git</b></div></div>
@@ -10,23 +10,23 @@
 
   <section class="slide pohadka" id="r8-rm">
     <h2>Rentgen: git rm --cached <span class="mute">git rm --cached beh.log</span></h2>
-    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">projekt $ git rm --cached beh.log</span>
+    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc $ git rm --cached beh.log</span>
 rm &#x27;beh.log&#x27;
-<span class="p">projekt $ git add .gitignore</span>
-<span class="p">projekt $ git commit -m &quot;Log uz nesledovat&quot;</span>
-[main b5289dc] Log uz nesledovat
+<span class="p">pc $ git add .gitignore</span>
+<span class="p">pc $ git commit -m &quot;Log uz nesledovat&quot;</span>
+[main b370fce] Log uz nesledovat
  2 files changed, 1 insertion(+), 1 deletion(-)
 …</pre></div></div>
-    <div class="blok" data-k="1"><div class="rentgen"><div class="rtab"><div class="rh">místo</div><div class="rh">PŘED</div><div class="rh">PO</div><div class="rm">📦 krabice (index)</div><div class="rb"><span class="pryc">beh.log  blob a2cf93f</span><span class="">linka.txt  blob 3847e22</span><span class="">navod.txt  blob 683c52b</span></div><div class="rb"><span class="nove">.gitignore  blob 397b4a7</span><span class="">linka.txt  blob 3847e22</span><span class="">navod.txt  blob 683c52b</span></div><div class="rm">🔖 moje větve (refs/heads)</div><div class="rb"><span class="pryc">main → 0eaeeef</span></div><div class="rb"><span class="nove">main → b5289dc</span></div><div class="rm">🧱 objekty v .git</div><div class="rb"><span class="pryc">volných 9, v balících 0</span></div><div class="rb"><span class="nove">volných 12, v balících 0</span></div></div></div></div>
+    <div class="blok" data-k="1"><div class="rentgen"><div class="rtab"><div class="rh">místo</div><div class="rh">PŘED</div><div class="rh">PO</div><div class="rm">📦 krabice (index)</div><div class="rb"><span class="pryc">beh.log  blob a2cf93f</span><span class="">linka.tsm  blob 3847e22</span><span class="">poznamky.txt  blob 683c52b</span></div><div class="rb"><span class="nove">.gitignore  blob 397b4a7</span><span class="">linka.tsm  blob 3847e22</span><span class="">poznamky.txt  blob 683c52b</span></div><div class="rm">🔖 moje větve (refs/heads)</div><div class="rb"><span class="pryc">main → 696cde9</span></div><div class="rb"><span class="nove">main → b370fce</span></div><div class="rm">🧱 objekty v .git</div><div class="rb"><span class="pryc">volných 9, v balících 0</span></div><div class="rb"><span class="nove">volných 12, v balících 0</span></div></div></div></div>
     <div class="blok" data-k="2"><div class="pozn">Beze změny: <b>🧑‍🔧 stůl (soubory), 📍 HEAD</b></div></div>
   </section>
 
   <section class="slide pohadka" id="r8-mv">
-    <h2>Rentgen: git mv <span class="mute">git mv navod.txt obsluha.txt</span></h2>
-    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">projekt $ git mv navod.txt obsluha.txt</span>
-<span class="p">projekt $ git status --short</span>
-R  navod.txt -&gt; obsluha.txt</pre></div></div>
-    <div class="blok" data-k="1"><div class="rentgen"><div class="rtab"><div class="rh">místo</div><div class="rh">PŘED</div><div class="rh">PO</div><div class="rm">🧑‍🔧 stůl (soubory)</div><div class="rb"><span class="">.gitignore  6 B  #464b56</span><span class="">beh.log  10 B  #85eb47</span><span class="">linka.txt  36 B  #501cb1</span><span class="pryc">navod.txt  24 B  #f551d9</span></div><div class="rb"><span class="">.gitignore  6 B  #464b56</span><span class="">beh.log  10 B  #85eb47</span><span class="">linka.txt  36 B  #501cb1</span><span class="nove">obsluha.txt  24 B  #f551d9</span></div><div class="rm">📦 krabice (index)</div><div class="rb"><span class="">.gitignore  blob 397b4a7</span><span class="">linka.txt  blob 3847e22</span><span class="pryc">navod.txt  blob 683c52b</span></div><div class="rb"><span class="">.gitignore  blob 397b4a7</span><span class="">linka.txt  blob 3847e22</span><span class="nove">obsluha.txt  blob 683c52b</span></div></div></div></div>
+    <h2>Rentgen: git mv <span class="mute">git mv poznamky.txt obsluha.txt</span></h2>
+    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc $ git mv poznamky.txt obsluha.txt</span>
+<span class="p">pc $ git status --short</span>
+R  poznamky.txt -&gt; obsluha.txt</pre></div></div>
+    <div class="blok" data-k="1"><div class="rentgen"><div class="rtab"><div class="rh">místo</div><div class="rh">PŘED</div><div class="rh">PO</div><div class="rm">🧑‍🔧 stůl (soubory)</div><div class="rb"><span class="">.gitignore  6 B  #464b56</span><span class="">beh.log  10 B  #85eb47</span><span class="">linka.tsm  36 B  #501cb1</span><span class="pryc">poznamky.txt  24 B  #f551d9</span></div><div class="rb"><span class="">.gitignore  6 B  #464b56</span><span class="">beh.log  10 B  #85eb47</span><span class="">linka.tsm  36 B  #501cb1</span><span class="nove">obsluha.txt  24 B  #f551d9</span></div><div class="rm">📦 krabice (index)</div><div class="rb"><span class="">.gitignore  blob 397b4a7</span><span class="">linka.tsm  blob 3847e22</span><span class="pryc">poznamky.txt  blob 683c52b</span></div><div class="rb"><span class="">.gitignore  blob 397b4a7</span><span class="">linka.tsm  blob 3847e22</span><span class="nove">obsluha.txt  blob 683c52b</span></div></div></div></div>
     <div class="blok" data-k="2"><div class="pozn">Beze změny: <b>📍 HEAD, 🔖 moje větve (refs/heads), 🧱 objekty v .git</b></div></div>
   </section>
 
@@ -38,34 +38,14 @@ R  navod.txt -&gt; obsluha.txt</pre></div></div>
 
   <section class="slide pohadka zastav" id="r8-ty1">
     <h2>⌨️ Teď ty: Vyhazovač <span class="mute">na svém PC</span></h2>
-    <div class="blok" data-k="0"><div class="kvar ty"><code>cd ~/git_kurz/projekt</code><span>vejdi do svého repa</span><code>echo &quot;*.log&quot; &gt; .gitignore</code><span>pravidlo</span><code>echo &quot;zaznam&quot; &gt; beh.log</code><span>nezvaný host</span><code>git status</code><span>beh.log tu není → <i>.gitignore</i></span><code>git add .gitignore</code><span>pravidla patří do repa</span><code>git commit -m &quot;Ignorovat logy&quot;</code><span>commit</span></div></div>
+    <div class="blok" data-k="0"><div class="kvar ty"><code>cd ~/dilna/pc</code><span>vejdi do svého repa</span><code>echo &quot;*.log&quot; &gt; .gitignore</code><span>pravidlo</span><code>echo &quot;zaznam&quot; &gt; beh.log</code><span>nezvaný host</span><code>git status</code><span>beh.log tu není → <i>.gitignore</i></span><code>git add .gitignore</code><span>pravidla patří do repa</span><code>git commit -m &quot;Ignorovat logy&quot;</code><span>commit</span></div></div>
     <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> <code>beh.log</code> je na disku, ale git ho nevidí.</div></div>
   </section>
 
   <section class="slide pohadka ukazka" id="r8-ty1-uk">
     <h2>Takhle to vypadá: Vyhazovač <span class="mute">Git Bash</span></h2>
-    <div class="blok" data-k="0"><div class="term bash"><pre><span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
-<span class="p">$ cd ~/git_kurz/projekt</span>
-<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
-<span class="p">$ echo &quot;*.log&quot; &gt; .gitignore</span>
-<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
-<span class="p">$ echo &quot;zaznam&quot; &gt; beh.log</span>
-<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
-<span class="p">$ git status</span>
-On branch main
-Your branch is up to date with &#x27;origin/main&#x27;.
-Untracked files:
-  (use &quot;git add &lt;file&gt;...&quot; to include in what will be committed)
-    .gitignore
-nothing added to commit but untracked files present (use &quot;git add&quot; to track)
-<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
-<span class="p">$ git add .gitignore</span>
-<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
-<span class="p">$ git commit -m &quot;Ignorovat logy&quot;</span>
-[main 2f5fc10] Ignorovat logy
- 1 file changed, 1 insertion(+)
- create mode 100644 .gitignore</pre></div></div>
-    <div class="blok" data-k="1"><div class="slozky"><h4>~/git_kurz/projekt</h4><ul><li>.git/</li><li>.gitignore</li><li>beh.log</li><li>denik.txt</li><li>drt.txt</li><li>franta.txt</li><li>ja.txt</li><li>linka.txt</li><li>navod.txt</li><li>pas.txt</li><li>reset.txt</li><li>teplota.txt</li></ul><h4>~/git_kurz</h4><ul><li>hrad.git/</li><li>kolega/</li><li>projekt/</li></ul></div></div>
+    <div class="blok" data-k="0"><img class="foto" src="screeny/8-1-1.png" alt=""></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/dilna/pc</h4><ul><li>.git/</li><li>.gitignore</li><li>beh.log</li><li>denik.txt</li><li>drt.txt</li><li>franta.txt</li><li>ja.txt</li><li>linka.tsm</li><li>pas.txt</li><li>poznamky.txt</li><li>reset.txt</li><li>teplota.txt</li></ul><h4>~/dilna</h4><ul><li>pc/</li><li>server.git/</li><li>stroj/</li></ul></div></div>
   </section>
 
   <section class="slide pohadka zastav" id="r8-ty2">
@@ -76,10 +56,8 @@ nothing added to commit but untracked files present (use &quot;git add&quot; to 
 
   <section class="slide pohadka ukazka" id="r8-ty2-uk">
     <h2>Takhle to vypadá: Proč ho vyhodil <span class="mute">Git Bash</span></h2>
-    <div class="blok" data-k="0"><div class="term bash"><pre><span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
-<span class="p">$ git check-ignore -v beh.log</span>
-.gitignore:1:*.log  beh.log</pre></div></div>
-    <div class="blok" data-k="1"><div class="slozky"><h4>~/git_kurz/projekt</h4><ul><li>.git/</li><li>.gitignore</li><li>beh.log</li><li>denik.txt</li><li>drt.txt</li><li>franta.txt</li><li>ja.txt</li><li>linka.txt</li><li>navod.txt</li><li>pas.txt</li><li>reset.txt</li><li>teplota.txt</li></ul><h4>~/git_kurz</h4><ul><li>hrad.git/</li><li>kolega/</li><li>projekt/</li></ul></div></div>
+    <div class="blok" data-k="0"><img class="foto" src="screeny/8-2-1.png" alt=""></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/dilna/pc</h4><ul><li>.git/</li><li>.gitignore</li><li>beh.log</li><li>denik.txt</li><li>drt.txt</li><li>franta.txt</li><li>ja.txt</li><li>linka.tsm</li><li>pas.txt</li><li>poznamky.txt</li><li>reset.txt</li><li>teplota.txt</li></ul><h4>~/dilna</h4><ul><li>pc/</li><li>server.git/</li><li>stroj/</li></ul></div></div>
   </section>
 
   <section class="slide pohadka zastav" id="r8-ty3">
@@ -90,75 +68,26 @@ nothing added to commit but untracked files present (use &quot;git add&quot; to 
 
   <section class="slide pohadka ukazka" id="r8-ty3-uk">
     <h2>Takhle to vypadá: Už je uvnitř <span class="mute">(1/2)</span></h2>
-    <div class="blok" data-k="0"><div class="term bash"><pre><span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
-<span class="p">$ echo &quot;docasne&quot; &gt; cache.tmp</span>
-<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
-<span class="p">$ git add cache.tmp</span>
-<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
-<span class="p">$ git commit -m &quot;Omylem cache&quot;</span>
-[main 9e8c3bc] Omylem cache
- 1 file changed, 1 insertion(+)
- create mode 100644 cache.tmp
-<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
-<span class="p">$ echo &quot;*.tmp&quot; &gt;&gt; .gitignore</span>
-<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
-<span class="p">$ git rm --cached cache.tmp</span>
-rm &#x27;cache.tmp&#x27;
-<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
-<span class="p">$ git add .gitignore</span>
-<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
-<span class="p">$ git commit -m &quot;Cache ven&quot;</span>
-[main a5d9514] Cache ven
- 2 files changed, 1 insertion(+), 1 deletion(-)
- delete mode 100644 cache.tmp</pre></div></div>
-    <div class="blok" data-k="1"><div class="slozky"><h4>~/git_kurz/projekt</h4><ul><li>.git/</li><li>.gitignore</li><li>beh.log</li><li>cache.tmp</li><li>denik.txt</li><li>drt.txt</li><li>franta.txt</li><li>ja.txt</li><li>linka.txt</li><li>navod.txt</li><li>pas.txt</li><li>reset.txt</li><li>teplota.txt</li></ul><h4>~/git_kurz</h4><ul><li>hrad.git/</li><li>kolega/</li><li>projekt/</li></ul></div></div>
+    <div class="blok" data-k="0"><img class="foto" src="screeny/8-3-1.png" alt=""></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/dilna/pc</h4><ul><li>.git/</li><li>.gitignore</li><li>beh.log</li><li>cache.tmp</li><li>denik.txt</li><li>drt.txt</li><li>franta.txt</li><li>ja.txt</li><li>linka.tsm</li><li>pas.txt</li><li>poznamky.txt</li><li>reset.txt</li><li>teplota.txt</li></ul><h4>~/dilna</h4><ul><li>pc/</li><li>server.git/</li><li>stroj/</li></ul></div></div>
   </section>
 
   <section class="slide pohadka ukazka" id="r8-ty3-uk2">
     <h2>Takhle to vypadá: Už je uvnitř <span class="mute">(2/2)</span></h2>
-    <div class="blok" data-k="0"><div class="term bash"><pre><span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
-<span class="p">$ ls</span>
-beh.log
-cache.tmp
-denik.txt
-drt.txt
-franta.txt
-ja.txt
-linka.txt
-navod.txt
-pas.txt
-reset.txt
-teplota.txt</pre></div></div>
-    <div class="blok" data-k="1"><div class="slozky"><h4>~/git_kurz/projekt</h4><ul><li>.git/</li><li>.gitignore</li><li>beh.log</li><li>cache.tmp</li><li>denik.txt</li><li>drt.txt</li><li>franta.txt</li><li>ja.txt</li><li>linka.txt</li><li>navod.txt</li><li>pas.txt</li><li>reset.txt</li><li>teplota.txt</li></ul><h4>~/git_kurz</h4><ul><li>hrad.git/</li><li>kolega/</li><li>projekt/</li></ul></div></div>
+    <div class="blok" data-k="0"><img class="foto" src="screeny/8-3-2.png" alt=""></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/dilna/pc</h4><ul><li>.git/</li><li>.gitignore</li><li>beh.log</li><li>cache.tmp</li><li>denik.txt</li><li>drt.txt</li><li>franta.txt</li><li>ja.txt</li><li>linka.tsm</li><li>pas.txt</li><li>poznamky.txt</li><li>reset.txt</li><li>teplota.txt</li></ul><h4>~/dilna</h4><ul><li>pc/</li><li>server.git/</li><li>stroj/</li></ul></div></div>
   </section>
 
   <section class="slide pohadka zastav" id="r8-ty4">
     <h2>⌨️ Teď ty: Přejmenuj a smaž <span class="mute">na svém PC</span></h2>
-    <div class="blok" data-k="0"><div class="kvar ty"><code>git mv navod.txt obsluha.txt</code><span>přejmenovat</span><code>git status --short</code><span>git to pozná → <i>navod.txt -&gt; obsluha.txt</i></span><code>git commit -m &quot;Prejmenovani&quot;</code><span>commit</span><code>git rm teplota.txt</code><span>smazat ze složky i ze sledování → <i>rm &#x27;teplota.txt&#x27;</i></span><code>git commit -m &quot;Bez teploty&quot;</code><span>commit</span></div></div>
+    <div class="blok" data-k="0"><div class="kvar ty"><code>git mv poznamky.txt obsluha.txt</code><span>přejmenovat</span><code>git status --short</code><span>git to pozná → <i>poznamky.txt -&gt; obsluha.txt</i></span><code>git commit -m &quot;Prejmenovani&quot;</code><span>commit</span><code>git rm teplota.txt</code><span>smazat ze složky i ze sledování → <i>rm &#x27;teplota.txt&#x27;</i></span><code>git commit -m &quot;Bez teploty&quot;</code><span>commit</span></div></div>
     <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Obě změny jsou v historii a jdou vrátit.</div></div>
   </section>
 
   <section class="slide pohadka ukazka" id="r8-ty4-uk">
     <h2>Takhle to vypadá: Přejmenuj a smaž <span class="mute">Git Bash</span></h2>
-    <div class="blok" data-k="0"><div class="term bash"><pre><span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
-<span class="p">$ git mv navod.txt obsluha.txt</span>
-<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
-<span class="p">$ git status --short</span>
-R  navod.txt -&gt; obsluha.txt
-<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
-<span class="p">$ git commit -m &quot;Prejmenovani&quot;</span>
-[main 62ab033] Prejmenovani
- 1 file changed, 0 insertions(+), 0 deletions(-)
- rename navod.txt =&gt; obsluha.txt (100%)
-<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
-<span class="p">$ git rm teplota.txt</span>
-rm &#x27;teplota.txt&#x27;
-<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
-<span class="p">$ git commit -m &quot;Bez teploty&quot;</span>
-[main b56e6ae] Bez teploty
- 1 file changed, 1 deletion(-)
- delete mode 100644 teplota.txt</pre></div></div>
-    <div class="blok" data-k="1"><div class="slozky"><h4>~/git_kurz/projekt</h4><ul><li>.git/</li><li>.gitignore</li><li>beh.log</li><li>cache.tmp</li><li>denik.txt</li><li>drt.txt</li><li>franta.txt</li><li>ja.txt</li><li>linka.txt</li><li>obsluha.txt</li><li>pas.txt</li><li>reset.txt</li></ul><h4>~/git_kurz</h4><ul><li>hrad.git/</li><li>kolega/</li><li>projekt/</li></ul></div></div>
+    <div class="blok" data-k="0"><img class="foto" src="screeny/8-4-1.png" alt=""></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/dilna/pc</h4><ul><li>.git/</li><li>.gitignore</li><li>beh.log</li><li>cache.tmp</li><li>denik.txt</li><li>drt.txt</li><li>franta.txt</li><li>ja.txt</li><li>linka.tsm</li><li>obsluha.txt</li><li>pas.txt</li><li>reset.txt</li></ul><h4>~/dilna</h4><ul><li>pc/</li><li>server.git/</li><li>stroj/</li></ul></div></div>
   </section>
 
   <section class="slide pohadka zastav" id="r8-ty5">
@@ -169,25 +98,8 @@ rm &#x27;teplota.txt&#x27;
 
   <section class="slide pohadka ukazka" id="r8-ty5-uk">
     <h2>Takhle to vypadá: Postav celníka <span class="mute">Git Bash</span></h2>
-    <div class="blok" data-k="0"><div class="term bash"><pre><span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
-<span class="p">$ printf &#x27;#!/bin/sh\nexit 1\n&#x27; &gt; .git/hooks/pre-commit</span>
-<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
-<span class="p">$ echo &quot;zkouska&quot; &gt; celnik.txt</span>
-<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
-<span class="p">$ git add celnik.txt</span>
-<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
-<span class="p">$ git commit -m &quot;Zakazano&quot;</span>
-<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
-<span class="p">$ git status --short</span>
-A  celnik.txt
-<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
-<span class="p">$ rm .git/hooks/pre-commit</span>
-<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
-<span class="p">$ git commit -m &quot;Povoleno&quot;</span>
-[main b8ec544] Povoleno
- 1 file changed, 1 insertion(+)
- create mode 100644 celnik.txt</pre></div></div>
-    <div class="blok" data-k="1"><div class="slozky"><h4>~/git_kurz/projekt</h4><ul><li>.git/</li><li>.gitignore</li><li>beh.log</li><li>cache.tmp</li><li>celnik.txt</li><li>denik.txt</li><li>drt.txt</li><li>franta.txt</li><li>ja.txt</li><li>linka.txt</li><li>obsluha.txt</li><li>pas.txt</li><li>reset.txt</li></ul><h4>~/git_kurz</h4><ul><li>hrad.git/</li><li>kolega/</li><li>projekt/</li></ul></div></div>
+    <div class="blok" data-k="0"><img class="foto" src="screeny/8-5-1.png" alt=""></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/dilna/pc</h4><ul><li>.git/</li><li>.gitignore</li><li>beh.log</li><li>cache.tmp</li><li>celnik.txt</li><li>denik.txt</li><li>drt.txt</li><li>franta.txt</li><li>ja.txt</li><li>linka.tsm</li><li>obsluha.txt</li><li>pas.txt</li><li>reset.txt</li></ul><h4>~/dilna</h4><ul><li>pc/</li><li>server.git/</li><li>stroj/</li></ul></div></div>
   </section>
 
   <section class="slide pohadka zastav" id="r8-ty6">
@@ -198,55 +110,18 @@ A  celnik.txt
 
   <section class="slide pohadka zastav" id="r8-ty6-2">
     <h2>⌨️ Teď ty: Šatna na velké kufry <span class="mute">(2/2)</span></h2>
-    <div class="blok" data-k="0"><div class="kvar ty"><code>git add .gitattributes kufr.bin</code><span>do stage</span><code>git commit -m &quot;Kufr&quot;</code><span>commit</span><code>git cat-file -p HEAD:kufr.bin</code><span>v gitu je jen lísteček → <i>git-lfs</i></span><code>cd ../projekt</code><span>zpět</span><code>git push</code><span>odeslat hlavní repo → <i>main -&gt; main</i></span></div></div>
+    <div class="blok" data-k="0"><div class="kvar ty"><code>git add .gitattributes kufr.bin</code><span>do stage</span><code>git commit -m &quot;Kufr&quot;</code><span>commit</span><code>git cat-file -p HEAD:kufr.bin</code><span>v gitu je jen lísteček → <i>git-lfs</i></span><code>cd ../pc</code><span>zpět</span><code>git push</code><span>odeslat hlavní repo → <i>main -&gt; main</i></span></div></div>
     <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Skutečný obsah drží LFS, v historii je ukazatel.</div><div class="potreba jinak"><b>Když to dopadne jinak:</b> <code>git: 'lfs' is not a git command</code>: chybí Git LFS.</div></div>
   </section>
 
   <section class="slide pohadka ukazka" id="r8-ty6-uk">
     <h2>Takhle to vypadá: Šatna na velké kufry <span class="mute">(1/2)</span></h2>
-    <div class="blok" data-k="0"><div class="term bash"><pre><span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
-<span class="p">$ cd ..</span>
-<span class="cesta">~/git_kurz</span>
-<span class="p">$ git init -b main satna</span>
-Initialized empty Git repository in ~/git_kurz/satna/.git/
-<span class="cesta">~/git_kurz</span>
-<span class="p">$ cd satna</span>
-<span class="cesta">~/git_kurz/satna</span> <span class="vet">(main)</span>
-<span class="p">$ git config user.name &quot;Tvoje Jmeno&quot;</span>
-<span class="cesta">~/git_kurz/satna</span> <span class="vet">(main)</span>
-<span class="p">$ git config user.email &quot;ty@example.com&quot;</span>
-<span class="cesta">~/git_kurz/satna</span> <span class="vet">(main)</span>
-<span class="p">$ git lfs install --local</span>
-Updated Git hooks.
-Git LFS initialized.
-<span class="cesta">~/git_kurz/satna</span> <span class="vet">(main)</span>
-<span class="p">$ git lfs track &quot;*.bin&quot;</span>
-Tracking &quot;*.bin&quot;
-<span class="cesta">~/git_kurz/satna</span> <span class="vet">(main)</span>
-<span class="p">$ echo &quot;velka data&quot; &gt; kufr.bin</span>
-<span class="cesta">~/git_kurz/satna</span> <span class="vet">(main)</span>
-<span class="p">$ git add .gitattributes kufr.bin</span></pre></div></div>
-    <div class="blok" data-k="1"><div class="slozky"><h4>~/git_kurz/projekt</h4><ul><li>.git/</li><li>.gitignore</li><li>beh.log</li><li>cache.tmp</li><li>celnik.txt</li><li>denik.txt</li><li>drt.txt</li><li>franta.txt</li><li>ja.txt</li><li>linka.txt</li><li>obsluha.txt</li><li>pas.txt</li><li>reset.txt</li></ul><h4>~/git_kurz</h4><ul><li>hrad.git/</li><li>kolega/</li><li>projekt/</li><li>satna/</li></ul></div></div>
+    <div class="blok" data-k="0"><img class="foto" src="screeny/8-6-1.png" alt=""></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/dilna/pc</h4><ul><li>.git/</li><li>.gitignore</li><li>beh.log</li><li>cache.tmp</li><li>celnik.txt</li><li>denik.txt</li><li>drt.txt</li><li>franta.txt</li><li>ja.txt</li><li>linka.tsm</li><li>obsluha.txt</li><li>pas.txt</li><li>reset.txt</li></ul><h4>~/dilna</h4><ul><li>pc/</li><li>satna/</li><li>server.git/</li><li>stroj/</li></ul></div></div>
   </section>
 
   <section class="slide pohadka ukazka" id="r8-ty6-uk2">
     <h2>Takhle to vypadá: Šatna na velké kufry <span class="mute">(2/2)</span></h2>
-    <div class="blok" data-k="0"><div class="term bash"><pre><span class="cesta">~/git_kurz/satna</span> <span class="vet">(main)</span>
-<span class="p">$ git commit -m &quot;Kufr&quot;</span>
-[main (root-commit) 16261f9] Kufr
- 2 files changed, 4 insertions(+)
- create mode 100644 .gitattributes
- create mode 100644 kufr.bin
-<span class="cesta">~/git_kurz/satna</span> <span class="vet">(main)</span>
-<span class="p">$ git cat-file -p HEAD:kufr.bin</span>
-version https://git-lfs.github.com/spec/v1
-oid sha256:dad13f44d9ab6cffaf2d395a97cdc30298d643cd732faad0104058761e312445
-size 11
-<span class="cesta">~/git_kurz/satna</span> <span class="vet">(main)</span>
-<span class="p">$ cd ../projekt</span>
-<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
-<span class="p">$ git push</span>
-To ../hrad.git
-   b846cad..b8ec544  main -&gt; main</pre></div></div>
-    <div class="blok" data-k="1"><div class="slozky"><h4>~/git_kurz/projekt</h4><ul><li>.git/</li><li>.gitignore</li><li>beh.log</li><li>cache.tmp</li><li>celnik.txt</li><li>denik.txt</li><li>drt.txt</li><li>franta.txt</li><li>ja.txt</li><li>linka.txt</li><li>obsluha.txt</li><li>pas.txt</li><li>reset.txt</li></ul><h4>~/git_kurz</h4><ul><li>hrad.git/</li><li>kolega/</li><li>projekt/</li><li>satna/</li></ul></div></div>
+    <div class="blok" data-k="0"><img class="foto" src="screeny/8-6-2.png" alt=""></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/dilna/pc</h4><ul><li>.git/</li><li>.gitignore</li><li>beh.log</li><li>cache.tmp</li><li>celnik.txt</li><li>denik.txt</li><li>drt.txt</li><li>franta.txt</li><li>ja.txt</li><li>linka.tsm</li><li>obsluha.txt</li><li>pas.txt</li><li>reset.txt</li></ul><h4>~/dilna</h4><ul><li>pc/</li><li>satna/</li><li>server.git/</li><li>stroj/</li></ul></div></div>
   </section>

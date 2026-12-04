@@ -34,17 +34,17 @@ python doplnky/kontrola.py
 Zadání uživatele z 2026-12-04:
 
 1. **Stejný příklad všude.** Účastník musí mít na svém PC tytéž příkazy, jména a hlášky, jaké vidí na snímcích.
-   Jména rentgenů a praktické části jsou sjednocená; pohádku uživatel chce ponechat.
+   Jména jsou sjednocená s pohádkou (pohádka beze změny).
    Zbývá: obsah souborů, zprávy commitů a čísla v rentgenech se od praktické části liší.
 
    | Kde | Složky | Server | Soubory | Výzva |
    |---|---|---|---|---|
    | původní pohádka | `pc`, `stroj`, `album` | `server.git`, `hrad.git` | `linka.pro`, `linka.tsm` | `pc>` |
-   | rentgeny (`lekce_*.py`) | `projekt`, `kolega` | `hrad.git` | `linka.txt` | `projekt $`, `~/git_kurz` |
-   | praktická část (`kurz.py`) | `projekt`, `kolega` | GitHub / `hrad.git` | `linka.txt` | Git Bash, `~/git_kurz` |
+   | rentgeny (`lekce_*.py`) | `pc`, `stroj` | `server.git` | `linka.tsm` | `pc $`, `~/dilna` |
+   | praktická část (`kurz.py`) | `pc`, `stroj` | GitHub / `server.git` | `linka.tsm` | Git Bash, `~/dilna` |
 
    Návrh: rentgeny generovat z běhu téhož řetězu jako `kurz.py`.
-   Snímky jako skutečné fotky okna Git Bash zatím nejsou (text je skutečný, okno kreslí prezentace).
+   Fotky okna Git Bash jsou hotové v `screeny/`. Po změně `kurz.py`: `test_kurz.py`, `screeny.py`, `generuj.py`.
 2. Snímky „Takhle to vypadá“ se skutečnými výpisy: **hotovo** (`vypisy.json` z `test_kurz.py`).
 3. Co je v adresáři po každém kroku: **hotovo** jen jako seznam souborů; obsah změněných souborů ne.
 4. Instalace: **hotovo** textově; obrázky instalátoru ne.

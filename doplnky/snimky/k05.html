@@ -1,66 +1,66 @@
   <section class="slide pohadka" id="r5-restore">
-    <h2>Rentgen: git restore <span class="mute">git restore linka.txt</span></h2>
-    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">projekt $ git restore linka.txt</span></pre></div></div>
-    <div class="blok" data-k="1"><div class="rentgen"><div class="rtab"><div class="rh">místo</div><div class="rh">PŘED</div><div class="rh">PO</div><div class="rm">🧑‍🔧 stůl (soubory)</div><div class="rb"><span class="pryc">linka.txt  34 B  #44df49</span><span class="">navod.txt  24 B  #f551d9</span></div><div class="rb"><span class="nove">linka.txt  36 B  #1ec6a7</span><span class="">navod.txt  24 B  #f551d9</span></div></div></div></div>
+    <h2>Rentgen: git restore <span class="mute">git restore linka.tsm</span></h2>
+    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc $ git restore linka.tsm</span></pre></div></div>
+    <div class="blok" data-k="1"><div class="rentgen"><div class="rtab"><div class="rh">místo</div><div class="rh">PŘED</div><div class="rh">PO</div><div class="rm">🧑‍🔧 stůl (soubory)</div><div class="rb"><span class="pryc">linka.tsm  34 B  #44df49</span><span class="">poznamky.txt  24 B  #f551d9</span></div><div class="rb"><span class="nove">linka.tsm  36 B  #1ec6a7</span><span class="">poznamky.txt  24 B  #f551d9</span></div></div></div></div>
     <div class="blok" data-k="2"><div class="pozn">Beze změny: <b>📦 krabice (index), 📍 HEAD, 🔖 moje větve (refs/heads), 🧱 objekty v .git</b></div></div>
   </section>
 
   <section class="slide pohadka" id="r5-restore-source">
     <h2>Rentgen: soubor ze starší fotky</h2>
-    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">projekt $ git restore --source=HEAD~1 linka.txt</span></pre></div></div>
-    <div class="blok" data-k="1"><div class="rentgen"><div class="rtab"><div class="rh">místo</div><div class="rh">PŘED</div><div class="rh">PO</div><div class="rm">🧑‍🔧 stůl (soubory)</div><div class="rb"><span class="pryc">linka.txt  36 B  #1ec6a7</span><span class="">navod.txt  24 B  #f551d9</span></div><div class="rb"><span class="nove">linka.txt  36 B  #501cb1</span><span class="">navod.txt  24 B  #f551d9</span></div></div></div></div>
+    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc $ git restore --source=HEAD~1 linka.tsm</span></pre></div></div>
+    <div class="blok" data-k="1"><div class="rentgen"><div class="rtab"><div class="rh">místo</div><div class="rh">PŘED</div><div class="rh">PO</div><div class="rm">🧑‍🔧 stůl (soubory)</div><div class="rb"><span class="pryc">linka.tsm  36 B  #1ec6a7</span><span class="">poznamky.txt  24 B  #f551d9</span></div><div class="rb"><span class="nove">linka.tsm  36 B  #501cb1</span><span class="">poznamky.txt  24 B  #f551d9</span></div></div></div></div>
     <div class="blok" data-k="2"><div class="pozn">Beze změny: <b>📦 krabice (index), 📍 HEAD, 🔖 moje větve (refs/heads), 🧱 objekty v .git</b></div></div>
   </section>
 
   <section class="slide pohadka" id="r5-revert">
     <h2>Rentgen: git revert <span class="mute">git revert --no-edit HEAD</span></h2>
-    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">projekt $ git revert --no-edit HEAD</span>
-[main d7ed996] Revert &quot;Chyba: dopravnik 900&quot;
+    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc $ git revert --no-edit HEAD</span>
+[main c2acb21] Revert &quot;Chyba: dopravnik 900&quot;
  Date: Sat Mar 14 09:41:00 2026 +0100
  1 file changed, 1 insertion(+), 1 deletion(-)</pre></div></div>
-    <div class="blok" data-k="1"><div class="rentgen"><div class="rtab"><div class="rh">místo</div><div class="rh">PŘED</div><div class="rh">PO</div><div class="rm">🧑‍🔧 stůl (soubory)</div><div class="rb"><span class="pryc">linka.txt  36 B  #1ec6a7</span><span class="">navod.txt  24 B  #f551d9</span></div><div class="rb"><span class="nove">linka.txt  36 B  #501cb1</span><span class="">navod.txt  24 B  #f551d9</span></div><div class="rm">📦 krabice (index)</div><div class="rb"><span class="pryc">linka.txt  blob 1b21424</span><span class="">navod.txt  blob 683c52b</span></div><div class="rb"><span class="nove">linka.txt  blob 3847e22</span><span class="">navod.txt  blob 683c52b</span></div><div class="rm">🔖 moje větve (refs/heads)</div><div class="rb"><span class="pryc">main → b31ab04</span></div><div class="rb"><span class="nove">main → d7ed996</span></div><div class="rm">🧱 objekty v .git</div><div class="rb"><span class="pryc">volných 9, v balících 0</span></div><div class="rb"><span class="nove">volných 10, v balících 0</span></div></div></div></div>
+    <div class="blok" data-k="1"><div class="rentgen"><div class="rtab"><div class="rh">místo</div><div class="rh">PŘED</div><div class="rh">PO</div><div class="rm">🧑‍🔧 stůl (soubory)</div><div class="rb"><span class="pryc">linka.tsm  36 B  #1ec6a7</span><span class="">poznamky.txt  24 B  #f551d9</span></div><div class="rb"><span class="nove">linka.tsm  36 B  #501cb1</span><span class="">poznamky.txt  24 B  #f551d9</span></div><div class="rm">📦 krabice (index)</div><div class="rb"><span class="pryc">linka.tsm  blob 1b21424</span><span class="">poznamky.txt  blob 683c52b</span></div><div class="rb"><span class="nove">linka.tsm  blob 3847e22</span><span class="">poznamky.txt  blob 683c52b</span></div><div class="rm">🔖 moje větve (refs/heads)</div><div class="rb"><span class="pryc">main → d0342e5</span></div><div class="rb"><span class="nove">main → c2acb21</span></div><div class="rm">🧱 objekty v .git</div><div class="rb"><span class="pryc">volných 9, v balících 0</span></div><div class="rb"><span class="nove">volných 10, v balících 0</span></div></div></div></div>
     <div class="blok" data-k="2"><div class="pozn">Beze změny: <b>📍 HEAD</b></div></div>
   </section>
 
   <section class="slide pohadka" id="r5-revert-obsah">
     <h2>Rentgen: git revert: odkud se to vzalo</h2>
-    <div class="blok" data-k="0"><div class="linie"><div class="uzel"><small>📍 HEAD</small><b>main</b></div><div class="dalsi">➜</div><div class="uzel"><small>📔 commit</small><b>d7ed996</b></div><div class="dalsi">➜</div><div class="uzel"><small>🌳 tree (seznam)</small><b>4904842</b></div><div class="dalsi">➜</div><div class="uzel"><small>🧱 blob (obsah)</small><b>3847e22</b></div><div class="dalsi">➜</div><div class="uzel"><small>🧑‍🔧 soubor na stole</small><b>linka.txt</b></div></div></div>
-    <div class="blok" data-k="1"><div class="sloupy"><div class="obsah"><h4>linka.txt PŘED</h4><pre>dopravnik = 900
+    <div class="blok" data-k="0"><div class="linie"><div class="uzel"><small>📍 HEAD</small><b>main</b></div><div class="dalsi">➜</div><div class="uzel"><small>📔 commit</small><b>c2acb21</b></div><div class="dalsi">➜</div><div class="uzel"><small>🌳 tree (seznam)</small><b>9ed5cd0</b></div><div class="dalsi">➜</div><div class="uzel"><small>🧱 blob (obsah)</small><b>3847e22</b></div><div class="dalsi">➜</div><div class="uzel"><small>🧑‍🔧 soubor na stole</small><b>linka.tsm</b></div></div></div>
+    <div class="blok" data-k="1"><div class="sloupy"><div class="obsah"><h4>linka.tsm PŘED</h4><pre>dopravnik = 900
 otoc = 95
-pas = 160</pre></div><div class="obsah"><h4>linka.txt PO</h4><pre>dopravnik = 300
+pas = 160</pre></div><div class="obsah"><h4>linka.tsm PO</h4><pre>dopravnik = 300
 otoc = 95
 pas = 160</pre></div></div></div>
-    <div class="blok" data-k="2"><div class="term male"><pre><span class="p">projekt $ git log --graph --all --oneline --decorate</span>
-* d7ed996 (HEAD -&gt; main) Revert &quot;Chyba: dopravnik 900&quot;
-* b31ab04 Chyba: dopravnik 900
-* 824f000 Pridan navod
-* 1c135e7 Prvni verze linky</pre></div></div>
+    <div class="blok" data-k="2"><div class="term male"><pre><span class="p">pc $ git log --graph --all --oneline --decorate</span>
+* c2acb21 (HEAD -&gt; main) Revert &quot;Chyba: dopravnik 900&quot;
+* d0342e5 Chyba: dopravnik 900
+* d39577c Pridan navod
+* de8fe94 Prvni verze linky</pre></div></div>
   </section>
 
   <section class="slide pohadka" id="r5-reset">
     <h2>Rentgen: git reset --hard <span class="mute">git reset --hard HEAD~2</span></h2>
-    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">projekt $ git reset --hard HEAD~2</span>
-HEAD is now at 824f000 Pridan navod</pre></div></div>
-    <div class="blok" data-k="1"><div class="rentgen"><div class="rtab"><div class="rh">místo</div><div class="rh">PŘED</div><div class="rh">PO</div><div class="rm">🔖 moje větve (refs/heads)</div><div class="rb"><span class="pryc">main → d7ed996</span></div><div class="rb"><span class="nove">main → 824f000</span></div><div class="rm">📝 poznámky v .git</div><div class="rb prazdne">nic</div><div class="rb"><span class="nove">ORIG_HEAD  d7ed996</span></div></div></div></div>
+    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc $ git reset --hard HEAD~2</span>
+HEAD is now at d39577c Pridan navod</pre></div></div>
+    <div class="blok" data-k="1"><div class="rentgen"><div class="rtab"><div class="rh">místo</div><div class="rh">PŘED</div><div class="rh">PO</div><div class="rm">🔖 moje větve (refs/heads)</div><div class="rb"><span class="pryc">main → c2acb21</span></div><div class="rb"><span class="nove">main → d39577c</span></div><div class="rm">📝 poznámky v .git</div><div class="rb prazdne">nic</div><div class="rb"><span class="nove">ORIG_HEAD  c2acb21</span></div></div></div></div>
     <div class="blok" data-k="2"><div class="pozn">Beze změny: <b>🧑‍🔧 stůl (soubory), 📦 krabice (index), 📍 HEAD, 🧱 objekty v .git</b></div></div>
   </section>
 
   <section class="slide pohadka" id="r5-zachrana">
     <h2>Rentgen: záchrana přes ORIG_HEAD</h2>
-    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">projekt $ git reset --keep ORIG_HEAD</span></pre></div></div>
-    <div class="blok" data-k="1"><div class="rentgen"><div class="rtab"><div class="rh">místo</div><div class="rh">PŘED</div><div class="rh">PO</div><div class="rm">🔖 moje větve (refs/heads)</div><div class="rb"><span class="pryc">main → 824f000</span></div><div class="rb"><span class="nove">main → d7ed996</span></div><div class="rm">📝 poznámky v .git</div><div class="rb"><span class="pryc">ORIG_HEAD  d7ed996</span></div><div class="rb"><span class="nove">ORIG_HEAD  824f000</span></div></div></div></div>
+    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc $ git reset --keep ORIG_HEAD</span></pre></div></div>
+    <div class="blok" data-k="1"><div class="rentgen"><div class="rtab"><div class="rh">místo</div><div class="rh">PŘED</div><div class="rh">PO</div><div class="rm">🔖 moje větve (refs/heads)</div><div class="rb"><span class="pryc">main → d39577c</span></div><div class="rb"><span class="nove">main → c2acb21</span></div><div class="rm">📝 poznámky v .git</div><div class="rb"><span class="pryc">ORIG_HEAD  c2acb21</span></div><div class="rb"><span class="nove">ORIG_HEAD  d39577c</span></div></div></div></div>
     <div class="blok" data-k="2"><div class="pozn">Beze změny: <b>🧑‍🔧 stůl (soubory), 📦 krabice (index), 📍 HEAD, 🧱 objekty v .git</b></div></div>
   </section>
 
   <section class="slide pohadka" id="r5-clean">
     <h2>Rentgen: git clean <span class="mute">git clean -n -d</span></h2>
-    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">projekt $ git clean -n -d</span>
+    <div class="blok" data-k="0"><div class="term male"><pre><span class="p">pc $ git clean -n -d</span>
 Would remove log/
 Would remove smeti.tmp
-<span class="p">projekt $ git clean -f -d</span>
+<span class="p">pc $ git clean -f -d</span>
 Removing log/
 Removing smeti.tmp</pre></div></div>
-    <div class="blok" data-k="1"><div class="rentgen"><div class="rtab"><div class="rh">místo</div><div class="rh">PŘED</div><div class="rh">PO</div><div class="rm">🧑‍🔧 stůl (soubory)</div><div class="rb"><span class="">linka.txt  36 B  #501cb1</span><span class="pryc">log/beh.log  2 B  #6fcf9d</span><span class="">navod.txt  24 B  #f551d9</span><span class="pryc">smeti.tmp  2 B  #6fcf9d</span></div><div class="rb"><span class="">linka.txt  36 B  #501cb1</span><span class="">navod.txt  24 B  #f551d9</span></div></div></div></div>
+    <div class="blok" data-k="1"><div class="rentgen"><div class="rtab"><div class="rh">místo</div><div class="rh">PŘED</div><div class="rh">PO</div><div class="rm">🧑‍🔧 stůl (soubory)</div><div class="rb"><span class="">linka.tsm  36 B  #501cb1</span><span class="pryc">log/beh.log  2 B  #6fcf9d</span><span class="">poznamky.txt  24 B  #f551d9</span><span class="pryc">smeti.tmp  2 B  #6fcf9d</span></div><div class="rb"><span class="">linka.tsm  36 B  #501cb1</span><span class="">poznamky.txt  24 B  #f551d9</span></div></div></div></div>
     <div class="blok" data-k="2"><div class="pozn">Beze změny: <b>📦 krabice (index), 📍 HEAD, 🔖 moje větve (refs/heads), 📝 poznámky v .git, 🧱 objekty v .git</b></div></div>
   </section>
 
@@ -72,22 +72,14 @@ Removing smeti.tmp</pre></div></div>
 
   <section class="slide pohadka zastav" id="r5-ty1">
     <h2>⌨️ Teď ty: Guma <span class="mute">na svém PC</span></h2>
-    <div class="blok" data-k="0"><div class="kvar ty"><code>cd ~/git_kurz/projekt</code><span>vejdi do svého repa</span><code>echo &quot;omyl&quot; &gt; linka.txt</code><span>zničený soubor</span><code>git restore linka.txt</code><span>vrátit z indexu</span><code>cat linka.txt</code><span>je zpátky → <i>dopravnik</i></span></div></div>
+    <div class="blok" data-k="0"><div class="kvar ty"><code>cd ~/dilna/pc</code><span>vejdi do svého repa</span><code>echo &quot;omyl&quot; &gt; linka.tsm</code><span>zničený soubor</span><code>git restore linka.tsm</code><span>vrátit z indexu</span><code>cat linka.tsm</code><span>je zpátky → <i>dopravnik</i></span></div></div>
     <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Neuložená změna je nenávratně pryč.</div></div>
   </section>
 
   <section class="slide pohadka ukazka" id="r5-ty1-uk">
     <h2>Takhle to vypadá: Guma <span class="mute">Git Bash</span></h2>
-    <div class="blok" data-k="0"><div class="term bash"><pre><span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
-<span class="p">$ cd ~/git_kurz/projekt</span>
-<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
-<span class="p">$ echo &quot;omyl&quot; &gt; linka.txt</span>
-<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
-<span class="p">$ git restore linka.txt</span>
-<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
-<span class="p">$ cat linka.txt</span>
-dopravnik = 600</pre></div></div>
-    <div class="blok" data-k="1"><div class="slozky"><h4>~/git_kurz/projekt</h4><ul><li>.git/</li><li>linka.txt</li><li>navod.txt</li><li>pas.txt</li></ul><h4>~/git_kurz</h4><ul><li>hrad.git/</li><li>kolega/</li><li>projekt/</li></ul></div></div>
+    <div class="blok" data-k="0"><img class="foto" src="screeny/5-1-1.png" alt=""></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/dilna/pc</h4><ul><li>.git/</li><li>linka.tsm</li><li>pas.txt</li><li>poznamky.txt</li></ul><h4>~/dilna</h4><ul><li>pc/</li><li>server.git/</li><li>stroj/</li></ul></div></div>
   </section>
 
   <section class="slide pohadka zastav" id="r5-ty2">
@@ -98,50 +90,20 @@ dopravnik = 600</pre></div></div>
 
   <section class="slide pohadka ukazka" id="r5-ty2-uk">
     <h2>Takhle to vypadá: Vyndej ze stage <span class="mute">Git Bash</span></h2>
-    <div class="blok" data-k="0"><div class="term bash"><pre><span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
-<span class="p">$ echo &quot;tajne&quot; &gt; heslo.txt</span>
-<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
-<span class="p">$ git add heslo.txt</span>
-<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
-<span class="p">$ git restore --staged heslo.txt</span>
-<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
-<span class="p">$ git status</span>
-On branch main
-Your branch is up to date with &#x27;origin/main&#x27;.
-Untracked files:
-  (use &quot;git add &lt;file&gt;...&quot; to include in what will be committed)
-    heslo.txt
-nothing added to commit but untracked files present (use &quot;git add&quot; to track)
-<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
-<span class="p">$ rm heslo.txt</span></pre></div></div>
-    <div class="blok" data-k="1"><div class="slozky"><h4>~/git_kurz/projekt</h4><ul><li>.git/</li><li>linka.txt</li><li>navod.txt</li><li>pas.txt</li></ul><h4>~/git_kurz</h4><ul><li>hrad.git/</li><li>kolega/</li><li>projekt/</li></ul></div></div>
+    <div class="blok" data-k="0"><img class="foto" src="screeny/5-2-1.png" alt=""></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/dilna/pc</h4><ul><li>.git/</li><li>linka.tsm</li><li>pas.txt</li><li>poznamky.txt</li></ul><h4>~/dilna</h4><ul><li>pc/</li><li>server.git/</li><li>stroj/</li></ul></div></div>
   </section>
 
   <section class="slide pohadka zastav" id="r5-ty3">
     <h2>⌨️ Teď ty: Protikouzlo <span class="mute">na svém PC</span></h2>
-    <div class="blok" data-k="0"><div class="kvar ty"><code>echo &quot;dopravnik = 900&quot; &gt; linka.txt</code><span>chyba</span><code>git commit -am &quot;Chyba 900&quot;</code><span>commit</span><code>git revert --no-edit HEAD</code><span>opačný commit → <i>Revert</i></span><code>git log --oneline -3</code><span>chyba i oprava → <i>Chyba 900</i></span></div></div>
+    <div class="blok" data-k="0"><div class="kvar ty"><code>echo &quot;dopravnik = 900&quot; &gt; linka.tsm</code><span>chyba</span><code>git commit -am &quot;Chyba 900&quot;</code><span>commit</span><code>git revert --no-edit HEAD</code><span>opačný commit → <i>Revert</i></span><code>git log --oneline -3</code><span>chyba i oprava → <i>Chyba 900</i></span></div></div>
     <div class="blok" data-k="1"><div class="potreba"><b>Co se změnilo:</b> Historie zůstala celá, soubor je opravený.</div></div>
   </section>
 
   <section class="slide pohadka ukazka" id="r5-ty3-uk">
     <h2>Takhle to vypadá: Protikouzlo <span class="mute">Git Bash</span></h2>
-    <div class="blok" data-k="0"><div class="term bash"><pre><span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
-<span class="p">$ echo &quot;dopravnik = 900&quot; &gt; linka.txt</span>
-<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
-<span class="p">$ git commit -am &quot;Chyba 900&quot;</span>
-[main ca4fee5] Chyba 900
- 1 file changed, 1 insertion(+), 1 deletion(-)
-<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
-<span class="p">$ git revert --no-edit HEAD</span>
-[main d847068] Revert &quot;Chyba 900&quot;
- Date: Fri Dec 4 13:50:31 2026 +0100
- 1 file changed, 1 insertion(+), 1 deletion(-)
-<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
-<span class="p">$ git log --oneline -3</span>
-d847068 Revert &quot;Chyba 900&quot;
-ca4fee5 Chyba 900
-1dec9be Merge branch &#x27;rychle2&#x27;</pre></div></div>
-    <div class="blok" data-k="1"><div class="slozky"><h4>~/git_kurz/projekt</h4><ul><li>.git/</li><li>linka.txt</li><li>navod.txt</li><li>pas.txt</li></ul><h4>~/git_kurz</h4><ul><li>hrad.git/</li><li>kolega/</li><li>projekt/</li></ul></div></div>
+    <div class="blok" data-k="0"><img class="foto" src="screeny/5-3-1.png" alt=""></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/dilna/pc</h4><ul><li>.git/</li><li>linka.tsm</li><li>pas.txt</li><li>poznamky.txt</li></ul><h4>~/dilna</h4><ul><li>pc/</li><li>server.git/</li><li>stroj/</li></ul></div></div>
   </section>
 
   <section class="slide pohadka zastav" id="r5-ty4">
@@ -152,47 +114,14 @@ ca4fee5 Chyba 900
 
   <section class="slide pohadka ukazka" id="r5-ty4-uk">
     <h2>Takhle to vypadá: Tři síly resetu <span class="mute">(1/2)</span></h2>
-    <div class="blok" data-k="0"><div class="term bash"><pre><span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
-<span class="p">$ echo &quot;pokus&quot; &gt; reset.txt</span>
-<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
-<span class="p">$ git add reset.txt</span>
-<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
-<span class="p">$ git commit -m &quot;Reset pokus&quot;</span>
-[main dc4b966] Reset pokus
- 1 file changed, 1 insertion(+)
- create mode 100644 reset.txt
-<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
-<span class="p">$ git reset --soft HEAD~1</span>
-<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
-<span class="p">$ git status</span>
-On branch main
-Your branch is ahead of &#x27;origin/main&#x27; by 2 commits.
-  (use &quot;git push&quot; to publish your local commits)
-Changes to be committed:
-  (use &quot;git restore --staged &lt;file&gt;...&quot; to unstage)
-    new file:   reset.txt
-<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
-<span class="p">$ git commit -m &quot;Reset pokus&quot;</span>
-[main dc4b966] Reset pokus
- 1 file changed, 1 insertion(+)
- create mode 100644 reset.txt</pre></div></div>
-    <div class="blok" data-k="1"><div class="slozky"><h4>~/git_kurz/projekt</h4><ul><li>.git/</li><li>linka.txt</li><li>navod.txt</li><li>pas.txt</li><li>reset.txt</li></ul><h4>~/git_kurz</h4><ul><li>hrad.git/</li><li>kolega/</li><li>projekt/</li></ul></div></div>
+    <div class="blok" data-k="0"><img class="foto" src="screeny/5-4-1.png" alt=""></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/dilna/pc</h4><ul><li>.git/</li><li>linka.tsm</li><li>pas.txt</li><li>poznamky.txt</li><li>reset.txt</li></ul><h4>~/dilna</h4><ul><li>pc/</li><li>server.git/</li><li>stroj/</li></ul></div></div>
   </section>
 
   <section class="slide pohadka ukazka" id="r5-ty4-uk2">
     <h2>Takhle to vypadá: Tři síly resetu <span class="mute">(2/2)</span></h2>
-    <div class="blok" data-k="0"><div class="term bash"><pre><span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
-<span class="p">$ git reset --mixed HEAD~1</span>
-<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
-<span class="p">$ git status</span>
-On branch main
-Your branch is ahead of &#x27;origin/main&#x27; by 2 commits.
-  (use &quot;git push&quot; to publish your local commits)
-Untracked files:
-  (use &quot;git add &lt;file&gt;...&quot; to include in what will be committed)
-    reset.txt
-nothing added to commit but untracked files present (use &quot;git add&quot; to track)</pre></div></div>
-    <div class="blok" data-k="1"><div class="slozky"><h4>~/git_kurz/projekt</h4><ul><li>.git/</li><li>linka.txt</li><li>navod.txt</li><li>pas.txt</li><li>reset.txt</li></ul><h4>~/git_kurz</h4><ul><li>hrad.git/</li><li>kolega/</li><li>projekt/</li></ul></div></div>
+    <div class="blok" data-k="0"><img class="foto" src="screeny/5-4-2.png" alt=""></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/dilna/pc</h4><ul><li>.git/</li><li>linka.tsm</li><li>pas.txt</li><li>poznamky.txt</li><li>reset.txt</li></ul><h4>~/dilna</h4><ul><li>pc/</li><li>server.git/</li><li>stroj/</li></ul></div></div>
   </section>
 
   <section class="slide pohadka zastav" id="r5-ty5">
@@ -203,41 +132,14 @@ nothing added to commit but untracked files present (use &quot;git add&quot; to 
 
   <section class="slide pohadka ukazka" id="r5-ty5-uk">
     <h2>Takhle to vypadá: Smaž a zachraň <span class="mute">(1/2)</span></h2>
-    <div class="blok" data-k="0"><div class="term bash"><pre><span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
-<span class="p">$ git add reset.txt</span>
-<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
-<span class="p">$ git commit -m &quot;Reset pokus&quot;</span>
-[main d25feec] Reset pokus
- 1 file changed, 1 insertion(+)
- create mode 100644 reset.txt
-<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
-<span class="p">$ git reset --hard HEAD~1</span>
-HEAD is now at d847068 Revert &quot;Chyba 900&quot;
-<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
-<span class="p">$ ls</span>
-linka.txt
-navod.txt
-pas.txt
-<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
-<span class="p">$ git reflog -3</span>
-d847068 HEAD@{0}: reset: moving to HEAD~1
-d25feec HEAD@{1}: commit: Reset pokus
-d847068 HEAD@{2}: reset: moving to HEAD~1
-<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
-<span class="p">$ git reset --hard ORIG_HEAD</span>
-HEAD is now at d25feec Reset pokus</pre></div></div>
-    <div class="blok" data-k="1"><div class="slozky"><h4>~/git_kurz/projekt</h4><ul><li>.git/</li><li>linka.txt</li><li>navod.txt</li><li>pas.txt</li><li>reset.txt</li></ul><h4>~/git_kurz</h4><ul><li>hrad.git/</li><li>kolega/</li><li>projekt/</li></ul></div></div>
+    <div class="blok" data-k="0"><img class="foto" src="screeny/5-5-1.png" alt=""></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/dilna/pc</h4><ul><li>.git/</li><li>linka.tsm</li><li>pas.txt</li><li>poznamky.txt</li><li>reset.txt</li></ul><h4>~/dilna</h4><ul><li>pc/</li><li>server.git/</li><li>stroj/</li></ul></div></div>
   </section>
 
   <section class="slide pohadka ukazka" id="r5-ty5-uk2">
     <h2>Takhle to vypadá: Smaž a zachraň <span class="mute">(2/2)</span></h2>
-    <div class="blok" data-k="0"><div class="term bash"><pre><span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
-<span class="p">$ ls</span>
-linka.txt
-navod.txt
-pas.txt
-reset.txt</pre></div></div>
-    <div class="blok" data-k="1"><div class="slozky"><h4>~/git_kurz/projekt</h4><ul><li>.git/</li><li>linka.txt</li><li>navod.txt</li><li>pas.txt</li><li>reset.txt</li></ul><h4>~/git_kurz</h4><ul><li>hrad.git/</li><li>kolega/</li><li>projekt/</li></ul></div></div>
+    <div class="blok" data-k="0"><img class="foto" src="screeny/5-5-2.png" alt=""></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/dilna/pc</h4><ul><li>.git/</li><li>linka.tsm</li><li>pas.txt</li><li>poznamky.txt</li><li>reset.txt</li></ul><h4>~/dilna</h4><ul><li>pc/</li><li>server.git/</li><li>stroj/</li></ul></div></div>
   </section>
 
   <section class="slide pohadka zastav" id="r5-ty6">
@@ -248,17 +150,6 @@ reset.txt</pre></div></div>
 
   <section class="slide pohadka ukazka" id="r5-ty6-uk">
     <h2>Takhle to vypadá: Vymeť smetí <span class="mute">Git Bash</span></h2>
-    <div class="blok" data-k="0"><div class="term bash"><pre><span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
-<span class="p">$ echo &quot;smeti&quot; &gt; smeti.tmp</span>
-<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
-<span class="p">$ git clean -n</span>
-Would remove smeti.tmp
-<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
-<span class="p">$ git clean -f</span>
-Removing smeti.tmp
-<span class="cesta">~/git_kurz/projekt</span> <span class="vet">(main)</span>
-<span class="p">$ git push</span>
-To ../hrad.git
-   1dec9be..d25feec  main -&gt; main</pre></div></div>
-    <div class="blok" data-k="1"><div class="slozky"><h4>~/git_kurz/projekt</h4><ul><li>.git/</li><li>linka.txt</li><li>navod.txt</li><li>pas.txt</li><li>reset.txt</li></ul><h4>~/git_kurz</h4><ul><li>hrad.git/</li><li>kolega/</li><li>projekt/</li></ul></div></div>
+    <div class="blok" data-k="0"><img class="foto" src="screeny/5-6-1.png" alt=""></div>
+    <div class="blok" data-k="1"><div class="slozky"><h4>~/dilna/pc</h4><ul><li>.git/</li><li>linka.tsm</li><li>pas.txt</li><li>poznamky.txt</li><li>reset.txt</li></ul><h4>~/dilna</h4><ul><li>pc/</li><li>server.git/</li><li>stroj/</li></ul></div></div>
   </section>

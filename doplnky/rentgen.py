@@ -49,21 +49,21 @@ class Kapitola:
         self.g(repo, "add", "-A")
         self.g(repo, "commit", "-qm", zprava)
 
-    def repo(self, jmeno="projekt"):
+    def repo(self, jmeno="pc"):
         (self.d.koren / jmeno).mkdir()
         self.g(jmeno, "init", "-q", "-b", "main")
 
     def zaklad(self, server=True, franta=False):
-        """projekt se dvema commity, volitelne server hrad.git a druhy klon kolega."""
-        self.repo("projekt")
-        self.commit("projekt", "Prvni verze linky", linka__txt=obsah_linky())
-        self.commit("projekt", "Pridan navod", navod__txt="1. zapni hlavni vypinac\n")
+        """pc se dvema commity, volitelne server server.git a druhy klon stroj."""
+        self.repo("pc")
+        self.commit("pc", "Prvni verze linky", linka__tsm=obsah_linky())
+        self.commit("pc", "Pridan navod", poznamky__txt="1. zapni hlavni vypinac\n")
         if server:
-            self.g(".", "init", "-q", "--bare", "-b", "main", "hrad.git")
-            self.g("projekt", "remote", "add", "origin", "../hrad.git")
-            self.g("projekt", "push", "-q", "-u", "origin", "main")
+            self.g(".", "init", "-q", "--bare", "-b", "main", "server.git")
+            self.g("pc", "remote", "add", "origin", "../server.git")
+            self.g("pc", "push", "-q", "-u", "origin", "main")
         if franta:
-            self.g(".", "clone", "-q", "hrad.git", "kolega")
+            self.g(".", "clone", "-q", "server.git", "stroj")
 
     # ---------- snimek stavu ----------
     def _git(self, repo, *args):
@@ -139,17 +139,17 @@ class Kapitola:
             out.append(f'<span class="{barva}">{E(r[:118])}</span>' if barva else E(r[:118]))
         return f'<div class="term {trida}"><pre>' + "\n".join(out) + "</pre></div>"
 
-    def rentgen(self, ident, nadpis, prikazy, vety, repo="projekt", server=None, soubor=None, mute=None, vety2=None,
+    def rentgen(self, ident, nadpis, prikazy, vety, repo="pc", server=None, soubor=None, mute=None, vety2=None,
                 limit=7):
         """Spusti prikazy (seznam seznamu argumentu) a vyrobi snimek pred/po; s vety2 i snimek obsahu."""
-        if server is None and (self.d.koren / "hrad.git").exists():
-            server = "hrad.git"
+        if server is None and (self.d.koren / "server.git").exists():
+            server = "server.git"
         pred = self.stav(repo, server)
         od = len(self.d.radky)
         for p in prikazy:
             self.d.git(repo, *p, smi_selhat=True)
-        vystup = "\n".join(self.d.radky[od:]).replace(str(self.d.koren), "~/git_kurz").replace(
-            self.d.koren.as_posix(), "~/git_kurz").replace("\r\n", "\n").replace("\r", "\n").splitlines()
+        vystup = "\n".join(self.d.radky[od:]).replace(str(self.d.koren), "~/dilna").replace(
+            self.d.koren.as_posix(), "~/dilna").replace("\r\n", "\n").replace("\r", "\n").splitlines()
         po = self.stav(repo, server)
 
         zmenena, stejna = [], []
@@ -243,7 +243,7 @@ class Kapitola:
                      else "Pokračuj dalšími příkazy.",
                      "Zkontroluj, co se změnilo. Až to budeš mít, pokračuj mezerníkem."], trida="pohadka zastav")
 
-    def ukazka(self, ident, titul, zaznam):
+    def ukazka(self, ident, titul, zaznam, fotky=()):
         """Skutecne vypisy z Git Bash (z behu test_kurz.py) a obsah slozek po bloku."""
         radky = []
         for z in zaznam["kroky"]:
@@ -266,17 +266,22 @@ class Kapitola:
             obsah = "".join(f"<li>{E(p)}</li>" for p in polozky[:14]) + ("<li>…</li>" if len(polozky) > 14 else "")
             return f"<h4>{E(nadpis)}</h4><ul>{obsah or '<li>(prázdné)</li>'}</ul>"
 
-        if not zaznam["kde"].startswith("~/git_kurz"):
+        if not zaznam["kde"].startswith("~/dilna"):
             slozky = seznam("složka kurzu", ["ještě neexistuje"])
         else:
             slozky = seznam(zaznam["kde"], zaznam["obsah"])
-            if zaznam["kde"] != "~/git_kurz":
-                slozky += seznam("~/git_kurz", zaznam["kurz"])
+            if zaznam["kde"] != "~/dilna":
+                slozky += seznam("~/dilna", zaznam["kurz"])
+        if fotky:  # skutecne snimky okna Git Bash (screeny.py) misto kresleneho terminalu
+            obsahy = [f'<img class="foto" src="screeny/{f}" alt="">' for f in fotky]
+        else:
+            obsahy = ['<div class="term bash"><pre>' + "\n".join(s) + "</pre></div>" for s in strany]
+        strany = obsahy
         for n, strana in enumerate(strany, 1):
             znacka = f"({n}/{len(strany)})" if len(strany) > 1 else "Git Bash"
             self.snimek(f"{ident}-uk" + (str(n) if n > 1 else ""), "Takhle to vypadá: " + titul if len(titul) < 28
                         else "Takhle to vypadá", znacka,
-                        ['<div class="term bash"><pre>' + "\n".join(strana) + "</pre></div>",
+                        [strana,
                          f'<div class="slozky">{slozky}</div>'],
                         ["Takhle to vypadá v Git Bash. Porovnej si to se svým oknem. Čísla commitů a datum budeš mít jiné."
                          if n == 1 else "Pokračování výpisu.",

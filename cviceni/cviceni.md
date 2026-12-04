@@ -23,28 +23,28 @@ git --version
 složka na celý kurz
 
 ```
-mkdir ~/git_kurz
+mkdir ~/dilna
 ```
 
 vejdi do ní
 
 ```
-cd ~/git_kurz
+cd ~/dilna
 ```
 
 tvoje repo – uvidíš `Initialized empty Git repository`
 
 ```
-git init -b main projekt
+git init -b main pc
 ```
 
 vejdi do repa
 
 ```
-cd projekt
+cd pc
 ```
 
-**Co se změnilo:** Vznikla složka <code>projekt</code> a v ní skrytá složka <code>.git</code>.
+**Co se změnilo:** Vznikla složka <code>pc</code> a v ní skrytá složka <code>.git</code>.
 
 **Když to dopadne jinak:** <code>mkdir</code> hlásí, že složka existuje: kurz už jsi začal. Starou složku přejmenuj.
 
@@ -81,7 +81,7 @@ git config --list --local
 první soubor
 
 ```
-echo "dopravnik = 300" > linka.txt
+echo "dopravnik = 300" > linka.tsm
 ```
 
 zeptej se – uvidíš `Untracked files`
@@ -97,7 +97,7 @@ git status
 do stage
 
 ```
-git add linka.txt
+git add linka.tsm
 ```
 
 znovu se zeptej – uvidíš `Changes to be committed`
@@ -108,17 +108,17 @@ git status
 
 **Co se změnilo:** Obsah je uložený v <code>.git</code> a zapsaný v indexu.
 
-**Když to dopadne jinak:** Chceš ho vyndat? <code>git rm --cached linka.txt</code> a pak znovu <code>git add</code>.
+**Když to dopadne jinak:** Chceš ho vyndat? <code>git rm --cached linka.tsm</code> a pak znovu <code>git add</code>.
 
 ### Udělej první commit
 
 cvak – uvidíš `root-commit`
 
 ```
-git commit -m "Prvni verze"
+git commit -m "Prvni verze linky"
 ```
 
-historie – uvidíš `Prvni verze`
+historie – uvidíš `Prvni verze linky`
 
 ```
 git log --oneline
@@ -139,7 +139,7 @@ git status
 změna
 
 ```
-echo "dopravnik = 350" > linka.txt
+echo "dopravnik = 350" > linka.tsm
 ```
 
 working tree proti stage – uvidíš `+dopravnik = 350`
@@ -151,7 +151,7 @@ git diff
 do stage
 
 ```
-git add linka.txt
+git add linka.tsm
 ```
 
 stage proti commitu – uvidíš `+dopravnik = 350`
@@ -175,13 +175,13 @@ git commit -m "Dopravnik 350"
 zapomenutý soubor
 
 ```
-echo "zapni vypinac" > navod.txt
+echo "zapni vypinac" > poznamky.txt
 ```
 
 do stage
 
 ```
-git add navod.txt
+git add poznamky.txt
 ```
 
 nahradí poslední commit
@@ -205,7 +205,7 @@ git log --oneline
 vejdi do svého repa
 
 ```
-cd ~/git_kurz/projekt
+cd ~/dilna/pc
 ```
 
 ADRESA = tvoje repo, git@github.com:UZIVATEL/REPO.git
@@ -222,7 +222,7 @@ git remote -v
 
 **Co se změnilo:** Do <code>.git/config</code> se zapsala adresa. Nic se ještě neposlalo.
 
-**Když to dopadne jinak:** Bez GitHubu: <code>git init --bare -b main ../hrad.git</code> a místo ADRESA dej <code>../hrad.git</code>.
+**Když to dopadne jinak:** Bez GitHubu: <code>git init --bare -b main ../server.git</code> a místo ADRESA dej <code>../server.git</code>.
 
 ### Pošli svou práci na hrad
 
@@ -250,16 +250,16 @@ do složky kurzu
 cd ..
 ```
 
-druhá kopie téhož repa – uvidíš `Cloning into 'kolega'`
+druhá kopie téhož repa – uvidíš `Cloning into 'stroj'`
 
 ```
-git clone -c core.autocrlf=false ADRESA kolega
+git clone -c core.autocrlf=false ADRESA stroj
 ```
 
 teď jsi Franta
 
 ```
-cd kolega
+cd stroj
 ```
 
 jeho jméno
@@ -274,16 +274,16 @@ jeho e-mail
 git config user.email "franta@example.com"
 ```
 
-**Co se změnilo:** Máš dvě samostatné kopie: <code>projekt</code> a <code>kolega</code>.
+**Co se změnilo:** Máš dvě samostatné kopie: <code>pc</code> a <code>stroj</code>.
 
-**Když to dopadne jinak:** Bez GitHubu: místo ADRESA dej <code>hrad.git</code>.
+**Když to dopadne jinak:** Bez GitHubu: místo ADRESA dej <code>server.git</code>.
 
 ### Franta něco opraví
 
 změna u Franty
 
 ```
-echo "dopravnik = 400" > linka.txt
+echo "dopravnik = 400" > linka.tsm
 ```
 
 commit
@@ -301,10 +301,10 @@ git push
 zpátky jsi to ty
 
 ```
-cd ../projekt
+cd ../pc
 ```
 
-**Co se změnilo:** Hrad má commit, který tvoje <code>projekt</code> ještě nemá.
+**Co se změnilo:** Hrad má commit, který tvoje <code>pc</code> ještě nemá.
 
 ### Zeptej se na novinky
 
@@ -323,7 +323,7 @@ git status
 soubor je pořád starý – uvidíš `350`
 
 ```
-cat linka.txt
+cat linka.tsm
 ```
 
 co má hrad – uvidíš `Franta`
@@ -345,17 +345,17 @@ git pull --ff-only
 teď je nový – uvidíš `400`
 
 ```
-cat linka.txt
+cat linka.tsm
 ```
 
-**Co se změnilo:** Posunula se <code>main</code> a přepsal se <code>linka.txt</code>.
+**Co se změnilo:** Posunula se <code>main</code> a přepsal se <code>linka.tsm</code>.
 
 ### Nová branch od kolegy
 
 jsi Franta
 
 ```
-cd ../kolega
+cd ../stroj
 ```
 
 nová branch
@@ -391,7 +391,7 @@ git push -u origin pokus
 jsi to ty
 
 ```
-cd ../projekt
+cd ../pc
 ```
 
 novinky – uvidíš `origin/pokus`
@@ -419,7 +419,7 @@ git switch main
 jsi Franta
 
 ```
-cd ../kolega
+cd ../stroj
 ```
 
 pryč z pokus
@@ -443,7 +443,7 @@ git push origin --delete pokus
 jsi to ty
 
 ```
-cd ../projekt
+cd ../pc
 ```
 
 ukliď přihrádky
@@ -513,7 +513,7 @@ git push -u github main
 vejdi do svého repa
 
 ```
-cd ~/git_kurz/projekt
+cd ~/dilna/pc
 ```
 
 nová branch
@@ -525,7 +525,7 @@ git switch -c rychlost
 změna
 
 ```
-echo "dopravnik = 450" > linka.txt
+echo "dopravnik = 450" > linka.tsm
 ```
 
 commit
@@ -559,7 +559,7 @@ git switch -c navod
 doplnit návod
 
 ```
-echo "zkontroluj tlak" >> navod.txt
+echo "zkontroluj tlak" >> poznamky.txt
 ```
 
 commit
@@ -619,7 +619,7 @@ git switch -c rychle
 Franta chce rychle
 
 ```
-echo "dopravnik = 500" > linka.txt
+echo "dopravnik = 500" > linka.tsm
 ```
 
 commit
@@ -637,7 +637,7 @@ git switch main
 ty chceš pomalu
 
 ```
-echo "dopravnik = 200" > linka.txt
+echo "dopravnik = 200" > linka.tsm
 ```
 
 commit
@@ -655,7 +655,7 @@ git merge rychle
 značky v souboru – uvidíš `<<<<<<< HEAD`
 
 ```
-cat linka.txt
+cat linka.tsm
 ```
 
 co se po tobě chce – uvidíš `both modified`
@@ -673,13 +673,13 @@ git status
 tvoje rozhodnutí (bez značek)
 
 ```
-echo "dopravnik = 480" > linka.txt
+echo "dopravnik = 480" > linka.tsm
 ```
 
 vyřešeno
 
 ```
-git add linka.txt
+git add linka.tsm
 ```
 
 dokončit merge
@@ -707,7 +707,7 @@ git switch -c rychle2
 změna
 
 ```
-echo "dopravnik = 600" > linka.txt
+echo "dopravnik = 600" > linka.tsm
 ```
 
 commit
@@ -725,7 +725,7 @@ git switch main
 jiná změna
 
 ```
-echo "dopravnik = 150" > linka.txt
+echo "dopravnik = 150" > linka.tsm
 ```
 
 commit
@@ -765,7 +765,7 @@ git merge -X theirs --no-edit rychle2
 výsledek vždy zkontroluj – uvidíš `600`
 
 ```
-cat linka.txt
+cat linka.tsm
 ```
 
 odeslat vše – uvidíš `main -> main`
@@ -783,13 +783,13 @@ git push
 vejdi do svého repa
 
 ```
-cd ~/git_kurz/projekt
+cd ~/dilna/pc
 ```
 
 nová branch – uvidíš `Switched to a new branch`
 
 ```
-git switch -c experiment
+git switch -c zkouska-rychlost
 ```
 
 nový soubor
@@ -810,7 +810,7 @@ commit
 git commit -m "Filtr"
 ```
 
-**Co se změnilo:** Commit je jen v <code>experiment</code>.
+**Co se změnilo:** Commit je jen v <code>zkouska-rychlost</code>.
 
 ### Sleduj, jak se mění složka
 
@@ -826,10 +826,10 @@ filtr.txt tu není
 ls
 ```
 
-na experiment
+na zkouska-rychlost
 
 ```
-git switch experiment
+git switch zkouska-rychlost
 ```
 
 a je zpátky – uvidíš `filtr.txt`
@@ -848,7 +848,7 @@ git switch main
 
 ### Ukliď ponky
 
-seznam – uvidíš `experiment`
+seznam – uvidíš `zkouska-rychlost`
 
 ```
 git branch
@@ -866,7 +866,7 @@ smazat sloučené – uvidíš `Deleted branch`
 git branch -d rychlost navod rychle rychle2
 ```
 
-**Co se změnilo:** Zbyly <code>main</code> a <code>experiment</code>. Commity se smazáním branch neztratily.
+**Co se změnilo:** Zbyly <code>main</code> a <code>zkouska-rychlost</code>. Commity se smazáním branch neztratily.
 
 ### Tlačítko zpět
 
@@ -901,7 +901,7 @@ git status
 starý obsah
 
 ```
-cat linka.txt
+cat linka.tsm
 ```
 
 zpátky do přítomnosti
@@ -917,7 +917,7 @@ git switch main
 rozdělaná změna
 
 ```
-echo "dopravnik = 999" > linka.txt
+echo "dopravnik = 999" > linka.tsm
 ```
 
 nový soubor
@@ -954,7 +954,7 @@ obnovit a vyhodit ze stash – uvidíš `Dropped`
 git stash pop
 ```
 
-změny jsou zpět – uvidíš `linka.txt`
+změny jsou zpět – uvidíš `linka.tsm`
 
 ```
 git status --short
@@ -963,7 +963,7 @@ git status --short
 ukliď změnu
 
 ```
-git restore linka.txt
+git restore linka.tsm
 ```
 
 a nový soubor
@@ -981,25 +981,25 @@ rm nove.txt
 vejdi do svého repa
 
 ```
-cd ~/git_kurz/projekt
+cd ~/dilna/pc
 ```
 
 zničený soubor
 
 ```
-echo "omyl" > linka.txt
+echo "omyl" > linka.tsm
 ```
 
 vrátit z indexu
 
 ```
-git restore linka.txt
+git restore linka.tsm
 ```
 
 je zpátky – uvidíš `dopravnik`
 
 ```
-cat linka.txt
+cat linka.tsm
 ```
 
 **Co se změnilo:** Neuložená změna je nenávratně pryč.
@@ -1043,7 +1043,7 @@ rm heslo.txt
 chyba
 
 ```
-echo "dopravnik = 900" > linka.txt
+echo "dopravnik = 900" > linka.tsm
 ```
 
 commit
@@ -1199,13 +1199,13 @@ git push
 vejdi do svého repa
 
 ```
-cd ~/git_kurz/projekt
+cd ~/dilna/pc
 ```
 
-na experiment
+na zkouska-rychlost
 
 ```
-git switch experiment
+git switch zkouska-rychlost
 ```
 
 oprava
@@ -1235,7 +1235,7 @@ git switch main
 jen poslední commit – uvidíš `Teplota`
 
 ```
-git cherry-pick experiment
+git cherry-pick zkouska-rychlost
 ```
 
 teplota ano, filtr ne – uvidíš `teplota.txt`
@@ -1251,7 +1251,7 @@ ls
 jsi Franta
 
 ```
-cd ../kolega
+cd ../stroj
 ```
 
 nejdřív dorovnat
@@ -1287,7 +1287,7 @@ git push
 jsi to ty
 
 ```
-cd ../projekt
+cd ../pc
 ```
 
 tvoje práce
@@ -1533,7 +1533,7 @@ git push
 vejdi do svého repa
 
 ```
-cd ~/git_kurz/projekt
+cd ~/dilna/pc
 ```
 
 co Gitík nosí – uvidíš `objects`
@@ -1561,13 +1561,13 @@ git ls-tree HEAD
 číslo obsahu
 
 ```
-git rev-parse HEAD:linka.txt
+git rev-parse HEAD:linka.tsm
 ```
 
 celý soubor – uvidíš `dopravnik`
 
 ```
-git cat-file -p HEAD:linka.txt
+git cat-file -p HEAD:linka.tsm
 ```
 
 **Co se změnilo:** V <code>.git</code> je uložený celý soubor, ne rozdíl.
@@ -1606,10 +1606,10 @@ git fsck
 
 ### Stroj času a důkaz
 
-otisk teď, opiš si začátek – uvidíš `linka.txt`
+otisk teď, opiš si začátek – uvidíš `linka.tsm`
 
 ```
-sha256sum linka.txt
+sha256sum linka.tsm
 ```
 
 do minulosti – uvidíš `HEAD is now at`
@@ -1630,10 +1630,10 @@ zpátky
 git switch main
 ```
 
-stejný otisk jako na začátku – uvidíš `linka.txt`
+stejný otisk jako na začátku – uvidíš `linka.tsm`
 
 ```
-sha256sum linka.txt
+sha256sum linka.tsm
 ```
 
 **Co se změnilo:** Po návratu jsou soubory bajt po bajtu stejné.
@@ -1645,7 +1645,7 @@ sha256sum linka.txt
 vejdi do svého repa
 
 ```
-cd ~/git_kurz/projekt
+cd ~/dilna/pc
 ```
 
 pravidlo
@@ -1747,10 +1747,10 @@ ls
 přejmenovat
 
 ```
-git mv navod.txt obsluha.txt
+git mv poznamky.txt obsluha.txt
 ```
 
-git to pozná – uvidíš `navod.txt -> obsluha.txt`
+git to pozná – uvidíš `poznamky.txt -> obsluha.txt`
 
 ```
 git status --short
@@ -1895,7 +1895,7 @@ git cat-file -p HEAD:kufr.bin
 zpět
 
 ```
-cd ../projekt
+cd ../pc
 ```
 
 odeslat hlavní repo – uvidíš `main -> main`
@@ -1915,7 +1915,7 @@ git push
 vejdi do svého repa
 
 ```
-cd ~/git_kurz/projekt
+cd ~/dilna/pc
 ```
 
 commity po v1.0 – uvidíš `Povoleno`
@@ -1971,7 +1971,7 @@ git clone balik.bundle zbalicku
 zpět
 
 ```
-cd projekt
+cd pc
 ```
 
 **Co se změnilo:** Takhle se repo přenese na stroj bez sítě.
@@ -1981,7 +1981,7 @@ cd projekt
 kdo změnil řádek – uvidíš `dopravnik`
 
 ```
-git blame linka.txt
+git blame linka.tsm
 ```
 
 kde se hodnota objevila a zmizela – uvidíš `Chyba 900`
@@ -2022,7 +2022,7 @@ git commit -m "Teplota zpet"
 
 ### Hledání a zkratky
 
-hledat v souborech – uvidíš `linka.txt`
+hledat v souborech – uvidíš `linka.tsm`
 
 ```
 git grep -n dopravnik
@@ -2050,7 +2050,7 @@ druhá složka – uvidíš `HEAD is now at`
 git worktree add ../druhy-stul v1.0
 ```
 
-stará verze vedle – uvidíš `linka.txt`
+stará verze vedle – uvidíš `linka.tsm`
 
 ```
 ls ../druhy-stul
@@ -2083,13 +2083,13 @@ git push
 vejdi do svého repa
 
 ```
-cd ~/git_kurz/projekt
+cd ~/dilna/pc
 ```
 
 jsi Franta (práce)
 
 ```
-cd ../kolega
+cd ../stroj
 ```
 
 dorovnat
@@ -2125,7 +2125,7 @@ git push
 jsi doma
 
 ```
-cd ../projekt
+cd ../pc
 ```
 
 změna doma
@@ -2217,7 +2217,7 @@ git status -sb
 vejdi do svého repa
 
 ```
-cd ~/git_kurz/projekt
+cd ~/dilna/pc
 ```
 
 nová branch
@@ -2407,7 +2407,7 @@ git push
 do složky kurzu
 
 ```
-cd ~/git_kurz
+cd ~/dilna
 ```
 
 repo knihovny
@@ -2458,16 +2458,16 @@ zpět
 cd ..
 ```
 
-cvičná kopie – uvidíš `Cloning into 'dilna'`
+cvičná kopie – uvidíš `Cloning into 'pokusy'`
 
 ```
-git clone projekt dilna
+git clone pc pokusy
 ```
 
 vejdi
 
 ```
-cd dilna
+cd pokusy
 ```
 
 jméno
@@ -2507,7 +2507,7 @@ git submodule status
 zpět do hlavního repa
 
 ```
-cd ~/git_kurz/projekt
+cd ~/dilna/pc
 ```
 
 poznámka
@@ -2605,7 +2605,7 @@ cd ..
 jen poslední commit – uvidíš `Cloning into 'melky'`
 
 ```
-git clone --depth 1 --no-local projekt melky
+git clone --depth 1 --no-local pc melky
 ```
 
 jeden řádek – uvidíš `Oprava`
@@ -2617,7 +2617,7 @@ git -C melky log --oneline
 zpět
 
 ```
-cd projekt
+cd pc
 ```
 
 a naposledy odeslat – uvidíš `main -> main`

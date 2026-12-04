@@ -22,21 +22,21 @@ REPO = TADY.parent
 
 def dohnat_sh():
     """Skript pro Git Bash, ktery zopakuje vsechny kroky pred zadanou kapitolou."""
-    r = ["#!/bin/sh", "# Dohnani kurzu: sh dohnat.sh <cislo kapitoly>. Existujici ~/git_kurz neprepisuje ani nemaze.",
+    r = ["#!/bin/sh", "# Dohnani kurzu: sh dohnat.sh <cislo kapitoly>. Existujici ~/dilna neprepisuje ani nemaze.",
          '[ -n "$1" ] || { echo "Pouziti: sh dohnat.sh cislo_kapitoly"; exit 1; }',
-         '[ -e ~/git_kurz ] && { echo "Slozka ~/git_kurz uz existuje. Prejmenuj ji a spust znovu."; exit 1; }',
+         '[ -e ~/dilna ] && { echo "Slozka ~/dilna uz existuje. Prejmenuj ji a spust znovu."; exit 1; }',
          "export GIT_EDITOR=true GIT_PAGER=cat",
          """export GIT_SEQUENCE_EDITOR="sed -i -e '2,\\$s/^pick/fixup/'" """.strip(),
-         'hotovo() { echo; echo "Hotovo. Remote je lokalni slozka ~/git_kurz/hrad.git. Pokracuj: cd ~/git_kurz/projekt"; exit 0; }']
+         'hotovo() { echo; echo "Hotovo. Remote je lokalni slozka ~/dilna/server.git. Pokracuj: cd ~/dilna/pc"; exit 0; }']
     for kapitola, bloky in sorted(KURZ.items()):
         r += [f'[ "$1" -le {kapitola} ] && hotovo', f'echo "=== kapitola {kapitola} ==="']
         for blok in bloky:
             for krok in blok["kroky"]:
                 p = krok[0]
                 if p == "git remote add origin ADRESA":
-                    r.append("git init -q --bare -b main ~/git_kurz/hrad.git")
-                    p = "git remote add origin ../hrad.git"
-                r.append(p.replace("ADRESA", "hrad.git").replace("git -c sequence.editor=notepad ", "git "))
+                    r.append("git init -q --bare -b main ~/dilna/server.git")
+                    p = "git remote add origin ../server.git"
+                r.append(p.replace("ADRESA", "server.git").replace("git -c sequence.editor=notepad ", "git "))
     return "\n".join(r + ["hotovo"]) + "\n"
 
 
@@ -83,7 +83,8 @@ def praxe(kap, cislo):
         if [z["prikaz"] for z in zaznam["kroky"]] != [k[0] for k in blok["kroky"]]:
             raise SystemExit("vypisy.json neodpovídá kurz.py: spusť nejdřív doplnky/test_kurz.py")
         od = len(kap.scenar)
-        kap.ukazka(f"r{cislo}-ty{n}", blok["titul"], zaznam)
+        fotky = sorted((TADY / "screeny").glob(f"{cislo}-{n}-*.png"), key=lambda f: int(f.stem.split("-")[2]))
+        kap.ukazka(f"r{cislo}-ty{n}", blok["titul"], zaznam, [f.name for f in fotky])
         ids += [s["id"] for s in kap.scenar[od:]]
         mista.append([blok["po"], ids])
     return mista

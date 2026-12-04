@@ -42,10 +42,10 @@ def main():
             for krok in blok["kroky"]:
                 prikaz, ceka = krok[0], (krok[2] if len(krok) > 2 else None)
                 if prikaz == "git remote add origin ADRESA":  # misto GitHubu
-                    subprocess.run(["git", "init", "-q", "--bare", "-b", "main", str(tmp / "git_kurz" / "hrad.git")],
+                    subprocess.run(["git", "init", "-q", "--bare", "-b", "main", str(tmp / "dilna" / "server.git")],
                                    env=env, check=True)
-                    prikaz = prikaz.replace("ADRESA", "../hrad.git")
-                prikaz = prikaz.replace("ADRESA", "hrad.git")
+                    prikaz = prikaz.replace("ADRESA", "../server.git")
+                prikaz = prikaz.replace("ADRESA", "server.git")
                 skript = f'cd "{kde}" || exit 9\n{prikaz}\necho "__CD__$(pwd -W)|$(git branch --show-current 2>/dev/null)"\n'
                 r = subprocess.run([BASH, "-c", skript], env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                                    timeout=120)
@@ -64,21 +64,23 @@ def main():
                                  + vystup.strip().replace("\n", "\n    ")[:600])
             aktualni = Path(kde) if kde[1:2] == ":" else tmp
             zaznam[f"{kapitola}-{n}"].update(
-                kde=uklid(kde), obsah=slozka(aktualni), kurz=slozka(tmp / "git_kurz"))
+                kde=uklid(kde), obsah=slozka(aktualni), kurz=slozka(tmp / "dilna"))
         print(f"kapitola {kapitola} hotová", flush=True)
 
-    projekt = tmp / "git_kurz" / "projekt"
+    projekt = tmp / "dilna" / "pc"
     for popis, args in (("větve", ["branch"]), ("stav", ["status", "-sb"])):
         print(popis + ":", subprocess.run(["git", *args], cwd=projekt, env=env, capture_output=True,
                                           text=True).stdout.strip())
 
     dohnat = REPO / "cviceni" / "dohnat.sh"
+    from generuj import dohnat_sh  # vzdy z aktualniho kurz.py
+    dohnat.write_bytes(dohnat_sh().encode("utf-8"))
     for n in (2, 7, max(KURZ)):
         jinde = Path(tempfile.mkdtemp(prefix="dohnat_"))
         e = dict(env, USERPROFILE=str(jinde), HOME=str(jinde))
         e.pop("GIT_SEQUENCE_EDITOR")
         r = subprocess.run([BASH, dohnat.as_posix(), str(n)], env=e, capture_output=True, timeout=600)
-        log = subprocess.run(["git", "log", "--oneline"], cwd=jinde / "git_kurz" / "projekt", env=e,
+        log = subprocess.run(["git", "log", "--oneline"], cwd=jinde / "dilna" / "pc", env=e,
                              capture_output=True, text=True).stdout.splitlines()
         print(f"dohnat {n}: návrat {r.returncode}, commitů {len(log)}")
         if r.returncode or not log:

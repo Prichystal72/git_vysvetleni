@@ -32,4 +32,4 @@ Co dál: [START.md](START.md).
 
 - Pohádka (záměrně ponechaná) používá `pc`, `linka.pro`; rentgeny a praktická část `projekt`, `kolega`, `linka.txt`.
 - Rentgeny mají jiný obsah souborů, zprávy commitů a čísla než praktická část.
-- Okno terminálu na snímcích kreslí prezentace (text je skutečný); nejsou to fotky okna Git Bash ani instalátoru.
+- Fotky okna Git Bash: `screeny/` (`screeny.py`, jen Windows). Prompt `student@PC` vypisuje skript. Instalátor bez obrázků.

@@ -40,6 +40,8 @@ def nahrad_jednou(soubor, hledat, nahradit, popis):
 
 def prehravac():
     shutil.copyfile(TADY / "doplnky.css", PREZ / "doplnky.css")
+    if (TADY / "screeny").is_dir():
+        shutil.copytree(TADY / "screeny", PREZ / "screeny", dirs_exist_ok=True)
     nahrad_jednou(PREZ / "sablona.html", '<link rel="stylesheet" href="scena.css">',
                   '<link rel="stylesheet" href="scena.css">\n<link rel="stylesheet" href="doplnky.css">', "styly")
     js = PREZ / "prezentace.js"
