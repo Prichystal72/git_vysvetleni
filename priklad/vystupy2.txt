@@ -216,7 +216,8 @@ pc> git log --oneline --graph --all -4
 * 2f04502 Ze zkousky prevzata rychlost 300
 * 2905368 Oprava: knihovna snimace
 pc> git pull --rebase
-Rebasing (1/1)Successfully rebased and updated refs/heads/main.
+Rebasing (1/1)
+Successfully rebased and updated refs/heads/main.
 pc> git log --oneline --graph --all -3
 * a0f8239 Kancelar: pas 160
 * 0ae3d8d Stroj: otoc 95

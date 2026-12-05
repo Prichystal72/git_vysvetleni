@@ -6,6 +6,7 @@ takze otisky (SHA) vychazeji pri kazdem spusteni stejne.
 import hashlib
 import os
 import random
+import re
 import subprocess
 from pathlib import Path
 
@@ -69,6 +70,8 @@ class Dilna:
     def uloz(self, cil):
         # git diff vraci radky souboru vcetne \r, ve vypisu by delaly prazdne radky
         text = ("\n".join(self.radky) + "\n").replace("\r\x1b[K", "\n").replace("\r", "")
+        # novy git za "Rebasing (1/1)" neposila konec radku
+        text = re.sub(r"(Rebasing \(\d+/\d+\))(?=Successfully)", r"\1\n", text)
         for tvar in (str(self.koren), self.koren.as_posix()):
             text = text.replace(tvar, SKUTECNY_VZHLED)
         Path(cil).write_text(text, encoding="utf-8")

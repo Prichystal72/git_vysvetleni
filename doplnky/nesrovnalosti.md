@@ -53,7 +53,7 @@ Vyrábí `python doplnky/test_snimky.py`, neupravovat.
 - `git merge-base` (1×)
 - `git pull --no-rebase` (4×)
 - `git push --tags -u` (1×)
-- `git push -q` (2×)
+- `git push -q` (1×)
 - `git rebase -i` (1×)
 - `git reset --keep` (1×)
 - `git restore -- --source --staged --worktree` (1×)
@@ -90,7 +90,6 @@ Vyrábí `python doplnky/test_snimky.py`, neupravovat.
 - kap. 0 `n-klic`: `ls ~/.ssh`
 - kap. 0 `n-klic-agent` *: `eval "$(ssh-agent -s)"`
 - kap. 0 `n-klic-agent` *: `ssh-add ~/.ssh/id_ed25519`
-- kap. 0 `n-klic-github`: `cat ~/.ssh/id_ed25519.pub`
 - kap. 1 `r1-init`: `git init -b main`
 - kap. 1 `p-status` *: `git status --ignored`
 - kap. 1 `r1-commit-obsah` *: `git log --graph --all --oneline --decorate`
@@ -178,7 +177,6 @@ Vyrábí `python doplnky/test_snimky.py`, neupravovat.
 - kap. 6 `k6-kopie`: `git log --oneline -3 zkouska`
 - kap. 6 `k6-zip` *: `git log --oneline --graph --all -4`
 - kap. 6 `k6-zip` *: `git log --oneline --graph --all -3`
-- kap. 6 `k6-zip` *: `git push -q`
 - kap. 6 `k6-drtic`: `git log --oneline main..ladeni`
 - kap. 6 `k6-drtic`: `git merge --squash ladeni`
 - kap. 6 `k6-drtic` *: `git commit -qm "Dopravnik doladen na 218"`

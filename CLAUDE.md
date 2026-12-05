@@ -60,10 +60,21 @@ Vysvetlit git totalne do podrobnosti, pochopitelne i pro male dite. Vystup: prez
 - Jmena, slozky, soubory, obsah a zpravy commitu v prikladech sedi s pohadkou. Zadna nesrovnalost neni pripustna.
 - Vse, co je ve snimcich, si ucastnik vyzkousi a jede to. Vse se ukazuje v Git Bash (ne cmd, ne PowerShell).
 - switch/restore vzdy vysvetlit i s checkout (starsi systemy).
-- Na zacatku "dil 0": instalace Gitu, spusteni Git Bash, GitHub (ucet, SSH). Dil 0 = prezentace/kapitola0.html (fotky instalatoru chybi, doda uzivatel do prezentace/obrazky/instalator/).
+- Na zacatku "dil 0": instalace Gitu, spusteni Git Bash, GitHub (ucet, SSH). Dil 0 = prezentace/kapitola0.html.
 - Vse ma navazovat (nit) a jit exportovat po dilech na YouTube (bez monetizace, autorstvi AI nevadi).
 - `python priklad/otisky.py` = otisky ve snimcich/komentari, ktere v dilne nejsou; po zmene dilny `prepis SLOZKA_se_starymi_vystupy`. Hlaskovane otisky v komentari prepsat rucne.
 - `cviceni/priprav.sh 1|2|3` da ucastnikovi soubory linky bajt po bajtu jako v pohadce (zdroj cviceni/soubory, generuje `python priklad/soubory_kurzu.py`, overeni `... test`). Zapojen do kurz.py (kap. 1, ucastnik ma kurz v ~/kurz); rychlost se meni `sed -b -i`, bez -b by sed zahodil CRLF. Rentgeny (rentgen.py) berou tytez soubory z cviceni/soubory; po zmene kurz.py sladit i lekce_*.py (hodnoty, zpravy, jmena souboru).
 - `python doplnky/test_snimky.py` = nesrovnalosti snimky x cviceni (switch/restore bez checkout, necvicene prikazy a soubory), vypis doplnky/nesrovnalosti.md. Cil: navratovy kod 0. Zvuk a video generovat az potom.
 - Varianty s checkout pro cviceni jsou v doplnky/kurz_checkout.py (kazda kapitola se switch/restore musi mit i checkout).
 - Zvuk: edge-tts (puvodni hlas). Lokalni Piper (Kasandra) uzivatel 2026-12-04 odmitl jako hrozny, nezkouset znovu.
+
+## Screeny dilu 0 (2026-12-05)
+- prezentace/obrazky/instalator/*.png: foceno v kopii VM `Documents\Virtual Machines\git_kurz` pres VNC (zapnout jen na dobu foceni, ESET to hlasi), anonymizovano na pepa.
+- Klavesnice ve VM je ceska QWERTZ; psani pres VNC vyzaduje prevod znaku.
+- Na testovacim GitHub uctu zustal SSH klic "pepa PC" a privatni repo zkouska.
+- Spusteni VM: `python doplnky/vm.py zapnout` (pak se uzivatel prihlasi PINem v okne VMware), ovladani `python doplnky/vm.py k:enter w:2`, na konci `python doplnky/vm.py vypnout` (vypne natvrdo, nejdriv radeji vypnout Windows ve VM). Rozliseni ve VM 1280x800, sit NAT. Zapinat/vypinat VNC jen pri vypnute VM.
+
+## Stav (2026-12-05)
+- Dil 0 predelany se screeny, zvuk ke vsem vetam; ceka na prehrani uzivatelem.
+- Zbyva: video neexportovano; test_snimky.py vraci 1 (viz doplnky/nesrovnalosti.md); ne vsechny nove snimky dilu 0 prohlednuty;
+  registrace na GitHub jen textem; vm.py nevyzkousen proti VM.
